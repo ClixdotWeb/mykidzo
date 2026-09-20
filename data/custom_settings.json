@@ -1,0 +1,139 @@
+[
+  {
+    "key": "invoice_settings",
+    "value": {
+      "companyPin": "673001",
+      "companyCity": "Kozhikode",
+      "companyLogo": "",
+      "companyName": "Mykidzo",
+      "companyEmail": "support@mykidzo.com",
+      "companyPhone": "+91 9876543210",
+      "companyState": "Kerala",
+      "menStoreLogo": "",
+      "menStoreName": "Mykidzo MEN",
+      "companyStreet": "Kozhikode, Kerala",
+      "invoicePrefix": "MKO",
+      "nextInvoiceNum": 14,
+      "womenStoreLogo": "",
+      "womenStoreName": "Mykidzo WOMEN",
+      "contactEmailSubtitle": "Drop us a line and our executive concierge team will respond within 4 business hours.",
+      "contactPhoneSubtitle": "Mon – Sat: 9:00 AM to 6:00 PM IST. Standard calling rates apply.",
+      "contactAddressSubtitle": "Visit our design flagship experience store or send your return parcels to:"
+    }
+  },
+  {
+    "key": "meta_pixel_settings",
+    "value": {
+      "pixelId": "1044941891490514",
+      "isActive": true,
+      "capiToken": "",
+      "enableCapi": true,
+      "customScript": "<!-- Meta Pixel Code -->\n<script>\n!function(f,b,e,v,n,t,s)\n{if(f.fbq)return;n=f.fbq=function(){n.callMethod?\nn.callMethod.apply(n,arguments):n.queue.push(arguments)};\nif(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';\nn.queue=[];t=b.createElement(e);t.async=!0;\nt.src=v;s=b.getElementsByTagName(e)[0];\ns.parentNode.insertBefore(t,s)}(window, document,'script',\n'https://connect.facebook.net/en_US/fbevents.js');\nfbq('init', '1044941891490514');\nfbq('track', 'PageView');\n</script>\n<noscript><img height=\"1\" width=\"1\" style=\"display:none\"\nsrc=\"https://www.facebook.com/tr?id=1044941891490514&ev=PageView&noscript=1\"\n/></noscript>\n<!-- End Meta Pixel Code -->",
+      "autoTrackLead": true,
+      "testEventCode": "",
+      "autoTrackSearch": true,
+      "adSpendEstimates": {},
+      "autoTrackPageView": true,
+      "autoTrackPurchase": true,
+      "autoTrackAddToCart": true,
+      "autoTrackViewContent": true,
+      "autoTrackInitiateCheckout": true
+    }
+  },
+  {
+    "key": "coupons_enabled",
+    "value": true
+  },
+  {
+    "key": "coupons",
+    "value": [
+      {
+        "code": "MYKIDZO10",
+        "usageLimit": 1,
+        "minPurchase": 500,
+        "discountType": "percentage",
+        "discountValue": 10
+      },
+      {
+        "code": "KERALA500",
+        "usageLimit": 2,
+        "minPurchase": 2000,
+        "discountType": "fixed",
+        "discountValue": 500
+      },
+      {
+        "code": "FIRSTBUY",
+        "usageLimit": 3,
+        "minPurchase": 1000,
+        "discountType": "percentage",
+        "discountValue": 20
+      }
+    ]
+  },
+  {
+    "key": "free_shipping_threshold",
+    "value": 499
+  },
+  {
+    "key": "company_name",
+    "value": "Mykidzo"
+  },
+  {
+    "key": "meta_pixel_events_log",
+    "value": []
+  },
+  {
+    "key": "key",
+    "value": "coupons_enabled"
+  },
+  {
+    "key": "value",
+    "value": true
+  },
+  {
+    "key": "offer_popup_settings",
+    "value": {
+      "enabled": true,
+      "imageUrl": "/mykidzo_clean_banner.png",
+      "redirectUrl": "/products",
+      "delaySeconds": 10,
+      "title": "WELCOME LITTLE EXPLORER",
+      "couponCode": "MYKIDZO10",
+      "discountText": "10% OFF"
+    }
+  },
+  {
+    "key": "header_ticker",
+    "value": [
+      {
+        "icon": "ShieldCheck",
+        "text": "Certified 100% Non-Toxic & Child-Safe Toys! 🧸"
+      },
+      {
+        "icon": "Truck",
+        "text": "Free express delivery above **₹499!** 🚚"
+      },
+      {
+        "icon": "Gift",
+        "text": "Surprise Gift Included with Every Order! 🎁"
+      }
+    ]
+  },
+  {
+    "key": "announcements",
+    "value": [
+      {
+        "icon": "ShieldCheck",
+        "text": "Certified 100% Non-Toxic & Child-Safe Toys! 🧸"
+      },
+      {
+        "icon": "Truck",
+        "text": "Free express delivery above **₹499!** 🚚"
+      },
+      {
+        "icon": "Gift",
+        "text": "Surprise Gift Included with Every Order! 🎁"
+      }
+    ]
+  }
+]

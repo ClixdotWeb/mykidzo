@@ -1,0 +1,39 @@
+{
+  "name": "mykidzo-fullstack",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "postinstall": "prisma generate",
+    "build": "prisma generate && next build",
+    "dev": "next dev",
+    "start": "node ./scripts/start-server.js",
+    "lint": "next lint",
+    "migrate:images": "node ./scripts/migrate-images-to-db.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "bcryptjs": "^3.0.2",
+    "framer-motion": "^12.38.0",
+    "gsap": "^3.15.0",
+    "jimp": "^1.6.1",
+    "jsonwebtoken": "^9.0.2",
+    "jspdf": "^4.2.1",
+    "jspdf-autotable": "^5.0.7",
+    "lucide-react": "^1.12.0",
+    "next": "^15.1.0",
+    "nodemailer": "^8.0.10",
+    "razorpay": "^2.9.2",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "react-router-dom": "^7.14.2",
+    "recharts": "^3.8.1",
+    "web-push": "^3.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.1",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "prisma": "^6.19.3"
+  }
+}

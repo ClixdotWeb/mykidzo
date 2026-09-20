@@ -1,0 +1,479 @@
+[
+  {
+    "id": "prod_mykidzo_magnetic_tiles_100",
+    "name": "MYKIDZO 100-Piece 3D Magnetic Building Tiles Set",
+    "code": "MK-MAG-100",
+    "price": 1499,
+    "mrp": 2499,
+    "category": "Building Blocks & Tiles",
+    "subcategory": "Magnetic Tiles",
+    "image": "/assets/products/magnetic_tiles_main.jpg",
+    "subImages": [
+      "/assets/products/magnetic_tiles_sub1.jpg",
+      "/assets/products/magnetic_tiles_sub2.jpg"
+    ],
+    "description": "Ignite your child's creativity and spatial intelligence with MYKIDZO 100-Piece 3D Magnetic Building Tiles. Featuring reinforced ultrasonic welding, extra-strong neodymium magnets, and rainbow jewel transparency, kids can build castles, rockets, towers, and geometric structures safely.",
+    "specifications": [
+      { "key": "Brand", "value": "MYKIDZO" },
+      { "key": "Recommended Age", "value": "3+ Years" },
+      { "key": "Material", "value": "BPA-Free Non-Toxic Food-Grade ABS Plastic" },
+      { "key": "Magnets", "value": "Heavy-Duty Encapsulated Neodymium" },
+      { "key": "Piece Count", "value": "100 Pieces with Idea Booklet" },
+      { "key": "Certification", "value": "BIS Certified (IS 9873) & EN71 Safe" }
+    ],
+    "highlights": [
+      {
+        "bg": "",
+        "color": "",
+        "title": "Inspires STEM Learning",
+        "description": "Develops early engineering, geometry, architectural thinking, and fine motor coordination."
+      },
+      {
+        "bg": "",
+        "color": "",
+        "title": "Ultra-Strong Magnetic Hold",
+        "description": "Reinforced corner rivets prevent breakage and keep magnet pieces securely locked."
+      },
+      {
+        "bg": "",
+        "color": "",
+        "title": "100% Child-Safe Edges",
+        "description": "Smooth curved edges prevent any scratches on little hands during active building."
+      }
+    ],
+    "featured": true,
+    "gender": "learn_stem",
+    "badge": "BESTSELLER",
+    "badgeBg": "#fef3c7",
+    "badgeColor": "#92400e",
+    "bulkMinQty": null,
+    "bulkPrice": null,
+    "colors": [],
+    "textures": [],
+    "variants": [],
+    "inventory": [
+      { "color": "", "stock": 180, "variant": "" }
+    ],
+    "views": 320,
+    "createdAt": "2026-09-20T00:00:00.000Z",
+    "updatedAt": "2026-09-20T00:00:00.000Z",
+    "_id": "prod_mykidzo_magnetic_tiles_100",
+    "ratingInfo": { "rating": 4.9, "count": 128 }
+  },
+  {
+    "id": "prod_mykidzo_rc_monster_truck",
+    "name": "MYKIDZO 4WD High-Speed Off-Road RC Monster Truck",
+    "code": "MK-RC-4WD",
+    "price": 1299,
+    "mrp": 2199,
+    "category": "RC Vehicles & Action Toys",
+    "subcategory": "RC Cars & Trucks",
+    "image": "/assets/products/rc_truck_main.jpg",
+    "subImages": [
+      "/assets/products/rc_truck_sub1.jpg"
+    ],
+    "description": "Conquer every obstacle with the MYKIDZO 4WD High-Speed Remote Control Monster Truck! Equipped with anti-collision rubber tires, independent shock absorbers, and a 2.4GHz interference-free transmitter, this powerhouse delivers thrilling outdoor and indoor stunt driving.",
+    "specifications": [
+      { "key": "Brand", "value": "MYKIDZO" },
+      { "key": "Recommended Age", "value": "6+ Years" },
+      { "key": "Scale", "value": "1:16 High-Speed Truck" },
+      { "key": "Frequency", "value": "2.4GHz Wireless (50m Range)" },
+      { "key": "Battery", "value": "Rechargeable 7.4V Li-ion (USB Cable Included)" },
+      { "key": "Play Time", "value": "Up to 30 Mins Continuous Drive" }
+    ],
+    "highlights": [
+      {
+        "bg": "",
+        "color": "",
+        "title": "All-Terrain Off-Road Action",
+        "description": "Grippy anti-skid tires easily tackle grass, gravel, sand, and indoor flooring."
+      },
+      {
+        "bg": "",
+        "color": "",
+        "title": "Heavy-Duty Crash Proof Bumper",
+        "description": "Engineered with resilient ABS alloy chassis to endure high-impact drops and crashes."
+      },
+      {
+        "bg": "",
+        "color": "",
+        "title": "Rechargeable & Ready-to-Run",
+        "description": "Comes with rechargeable battery pack and fast USB charging cable."
+      }
+    ],
+    "featured": true,
+    "gender": "mykidzo",
+    "badge": "HOT TREND",
+    "badgeBg": "#fee2e2",
+    "badgeColor": "#991b1b",
+    "bulkMinQty": null,
+    "bulkPrice": null,
+    "colors": [
+      { "name": "Speed Red", "hex": "#dc2626" },
+      { "name": "Monster Blue", "hex": "#2563eb" }
+    ],
+    "textures": [],
+    "variants": [],
+    "inventory": [
+      { "color": "Speed Red", "stock": 95, "variant": "" },
+      { "color": "Monster Blue", "stock": 80, "variant": "" }
+    ],
+    "views": 410,
+    "createdAt": "2026-09-20T00:00:00.000Z",
+    "updatedAt": "2026-09-20T00:00:00.000Z",
+    "_id": "prod_mykidzo_rc_monster_truck",
+    "ratingInfo": { "rating": 4.8, "count": 94 }
+  },
+  {
+    "id": "prod_mykidzo_montessori_cube",
+    "name": "MYKIDZO 6-in-1 Wooden Montessori Learning Activity Cube",
+    "code": "MK-WMC-006",
+    "price": 1199,
+    "mrp": 1999,
+    "category": "Baby & Toddler (0-3 Yrs)",
+    "subcategory": "Activity Cubes",
+    "image": "/assets/products/montessori_cube_main.jpg",
+    "subImages": [],
+    "description": "Keep curious toddlers engaged for hours with the MYKIDZO 6-in-1 Wooden Montessori Activity Cube. Features a bead maze, shape sorter, spinning gears, animal clock, counting abacus, and sliding puzzle — designed by early childhood specialists to boost fine motor skills.",
+    "specifications": [
+      { "key": "Brand", "value": "MYKIDZO" },
+      { "key": "Recommended Age", "value": "1 - 4 Years" },
+      { "key": "Material", "value": "Natural New Zealand Pine Wood" },
+      { "key": "Paint", "value": "100% Water-Based, Non-Toxic & Lead-Free" },
+      { "key": "Dimensions", "value": "20 x 20 x 35 cm" },
+      { "key": "Certification", "value": "BIS Certified (IS 9873)" }
+    ],
+    "highlights": [
+      {
+        "bg": "",
+        "color": "",
+        "title": "6 Stimulating Sensory Games",
+        "description": "Multi-sided play provides hours of discovery without screens or batteries."
+      },
+      {
+        "bg": "",
+        "color": "",
+        "title": "Smooth & Splinter-Free",
+        "description": "Hand-polished wooden surface with rounded corners safe for sensitive toddler skin."
+      },
+      {
+        "bg": "",
+        "color": "",
+        "title": "Reversible Bead Maze Lid",
+        "description": "Top maze can be inverted and stored inside the cube for neat, compact cleanup."
+      }
+    ],
+    "featured": true,
+    "gender": "learn_stem",
+    "badge": "MONTESSORI",
+    "badgeBg": "#ecfdf5",
+    "badgeColor": "#065f46",
+    "bulkMinQty": null,
+    "bulkPrice": null,
+    "colors": [],
+    "textures": [],
+    "variants": [],
+    "inventory": [
+      { "color": "", "stock": 120, "variant": "" }
+    ],
+    "views": 280,
+    "createdAt": "2026-09-20T00:00:00.000Z",
+    "updatedAt": "2026-09-20T00:00:00.000Z",
+    "_id": "prod_mykidzo_montessori_cube",
+    "ratingInfo": { "rating": 5.0, "count": 67 }
+  },
+  {
+    "id": "prod_mykidzo_jumbo_teddy",
+    "name": "MYKIDZO Cuddle Pals Super-Soft Jumbo Teddy Bear (60cm)",
+    "code": "MK-PLSH-060",
+    "price": 799,
+    "mrp": 1499,
+    "category": "Plush & Soft Toys",
+    "subcategory": "Teddy Bears",
+    "image": "/assets/products/plush_teddy_main.jpg",
+    "subImages": [],
+    "description": "Meet the softest hug in the world! The MYKIDZO Cuddle Pals Jumbo Teddy Bear is crafted with hypoallergenic premium velvet plush and 100% pure virgin PP cotton filling. Perfectly huggable, comforting for bedtime, and completely safe for newborns and toddlers.",
+    "specifications": [
+      { "key": "Brand", "value": "MYKIDZO" },
+      { "key": "Recommended Age", "value": "All Ages (0+ Months)" },
+      { "key": "Height", "value": "60 cm (24 Inches)" },
+      { "key": "Fabric", "value": "Ultra-Plush Hypoallergenic Microfiber" },
+      { "key": "Filling", "value": "100% Virgin PP Cotton" },
+      { "key": "Wash Care", "value": "Machine Washable on Gentle Cycle" }
+    ],
+    "highlights": [
+      {
+        "bg": "",
+        "color": "",
+        "title": "Cloud-Like Softness",
+        "description": "Gentle on sensitive skin with securely embroidered facial features."
+      },
+      {
+        "bg": "",
+        "color": "",
+        "title": "Safe For Babies",
+        "description": "No loose plastic eyes or choking hazards; 100% non-shedding plush."
+      },
+      {
+        "bg": "",
+        "color": "",
+        "title": "Perfect Gift For Any Occasion",
+        "description": "Ideal for birthdays, baby showers, or cozy room decoration."
+      }
+    ],
+    "featured": true,
+    "gender": "mykidzo",
+    "badge": "SUPER SOFT",
+    "badgeBg": "#fdf2f8",
+    "badgeColor": "#9d174d",
+    "bulkMinQty": null,
+    "bulkPrice": null,
+    "colors": [
+      { "name": "Honey Brown", "hex": "#b45309" },
+      { "name": "Cotton Pink", "hex": "#f472b6" }
+    ],
+    "textures": [],
+    "variants": [],
+    "inventory": [
+      { "color": "Honey Brown", "stock": 110, "variant": "" },
+      { "color": "Cotton Pink", "stock": 90, "variant": "" }
+    ],
+    "views": 350,
+    "createdAt": "2026-09-20T00:00:00.000Z",
+    "updatedAt": "2026-09-20T00:00:00.000Z",
+    "_id": "prod_mykidzo_jumbo_teddy",
+    "ratingInfo": { "rating": 4.9, "count": 115 }
+  },
+  {
+    "id": "prod_mykidzo_doctor_set",
+    "name": "MYKIDZO Little Doctor Pretend Play Suitcase & Medical Set (24 Pcs)",
+    "code": "MK-DOC-024",
+    "price": 699,
+    "mrp": 1299,
+    "category": "Pretend & Role Play",
+    "subcategory": "Doctor Sets",
+    "image": "/assets/products/doctor_set_main.jpg",
+    "subImages": [],
+    "description": "Inspire compassion and imaginative storytelling with the MYKIDZO 24-Piece Doctor Playset. Comes with a realistic light-up stethoscope, thermometer, syringe, reflex hammer, and pulse monitor, all organized in a sturdy travel trolley case.",
+    "specifications": [
+      { "key": "Brand", "value": "MYKIDZO" },
+      { "key": "Recommended Age", "value": "3 - 8 Years" },
+      { "key": "Piece Count", "value": "24 Realistic Medical Accessories" },
+      { "key": "Material", "value": "Non-Toxic ABS Plastic (BPA Free)" },
+      { "key": "Case Type", "value": "Trolley Suitcase with Wheels & Handle" }
+    ],
+    "highlights": [
+      {
+        "bg": "",
+        "color": "",
+        "title": "Interactive Sound & Light",
+        "description": "Stethoscope makes real heartbeat sounds and lights up for immersive roleplay."
+      },
+      {
+        "bg": "",
+        "color": "",
+        "title": "Reduces Doctor Visit Fear",
+        "description": "Familiarizes children with medical tools and relieves hospital anxiety."
+      },
+      {
+        "bg": "",
+        "color": "",
+        "title": "Portable Travel Trolley",
+        "description": "Everything packs neatly into the rolling carry case for fun on the go."
+      }
+    ],
+    "featured": false,
+    "gender": "mykidzo",
+    "badge": "",
+    "badgeBg": "#fef3c7",
+    "badgeColor": "#92400e",
+    "bulkMinQty": null,
+    "bulkPrice": null,
+    "colors": [],
+    "textures": [],
+    "variants": [],
+    "inventory": [
+      { "color": "", "stock": 140, "variant": "" }
+    ],
+    "views": 190,
+    "createdAt": "2026-09-20T00:00:00.000Z",
+    "updatedAt": "2026-09-20T00:00:00.000Z",
+    "_id": "prod_mykidzo_doctor_set",
+    "ratingInfo": { "rating": 4.7, "count": 52 }
+  },
+  {
+    "id": "prod_mykidzo_lcd_tablet",
+    "name": "MYKIDZO Magic LCD Writing & Drawing Tablet (8.5 Inch)",
+    "code": "MK-LCD-085",
+    "price": 349,
+    "mrp": 699,
+    "category": "Arts, Crafts & DIY",
+    "subcategory": "Drawing Tablets",
+    "image": "/assets/products/lcd_tablet_main.jpg",
+    "subImages": [],
+    "description": "Say goodbye to paper clutter and screen radiation! The MYKIDZO 8.5-inch LCD Writing Tablet offers pressure-sensitive drawing with zero blue light. Kids can doodle, practice handwriting, and solve math problems with the stylus, then erase instantly with a single button press.",
+    "specifications": [
+      { "key": "Brand", "value": "MYKIDZO" },
+      { "key": "Recommended Age", "value": "3+ Years" },
+      { "key": "Screen Size", "value": "8.5 Inch Eye-Care LCD" },
+      { "key": "Battery", "value": "CR2025 Replaceable Button Cell (Lasts 1 Year)" },
+      { "key": "Features", "value": "One-Touch Erase & Lock Screen Switch" }
+    ],
+    "highlights": [
+      {
+        "bg": "",
+        "color": "",
+        "title": "Zero Glare & Blue Light",
+        "description": "Natural reflection technology protects young eyes during extended doodling."
+      },
+      {
+        "bg": "",
+        "color": "",
+        "title": "Saves 50,000+ Sheets of Paper",
+        "description": "Eco-friendly electronic slate can be rewritten over 100,000 times."
+      },
+      {
+        "bg": "",
+        "color": "",
+        "title": "Lightweight & Travel-Ready",
+        "description": "Weighs only 110 grams; fits easily in school bags and car pockets."
+      }
+    ],
+    "featured": true,
+    "gender": "learn_stem",
+    "badge": "VALUE PICK",
+    "badgeBg": "#ecfeff",
+    "badgeColor": "#155e75",
+    "bulkMinQty": null,
+    "bulkPrice": null,
+    "colors": [
+      { "name": "Sky Blue", "hex": "#0ea5e9" },
+      { "name": "Candy Pink", "hex": "#ec4899" }
+    ],
+    "textures": [],
+    "variants": [],
+    "inventory": [
+      { "color": "Sky Blue", "stock": 250, "variant": "" },
+      { "color": "Candy Pink", "stock": 210, "variant": "" }
+    ],
+    "views": 530,
+    "createdAt": "2026-09-20T00:00:00.000Z",
+    "updatedAt": "2026-09-20T00:00:00.000Z",
+    "_id": "prod_mykidzo_lcd_tablet",
+    "ratingInfo": { "rating": 4.8, "count": 182 }
+  },
+  {
+    "id": "prod_mykidzo_stem_solar_robot",
+    "name": "MYKIDZO 12-in-1 Solar & Hydraulic Powered STEM Robot Kit",
+    "code": "MK-SLR-012",
+    "price": 1099,
+    "mrp": 1899,
+    "category": "STEM & Educational Toys",
+    "subcategory": "Robotics",
+    "image": "/assets/products/solar_robot_main.jpg",
+    "subImages": [],
+    "description": "Step into the exciting world of robotics and green energy! The MYKIDZO 12-in-1 Solar Robot Kit allows young scientists to assemble 12 different working robot models (walkers, rovers, and water bots) powered solely by solar sunlight or battery hybrid.",
+    "specifications": [
+      { "key": "Brand", "value": "MYKIDZO" },
+      { "key": "Recommended Age", "value": "8 - 14 Years" },
+      { "key": "Models", "value": "12 Transforming Robot Designs" },
+      { "key": "Power", "value": "Solar Panel + Secondary Battery Mode" },
+      { "key": "Pieces", "value": "190 DIY Building Gears & Parts" }
+    ],
+    "highlights": [
+      {
+        "bg": "",
+        "color": "",
+        "title": "Real Solar Powered Science",
+        "description": "Teaches renewable solar energy and mechanical engineering in action."
+      },
+      {
+        "bg": "",
+        "color": "",
+        "title": "2 Skill Building Levels",
+        "description": "Entry-level models for beginners and challenging advanced robotic builds."
+      },
+      {
+        "bg": "",
+        "color": "",
+        "title": "Step-by-Step Blueprint Manual",
+        "description": "Full-color illustrated instruction guide makes assembly clear and rewarding."
+      }
+    ],
+    "featured": true,
+    "gender": "learn_stem",
+    "badge": "STEM ACCREDITED",
+    "badgeBg": "#fef9c3",
+    "badgeColor": "#854d0e",
+    "bulkMinQty": null,
+    "bulkPrice": null,
+    "colors": [],
+    "textures": [],
+    "variants": [],
+    "inventory": [
+      { "color": "", "stock": 90, "variant": "" }
+    ],
+    "views": 275,
+    "createdAt": "2026-09-20T00:00:00.000Z",
+    "updatedAt": "2026-09-20T00:00:00.000Z",
+    "_id": "prod_mykidzo_stem_solar_robot",
+    "ratingInfo": { "rating": 4.9, "count": 76 }
+  },
+  {
+    "id": "prod_mykidzo_world_map_puzzle",
+    "name": "MYKIDZO Illustrated World Map & Wildlife Jigsaw Puzzle (100 Pcs)",
+    "code": "MK-PZL-100",
+    "price": 499,
+    "mrp": 899,
+    "category": "Board Games & Puzzles",
+    "subcategory": "Jigsaw Puzzles",
+    "image": "/assets/products/world_map_puzzle_main.jpg",
+    "subImages": [],
+    "description": "Explore continents, oceans, landmarks, and native wildlife with the MYKIDZO Illustrated World Map Floor Puzzle. Made with premium thick, recycled cardboard and non-toxic soy inks, this 100-piece jumbo puzzle is both educational and delightful for the whole family.",
+    "specifications": [
+      { "key": "Brand", "value": "MYKIDZO" },
+      { "key": "Recommended Age", "value": "5 - 10 Years" },
+      { "key": "Piece Count", "value": "100 Giant Interlocking Pieces" },
+      { "key": "Finished Size", "value": "60 x 40 cm Giant Floor Puzzle" },
+      { "key": "Material", "value": "Extra-Thick 3-Ply Recycled Cardboard" }
+    ],
+    "highlights": [
+      {
+        "bg": "",
+        "color": "",
+        "title": "Interactive Geography & Wildlife",
+        "description": "Features 70+ illustrated animals and famous landmarks across all 7 continents."
+      },
+      {
+        "bg": "",
+        "color": "",
+        "title": "Precision Interlocking Cut",
+        "description": "Every piece fits snugly without bending or peeling."
+      },
+      {
+        "bg": "",
+        "color": "",
+        "title": "Includes Full-Size Reference Poster",
+        "description": "Comes with a colorful 1:1 poster to guide kids during assembly."
+      }
+    ],
+    "featured": false,
+    "gender": "learn_stem",
+    "badge": "FAMILY FUN",
+    "badgeBg": "#f0fdf4",
+    "badgeColor": "#166534",
+    "bulkMinQty": null,
+    "bulkPrice": null,
+    "colors": [],
+    "textures": [],
+    "variants": [],
+    "inventory": [
+      { "color": "", "stock": 130, "variant": "" }
+    ],
+    "views": 210,
+    "createdAt": "2026-09-20T00:00:00.000Z",
+    "updatedAt": "2026-09-20T00:00:00.000Z",
+    "_id": "prod_mykidzo_world_map_puzzle",
+    "ratingInfo": { "rating": 4.8, "count": 59 }
+  }
+]

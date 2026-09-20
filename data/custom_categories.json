@@ -1,0 +1,82 @@
+[
+  {
+    "id": "cat_stem_educational",
+    "name": "STEM & Educational Toys",
+    "image": "/assets/categories/stem_educational.jpg",
+    "gender": "all",
+    "subcategories": ["Science Kits", "Robotics", "Math & Counting", "Logic Games"],
+    "createdAt": "2026-09-20T00:00:00.000Z",
+    "updatedAt": "2026-09-20T00:00:00.000Z",
+    "_id": "cat_stem_educational"
+  },
+  {
+    "id": "cat_building_blocks",
+    "name": "Building Blocks & Tiles",
+    "image": "/assets/categories/building_blocks.jpg",
+    "gender": "all",
+    "subcategories": ["Magnetic Tiles", "Construction Bricks", "Marble Run"],
+    "createdAt": "2026-09-20T00:00:00.000Z",
+    "updatedAt": "2026-09-20T00:00:00.000Z",
+    "_id": "cat_building_blocks"
+  },
+  {
+    "id": "cat_action_rc_vehicles",
+    "name": "RC Vehicles & Action Toys",
+    "image": "/assets/categories/rc_vehicles.jpg",
+    "gender": "mykidzo",
+    "subcategories": ["RC Cars & Trucks", "Action Figures", "Track Sets"],
+    "createdAt": "2026-09-20T00:00:00.000Z",
+    "updatedAt": "2026-09-20T00:00:00.000Z",
+    "_id": "cat_action_rc_vehicles"
+  },
+  {
+    "id": "cat_board_games_puzzles",
+    "name": "Board Games & Puzzles",
+    "image": "/assets/categories/board_games.jpg",
+    "gender": "all",
+    "subcategories": ["Jigsaw Puzzles", "Family Board Games", "Memory Games"],
+    "createdAt": "2026-09-20T00:00:00.000Z",
+    "updatedAt": "2026-09-20T00:00:00.000Z",
+    "_id": "cat_board_games_puzzles"
+  },
+  {
+    "id": "cat_soft_plush_toys",
+    "name": "Plush & Soft Toys",
+    "image": "/assets/categories/soft_toys.jpg",
+    "gender": "all",
+    "subcategories": ["Teddy Bears", "Stuffed Animals", "Cuddle Pillows"],
+    "createdAt": "2026-09-20T00:00:00.000Z",
+    "updatedAt": "2026-09-20T00:00:00.000Z",
+    "_id": "cat_soft_plush_toys"
+  },
+  {
+    "id": "cat_baby_toddler",
+    "name": "Baby & Toddler (0-3 Yrs)",
+    "image": "/assets/categories/baby_toddler.jpg",
+    "gender": "all",
+    "subcategories": ["Rattles & Teethers", "Activity Cubes", "Musical Toys", "Stacking Toys"],
+    "createdAt": "2026-09-20T00:00:00.000Z",
+    "updatedAt": "2026-09-20T00:00:00.000Z",
+    "_id": "cat_baby_toddler"
+  },
+  {
+    "id": "cat_arts_crafts_diy",
+    "name": "Arts, Crafts & DIY",
+    "image": "/assets/categories/arts_crafts.jpg",
+    "gender": "all",
+    "subcategories": ["Clay & Dough", "Drawing Tablets", "DIY Kits", "Painting"],
+    "createdAt": "2026-09-20T00:00:00.000Z",
+    "updatedAt": "2026-09-20T00:00:00.000Z",
+    "_id": "cat_arts_crafts_diy"
+  },
+  {
+    "id": "cat_pretend_play",
+    "name": "Pretend & Role Play",
+    "image": "/assets/categories/pretend_play.jpg",
+    "gender": "all",
+    "subcategories": ["Doctor Sets", "Kitchen Sets", "Tool Sets", "Costumes"],
+    "createdAt": "2026-09-20T00:00:00.000Z",
+    "updatedAt": "2026-09-20T00:00:00.000Z",
+    "_id": "cat_pretend_play"
+  }
+]
