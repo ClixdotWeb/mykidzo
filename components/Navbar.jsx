@@ -3199,39 +3199,6 @@ const Navbar = () => {
                   <ChevronRight size={16} color="#94a3b8" />
                 </div>
 
-                {/* Item 7: Careers */}
-                <div
-                  onClick={() => {
-                    setIsLeftMenuOpen(false);
-                    setIsMenuOpen(false);
-                    navigate('/contact');
-                  }}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    padding: '0.85rem 1.25rem',
-                    borderBottom: '1px solid #f1f5f9',
-                    cursor: 'pointer'
-                  }}
-                >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.9rem' }}>
-                    <div style={{
-                      width: '36px',
-                      height: '36px',
-                      borderRadius: '10px',
-                      backgroundColor: '#fef3c7',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      flexShrink: 0
-                    }}>
-                      <Store size={18} color="#d97706" />
-                    </div>
-                    <span style={{ fontSize: '0.92rem', fontWeight: 600, color: '#1e293b' }}>Careers</span>
-                  </div>
-                  <ChevronRight size={16} color="#94a3b8" />
-                </div>
 
                 {/* Item 8: About us */}
                 <div
