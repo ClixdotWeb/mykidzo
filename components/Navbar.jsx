@@ -746,7 +746,7 @@ const Navbar = () => {
                 style={{
                   background: 'none',
                   border: 'none',
-                  color: '#2563eb',
+                  color: '#ea580c',
                   fontSize: '0.75rem',
                   fontWeight: 700,
                   cursor: 'pointer',
@@ -791,14 +791,14 @@ const Navbar = () => {
                       display: 'flex',
                       alignItems: 'flex-start',
                       gap: '0.75rem',
-                      backgroundColor: isUnread ? '#f0f9ff' : 'transparent',
+                      backgroundColor: isUnread ? '#fff7ed' : 'transparent',
                       borderBottom: '1px solid #f8fafc',
                       cursor: 'pointer',
                       transition: 'all 0.2s ease',
                       position: 'relative'
                     }}
-                    onMouseEnter={(e) => e.currentTarget.style.backgroundColor = isUnread ? '#e0f2fe' : '#f8fafc'}
-                    onMouseLeave={(e) => e.currentTarget.style.backgroundColor = isUnread ? '#f0f9ff' : 'transparent'}
+                    onMouseEnter={(e) => e.currentTarget.style.backgroundColor = isUnread ? '#ffedd5' : '#f8fafc'}
+                    onMouseLeave={(e) => e.currentTarget.style.backgroundColor = isUnread ? '#fff7ed' : 'transparent'}
                   >
                     <div style={{
                       width: '34px',
@@ -813,7 +813,7 @@ const Navbar = () => {
                       {notif.type === 'welcome' ? <Sparkles size={17} color="#9333ea" /> :
                        notif.type === 'promotion' ? <Tag size={17} color="#dc2626" /> :
                        notif.type === 'order_status' ? <Package size={17} color="#16a34a" /> :
-                       <Bell size={17} color="#2563eb" />}
+                       <Bell size={17} color="#ea580c" />}
                     </div>
 
                     <div style={{ flex: 1, minWidth: 0 }}>
@@ -850,7 +850,7 @@ const Navbar = () => {
                         width: '8px',
                         height: '8px',
                         borderRadius: '50%',
-                        backgroundColor: '#2563eb',
+                        backgroundColor: '#ea580c',
                         flexShrink: 0,
                         marginTop: '6px'
                       }} />
@@ -1558,7 +1558,7 @@ const Navbar = () => {
 
       {/* TOP UNPINNED ANNOUNCEMENT MARQUEE BAR */}
       <div style={{
-        backgroundColor: isJewels ? '#520C1E' : '#0a2246',
+        backgroundColor: isJewels ? '#520C1E' : '#431407',
         color: '#ffffff',
         height: '36px',
         overflow: 'hidden',
@@ -1631,11 +1631,11 @@ const Navbar = () => {
             className="newsletter-animated-bg"
             style={{
               width: '100%',
-              backgroundColor: isJewels ? '#8C1D3E' : '#295FB0',
+              backgroundColor: isJewels ? '#8C1D3E' : '#c2410c',
               backdropFilter: 'blur(12px)',
               WebkitBackdropFilter: 'blur(12px)',
               borderBottom: '1px solid rgba(255, 255, 255, 0.18)',
-              boxShadow: isJewels ? '0 4px 20px rgba(140, 29, 62, 0.4)' : '0 4px 20px rgba(27, 82, 164, 0.25)',
+              boxShadow: isJewels ? '0 4px 20px rgba(140, 29, 62, 0.4)' : '0 4px 20px rgba(234, 88, 12, 0.25)',
               overflow: 'visible'
             }}
           >
@@ -1782,7 +1782,7 @@ const Navbar = () => {
                               padding: '0.85rem 1rem',
                               borderBottom: '1px solid #f1f5f9',
                               marginBottom: '0.4rem',
-                              background: isJewels ? 'linear-gradient(135deg, #FFF0F4 0%, #FFE4EC 100%)' : 'linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%)',
+                              background: isJewels ? 'linear-gradient(135deg, #FFF0F4 0%, #FFE4EC 100%)' : 'linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%)',
                               borderRadius: '14px'
                             }}>
                               <div style={{ fontSize: '0.7rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Welcome Back</div>
@@ -1800,7 +1800,7 @@ const Navbar = () => {
                               onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#f8fafc'}
                               onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
                             >
-                              <User size={18} color="#1b52a4" />
+                              <User size={18} color="#ea580c" />
                               <span>My Profile</span>
                             </button>
 
@@ -1855,13 +1855,13 @@ const Navbar = () => {
                                 width: '100%',
                                 padding: '0.7rem',
                                 border: 'none',
-                                backgroundColor: isJewels ? '#C84C6E' : '#1b52a4',
+                                backgroundColor: isJewels ? '#C84C6E' : '#ea580c',
                                 color: '#ffffff',
                                 borderRadius: '12px',
                                 cursor: 'pointer',
                                 fontSize: '0.85rem',
                                 fontWeight: 800,
-                                boxShadow: '0 4px 14px rgba(27, 82, 164, 0.25)',
+                                boxShadow: '0 4px 14px rgba(234, 88, 12, 0.25)',
                                 marginBottom: '0.4rem',
                                 transition: 'all 0.2s'
                               }}
@@ -1870,6 +1870,15 @@ const Navbar = () => {
                               <span>Login / Register</span>
                             </button>
 
+                            <button
+                              onClick={() => { setIsUserMenuOpen(false); navigate('/profile?tab=orders'); }}
+                              style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', width: '100%', padding: '0.65rem 0.85rem', border: 'none', background: 'none', borderRadius: '10px', cursor: 'pointer', color: '#0f172a', fontSize: '0.85rem', fontWeight: 700, textAlign: 'left', transition: 'all 0.2s' }}
+                              onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#f8fafc'}
+                              onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
+                            >
+                              <Package size={18} color="#ea580c" />
+                              <span>My Orders</span>
+                            </button>
 
                             <button
                               onClick={() => { setIsUserMenuOpen(false); navigate('/wishlist'); }}
@@ -1979,7 +1988,7 @@ const Navbar = () => {
                 />
                 <Search
                   size={17}
-                  color={isJewels ? '#C84C6E' : '#1b52a4'}
+                  color={isJewels ? '#C84C6E' : '#ea580c'}
                   style={{
                     position: 'absolute',
                     left: '1.8rem',
@@ -2072,12 +2081,12 @@ const Navbar = () => {
               justifyContent: 'center',
               boxSizing: 'border-box',
               padding: '0 2rem',
-              backgroundColor: isScrolled ? (isJewels ? 'rgba(140, 29, 62, 0.96)' : 'rgba(41, 95, 176, 0.96)') : (isJewels ? '#8C1D3E' : '#295FB0'),
+              backgroundColor: isScrolled ? (isJewels ? 'rgba(140, 29, 62, 0.96)' : 'rgba(194, 65, 12, 0.96)') : (isJewels ? '#8C1D3E' : '#c2410c'),
               backdropFilter: isScrolled ? 'blur(16px) saturate(180%)' : 'blur(8px)',
               WebkitBackdropFilter: isScrolled ? 'blur(16px) saturate(180%)' : 'blur(8px)',
               borderRadius: '0px',
               borderBottom: '1px solid rgba(255, 255, 255, 0.18)',
-              boxShadow: isScrolled ? '0 10px 30px rgba(0, 0, 0, 0.25)' : (isJewels ? '0 4px 20px rgba(140, 29, 62, 0.4)' : '0 4px 20px rgba(41, 95, 176, 0.25)'),
+              boxShadow: isScrolled ? '0 10px 30px rgba(0, 0, 0, 0.25)' : (isJewels ? '0 4px 20px rgba(140, 29, 62, 0.4)' : '0 4px 20px rgba(234, 88, 12, 0.25)'),
               transition: 'background-color 0.35s ease, backdrop-filter 0.35s ease, box-shadow 0.35s ease',
               overflow: 'visible'
             }}
@@ -2365,7 +2374,7 @@ const Navbar = () => {
                           color: '#0f172a',
                           transition: 'all 0.2s'
                         }}
-                        onMouseEnter={(e) => { e.currentTarget.style.color = '#2563eb'; }}
+                        onMouseEnter={(e) => { e.currentTarget.style.color = '#ea580c'; }}
                         onMouseLeave={(e) => { e.currentTarget.style.color = '#0f172a'; }}
                       >
                         View All Results <ChevronRight size={12} style={{ display: 'inline', verticalAlign: 'middle' }} />
@@ -2387,7 +2396,7 @@ const Navbar = () => {
                   borderRadius: '100px',
                   fontSize: '0.82rem',
                   fontWeight: 800,
-                  color: isJewels ? '#C84C6E' : '#1b52a4',
+                  color: isJewels ? '#C84C6E' : '#ea580c',
                   textDecoration: 'none',
                   transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
                   marginLeft: '0.25rem',
@@ -2402,7 +2411,7 @@ const Navbar = () => {
                     width: '26px',
                     height: '26px',
                     borderRadius: '50%',
-                    backgroundColor: isJewels ? '#C84C6E' : '#1b52a4',
+                    backgroundColor: isJewels ? '#C84C6E' : '#ea580c',
                     color: '#ffffff',
                     transition: 'transform 0.3s cubic-bezier(0.16, 1, 0.3, 1)'
                   }}>
@@ -2432,7 +2441,7 @@ const Navbar = () => {
                   }}
                   onMouseEnter={(e) => {
                     e.currentTarget.style.backgroundColor = '#ffffff';
-                    e.currentTarget.style.color = isJewels ? '#9d174d' : '#1b52a4';
+                    e.currentTarget.style.color = isJewels ? '#9d174d' : '#ea580c';
                   }}
                   onMouseLeave={(e) => {
                     e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.2)';
@@ -2445,7 +2454,7 @@ const Navbar = () => {
                       position: 'absolute',
                       top: '-4px',
                       right: '-4px',
-                      backgroundColor: isJewels ? '#ffffff' : '#1b52a4',
+                      backgroundColor: isJewels ? '#ffffff' : '#ea580c',
                       color: isJewels ? '#9d174d' : '#ffffff',
                       fontSize: '0.65rem',
                       fontWeight: 800,
@@ -2455,7 +2464,7 @@ const Navbar = () => {
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      boxShadow: isJewels ? '0 2px 6px rgba(0, 0, 0, 0.25)' : '0 2px 6px rgba(27, 82, 164, 0.4)',
+                      boxShadow: isJewels ? '0 2px 6px rgba(0, 0, 0, 0.25)' : '0 2px 6px rgba(234, 88, 12, 0.4)',
                       border: '1.5px solid #ffffff'
                     }}>
                       {getCartCount()}
@@ -2488,7 +2497,7 @@ const Navbar = () => {
                     }}
                     onMouseEnter={(e) => {
                       e.currentTarget.style.backgroundColor = '#ffffff';
-                      e.currentTarget.style.color = '#1b52a4';
+                      e.currentTarget.style.color = '#ea580c';
                     }}
                     onMouseLeave={(e) => {
                       e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.2)';
@@ -2549,7 +2558,7 @@ const Navbar = () => {
                     }}
                     onMouseEnter={(e) => {
                       e.currentTarget.style.backgroundColor = '#ffffff';
-                      e.currentTarget.style.color = '#1b52a4';
+                      e.currentTarget.style.color = '#ea580c';
                     }}
                     onMouseLeave={(e) => {
                       e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.2)';
@@ -2589,7 +2598,7 @@ const Navbar = () => {
                               padding: '0.85rem 1rem',
                               borderBottom: '1px solid #f1f5f9',
                               marginBottom: '0.4rem',
-                              background: isJewels ? 'linear-gradient(135deg, #FFF0F4 0%, #FFE4EC 100%)' : 'linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%)',
+                              background: isJewels ? 'linear-gradient(135deg, #FFF0F4 0%, #FFE4EC 100%)' : 'linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%)',
                               borderRadius: '14px'
                             }}>
                               <div style={{ fontSize: '0.7rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Welcome Back</div>
@@ -2637,7 +2646,7 @@ const Navbar = () => {
                               onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#f8fafc'}
                               onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
                             >
-                              <User size={18} color="#1b52a4" />
+                              <User size={18} color="#ea580c" />
                               <span>My Profile</span>
                             </button>
 
@@ -2692,13 +2701,13 @@ const Navbar = () => {
                                 width: '100%',
                                 padding: '0.7rem',
                                 border: 'none',
-                                backgroundColor: isJewels ? '#C84C6E' : '#1b52a4',
+                                backgroundColor: isJewels ? '#C84C6E' : '#ea580c',
                                 color: '#ffffff',
                                 borderRadius: '12px',
                                 cursor: 'pointer',
                                 fontSize: '0.85rem',
                                 fontWeight: 800,
-                                boxShadow: '0 4px 14px rgba(27, 82, 164, 0.25)',
+                                boxShadow: '0 4px 14px rgba(234, 88, 12, 0.25)',
                                 marginBottom: '0.4rem',
                                 transition: 'all 0.2s'
                               }}
@@ -2707,6 +2716,15 @@ const Navbar = () => {
                               <span>Login / Register</span>
                             </button>
 
+                            <button
+                              onClick={() => { setIsUserMenuOpen(false); navigate('/profile?tab=orders'); }}
+                              style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', width: '100%', padding: '0.65rem 0.85rem', border: 'none', background: 'none', borderRadius: '10px', cursor: 'pointer', color: '#0f172a', fontSize: '0.85rem', fontWeight: 700, textAlign: 'left', transition: 'all 0.2s' }}
+                              onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#f8fafc'}
+                              onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
+                            >
+                              <Package size={18} color="#ea580c" />
+                              <span>My Orders</span>
+                            </button>
 
                             <button
                               onClick={() => { setIsUserMenuOpen(false); navigate('/wishlist'); }}
@@ -2829,7 +2847,7 @@ const Navbar = () => {
                       borderRadius: '50%',
                       overflow: 'hidden',
                       border: '2.5px solid #ffffff',
-                      boxShadow: isJewels ? '0 4px 14px rgba(219, 39, 119, 0.2)' : '0 4px 14px rgba(27, 82, 164, 0.15)',
+                      boxShadow: isJewels ? '0 4px 14px rgba(219, 39, 119, 0.2)' : '0 4px 14px rgba(234, 88, 12, 0.15)',
                       backgroundColor: '#ffffff',
                       display: 'flex',
                       alignItems: 'center',
@@ -2959,7 +2977,7 @@ const Navbar = () => {
                       width: '10px',
                       height: '10px',
                       borderRadius: '50%',
-                      backgroundColor: '#1b52a4',
+                      backgroundColor: '#ea580c',
                       border: '2px solid #0f172a'
                     }} />
                   </div>
@@ -2967,25 +2985,52 @@ const Navbar = () => {
                     <div style={{ fontSize: '0.95rem', fontWeight: 700, color: '#ffffff' }}>
                       Hi, {user ? (user.name || 'Member') : 'Guest'}
                     </div>
-                    <button
-                      onClick={() => {
-                        setIsLeftMenuOpen(false);
-                        setIsMenuOpen(false);
-                        navigate(user ? '/profile' : '/login');
-                      }}
-                      style={{
-                        background: 'none',
-                        border: 'none',
-                        padding: 0,
-                        color: '#eab308',
-                        fontSize: '0.8rem',
-                        fontWeight: 700,
-                        cursor: 'pointer',
-                        textAlign: 'left'
-                      }}
-                    >
-                      {user ? 'My Profile' : 'Log in'}
-                    </button>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginTop: '0.2rem' }}>
+                      <button
+                        onClick={() => {
+                          setIsLeftMenuOpen(false);
+                          setIsMenuOpen(false);
+                          navigate(user ? '/profile' : '/profile?tab=orders');
+                        }}
+                        style={{
+                          background: 'none',
+                          border: 'none',
+                          padding: 0,
+                          color: '#fed7aa',
+                          fontSize: '0.8rem',
+                          fontWeight: 700,
+                          cursor: 'pointer',
+                          textAlign: 'left',
+                          textDecoration: 'underline'
+                        }}
+                      >
+                        {user ? 'My Profile' : 'My Orders'}
+                      </button>
+                      {!user && (
+                        <>
+                          <span style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.75rem' }}>•</span>
+                          <button
+                            onClick={() => {
+                              setIsLeftMenuOpen(false);
+                              setIsMenuOpen(false);
+                              navigate('/login');
+                            }}
+                            style={{
+                              background: 'none',
+                              border: 'none',
+                              padding: 0,
+                              color: '#ffedd5',
+                              fontSize: '0.8rem',
+                              fontWeight: 700,
+                              cursor: 'pointer',
+                              textAlign: 'left'
+                            }}
+                          >
+                            Log in
+                          </button>
+                        </>
+                      )}
+                    </div>
                   </div>
                 </div>
 
@@ -3616,10 +3661,10 @@ const Navbar = () => {
                     justifyContent: 'center'
                   }}>
                     {/* Viewfinder Target box corners */}
-                    <div style={{ position: 'absolute', top: 50, left: 90, width: 20, height: 20, borderTop: '3px solid #1b52a4', borderLeft: '3px solid #1b52a4' }} />
-                    <div style={{ position: 'absolute', top: 50, right: 90, width: 20, height: 20, borderTop: '3px solid #1b52a4', borderRight: '3px solid #1b52a4' }} />
-                    <div style={{ position: 'absolute', bottom: 50, left: 90, width: 20, height: 20, borderBottom: '3px solid #1b52a4', borderLeft: '3px solid #1b52a4' }} />
-                    <div style={{ position: 'absolute', bottom: 50, right: 90, width: 20, height: 20, borderBottom: '3px solid #1b52a4', borderRight: '3px solid #1b52a4' }} />
+                    <div style={{ position: 'absolute', top: 50, left: 90, width: 20, height: 20, borderTop: '3px solid #ea580c', borderLeft: '3px solid #ea580c' }} />
+                    <div style={{ position: 'absolute', top: 50, right: 90, width: 20, height: 20, borderTop: '3px solid #ea580c', borderRight: '3px solid #ea580c' }} />
+                    <div style={{ position: 'absolute', bottom: 50, left: 90, width: 20, height: 20, borderBottom: '3px solid #ea580c', borderLeft: '3px solid #ea580c' }} />
+                    <div style={{ position: 'absolute', bottom: 50, right: 90, width: 20, height: 20, borderBottom: '3px solid #ea580c', borderRight: '3px solid #ea580c' }} />
 
                     {/* Scanning Red Laser Line */}
                     <motion.div
@@ -3651,7 +3696,7 @@ const Navbar = () => {
                     marginTop: '1.25rem',
                     fontSize: '0.8rem',
                     fontWeight: 700,
-                    color: '#1b52a4',
+                    color: '#ea580c',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -3694,7 +3739,7 @@ const Navbar = () => {
                         <div style={{
                           fontSize: '0.7rem',
                           fontWeight: 800,
-                          color: '#1b52a4',
+                          color: '#ea580c',
                           textTransform: 'uppercase',
                           letterSpacing: '1px',
                           marginBottom: '2px'
@@ -4150,13 +4195,13 @@ const Navbar = () => {
                   justifyContent: 'center',
                   padding: '6px 8px',
                   borderRadius: '100px',
-                  backgroundColor: isJewels ? 'rgba(40, 10, 20, 0.88)' : 'rgba(10, 25, 50, 0.88)',
+                  backgroundColor: isJewels ? 'rgba(40, 10, 20, 0.88)' : 'rgba(67, 20, 7, 0.92)',
                   backdropFilter: 'blur(20px) saturate(180%)',
                   WebkitBackdropFilter: 'blur(20px) saturate(180%)',
                   border: '1.5px solid rgba(255, 255, 255, 0.22)',
                   boxShadow: isJewels
                     ? '0 12px 35px rgba(200, 76, 110, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.3)'
-                    : '0 12px 35px rgba(27, 82, 164, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.3)',
+                    : '0 12px 35px rgba(234, 88, 12, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.3)',
                   position: 'relative',
                   overflow: 'hidden'
                 }}
@@ -4193,7 +4238,7 @@ const Navbar = () => {
                       if (user) {
                         navigate('/profile');
                       } else {
-                        navigate('/login');
+                        navigate('/profile?tab=orders');
                       }
                     }
                   }
@@ -4234,7 +4279,7 @@ const Navbar = () => {
                             borderRadius: '100px',
                             background: isJewels
                               ? 'linear-gradient(135deg, #8C1D3E 0%, #6E132D 100%)'
-                              : 'linear-gradient(135deg, #1b52a4 0%, #2563eb 100%)',
+                              : 'linear-gradient(135deg, #ff8c38 0%, #ea580c 100%)',
                             boxShadow: '0 4px 15px rgba(0, 0, 0, 0.25)',
                             zIndex: -1
                           }}

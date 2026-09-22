@@ -62,6 +62,17 @@ const getColorValue = (colorName) => {
   return colorMap[name] || name;
 };
 
+const formatTickerText = (text) => {
+  if (!text) return "";
+  const parts = text.split('**');
+  return parts.map((part, index) => {
+    if (index % 2 === 1) {
+      return <span key={index} style={{ color: '#ffffff', fontWeight: 800 }}>{part}</span>;
+    }
+    return <span key={index}>{part}</span>;
+  });
+};
+
 const indianStates = [
   "Andaman and Nicobar Islands",
   "Andhra Pradesh",
@@ -2050,43 +2061,6 @@ const AdminDashboard = () => {
     saveCouponsEnabledToDB();
   }, [couponsEnabled]);
 
-  // COD (Cash on Delivery) Advance Settings State & Handlers
-  const [codSettings, setCodSettings] = useState(() => {
-    const defaults = { enabled: true, advancePercent: 30 };
-    if (typeof window === 'undefined') return defaults;
-    const saved = localStorage.getItem('vaugun_cod_settings');
-    if (saved) {
-      try { return JSON.parse(saved); } catch (e) {}
-    }
-    return defaults;
-  });
-  const [isSavingCodSettings, setIsSavingCodSettings] = useState(false);
-
-  const handleSaveCodSettings = async () => {
-    setIsSavingCodSettings(true);
-    try {
-      localStorage.setItem('vaugun_cod_settings', JSON.stringify(codSettings));
-      window.dispatchEvent(new Event('vaugun_cod_settings_changed'));
-
-      const authToken = token || localStorage.getItem('vaugun_token');
-      if (authToken) {
-        await fetch(`${API_BASE_URL}/admin/settings`, {
-          method: 'PUT',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${authToken}`
-          },
-          body: JSON.stringify({ key: 'cod_settings', value: codSettings })
-        });
-      }
-      triggerToast(`COD advance settings saved! Advance set to ${codSettings.advancePercent}% 💵`, 'success');
-    } catch (err) {
-      console.error('Error saving COD settings:', err);
-      triggerToast('Failed to save COD settings to server', 'error');
-    } finally {
-      setIsSavingCodSettings(false);
-    }
-  };
 
   // Offer Popup / Welcome Banner Settings State & Handlers
   const [offerPopupSettings, setOfferPopupSettings] = useState(() => {
@@ -2960,10 +2934,6 @@ const AdminDashboard = () => {
             if (res.ok) {
               const json = await res.json();
               const data = json.data || json;
-              if (data?.cod_settings) {
-                setCodSettings(data.cod_settings);
-                localStorage.setItem('vaugun_cod_settings', JSON.stringify(data.cod_settings));
-              }
               if (data?.coupons_enabled !== undefined) {
                 setCouponsEnabled(data.coupons_enabled);
                 localStorage.setItem('vaugun_coupons_enabled', JSON.stringify(data.coupons_enabled));
@@ -15021,385 +14991,6 @@ const AdminDashboard = () => {
                           </div>
                         </div>
 
-                        {/* B. Hero Banner Slider (Separate Desktop & Mobile Banners - Max 6) */}
-                        <div style={{ borderTop: '1px solid #f3f4f6', paddingTop: '1.5rem' }}>
-                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
-                            <div>
-                              <div style={{ fontSize: '0.85rem', fontWeight: 800, color: themeSettings.menAccentColor || '#a67c52', textTransform: 'uppercase', letterSpacing: '0.5px', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                                <Zap size={16} /> B. Hero Banner Carousel (Max 6 Banners)
-                              </div>
-                              <p style={{ fontSize: '0.75rem', color: '#6b7280', margin: '0.25rem 0 0 0', lineHeight: 1.4 }}>
-                                Upload separate tailored banners for <strong>Desktop View (3:1 Panoramic)</strong> and <strong>Mobile View (16:9 Landscape)</strong>.
-                              </p>
-                            </div>
-                            <div style={{ display: 'flex', gap: '0.45rem', alignItems: 'center', flexWrap: 'wrap' }}>
-                              <span style={{ fontSize: '0.7rem', color: '#1b52a4', backgroundColor: '#eff6ff', padding: '0.25rem 0.5rem', borderRadius: '6px', fontWeight: 700 }}>🖥️ Desktop: 1920x640 (3:1)</span>
-                              <span style={{ fontSize: '0.7rem', color: '#047857', backgroundColor: '#ecfdf5', padding: '0.25rem 0.5rem', borderRadius: '6px', fontWeight: 700 }}>📱 Mobile: 1280x720 (16:9)</span>
-                              <button
-                                type="button"
-                                disabled={isSavingBanners}
-                                onClick={handleSaveBannersAndIdentity}
-                                style={{
-                                  backgroundColor: '#000000',
-                                  color: '#ffffff',
-                                  border: 'none',
-                                  padding: '0.35rem 0.85rem',
-                                  borderRadius: '6px',
-                                  fontWeight: 800,
-                                  fontSize: '0.74rem',
-                                  cursor: isSavingBanners ? 'not-allowed' : 'pointer',
-                                  display: 'inline-flex',
-                                  alignItems: 'center',
-                                  gap: '0.35rem',
-                                  boxShadow: '0 2px 6px rgba(0,0,0,0.15)',
-                                  transition: 'all 0.15s'
-                                }}
-                              >
-                                {isSavingBanners ? <Loader2 size={13} className="animate-spin" /> : '💾'} Save Banners
-                              </button>
-                            </div>
-                          </div>
-
-                          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-                            {banners.slice(0, 6).map((slide, sIdx) => (
-                              <div key={slide.id || slide._id || sIdx} style={{
-                                border: '1px solid #e5e7eb',
-                                borderRadius: '12px',
-                                padding: '1.25rem',
-                                backgroundColor: '#ffffff',
-                                display: 'flex',
-                                flexDirection: 'column',
-                                gap: '1rem',
-                                boxShadow: '0 2px 4px rgba(0,0,0,0.03)'
-                              }}>
-                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #f3f4f6', paddingBottom: '0.65rem' }}>
-                                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                                    <span style={{ fontSize: '0.8rem', fontWeight: 800, color: '#1b52a4', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                                      Banner #{sIdx + 1}
-                                    </span>
-                                  </div>
-                                  <button
-                                    type="button"
-                                    onClick={() => {
-                                      const updated = banners.filter((_, idx) => idx !== sIdx);
-                                      setBanners(updated);
-                                    }}
-                                    style={{
-                                      border: 'none',
-                                      backgroundColor: '#fef2f2',
-                                      color: '#ef4444',
-                                      padding: '0.35rem 0.65rem',
-                                      borderRadius: '6px',
-                                      fontSize: '0.7rem',
-                                      fontWeight: 700,
-                                      cursor: 'pointer',
-                                      display: 'flex',
-                                      alignItems: 'center',
-                                      gap: '0.3rem'
-                                    }}
-                                  >
-                                    <Trash2 size={13} /> Delete Banner
-                                  </button>
-                                </div>
-
-                                <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: '1.25rem' }}>
-                                  {/* 1. Desktop Banner Upload (3:1) */}
-                                  <div style={{ backgroundColor: '#f8fafc', padding: '0.9rem', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
-                                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem', flexWrap: 'wrap', gap: '0.3rem' }}>
-                                      <label style={{ fontSize: '0.75rem', fontWeight: 800, color: '#1e293b', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                                        🖥️ Desktop Banner Image <span style={{ fontSize: '0.65rem', color: '#64748b', fontWeight: 600 }}>(1920x640 - 3:1)</span>
-                                      </label>
-                                      {slide.image && (
-                                        <button
-                                          type="button"
-                                          onClick={() => setBannerLightbox({ url: slide.image, title: `Desktop Banner #${sIdx + 1} (1920x640 - 3:1)` })}
-                                          style={{ background: 'none', border: 'none', padding: 0, fontSize: '0.68rem', color: '#2563eb', fontWeight: 700, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '0.2rem' }}
-                                        >
-                                          🔍 Full Size ↗
-                                        </button>
-                                      )}
-                                    </div>
-                                    <div
-                                      onClick={() => slide.image && setBannerLightbox({ url: slide.image, title: `Desktop Banner #${sIdx + 1} (1920x640 - 3:1)` })}
-                                      title={slide.image ? "Click to view full size banner" : ""}
-                                      style={{
-                                        width: '100%',
-                                        aspectRatio: '3 / 1',
-                                        minHeight: '140px',
-                                        maxHeight: '260px',
-                                        borderRadius: '8px',
-                                        border: '1px solid #cbd5e1',
-                                        backgroundColor: '#0f172a',
-                                        marginBottom: '0.6rem',
-                                        position: 'relative',
-                                        overflow: 'hidden',
-                                        display: 'flex',
-                                        alignItems: 'center',
-                                        justifyContent: 'center',
-                                        boxShadow: 'inset 0 1px 3px rgba(0,0,0,0.2)',
-                                        cursor: slide.image ? 'pointer' : 'default'
-                                      }}
-                                    >
-                                      {slide.image ? (
-                                        <img
-                                          src={slide.image}
-                                          alt={`Desktop Banner #${sIdx + 1}`}
-                                          style={{
-                                            width: '100%',
-                                            height: '100%',
-                                            objectFit: 'contain',
-                                            objectPosition: 'center',
-                                            display: 'block'
-                                          }}
-                                          onError={(e) => {
-                                            e.currentTarget.style.display = 'none';
-                                            const fb = e.currentTarget.parentElement.querySelector('.desktop-banner-err');
-                                            if (fb) fb.style.display = 'flex';
-                                          }}
-                                        />
-                                      ) : (
-                                        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.2rem', color: '#94a3b8', fontSize: '0.72rem', fontWeight: 600 }}>
-                                          <span>No Desktop Image</span>
-                                          <span style={{ fontSize: '0.65rem', color: '#64748b' }}>1920 x 640 (3:1 Panoramic)</span>
-                                        </div>
-                                      )}
-                                      <div className="desktop-banner-err" style={{ display: 'none', position: 'absolute', inset: 0, alignItems: 'center', justifyContent: 'center', backgroundColor: '#fef2f2', color: '#ef4444', fontSize: '0.72rem', fontWeight: 600, padding: '0.5rem', textAlign: 'center' }}>
-                                        ⚠️ Image failed to load. Check URL or re-upload.
-                                      </div>
-                                      {isUploadingBannerDesktop[sIdx] && (
-                                        <div style={{ position: 'absolute', inset: 0, backgroundColor: 'rgba(0,0,0,0.65)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: '0.75rem', fontWeight: 700, gap: '0.4rem', backdropFilter: 'blur(3px)' }}>
-                                          <Loader2 size={16} className="animate-spin" /> Uploading Desktop Image...
-                                        </div>
-                                      )}
-                                    </div>
-                                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-                                      <label style={{
-                                        display: 'flex',
-                                        alignItems: 'center',
-                                        justifyContent: 'center',
-                                        gap: '0.35rem',
-                                        padding: '0.45rem 0.8rem',
-                                        border: '1px solid #cbd5e1',
-                                        borderRadius: '6px',
-                                        backgroundColor: '#ffffff',
-                                        cursor: isUploadingBannerDesktop[sIdx] ? 'not-allowed' : 'pointer',
-                                        fontSize: '0.72rem',
-                                        fontWeight: 700,
-                                        color: '#334155',
-                                        opacity: isUploadingBannerDesktop[sIdx] ? 0.7 : 1
-                                      }}>
-                                        {isUploadingBannerDesktop[sIdx] ? (
-                                          <>
-                                            <Loader2 size={14} className="animate-spin" color="#475569" />
-                                            Uploading Desktop Image...
-                                          </>
-                                        ) : (
-                                          <>
-                                            <UploadCloud size={14} color="#475569" />
-                                            Upload Desktop Image
-                                          </>
-                                        )}
-                                        <input
-                                          type="file"
-                                          accept="image/jpeg, image/png, image/webp"
-                                          disabled={isUploadingBannerDesktop[sIdx]}
-                                          onChange={(e) => {
-                                            const file = e.target.files?.[0];
-                                            if (file) handleBannerImageUpload(sIdx, 'desktop', file);
-                                          }}
-                                          style={{ display: 'none' }}
-                                        />
-                                      </label>
-                                      <input
-                                        type="text"
-                                        value={slide.image || ''}
-                                        onChange={(e) => {
-                                          const updated = [...banners];
-                                          updated[sIdx] = { ...updated[sIdx], image: e.target.value };
-                                          setBanners(updated);
-                                        }}
-                                        placeholder="Desktop image URL (e.g. /uploads/..., https://...)"
-                                        style={{ width: '100%', padding: '0.4rem 0.6rem', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '0.74rem', color: '#1e293b', boxSizing: 'border-box', backgroundColor: '#fff' }}
-                                      />
-                                    </div>
-                                  </div>
-
-                                  {/* 2. Mobile Banner Upload (16:9) */}
-                                  <div style={{ backgroundColor: '#fdfbf7', padding: '0.9rem', borderRadius: '10px', border: '1px solid #fed7aa' }}>
-                                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem', flexWrap: 'wrap', gap: '0.3rem' }}>
-                                      <label style={{ fontSize: '0.75rem', fontWeight: 800, color: '#9a3412', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                                        📱 Mobile Banner Image <span style={{ fontSize: '0.65rem', color: '#c2410c', fontWeight: 600 }}>(1280x720 - 16:9)</span>
-                                      </label>
-                                      {(slide.mobileImage || slide.image) && (
-                                        <button
-                                          type="button"
-                                          onClick={() => setBannerLightbox({ url: slide.mobileImage || slide.image, title: `Mobile Banner #${sIdx + 1} (1280x720 - 16:9)` })}
-                                          style={{ background: 'none', border: 'none', padding: 0, fontSize: '0.68rem', color: '#ea580c', fontWeight: 700, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '0.2rem' }}
-                                        >
-                                          🔍 Full Size ↗
-                                        </button>
-                                      )}
-                                    </div>
-                                    <div
-                                      onClick={() => (slide.mobileImage || slide.image) && setBannerLightbox({ url: slide.mobileImage || slide.image, title: `Mobile Banner #${sIdx + 1} (1280x720 - 16:9)` })}
-                                      title={(slide.mobileImage || slide.image) ? "Click to view full size banner" : ""}
-                                      style={{
-                                        width: '100%',
-                                        aspectRatio: '16 / 9',
-                                        minHeight: '200px',
-                                        maxHeight: '300px',
-                                        borderRadius: '8px',
-                                        border: '1px solid #fdba74',
-                                        backgroundColor: '#0f172a',
-                                        marginBottom: '0.6rem',
-                                        position: 'relative',
-                                        overflow: 'hidden',
-                                        display: 'flex',
-                                        alignItems: 'center',
-                                        justifyContent: 'center',
-                                        boxShadow: 'inset 0 1px 3px rgba(0,0,0,0.2)',
-                                        cursor: (slide.mobileImage || slide.image) ? 'pointer' : 'default'
-                                      }}
-                                    >
-                                      {(slide.mobileImage || slide.image) ? (
-                                        <>
-                                          <img
-                                            src={slide.mobileImage || slide.image}
-                                            alt={`Mobile Banner #${sIdx + 1}`}
-                                            style={{
-                                              width: '100%',
-                                              height: '100%',
-                                              objectFit: 'contain',
-                                              objectPosition: 'center',
-                                              display: 'block'
-                                            }}
-                                            onError={(e) => {
-                                              e.currentTarget.style.display = 'none';
-                                              const fb = e.currentTarget.parentElement.querySelector('.mobile-banner-err');
-                                              if (fb) fb.style.display = 'flex';
-                                            }}
-                                          />
-                                          {!slide.mobileImage && slide.image && (
-                                            <div style={{ position: 'absolute', bottom: '6px', right: '6px', backgroundColor: 'rgba(0,0,0,0.75)', color: '#fff', fontSize: '0.6rem', padding: '2px 6px', borderRadius: '4px', fontWeight: 600 }}>
-                                              Using desktop fallback
-                                            </div>
-                                          )}
-                                        </>
-                                      ) : (
-                                        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.2rem', color: '#fb923c', fontSize: '0.72rem', fontWeight: 600 }}>
-                                          <span>No Mobile Image</span>
-                                          <span style={{ fontSize: '0.65rem', color: '#fdba74' }}>1280 x 720 (16:9 Landscape)</span>
-                                        </div>
-                                      )}
-                                      <div className="mobile-banner-err" style={{ display: 'none', position: 'absolute', inset: 0, alignItems: 'center', justifyContent: 'center', backgroundColor: '#fef2f2', color: '#ef4444', fontSize: '0.72rem', fontWeight: 600, padding: '0.5rem', textAlign: 'center' }}>
-                                        ⚠️ Image failed to load. Check URL or re-upload.
-                                      </div>
-                                      {isUploadingBannerMobile[sIdx] && (
-                                        <div style={{ position: 'absolute', inset: 0, backgroundColor: 'rgba(0,0,0,0.65)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: '0.75rem', fontWeight: 700, gap: '0.4rem', backdropFilter: 'blur(3px)' }}>
-                                          <Loader2 size={16} className="animate-spin" /> Uploading Mobile Image...
-                                        </div>
-                                      )}
-                                    </div>
-                                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-                                      <label style={{
-                                        display: 'flex',
-                                        alignItems: 'center',
-                                        justifyContent: 'center',
-                                        gap: '0.35rem',
-                                        padding: '0.45rem 0.8rem',
-                                        border: '1px solid #fdba74',
-                                        borderRadius: '6px',
-                                        backgroundColor: '#ffffff',
-                                        cursor: isUploadingBannerMobile[sIdx] ? 'not-allowed' : 'pointer',
-                                        fontSize: '0.72rem',
-                                        fontWeight: 700,
-                                        color: '#9a3412',
-                                        opacity: isUploadingBannerMobile[sIdx] ? 0.7 : 1
-                                      }}>
-                                        {isUploadingBannerMobile[sIdx] ? (
-                                          <>
-                                            <Loader2 size={14} className="animate-spin" color="#ea580c" />
-                                            Uploading Mobile Image...
-                                          </>
-                                        ) : (
-                                          <>
-                                            <UploadCloud size={14} color="#ea580c" />
-                                            Upload Mobile Image
-                                          </>
-                                        )}
-                                        <input
-                                          type="file"
-                                          accept="image/jpeg, image/png, image/webp"
-                                          disabled={isUploadingBannerMobile[sIdx]}
-                                          onChange={(e) => {
-                                            const file = e.target.files?.[0];
-                                            if (file) handleBannerImageUpload(sIdx, 'mobile', file);
-                                          }}
-                                          style={{ display: 'none' }}
-                                        />
-                                      </label>
-                                      <input
-                                        type="text"
-                                        value={slide.mobileImage || ''}
-                                        onChange={(e) => {
-                                          const updated = [...banners];
-                                          updated[sIdx] = { ...updated[sIdx], mobileImage: e.target.value };
-                                          setBanners(updated);
-                                        }}
-                                        placeholder="Mobile image URL (Optional, falls back to desktop)..."
-                                        style={{ width: '100%', padding: '0.4rem 0.6rem', borderRadius: '6px', border: '1px solid #fdba74', fontSize: '0.74rem', color: '#1e293b', boxSizing: 'border-box', backgroundColor: '#fff' }}
-                                      />
-                                    </div>
-                                  </div>
-                                </div>
-                              </div>
-                            ))}
-
-                            {banners.length < 6 && (
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  if (banners.length < 6) {
-                                    setBanners([
-                                      ...banners,
-                                      {
-                                        _id: `banner_${Date.now()}`,
-                                        id: `banner_${Date.now()}`,
-                                        image: '',
-                                        mobileImage: '',
-                                        title: 'Mykidzo Banner',
-                                        subtitle: '',
-                                        description: '',
-                                        buttonText: 'Shop Now',
-                                        link: '/products'
-                                      }
-                                    ]);
-                                  }
-                                }}
-                                style={{
-                                  border: '2px dashed #cbd5e1',
-                                  borderRadius: '12px',
-                                  padding: '1rem',
-                                  backgroundColor: '#f8fafc',
-                                  color: '#1b52a4',
-                                  fontWeight: 800,
-                                  fontSize: '0.82rem',
-                                  cursor: 'pointer',
-                                  display: 'flex',
-                                  alignItems: 'center',
-                                  justifyContent: 'center',
-                                  gap: '0.5rem',
-                                  transition: 'all 0.15s'
-                                }}
-                                onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#eff6ff'}
-                                onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#f8fafc'}
-                              >
-                                + Add New Banner Slot ({banners.length}/6)
-                              </button>
-                            )}
-                          </div>
-                        </div>
-
                         {/* Save Button */}
                         <div style={{ paddingTop: '1rem', borderTop: '1px solid #f3f4f6' }}>
                           <button
@@ -15407,7 +14998,7 @@ const AdminDashboard = () => {
                             disabled={isSavingBanners}
                             onClick={handleSaveBannersAndIdentity}
                             style={{
-                              backgroundColor: '#000000',
+                              backgroundColor: '#ea580c',
                               color: '#ffffff',
                               border: 'none',
                               padding: '0.85rem 1.75rem',
@@ -15418,23 +15009,23 @@ const AdminDashboard = () => {
                               display: 'inline-flex',
                               alignItems: 'center',
                               gap: '0.5rem',
-                              boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
+                              boxShadow: '0 4px 12px rgba(234, 88, 12, 0.25)',
                               transition: 'all 0.15s'
                             }}
                             onMouseEnter={(e) => {
                               if (!isSavingBanners) {
-                                e.currentTarget.style.backgroundColor = '#1f2937';
+                                e.currentTarget.style.backgroundColor = '#c2410c';
                                 e.currentTarget.style.transform = 'translateY(-1px)';
                               }
                             }}
                             onMouseLeave={(e) => {
                               if (!isSavingBanners) {
-                                e.currentTarget.style.backgroundColor = '#000000';
+                                e.currentTarget.style.backgroundColor = '#ea580c';
                                 e.currentTarget.style.transform = 'translateY(0)';
                               }
                             }}
                           >
-                            {isSavingBanners ? <Loader2 size={16} className="animate-spin" /> : '💾'} Save Banners & Identity
+                            {isSavingBanners ? <Loader2 size={16} className="animate-spin" /> : '💾'} Save Storefront Identity
                           </button>
                         </div>
                       </div>
@@ -15462,18 +15053,18 @@ const AdminDashboard = () => {
 
                         {/* Mykidzo Theme Live Preview Bar */}
                         <div style={{
-                          backgroundColor: '#295FB0',
-                          background: 'linear-gradient(135deg, #1b52a4 0%, #295FB0 100%)',
+                          backgroundColor: '#ea580c',
+                          background: 'linear-gradient(135deg, #ea580c 0%, #f97316 100%)',
                           borderRadius: '12px',
                           padding: '0.65rem 1.25rem',
                           display: 'flex',
                           alignItems: 'center',
                           gap: '1rem',
                           overflow: 'hidden',
-                          boxShadow: '0 4px 16px rgba(41, 95, 176, 0.25)',
+                          boxShadow: '0 4px 16px rgba(234, 88, 12, 0.25)',
                           border: '1px solid rgba(255,255,255,0.25)'
                         }}>
-                          <span style={{ fontSize: '0.65rem', fontWeight: 900, color: '#dbeafe', backgroundColor: 'rgba(255,255,255,0.18)', padding: '0.2rem 0.5rem', borderRadius: '4px', textTransform: 'uppercase', letterSpacing: '1px', flexShrink: 0 }}>
+                          <span style={{ fontSize: '0.65rem', fontWeight: 900, color: '#fff7ed', backgroundColor: 'rgba(255,255,255,0.18)', padding: '0.2rem 0.5rem', borderRadius: '4px', textTransform: 'uppercase', letterSpacing: '1px', flexShrink: 0 }}>
                             LIVE STORE PREVIEW
                           </span>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', overflowX: 'auto', whiteSpace: 'nowrap' }} className="hide-scrollbar">
@@ -17825,139 +17416,6 @@ const AdminDashboard = () => {
                     <span style={{ display: 'inline-block', width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#fff', boxShadow: '0 0 4px #fff' }}></span>
                     {couponsEnabled ? 'ACTIVE / ENABLED' : 'DISABLED'}
                   </button>
-                </div>
-
-                {/* Cash on Delivery (COD Partial Advance) Settings Section */}
-                <div style={{
-                  border: '1px solid #e5e7eb',
-                  borderRadius: '12px',
-                  padding: '1.5rem',
-                  backgroundColor: '#ffffff',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '1.25rem'
-                }}>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
-                    <div>
-                      <h4 style={{ fontSize: '1.05rem', fontWeight: 700, color: '#111827', margin: 0, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                        <CreditCard size={18} color={themeSettings.menAccentColor || "#a67c52"} /> Cash on Delivery (COD) Advance Deposit Percentage
-                      </h4>
-                      <p style={{ fontSize: '0.825rem', color: '#6b7280', margin: '0.35rem 0 0 0', lineHeight: 1.4 }}>
-                        Adjust the online advance deposit percentage required when customers choose Cash on Delivery at checkout (e.g. 10%, 20%, 30%, 50%).
-                      </p>
-                    </div>
-
-                    <button
-                      onClick={() => {
-                        const newSettings = { ...codSettings, enabled: !codSettings.enabled };
-                        setCodSettings(newSettings);
-                        localStorage.setItem('vaugun_cod_settings', JSON.stringify(newSettings));
-                        triggerToast(newSettings.enabled ? "COD Option Enabled on Checkout! 💵" : "COD Option Disabled on Checkout! 🚫", "info");
-                      }}
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '0.6rem',
-                        backgroundColor: codSettings.enabled ? '#2d6a4f' : '#ef4444',
-                        color: '#ffffff',
-                        border: 'none',
-                        padding: '0.65rem 1.25rem',
-                        borderRadius: '8px',
-                        fontWeight: 700,
-                        fontSize: '0.82rem',
-                        cursor: 'pointer',
-                        transition: 'all 0.2s'
-                      }}
-                    >
-                      <span style={{ display: 'inline-block', width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#fff' }}></span>
-                      {codSettings.enabled ? 'COD OPTION ACTIVE' : 'COD OPTION DISABLED'}
-                    </button>
-                  </div>
-
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.25rem', backgroundColor: '#fafafa', padding: '1.25rem', borderRadius: '10px', border: '1px solid #f3f4f6' }}>
-                    <div>
-                      <label style={{ fontSize: '0.78rem', fontWeight: 700, color: '#374151', display: 'block', marginBottom: '0.35rem' }}>
-                        Advance Online Deposit Percentage (%)
-                      </label>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                        <input
-                          type="number"
-                          value={codSettings.advancePercent !== undefined ? codSettings.advancePercent : 30}
-                          onChange={(e) => {
-                            const val = Math.max(0, Math.min(100, parseInt(e.target.value) || 0));
-                            setCodSettings(prev => ({ ...prev, advancePercent: val }));
-                          }}
-                          min="0"
-                          max="100"
-                          style={{
-                            width: '100px',
-                            padding: '0.65rem 0.85rem',
-                            border: '1px solid #d1d5db',
-                            borderRadius: '8px',
-                            fontSize: '0.9rem',
-                            fontWeight: 700,
-                            color: '#111827',
-                            boxSizing: 'border-box'
-                          }}
-                        />
-                        <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#4b5563' }}>% of order total</span>
-                      </div>
-                      <p style={{ fontSize: '0.72rem', color: '#6b7280', margin: '0.4rem 0 0 0' }}>
-                        Customer pays {codSettings.advancePercent || 30}% online at checkout, and remaining {100 - (codSettings.advancePercent || 30)}% in cash on delivery.
-                      </p>
-                    </div>
-
-                    {/* Quick percentage selector buttons */}
-                    <div>
-                      <label style={{ fontSize: '0.78rem', fontWeight: 700, color: '#374151', display: 'block', marginBottom: '0.35rem' }}>
-                        Quick Presets
-                      </label>
-                      <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-                        {[10, 20, 25, 30, 40, 50].map((preset) => (
-                          <button
-                            key={preset}
-                            type="button"
-                            onClick={() => setCodSettings(prev => ({ ...prev, advancePercent: preset }))}
-                            style={{
-                              padding: '0.45rem 0.85rem',
-                              borderRadius: '6px',
-                              border: codSettings.advancePercent === preset ? '1.5px solid #000' : '1px solid #d1d5db',
-                              backgroundColor: codSettings.advancePercent === preset ? '#111827' : '#ffffff',
-                              color: codSettings.advancePercent === preset ? '#ffffff' : '#374151',
-                              fontWeight: 700,
-                              fontSize: '0.75rem',
-                              cursor: 'pointer'
-                            }}
-                          >
-                            {preset}%
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-                    <button
-                      onClick={handleSaveCodSettings}
-                      disabled={isSavingCodSettings}
-                      style={{
-                        backgroundColor: themeSettings.menAccentColor || "#a67c52",
-                        color: '#ffffff',
-                        border: 'none',
-                        padding: '0.75rem 1.75rem',
-                        borderRadius: '8px',
-                        fontWeight: 700,
-                        fontSize: '0.85rem',
-                        cursor: 'pointer',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '0.5rem',
-                        boxShadow: '0 4px 12px rgba(166, 124, 82, 0.25)'
-                      }}
-                    >
-                      {isSavingCodSettings ? 'Saving COD Settings...' : 'Save COD Settings'}
-                    </button>
-                  </div>
                 </div>
 
                 {/* Offer Banner Popup Settings Section */}

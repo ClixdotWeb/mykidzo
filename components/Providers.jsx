@@ -28,19 +28,12 @@ export default function Providers({ children }) {
         </WishlistProvider>
       </AuthProvider>
       
-      {/* Mount Payment Checkout SDKs on Client Side */}
+      {/* Mount Razorpay Checkout SDK on Client Side */}
       <Script 
         src="https://checkout.razorpay.com/v1/checkout.js" 
         strategy="lazyOnload"
         onError={(e) => {
           console.error('Razorpay SDK failed to load:', e);
-        }}
-      />
-      <Script 
-        src="https://sdk.cashfree.com/js/v3/cashfree.js" 
-        strategy="lazyOnload"
-        onError={(e) => {
-          console.error('Cashfree SDK failed to load:', e);
         }}
       />
     </ErrorBoundary>

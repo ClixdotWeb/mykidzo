@@ -19,7 +19,16 @@ export default function Profile() {
   const { user, logout, updateAvatar, updateProfile, updatePassword } = useAuth();
   const { wishlist, removeFromWishlist } = useWishlist();
   const { addToCart } = useCart();
-  const [activeTab, setActiveTab] = useState('profile');
+  const [activeTab, setActiveTab] = useState(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      const tab = params.get('tab');
+      if (tab && ['profile', 'orders', 'wishlist', 'security', 'addresses'].includes(tab)) {
+        return tab;
+      }
+    }
+    return user ? 'profile' : 'orders';
+  });
   const [isMobile, setIsMobile] = useState(false);
   const [mobileView, setMobileView] = useState('menu'); // 'menu' | 'content'
   const location = useLocation();
@@ -33,9 +42,12 @@ export default function Profile() {
         if (window.innerWidth < 768) {
           setMobileView('content');
         }
+      } else if (!user && (activeTab === 'profile' || activeTab === 'addresses' || activeTab === 'security')) {
+        // Default guest users to orders tab when visiting profile without tab param
+        setActiveTab('orders');
       }
     }
-  }, [location.search]);
+  }, [location.search, user]);
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -286,16 +298,21 @@ export default function Profile() {
 
   useEffect(() => {
     const syncAndFetchOrders = async () => {
-      if (!user) return;
-      
       let localOrders = [];
       const saved = localStorage.getItem('vaugun_orders');
       if (saved) {
         try {
           localOrders = JSON.parse(saved);
+          if (!Array.isArray(localOrders)) localOrders = [];
         } catch (e) {
           console.error("Error parsing local orders:", e);
         }
+      }
+
+      if (!user) {
+        // Guest user: show all orders stored in this browser's local cache
+        setOrdersList(localOrders);
+        return;
       }
 
       // Filter local orders to only send those belonging to the logged-in user
@@ -349,7 +366,19 @@ export default function Profile() {
     };
 
     syncAndFetchOrders();
-  }, [activeTab, user?.email, user?.phone]);
+
+    const handleSyncEvent = () => {
+      syncAndFetchOrders();
+    };
+
+    window.addEventListener('mykidzo_orders_synced', handleSyncEvent);
+    window.addEventListener('storage', handleSyncEvent);
+
+    return () => {
+      window.removeEventListener('mykidzo_orders_synced', handleSyncEvent);
+      window.removeEventListener('storage', handleSyncEvent);
+    };
+  }, [activeTab, user?.email, user?.phone, user]);
 
   const handleAvatarClick = () => {
     fileInputRef.current.click();
@@ -615,86 +644,19 @@ export default function Profile() {
     return matchesSearch && matchesStatus;
   });
 
-  const menuItems = [
+  const menuItems = user ? [
     { id: 'profile', name: 'Account Settings', icon: <User size={20} />, desc: 'Manage your name and identity' },
-    { id: 'orders', name: 'My Orders', icon: <Package size={20} />, desc: 'Track and view your purchases' },
+    { id: 'orders', name: 'My Orders', icon: <Package size={20} />, desc: 'Track and view your purchases', count: ordersList.length || 0 },
     { id: 'addresses', name: 'Saved Addresses', icon: <MapPin size={20} />, desc: 'Manage your delivery addresses', count: addresses.length || 0 },
     { id: 'wishlist', name: 'Wishlist', icon: <Heart size={20} />, desc: 'Items you have saved for later', count: wishlist?.length || 0 },
     { id: 'security', name: 'Privacy & Security', icon: <Shield size={20} />, desc: 'Passwords and authentication' },
+  ] : [
+    { id: 'orders', name: 'My Orders (Guest)', icon: <Package size={20} />, desc: 'Browser cached orders', count: ordersList.length || 0 },
+    { id: 'wishlist', name: 'Wishlist', icon: <Heart size={20} />, desc: 'Items saved for later', count: wishlist?.length || 0 },
+    { id: 'profile', name: 'Account Settings', icon: <User size={20} />, desc: 'Login required' },
+    { id: 'addresses', name: 'Saved Addresses', icon: <MapPin size={20} />, desc: 'Login required' },
+    { id: 'security', name: 'Privacy & Security', icon: <Shield size={20} />, desc: 'Login required' },
   ];
-
-  if (!user) {
-    return (
-      <div style={{
-        minHeight: '80vh',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '2rem',
-        textAlign: 'center',
-        backgroundColor: '#faf8f5',
-        fontFamily: '"Poppins", sans-serif'
-      }}>
-        <div style={{
-          maxWidth: '450px',
-          width: '100%',
-          backgroundColor: '#ffffff',
-          borderRadius: '24px',
-          padding: '3rem 2.2rem',
-          boxShadow: '0 20px 40px rgba(10, 10, 10, 0.05)',
-          border: '1px solid rgba(10, 10, 10, 0.05)'
-        }}>
-          <ShoppingBag size={48} style={{ color: '#0a0a0a', marginBottom: '1.5rem' }} />
-          <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#0a0a0a', marginBottom: '0.75rem', letterSpacing: '-0.5px' }}>
-            My Orders
-          </h2>
-          <p style={{ fontSize: '0.85rem', color: '#6b7280', lineHeight: '1.5', marginBottom: '2rem' }}>
-            You are currently viewing this page as a guest. Please login or register an account to track, view, and manage your orders permanently.
-          </p>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-            <Link
-              to="/login"
-              style={{
-                backgroundColor: '#0a0a0a',
-                color: '#ffffff',
-                border: 'none',
-                borderRadius: '100px',
-                padding: '0.85rem 1.5rem',
-                fontSize: '0.85rem',
-                fontWeight: 700,
-                textDecoration: 'none',
-                display: 'block',
-                boxShadow: '0 8px 20px rgba(10, 10, 10, 0.15)',
-                transition: 'all 0.2s',
-                textAlign: 'center'
-              }}
-            >
-              Login / Register
-            </Link>
-            <Link
-              to="/"
-              style={{
-                backgroundColor: 'transparent',
-                color: '#6b7280',
-                border: '1px solid #e5e7eb',
-                borderRadius: '100px',
-                padding: '0.85rem 1.5rem',
-                fontSize: '0.85rem',
-                fontWeight: 700,
-                textDecoration: 'none',
-                display: 'block',
-                transition: 'all 0.2s',
-                textAlign: 'center'
-              }}
-            >
-              Back to Home
-            </Link>
-          </div>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="profile-page-wrapper" style={{
@@ -830,70 +792,96 @@ export default function Profile() {
           <aside className={`profile-sidebar-card-wrapper ${mobileView === 'content' ? 'hide-mobile' : ''}`}>
             <div className="profile-sticky-card">
               {/* Profile Brief */}
-              <div style={{ textAlign: 'center', marginBottom: '2rem', paddingBottom: '1.5rem', borderBottom: '1px solid #f1f5f9' }}>
-                <div style={{ position: 'relative', width: '100px', height: '100px', margin: '0 auto 1rem' }}>
-                  <div
-                    onClick={handleAvatarClick}
-                    style={{
-                      width: '100%',
-                      height: '100%',
-                      borderRadius: '50%',
-                      overflow: 'hidden',
-                      cursor: 'pointer',
-                      border: '4px solid #fff',
-                      boxShadow: '0 8px 20px rgba(0,0,0,0.1)',
-                      position: 'relative'
-                    }}
-                  >
-                    {user?.avatar && !user.avatar.includes('pravatar') ? (
-                      <img
-                        src={user.avatar}
-                        alt={user?.name}
-                        style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                      />
-                    ) : (
-                      <div style={{
+              {user ? (
+                <div style={{ textAlign: 'center', marginBottom: '2rem', paddingBottom: '1.5rem', borderBottom: '1px solid #f1f5f9' }}>
+                  <div style={{ position: 'relative', width: '100px', height: '100px', margin: '0 auto 1rem' }}>
+                    <div
+                      onClick={handleAvatarClick}
+                      style={{
                         width: '100%',
                         height: '100%',
-                        background: '#0a0a0a',
+                        borderRadius: '50%',
+                        overflow: 'hidden',
+                        cursor: 'pointer',
+                        border: '4px solid #fff',
+                        boxShadow: '0 8px 20px rgba(0,0,0,0.1)',
+                        position: 'relative'
+                      }}
+                    >
+                      {user?.avatar && !user.avatar.includes('pravatar') ? (
+                        <img
+                          src={user.avatar}
+                          alt={user?.name}
+                          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                        />
+                      ) : (
+                        <div style={{
+                          width: '100%',
+                          height: '100%',
+                          background: '#0a0a0a',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          fontSize: '2.2rem',
+                          fontWeight: 900,
+                          color: '#fff',
+                          letterSpacing: '-1px',
+                          userSelect: 'none',
+                          fontFamily: '"Poppins", sans-serif'
+                        }}>
+                          {(user?.name || 'U').split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2)}
+                        </div>
+                      )}
+                      <div style={{
+                        position: 'absolute',
+                        inset: 0,
+                        backgroundColor: 'rgba(0,0,0,0.3)',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        fontSize: '2.2rem',
-                        fontWeight: 900,
-                        color: '#fff',
-                        letterSpacing: '-1px',
-                        userSelect: 'none',
-                        fontFamily: '"Poppins", sans-serif'
-                      }}>
-                        {(user?.name || 'U').split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2)}
+                        opacity: 0,
+                        transition: 'opacity 0.2s'
+                      }}
+                        onMouseEnter={e => e.currentTarget.style.opacity = 1}
+                        onMouseLeave={e => e.currentTarget.style.opacity = 0}
+                      >
+                        <Camera size={20} color="#fff" />
+                      </div>
+                    </div>
+                    {uploading && (
+                      <div style={{ position: 'absolute', inset: 0, backgroundColor: 'rgba(255,255,255,0.8)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        <RefreshCcw size={20} className="animate-spin" color="#0a0a0a" />
                       </div>
                     )}
-                    <div style={{
-                      position: 'absolute',
-                      inset: 0,
-                      backgroundColor: 'rgba(0,0,0,0.3)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      opacity: 0,
-                      transition: 'opacity 0.2s'
-                    }}
-                      onMouseEnter={e => e.currentTarget.style.opacity = 1}
-                      onMouseLeave={e => e.currentTarget.style.opacity = 0}
-                    >
-                      <Camera size={20} color="#fff" />
-                    </div>
                   </div>
-                  {uploading && (
-                    <div style={{ position: 'absolute', inset: 0, backgroundColor: 'rgba(255,255,255,0.8)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                      <RefreshCcw size={20} className="animate-spin" color="#0a0a0a" />
-                    </div>
-                  )}
+                  <h3 style={{ fontSize: '1.1rem', fontWeight: 700, margin: '0 0 0.25rem 0' }}>{user?.name}</h3>
+                  <p style={{ fontSize: '0.8rem', color: '#64748b', margin: 0 }}>{user?.email}</p>
                 </div>
-                <h3 style={{ fontSize: '1.1rem', fontWeight: 700, margin: '0 0 0.25rem 0' }}>{user?.name}</h3>
-                <p style={{ fontSize: '0.8rem', color: '#64748b', margin: 0 }}>{user?.email}</p>
-              </div>
+              ) : (
+                <div style={{ textAlign: 'center', marginBottom: '2rem', paddingBottom: '1.5rem', borderBottom: '1px solid #f1f5f9' }}>
+                  <div style={{
+                    width: '80px',
+                    height: '80px',
+                    margin: '0 auto 1rem',
+                    borderRadius: '50%',
+                    background: 'linear-gradient(135deg, #ffedd5 0%, #fed7aa 100%)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    color: '#ea580c',
+                    border: '4px solid #fff',
+                    boxShadow: '0 8px 20px rgba(234, 88, 12, 0.15)'
+                  }}>
+                    <User size={38} />
+                  </div>
+                  <h3 style={{ fontSize: '1.1rem', fontWeight: 800, margin: '0 0 0.25rem 0', color: '#0f172a' }}>
+                    Guest Customer
+                  </h3>
+                  <p style={{ fontSize: '0.78rem', color: '#ea580c', fontWeight: 700, margin: 0 }}>
+                    Browser Cache Mode
+                  </p>
+                </div>
+              )}
 
               {/* Menu List */}
               <nav style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
@@ -932,26 +920,55 @@ export default function Profile() {
                 ))}
               </nav>
 
-              <button
-                onClick={logout}
-                style={{
-                  marginTop: '2rem',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '1rem',
-                  padding: '1rem',
-                  borderRadius: '12px',
-                  border: '1px solid #fee2e2',
-                  backgroundColor: '#fef2f2',
-                  color: '#ef4444',
-                  cursor: 'pointer',
-                  width: '100%',
-                  fontWeight: 600,
-                  fontSize: '0.9rem'
-                }}
-              >
-                <LogOut size={18} /> Logout
-              </button>
+              {user ? (
+                <button
+                  onClick={logout}
+                  style={{
+                    marginTop: '2rem',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '1rem',
+                    padding: '1rem',
+                    borderRadius: '12px',
+                    border: '1px solid #fee2e2',
+                    backgroundColor: '#fef2f2',
+                    color: '#ef4444',
+                    cursor: 'pointer',
+                    width: '100%',
+                    fontWeight: 600,
+                    fontSize: '0.9rem'
+                  }}
+                >
+                  <LogOut size={18} /> Logout
+                </button>
+              ) : (
+                <Link
+                  to="/login"
+                  style={{
+                    marginTop: '2rem',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '0.75rem',
+                    padding: '0.95rem 1.25rem',
+                    borderRadius: '12px',
+                    border: 'none',
+                    backgroundColor: '#ea580c',
+                    color: '#ffffff',
+                    cursor: 'pointer',
+                    width: '100%',
+                    fontWeight: 700,
+                    fontSize: '0.9rem',
+                    textDecoration: 'none',
+                    boxShadow: '0 4px 14px rgba(234, 88, 12, 0.25)',
+                    transition: 'all 0.2s',
+                    textAlign: 'center',
+                    boxSizing: 'border-box'
+                  }}
+                >
+                  <User size={18} /> Login / Register
+                </Link>
+              )}
             </div>
 
             <input
@@ -1018,9 +1035,9 @@ export default function Profile() {
                     marginBottom: '1.5rem',
                     fontSize: '0.9rem',
                     fontWeight: 600,
-                    backgroundColor: message.type === 'error' ? '#fef2f2' : message.type === 'success' ? '#f0fdf4' : '#f0f9ff',
-                    color: message.type === 'error' ? '#b91c1c' : message.type === 'success' ? '#15803d' : '#0369a1',
-                    border: `1px solid ${message.type === 'error' ? '#fca5a5' : message.type === 'success' ? '#86efac' : '#7dd3fc'}`,
+                    backgroundColor: message.type === 'error' ? '#fef2f2' : message.type === 'success' ? '#f0fdf4' : '#fff7ed',
+                    color: message.type === 'error' ? '#b91c1c' : message.type === 'success' ? '#15803d' : '#ea580c',
+                    border: `1px solid ${message.type === 'error' ? '#fca5a5' : message.type === 'success' ? '#86efac' : '#fed7aa'}`,
                     boxShadow: '0 4px 12px rgba(0,0,0,0.02)'
                   }}
                 >
@@ -1064,64 +1081,123 @@ export default function Profile() {
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: -10 }}
                 >
-                  <div style={{ marginBottom: '2rem' }}>
-                    <h2 style={{ fontSize: '1.5rem', fontWeight: 800, margin: '0 0 0.5rem 0' }}>Account Settings</h2>
-                    <p style={{ color: '#64748b', fontSize: '0.9rem' }}>Update your personal information and profile details.</p>
-                  </div>
-
-                  <form onSubmit={handleUpdateProfile} style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-                    <div className="responsive-grid-2" style={{ gap: '1.5rem' }}>
-                      <div className="input-group">
-                        <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '0.5rem', color: '#475569' }}>
-                          Full Name <span style={{ color: '#ef4444' }}>*</span>
-                        </label>
-                        <input
-                          type="text"
-                          required
-                          placeholder="Enter your full name"
-                          value={profileName}
-                          onChange={(e) => setProfileName(e.target.value)}
-                          style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '10px', border: '1px solid #e2e8f0', backgroundColor: '#fff', fontSize: '0.9rem', outline: 'none' }}
-                        />
+                  {!user ? (
+                    <div style={{ textAlign: 'center', padding: '4rem 2rem', backgroundColor: '#fafafa', borderRadius: '20px', border: '1px dashed #e2e8f0' }}>
+                      <div style={{
+                        width: '64px',
+                        height: '64px',
+                        margin: '0 auto 1.25rem',
+                        borderRadius: '50%',
+                        backgroundColor: '#ffedd5',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        color: '#ea580c'
+                      }}>
+                        <User size={32} />
                       </div>
-                      <div className="input-group">
-                        <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '0.5rem', color: '#475569' }}>Email Address</label>
-                        <input
-                          type="email"
-                          value={user?.email || ''}
-                          disabled
-                          style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '10px', border: '1px solid #e2e8f0', backgroundColor: '#f8fafc', fontSize: '0.9rem', color: '#94a3b8', outline: 'none', cursor: 'not-allowed' }}
-                        />
+                      <h3 style={{ fontWeight: 800, fontSize: '1.25rem', marginBottom: '0.5rem', color: '#0f172a' }}>
+                        Account Login Required
+                      </h3>
+                      <p style={{ fontSize: '0.9rem', color: '#64748b', maxWidth: '420px', margin: '0 auto 1.5rem', lineHeight: 1.5 }}>
+                        Please log in or register an account to manage your profile settings, personal info, and preferences.
+                      </p>
+                      <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+                        <Link
+                          to="/login"
+                          style={{
+                            padding: '0.75rem 1.5rem',
+                            backgroundColor: '#ea580c',
+                            color: '#fff',
+                            borderRadius: '10px',
+                            fontWeight: 700,
+                            fontSize: '0.88rem',
+                            textDecoration: 'none',
+                            boxShadow: '0 4px 12px rgba(234, 88, 12, 0.2)'
+                          }}
+                        >
+                          Login / Register
+                        </Link>
+                        <button
+                          type="button"
+                          onClick={() => setActiveTab('orders')}
+                          style={{
+                            padding: '0.75rem 1.5rem',
+                            backgroundColor: '#fff',
+                            color: '#475569',
+                            border: '1px solid #e2e8f0',
+                            borderRadius: '10px',
+                            fontWeight: 700,
+                            fontSize: '0.88rem',
+                            cursor: 'pointer'
+                          }}
+                        >
+                          View My Orders ({ordersList.length})
+                        </button>
                       </div>
                     </div>
-
-                    <div className="responsive-grid-2" style={{ gap: '1.5rem' }}>
-                      <div className="input-group">
-                        <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '0.5rem', color: '#475569' }}>Phone Number</label>
-                        <input
-                          type="text"
-                          placeholder="Not provided"
-                          style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '10px', border: '1px solid #e2e8f0', backgroundColor: '#fff', fontSize: '0.9rem', outline: 'none' }}
-                        />
+                  ) : (
+                    <>
+                      <div style={{ marginBottom: '2rem' }}>
+                        <h2 style={{ fontSize: '1.5rem', fontWeight: 800, margin: '0 0 0.5rem 0' }}>Account Settings</h2>
+                        <p style={{ color: '#64748b', fontSize: '0.9rem' }}>Update your personal information and profile details.</p>
                       </div>
-                      <div className="input-group">
-                        <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '0.5rem', color: '#475569' }}>Date of Birth</label>
-                        <input
-                          type="date"
-                          style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '10px', border: '1px solid #e2e8f0', backgroundColor: '#fff', fontSize: '0.9rem', outline: 'none' }}
-                        />
-                      </div>
-                    </div>
 
-                    <div style={{ borderTop: '1px solid #f1f5f9', paddingTop: '1.5rem', marginTop: '1rem' }}>
-                      <button
-                        type="submit"
-                        style={{ padding: '0.8rem 2rem', backgroundColor: '#0a0a0a', color: '#fff', borderRadius: '10px', border: 'none', fontWeight: 700, fontSize: '0.9rem', cursor: 'pointer', boxShadow: '0 4px 12px rgba(10, 10, 10, 0.2)' }}
-                      >
-                        Save Changes
-                      </button>
-                    </div>
-                  </form>
+                      <form onSubmit={handleUpdateProfile} style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+                        <div className="responsive-grid-2" style={{ gap: '1.5rem' }}>
+                          <div className="input-group">
+                            <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '0.5rem', color: '#475569' }}>
+                              Full Name <span style={{ color: '#ef4444' }}>*</span>
+                            </label>
+                            <input
+                              type="text"
+                              required
+                              placeholder="Enter your full name"
+                              value={profileName}
+                              onChange={(e) => setProfileName(e.target.value)}
+                              style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '10px', border: '1px solid #e2e8f0', backgroundColor: '#fff', fontSize: '0.9rem', outline: 'none' }}
+                            />
+                          </div>
+                          <div className="input-group">
+                            <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '0.5rem', color: '#475569' }}>Email Address</label>
+                            <input
+                              type="email"
+                              value={user?.email || ''}
+                              disabled
+                              style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '10px', border: '1px solid #e2e8f0', backgroundColor: '#f8fafc', fontSize: '0.9rem', color: '#94a3b8', outline: 'none', cursor: 'not-allowed' }}
+                            />
+                          </div>
+                        </div>
+
+                        <div className="responsive-grid-2" style={{ gap: '1.5rem' }}>
+                          <div className="input-group">
+                            <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '0.5rem', color: '#475569' }}>Phone Number</label>
+                            <input
+                              type="text"
+                              placeholder="Not provided"
+                              style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '10px', border: '1px solid #e2e8f0', backgroundColor: '#fff', fontSize: '0.9rem', outline: 'none' }}
+                            />
+                          </div>
+                          <div className="input-group">
+                            <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '0.5rem', color: '#475569' }}>Date of Birth</label>
+                            <input
+                              type="date"
+                              style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '10px', border: '1px solid #e2e8f0', backgroundColor: '#fff', fontSize: '0.9rem', outline: 'none' }}
+                            />
+                          </div>
+                        </div>
+
+                        <div style={{ borderTop: '1px solid #f1f5f9', paddingTop: '1.5rem', marginTop: '1rem' }}>
+                          <button
+                            type="submit"
+                            style={{ padding: '0.8rem 2rem', backgroundColor: '#0a0a0a', color: '#fff', borderRadius: '10px', border: 'none', fontWeight: 700, fontSize: '0.9rem', cursor: 'pointer', boxShadow: '0 4px 12px rgba(10, 10, 10, 0.2)' }}
+                          >
+                            Save Changes
+                          </button>
+                        </div>
+                      </form>
+                    </>
+                  )}
                 </motion.div>
               )}
 
@@ -1135,7 +1211,88 @@ export default function Profile() {
                 >
                   <div style={{ marginBottom: '1.5rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                     <h2 style={{ fontSize: '1.3rem', fontWeight: 800, margin: 0 }}>My Orders</h2>
+                    {!user && (
+                      <span style={{
+                        fontSize: '0.78rem',
+                        fontWeight: 700,
+                        color: '#ea580c',
+                        backgroundColor: '#fff7ed',
+                        padding: '0.3rem 0.8rem',
+                        borderRadius: '20px',
+                        border: '1px solid #fed7aa'
+                      }}>
+                        Guest Session
+                      </span>
+                    )}
                   </div>
+
+                  {/* Guest Warning Banner */}
+                  {!user && (
+                    <div style={{
+                      display: 'flex',
+                      alignItems: 'flex-start',
+                      gap: '1rem',
+                      padding: '1.25rem 1.5rem',
+                      borderRadius: '16px',
+                      backgroundColor: '#fff7ed',
+                      border: '1px solid #fed7aa',
+                      marginBottom: '1.75rem',
+                      boxShadow: '0 4px 12px rgba(234, 88, 12, 0.06)'
+                    }}>
+                      <div style={{
+                        width: '42px',
+                        height: '42px',
+                        borderRadius: '12px',
+                        backgroundColor: '#ffedd5',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        color: '#ea580c',
+                        flexShrink: 0
+                      }}>
+                        <AlertTriangle size={22} />
+                      </div>
+                      <div style={{ flex: 1 }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.35rem', flexWrap: 'wrap' }}>
+                          <h4 style={{ margin: 0, fontSize: '0.98rem', fontWeight: 800, color: '#9a3412' }}>
+                            Guest Orders Stored in Browser Cache
+                          </h4>
+                          <span style={{
+                            backgroundColor: '#fee2e2',
+                            color: '#b91c1c',
+                            padding: '0.15rem 0.55rem',
+                            borderRadius: '100px',
+                            fontSize: '0.72rem',
+                            fontWeight: 700
+                          }}>
+                            Temporary Cache
+                          </span>
+                        </div>
+                        <p style={{ margin: '0 0 0.85rem 0', fontSize: '0.86rem', color: '#7c2d12', lineHeight: 1.55 }}>
+                          These orders are currently stored in your local browser cache. <strong>If you clear your browser cookies or cache, your order history will be lost!</strong> Login or create an account to permanently sync and link these orders to your profile.
+                        </p>
+                        <Link
+                          to="/login"
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '0.5rem',
+                            padding: '0.6rem 1.25rem',
+                            borderRadius: '10px',
+                            backgroundColor: '#ea580c',
+                            color: '#ffffff',
+                            fontWeight: 700,
+                            fontSize: '0.84rem',
+                            textDecoration: 'none',
+                            boxShadow: '0 4px 12px rgba(234, 88, 12, 0.25)',
+                            transition: 'all 0.2s'
+                          }}
+                        >
+                          <User size={16} /> Login / Sign Up to Save Permanently
+                        </Link>
+                      </div>
+                    </div>
+                  )}
 
                   <div className="orders-search-filter-row">
                     <div style={{ position: 'relative', flex: 1 }}>
@@ -1255,9 +1412,9 @@ export default function Profile() {
                         return (
                           <div key={order._id}
                             style={{
-                              backgroundColor: order.status === 'Delivered' ? '#f0fdf4' : order.status === 'Shipped' ? '#eff6ff' : order.status === 'Packed' ? '#f0f9ff' : '#fffbeb',
+                              backgroundColor: order.status === 'Delivered' ? '#f0fdf4' : order.status === 'Shipped' ? '#fff7ed' : order.status === 'Packed' ? '#fff7ed' : '#fffbeb',
                               borderRadius: '16px',
-                              border: `1px solid ${order.status === 'Delivered' ? '#bbf7d0' : order.status === 'Shipped' ? '#bfdbfe' : order.status === 'Packed' ? '#bae6fd' : '#fef08a'}`,
+                              border: `1px solid ${order.status === 'Delivered' ? '#bbf7d0' : order.status === 'Shipped' ? '#fed7aa' : order.status === 'Packed' ? '#fed7aa' : '#fef08a'}`,
                               overflow: 'hidden',
                               boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.025)',
                               transition: 'transform 0.2s, box-shadow 0.2s, background-color 0.2s',
@@ -1274,7 +1431,7 @@ export default function Profile() {
                             {/* Card Header: Order Metadata */}
                             <div className="order-card-header" style={{
                               backgroundColor: 'rgba(255, 255, 255, 0.45)',
-                              borderBottom: `1px solid ${order.status === 'Delivered' ? '#bbf7d0' : order.status === 'Shipped' ? '#bfdbfe' : order.status === 'Packed' ? '#bae6fd' : '#fef08a'}`,
+                              borderBottom: `1px solid ${order.status === 'Delivered' ? '#bbf7d0' : order.status === 'Shipped' ? '#fed7aa' : order.status === 'Packed' ? '#fed7aa' : '#fef08a'}`,
                               backdropFilter: 'blur(4px)'
                             }}>
                               <div>
@@ -1381,9 +1538,9 @@ export default function Profile() {
                                                 display: 'inline-flex',
                                                 alignItems: 'center',
                                                 gap: '0.25rem',
-                                                backgroundColor: '#eff6ff',
-                                                color: '#1e40af',
-                                                border: '1px solid #bfdbfe',
+                                                 backgroundColor: '#fff7ed',
+                                                color: '#ea580c',
+                                                border: '1px solid #fed7aa',
                                                 padding: '2px 8px',
                                                 borderRadius: '20px',
                                                 fontSize: '0.72rem',
@@ -1407,7 +1564,7 @@ export default function Profile() {
                                       backgroundColor: 'rgba(255, 255, 255, 0.5)',
                                       borderRadius: '12px',
                                       padding: '1rem',
-                                      border: `1px solid ${order.status === 'Delivered' ? '#bbf7d0' : order.status === 'Shipped' ? '#bfdbfe' : order.status === 'Packed' ? '#bae6fd' : '#fef08a'}`,
+                                      border: `1px solid ${order.status === 'Delivered' ? '#bbf7d0' : order.status === 'Shipped' ? '#fed7aa' : order.status === 'Packed' ? '#fed7aa' : '#fef08a'}`,
                                       marginTop: '0.5rem'
                                     }}>
                                       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '1rem', marginBottom: '0.5rem' }}>
@@ -1507,7 +1664,7 @@ export default function Profile() {
                             {/* Card Footer: Status & Action */}
                             <div className="order-card-footer" style={{
                               backgroundColor: 'rgba(255, 255, 255, 0.45)',
-                              borderTop: `1px solid ${order.status === 'Delivered' ? '#bbf7d0' : order.status === 'Shipped' ? '#bfdbfe' : order.status === 'Packed' ? '#bae6fd' : '#fef08a'}`,
+                              borderTop: `1px solid ${order.status === 'Delivered' ? '#bbf7d0' : order.status === 'Shipped' ? '#fed7aa' : order.status === 'Packed' ? '#fed7aa' : '#fef08a'}`,
                               backdropFilter: 'blur(4px)'
                             }}>
                               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
@@ -1515,7 +1672,7 @@ export default function Profile() {
                                   width: '8px',
                                   height: '8px',
                                   borderRadius: '50%',
-                                  backgroundColor: order.status === 'Delivered' ? '#1b52a4' : order.status === 'Shipped' ? '#3b82f6' : order.status === 'Packed' ? '#0ea5e9' : '#f59e0b'
+                                  backgroundColor: order.status === 'Delivered' ? '#ea580c' : order.status === 'Shipped' ? '#f97316' : order.status === 'Packed' ? '#fb923c' : '#f59e0b'
                                 }} />
                                 <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#475569' }}>
                                   Status: {order.status}
@@ -1724,49 +1881,108 @@ export default function Profile() {
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: -10 }}
                 >
-                  <div style={{ marginBottom: '2rem' }}>
-                    <h2 style={{ fontSize: '1.5rem', fontWeight: 800, margin: '0 0 0.5rem 0' }}>Privacy & Security</h2>
-                    <p style={{ color: '#64748b', fontSize: '0.9rem' }}>Manage your password and account security settings.</p>
-                  </div>
-
-                  <form onSubmit={handleUpdatePassword} style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-                    <div className="input-group">
-                      <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '0.5rem', color: '#475569' }}>Current Password</label>
-                      <input
-                        type="password"
-                        value={currentPassword}
-                        onChange={(e) => setCurrentPassword(e.target.value)}
-                        placeholder="••••••••••••"
-                        style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '10px', border: '1px solid #e2e8f0', backgroundColor: '#fff', fontSize: '0.9rem', outline: 'none' }}
-                      />
-                    </div>
-                    <div className="input-group">
-                      <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '0.5rem', color: '#475569' }}>New Password</label>
-                      <input
-                        type="password"
-                        value={newPassword}
-                        onChange={(e) => setNewPassword(e.target.value)}
-                        placeholder="At least 6 characters"
-                        style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '10px', border: '1px solid #e2e8f0', backgroundColor: '#fff', fontSize: '0.9rem', outline: 'none' }}
-                      />
-                    </div>
-
-                    <div style={{ padding: '1.25rem', backgroundColor: '#f0f9ff', border: '1px solid #e0f2fe', borderRadius: '12px', display: 'flex', gap: '1rem', alignItems: 'center' }}>
-                      <div style={{ color: '#0ea5e9' }}><ShieldCheck size={24} /></div>
-                      <div style={{ fontSize: '0.85rem', color: '#0369a1', lineHeight: '1.4' }}>
-                        <strong>Two-Factor Authentication</strong> is not enabled yet. We recommend enabling it for better security.
+                  {!user ? (
+                    <div style={{ textAlign: 'center', padding: '4rem 2rem', backgroundColor: '#fafafa', borderRadius: '20px', border: '1px dashed #e2e8f0' }}>
+                      <div style={{
+                        width: '64px',
+                        height: '64px',
+                        margin: '0 auto 1.25rem',
+                        borderRadius: '50%',
+                        backgroundColor: '#ffedd5',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        color: '#ea580c'
+                      }}>
+                        <Shield size={32} />
+                      </div>
+                      <h3 style={{ fontWeight: 800, fontSize: '1.25rem', marginBottom: '0.5rem', color: '#0f172a' }}>
+                        Account Login Required
+                      </h3>
+                      <p style={{ fontSize: '0.9rem', color: '#64748b', maxWidth: '420px', margin: '0 auto 1.5rem', lineHeight: 1.5 }}>
+                        Please log in or register to manage your account password and security settings.
+                      </p>
+                      <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+                        <Link
+                          to="/login"
+                          style={{
+                            padding: '0.75rem 1.5rem',
+                            backgroundColor: '#ea580c',
+                            color: '#fff',
+                            borderRadius: '10px',
+                            fontWeight: 700,
+                            fontSize: '0.88rem',
+                            textDecoration: 'none',
+                            boxShadow: '0 4px 12px rgba(234, 88, 12, 0.2)'
+                          }}
+                        >
+                          Login / Register
+                        </Link>
+                        <button
+                          type="button"
+                          onClick={() => setActiveTab('orders')}
+                          style={{
+                            padding: '0.75rem 1.5rem',
+                            backgroundColor: '#fff',
+                            color: '#475569',
+                            border: '1px solid #e2e8f0',
+                            borderRadius: '10px',
+                            fontWeight: 700,
+                            fontSize: '0.88rem',
+                            cursor: 'pointer'
+                          }}
+                        >
+                          View My Orders ({ordersList.length})
+                        </button>
                       </div>
                     </div>
+                  ) : (
+                    <>
+                      <div style={{ marginBottom: '2rem' }}>
+                        <h2 style={{ fontSize: '1.5rem', fontWeight: 800, margin: '0 0 0.5rem 0' }}>Privacy & Security</h2>
+                        <p style={{ color: '#64748b', fontSize: '0.9rem' }}>Manage your password and account security settings.</p>
+                      </div>
 
-                    <div style={{ borderTop: '1px solid #f1f5f9', paddingTop: '1.5rem', marginTop: '1rem' }}>
-                      <button
-                        type="submit"
-                        style={{ padding: '0.8rem 2rem', backgroundColor: '#0a0a0a', color: '#fff', borderRadius: '10px', border: 'none', fontWeight: 700, fontSize: '0.9rem', cursor: 'pointer', boxShadow: '0 4px 12px rgba(10, 10, 10, 0.2)' }}
-                      >
-                        Update Password
-                      </button>
-                    </div>
-                  </form>
+                      <form onSubmit={handleUpdatePassword} style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+                        <div className="input-group">
+                          <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '0.5rem', color: '#475569' }}>Current Password</label>
+                          <input
+                            type="password"
+                            value={currentPassword}
+                            onChange={(e) => setCurrentPassword(e.target.value)}
+                            placeholder="••••••••••••"
+                            style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '10px', border: '1px solid #e2e8f0', backgroundColor: '#fff', fontSize: '0.9rem', outline: 'none' }}
+                          />
+                        </div>
+                        <div className="input-group">
+                          <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '0.5rem', color: '#475569' }}>New Password</label>
+                          <input
+                            type="password"
+                            value={newPassword}
+                            onChange={(e) => setNewPassword(e.target.value)}
+                            placeholder="At least 6 characters"
+                            style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '10px', border: '1px solid #e2e8f0', backgroundColor: '#fff', fontSize: '0.9rem', outline: 'none' }}
+                          />
+                        </div>
+
+                        <div style={{ padding: '1.25rem', backgroundColor: '#fff7ed', border: '1px solid #fed7aa', borderRadius: '12px', display: 'flex', gap: '1rem', alignItems: 'center' }}>
+                          <div style={{ color: '#ea580c' }}><ShieldCheck size={24} /></div>
+                          <div style={{ fontSize: '0.85rem', color: '#9a3412', lineHeight: '1.4' }}>
+                            <strong>Two-Factor Authentication</strong> is not enabled yet. We recommend enabling it for better security.
+                          </div>
+                        </div>
+
+                        <div style={{ borderTop: '1px solid #f1f5f9', paddingTop: '1.5rem', marginTop: '1rem' }}>
+                          <button
+                            type="submit"
+                            style={{ padding: '0.8rem 2rem', backgroundColor: '#0a0a0a', color: '#fff', borderRadius: '10px', border: 'none', fontWeight: 700, fontSize: '0.9rem', cursor: 'pointer', boxShadow: '0 4px 12px rgba(10, 10, 10, 0.2)' }}
+                          >
+                            Update Password
+                          </button>
+                        </div>
+                      </form>
+                    </>
+                  )}
                 </motion.div>
               )}
 
@@ -1778,7 +1994,64 @@ export default function Profile() {
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: -10 }}
                 >
-                  {/* Header Row */}
+                  {!user ? (
+                    <div style={{ textAlign: 'center', padding: '4rem 2rem', backgroundColor: '#fafafa', borderRadius: '20px', border: '1px dashed #e2e8f0' }}>
+                      <div style={{
+                        width: '64px',
+                        height: '64px',
+                        margin: '0 auto 1.25rem',
+                        borderRadius: '50%',
+                        backgroundColor: '#ffedd5',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        color: '#ea580c'
+                      }}>
+                        <MapPin size={32} />
+                      </div>
+                      <h3 style={{ fontWeight: 800, fontSize: '1.25rem', marginBottom: '0.5rem', color: '#0f172a' }}>
+                        Account Login Required
+                      </h3>
+                      <p style={{ fontSize: '0.9rem', color: '#64748b', maxWidth: '420px', margin: '0 auto 1.5rem', lineHeight: 1.5 }}>
+                        Please log in or register to view and manage your saved delivery addresses.
+                      </p>
+                      <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+                        <Link
+                          to="/login"
+                          style={{
+                            padding: '0.75rem 1.5rem',
+                            backgroundColor: '#ea580c',
+                            color: '#fff',
+                            borderRadius: '10px',
+                            fontWeight: 700,
+                            fontSize: '0.88rem',
+                            textDecoration: 'none',
+                            boxShadow: '0 4px 12px rgba(234, 88, 12, 0.2)'
+                          }}
+                        >
+                          Login / Register
+                        </Link>
+                        <button
+                          type="button"
+                          onClick={() => setActiveTab('orders')}
+                          style={{
+                            padding: '0.75rem 1.5rem',
+                            backgroundColor: '#fff',
+                            color: '#475569',
+                            border: '1px solid #e2e8f0',
+                            borderRadius: '10px',
+                            fontWeight: 700,
+                            fontSize: '0.88rem',
+                            cursor: 'pointer'
+                          }}
+                        >
+                          View My Orders ({ordersList.length})
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <>
+                      {/* Header Row */}
                   <div style={{
                     display: 'flex',
                     flexDirection: isMobile ? 'column' : 'row',
@@ -1817,7 +2090,7 @@ export default function Profile() {
                         exit={{ opacity: 0, y: -15, scale: 0.98 }}
                         style={{
                           backgroundColor: '#ffffff',
-                          border: `2px solid ${editingAddressId ? '#0284c7' : '#0a0a0a'}`,
+                          border: `2px solid ${editingAddressId ? '#ea580c' : '#0a0a0a'}`,
                           borderRadius: '24px',
                           padding: '2rem 1.75rem',
                           marginBottom: '2rem',
@@ -1835,8 +2108,8 @@ export default function Profile() {
                               fontWeight: 800,
                               textTransform: 'uppercase',
                               letterSpacing: '1px',
-                              color: editingAddressId ? '#0284c7' : '#16a34a',
-                              backgroundColor: editingAddressId ? '#e0f2fe' : '#dcfce7',
+                              color: editingAddressId ? '#ea580c' : '#16a34a',
+                              backgroundColor: editingAddressId ? '#ffedd5' : '#dcfce7',
                               padding: '0.25rem 0.75rem',
                               borderRadius: '100px',
                               marginBottom: '0.4rem'
@@ -2144,13 +2417,13 @@ export default function Profile() {
                           <div
                             key={addr.id}
                             style={{
-                              backgroundColor: isBeingEdited ? '#f0f9ff' : addr.isDefault ? '#fdf8f2' : '#fff',
-                              border: `2px solid ${isBeingEdited ? '#0284c7' : addr.isDefault ? '#f5c97b' : '#e2e8f0'}`,
+                              backgroundColor: isBeingEdited ? '#fff7ed' : addr.isDefault ? '#fdf8f2' : '#fff',
+                              border: `2px solid ${isBeingEdited ? '#ea580c' : addr.isDefault ? '#f5c97b' : '#e2e8f0'}`,
                               borderRadius: '18px',
                               padding: '1.25rem',
                               position: 'relative',
                               transition: 'all 0.25s ease',
-                              boxShadow: isBeingEdited ? '0 0 0 4px rgba(2, 132, 199, 0.15)' : addr.isDefault ? '0 4px 20px rgba(245,201,123,0.2)' : '0 2px 8px rgba(0,0,0,0.04)'
+                              boxShadow: isBeingEdited ? '0 0 0 4px rgba(234, 88, 12, 0.15)' : addr.isDefault ? '0 4px 20px rgba(245,201,123,0.2)' : '0 2px 8px rgba(0,0,0,0.04)'
                             }}
                           >
                             {/* Label + Default Badge + Editing Badge */}
@@ -2179,8 +2452,8 @@ export default function Profile() {
                                   gap: '0.25rem',
                                   fontSize: '0.7rem',
                                   fontWeight: 800,
-                                  color: '#0284c7',
-                                  backgroundColor: '#e0f2fe',
+                                  color: '#ea580c',
+                                  backgroundColor: '#ffedd5',
                                   padding: '2px 8px',
                                   borderRadius: '20px'
                                 }}>
@@ -2216,7 +2489,7 @@ export default function Profile() {
                               )}
                               <button
                                 onClick={() => handleOpenEditAddress(addr)}
-                                style={{ flex: 1, padding: '0.45rem', backgroundColor: isBeingEdited ? '#0284c7' : '#f0f9ff', color: isBeingEdited ? '#fff' : '#0369a1', border: `1px solid ${isBeingEdited ? '#0284c7' : '#bae6fd'}`, borderRadius: '8px', fontSize: '0.72rem', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.3rem' }}
+                                style={{ flex: 1, padding: '0.45rem', backgroundColor: isBeingEdited ? '#ea580c' : '#fff7ed', color: isBeingEdited ? '#fff' : '#9a3412', border: `1px solid ${isBeingEdited ? '#ea580c' : '#fed7aa'}`, borderRadius: '8px', fontSize: '0.72rem', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.3rem' }}
                               >
                                 <Edit2 size={12} /> {isBeingEdited ? 'Editing' : 'Edit'}
                               </button>
@@ -2526,6 +2799,8 @@ export default function Profile() {
                       </motion.div>
                     )}
                   </AnimatePresence>
+                    </>
+                  )}
                 </motion.div>
               )}
 
@@ -2589,8 +2864,8 @@ export default function Profile() {
                       borderRadius: '100px',
                       fontSize: isMobile ? '0.7rem' : '0.75rem',
                       fontWeight: 800,
-                      backgroundColor: selectedOrder.status === 'Delivered' ? '#dcfce7' : selectedOrder.status === 'Shipped' ? '#dbeafe' : selectedOrder.status === 'Packed' ? '#e0f2fe' : '#fef3c7',
-                      color: selectedOrder.status === 'Delivered' ? '#166534' : selectedOrder.status === 'Shipped' ? '#1e40af' : selectedOrder.status === 'Packed' ? '#0369a1' : '#92400e'
+                      backgroundColor: selectedOrder.status === 'Delivered' ? '#dcfce7' : selectedOrder.status === 'Shipped' ? '#ffedd5' : selectedOrder.status === 'Packed' ? '#fff7ed' : '#fef3c7',
+                      color: selectedOrder.status === 'Delivered' ? '#166534' : selectedOrder.status === 'Shipped' ? '#c2410c' : selectedOrder.status === 'Packed' ? '#ea580c' : '#92400e'
                     }}>
                       {selectedOrder.status}
                     </span>
@@ -2670,9 +2945,9 @@ export default function Profile() {
                                 <span style={{
                                   display: 'inline-flex',
                                   alignItems: 'center',
-                                  backgroundColor: '#eff6ff',
-                                  color: '#1e40af',
-                                  border: '1px solid #bfdbfe',
+                                  backgroundColor: '#fff7ed',
+                                  color: '#ea580c',
+                                  border: '1px solid #fed7aa',
                                   padding: '1px 5px',
                                   borderRadius: '20px',
                                   fontSize: isMobile ? '0.62rem' : '0.68rem',
@@ -2712,13 +2987,13 @@ export default function Profile() {
                         </div>
                         {discountVal > 0 && (
                           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
-                            <span style={{ fontSize: isMobile ? '0.75rem' : '0.8rem', color: '#1b52a4', fontWeight: 600 }}>Discount {selectedOrder.couponCode ? `(${selectedOrder.couponCode})` : ''}</span>
-                            <span style={{ fontSize: isMobile ? '0.75rem' : '0.8rem', fontWeight: 700, color: '#1b52a4' }}>-₹{discountVal.toLocaleString()}</span>
+                            <span style={{ fontSize: isMobile ? '0.75rem' : '0.8rem', color: '#ea580c', fontWeight: 600 }}>Discount {selectedOrder.couponCode ? `(${selectedOrder.couponCode})` : ''}</span>
+                            <span style={{ fontSize: isMobile ? '0.75rem' : '0.8rem', fontWeight: 700, color: '#ea580c' }}>-₹{discountVal.toLocaleString()}</span>
                           </div>
                         )}
                         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
                           <span style={{ fontSize: isMobile ? '0.75rem' : '0.8rem', color: '#64748b' }}>Shipping</span>
-                          <span style={{ fontSize: isMobile ? '0.75rem' : '0.8rem', fontWeight: 700, color: selectedOrder.shippingCharge > 0 ? '#1e293b' : '#1b52a4' }}>
+                          <span style={{ fontSize: isMobile ? '0.75rem' : '0.8rem', fontWeight: 700, color: selectedOrder.shippingCharge > 0 ? '#1e293b' : '#ea580c' }}>
                             {selectedOrder.shippingCharge > 0 ? `₹${selectedOrder.shippingCharge.toLocaleString()}` : 'FREE'}
                           </span>
                         </div>

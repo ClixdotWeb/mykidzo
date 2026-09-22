@@ -45,6 +45,7 @@ export const AuthProvider = ({ children }) => {
         if (response.ok && result.success) {
           setUser(result.data);
           setIsServerOnline(true);
+          await syncGuestOrders(result.data, token);
         } else {
           // Token expired or invalid
           setUser(null);
@@ -56,7 +57,9 @@ export const AuthProvider = ({ children }) => {
         // Fallback to local profile during dev if offline
         const localUser = localStorage.getItem('vaugun_user_offline');
         if (localUser) {
-          setUser(JSON.parse(localUser));
+          const parsed = JSON.parse(localUser);
+          setUser(parsed);
+          syncGuestOrders(parsed, token);
         }
       } finally {
         setLoading(false);
@@ -65,6 +68,65 @@ export const AuthProvider = ({ children }) => {
 
     fetchProfile();
   }, [token]);
+
+  // Sync any guest orders stored in browser cache into the logged-in user account
+  const syncGuestOrders = async (userData, authToken) => {
+    try {
+      if (typeof window === 'undefined' || !userData) return;
+      const raw = localStorage.getItem('vaugun_orders');
+      if (!raw) return;
+      const orders = JSON.parse(raw);
+      if (!Array.isArray(orders) || orders.length === 0) return;
+
+      const userEmail = (userData.email || '').toLowerCase().trim();
+      const userPhone = (userData.phone || '').trim();
+      const userIdStr = (userData._id || userData.id || '').toString();
+
+      let hasGuestOrders = false;
+      const updatedOrders = orders.map(order => {
+        // If it's a guest order or not yet assigned to this user, link it to this account!
+        if (order.isGuest || !order.userId || order.userId === 'guest') {
+          hasGuestOrders = true;
+          return {
+            ...order,
+            userId: userIdStr,
+            isGuest: false,
+            email: order.email || userEmail,
+            phone: order.phone || userPhone,
+            user: userData.name || order.user
+          };
+        }
+        return order;
+      });
+
+      if (hasGuestOrders) {
+        localStorage.setItem('vaugun_orders', JSON.stringify(updatedOrders));
+        
+        // Also sync with database via /api/orders/sync
+        const syncToken = authToken || token;
+        if (syncToken) {
+          try {
+            await fetch(`${API_BASE_URL}/orders/sync`, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${syncToken}`
+              },
+              body: JSON.stringify({ orders: updatedOrders })
+            });
+          } catch (syncErr) {
+            console.warn('Server sync of guest orders skipped/failed:', syncErr);
+          }
+        }
+        
+        window.dispatchEvent(new CustomEvent('mykidzo_orders_synced', {
+          detail: { count: updatedOrders.filter(o => o.userId === userIdStr).length }
+        }));
+      }
+    } catch (err) {
+      console.warn('Guest order sync failed:', err);
+    }
+  };
 
   // Register User
   const signup = async (name, emailOrPhone, password) => {
@@ -88,6 +150,7 @@ export const AuthProvider = ({ children }) => {
       setUser(userData);
       localStorage.setItem('vaugun_user_offline', JSON.stringify(userData));
       setIsServerOnline(true);
+      await syncGuestOrders(userData, userData.token);
       return { success: true };
     } catch (err) {
       setError(err.message);
@@ -120,6 +183,7 @@ export const AuthProvider = ({ children }) => {
       setUser(userData);
       localStorage.setItem('vaugun_user_offline', JSON.stringify(userData));
       setIsServerOnline(true);
+      await syncGuestOrders(userData, userData.token);
       return { success: true, user: userData };
     } catch (err) {
       setError(err.message);
@@ -242,6 +306,7 @@ export const AuthProvider = ({ children }) => {
       updateAvatar,
       updateProfile,
       updatePassword,
+      syncGuestOrders,
       isAuthenticated: !!user
     }}>
       {children}

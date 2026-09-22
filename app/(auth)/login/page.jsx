@@ -625,8 +625,8 @@ const Login = () => {
             position: 'relative'
           }}>
             <img 
-              src="/mykidzo_clean_banner.png" 
-              alt="Mykidzo Store" 
+              src="/assets/login_toys_banner.jpg" 
+              alt="Mykidzo Kids Toys" 
               style={{
                 width: '100%',
                 height: '100%',

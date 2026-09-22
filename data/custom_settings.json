@@ -94,7 +94,7 @@
     "key": "offer_popup_settings",
     "value": {
       "enabled": true,
-      "imageUrl": "/mykidzo_clean_banner.png",
+      "imageUrl": "/assets/products/plush_teddy_main.jpg",
       "redirectUrl": "/products",
       "delaySeconds": 10,
       "title": "WELCOME LITTLE EXPLORER",

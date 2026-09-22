@@ -161,7 +161,7 @@ const OrderTracking = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
               >
-                <div style={{ fontSize: '0.72rem', fontWeight: 800, letterSpacing: '2px', textTransform: 'uppercase', color: '#1b52a4', marginBottom: '0.75rem' }}>
+                <div style={{ fontSize: '0.72rem', fontWeight: 800, letterSpacing: '2px', textTransform: 'uppercase', color: '#ea580c', marginBottom: '0.75rem' }}>
                   📦 CONCIERGE & ORDER STATUS
                 </div>
                 <AnimatedTitle
@@ -221,7 +221,7 @@ const OrderTracking = () => {
                       backgroundColor: '#fff',
                       textOverflow: 'ellipsis'
                     }}
-                    onFocus={(e) => e.target.style.borderColor = '#1b52a4'}
+                    onFocus={(e) => e.target.style.borderColor = '#ea580c'}
                     onBlur={(e) => e.target.style.borderColor = '#cbd5e1'}
                   />
                 </div>
@@ -232,7 +232,7 @@ const OrderTracking = () => {
                     flex: '1 1 auto',
                     width: '100%',
                     padding: '0.85rem 1.5rem',
-                    backgroundColor: '#1b52a4',
+                    backgroundColor: '#ea580c',
                     color: '#fff',
                     borderRadius: '14px',
                     border: 'none',
@@ -244,7 +244,7 @@ const OrderTracking = () => {
                     alignItems: 'center',
                     justifyContent: 'center',
                     gap: '0.5rem',
-                    boxShadow: '0 4px 16px rgba(27, 82, 164, 0.3)'
+                    boxShadow: '0 4px 16px rgba(234, 88, 12, 0.3)'
                   }}
                 >
                   {loading ? 'Locating Package...' : 'Track Package'}
@@ -280,11 +280,11 @@ const OrderTracking = () => {
                     <span style={{
                       padding: '0.4rem 1rem',
                       borderRadius: '50px',
-                      backgroundColor: '#eff6ff',
-                      color: '#1b52a4',
+                      backgroundColor: '#fff7ed',
+                      color: '#ea580c',
                       fontSize: '0.85rem',
                       fontWeight: 800,
-                      border: '1px solid #bfdbfe'
+                      border: '1px solid #fed7aa'
                     }}>
                       {foundOrder?.status || 'Processing'}
                     </span>
@@ -315,7 +315,7 @@ const OrderTracking = () => {
 
                   {/* Step 2 */}
                   <div style={{ position: 'relative' }}>
-                    <div style={{ position: 'absolute', left: '-35px', top: '2px', width: '24px', height: '24px', borderRadius: '50%', backgroundColor: getStepProgress(foundOrder?.status) >= 2 ? '#1b52a4' : '#cbd5e1', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 2, color: '#fff', fontSize: '0.75rem', fontWeight: 900 }}>
+                    <div style={{ position: 'absolute', left: '-35px', top: '2px', width: '24px', height: '24px', borderRadius: '50%', backgroundColor: getStepProgress(foundOrder?.status) >= 2 ? '#ea580c' : '#cbd5e1', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 2, color: '#fff', fontSize: '0.75rem', fontWeight: 900 }}>
                       {getStepProgress(foundOrder?.status) >= 2 ? '✓' : '•'}
                     </div>
                     <h4 style={{ margin: '0 0 0.3rem 0', fontSize: '1.05rem', fontWeight: 800, color: '#0f172a' }}>
@@ -324,7 +324,7 @@ const OrderTracking = () => {
                     <p style={{ margin: 0, fontSize: '0.9rem', color: '#64748b', lineHeight: '1.6' }}>
                       {trackingSettings.step2Desc}
                     </p>
-                    <div style={{ fontSize: '0.75rem', color: getStepProgress(foundOrder?.status) >= 2 ? '#1b52a4' : '#94a3b8', marginTop: '0.35rem', fontWeight: 700 }}>
+                    <div style={{ fontSize: '0.75rem', color: getStepProgress(foundOrder?.status) >= 2 ? '#ea580c' : '#94a3b8', marginTop: '0.35rem', fontWeight: 700 }}>
                       {getStepProgress(foundOrder?.status) >= 2 ? 'In Transit with Express Courier' : 'Preparing for Dispatch'}
                     </div>
                   </div>
@@ -392,7 +392,7 @@ const OrderTracking = () => {
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
                   <h3 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 800, color: '#0f172a', display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                    <ShoppingBag size={20} color="#1b52a4" /> Your Recent Orders
+                    <ShoppingBag size={20} color="#ea580c" /> Your Recent Orders
                   </h3>
                   <span style={{ fontSize: '0.8rem', color: '#64748b', fontWeight: 600 }}>
                     {localOrders.length} Order(s) Saved
@@ -422,7 +422,7 @@ const OrderTracking = () => {
                         flexWrap: 'wrap',
                         gap: '1rem'
                       }}
-                      onMouseEnter={(e) => { e.currentTarget.style.borderColor = '#1b52a4'; e.currentTarget.style.backgroundColor = '#ffffff'; }}
+                      onMouseEnter={(e) => { e.currentTarget.style.borderColor = '#ea580c'; e.currentTarget.style.backgroundColor = '#ffffff'; }}
                       onMouseLeave={(e) => { e.currentTarget.style.borderColor = '#f1f5f9'; e.currentTarget.style.backgroundColor = '#f8fafc'; }}
                     >
                       <div>
@@ -433,8 +433,8 @@ const OrderTracking = () => {
                           <span style={{
                             padding: '0.2rem 0.6rem',
                             borderRadius: '50px',
-                            backgroundColor: '#e0f2fe',
-                            color: '#0369a1',
+                            backgroundColor: '#fff7ed',
+                            color: '#ea580c',
                             fontSize: '0.72rem',
                             fontWeight: 700
                           }}>
@@ -458,7 +458,7 @@ const OrderTracking = () => {
                             {order.paymentMethod || 'COD'}
                           </div>
                         </div>
-                        <ArrowRight size={18} color="#1b52a4" />
+                        <ArrowRight size={18} color="#ea580c" />
                       </div>
                     </div>
                   ))}
@@ -477,7 +477,7 @@ const OrderTracking = () => {
               }}
             >
               <h4 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0f172a', marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <HelpCircle size={18} color="#1b52a4" /> {trackingSettings.faqQuestion}
+                <HelpCircle size={18} color="#ea580c" /> {trackingSettings.faqQuestion}
               </h4>
               <p style={{ fontSize: '0.95rem', color: '#64748b', lineHeight: '1.7', margin: 0 }}>
                 {trackingSettings.faqAnswer}

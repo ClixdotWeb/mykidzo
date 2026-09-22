@@ -30,11 +30,47 @@ const isValidBanner = (b) => {
   return Boolean(hasDesktop || hasMobile);
 };
 
+export const DEFAULT_BANNERS = [
+  {
+    id: "banner_1",
+    image: "/assets/banners/toy_frame_banner.jpg",
+    mobileImage: "/assets/banners/toy_frame_banner.jpg",
+    badge: "✨ SPECIAL OFFER • UP TO 40% OFF ✨",
+    title: "Where Imagination Comes To Play",
+    subtitle: "Certified Child-Safe & Pure Fun",
+    description: "Explore certified child-safe wooden toys, STEM puzzles, and fun playsets designed to spark boundless creativity in every child.",
+    link: "/products",
+    buttonText: "Shop Collection Now"
+  },
+  {
+    id: "banner_2",
+    image: "/assets/banners/toy_frame_banner.jpg",
+    mobileImage: "/assets/banners/toy_frame_banner.jpg",
+    badge: "🚀 100% NON-TOXIC & BIS CERTIFIED 🚀",
+    title: "Discover The Magic Of Learning",
+    subtitle: "Parent-Approved Quality Guaranteed",
+    description: "From 3D magnetic building blocks to interactive robotic kits, build brilliant young minds through purposeful joyful play.",
+    link: "/products?category=STEM%20%26%20Educational%20Toys",
+    buttonText: "Explore STEM Toys"
+  },
+  {
+    id: "banner_3",
+    image: "/assets/banners/toy_frame_banner.jpg",
+    mobileImage: "/assets/banners/toy_frame_banner.jpg",
+    badge: "🎁 FREE EXPRESS SHIPPING ON ₹499+ 🎁",
+    title: "Little Smiles, Big Adventures",
+    subtitle: "Everything Your Little One Loves",
+    description: "Discover high-speed RC stunt vehicles, cuddly plush friends, and pretend-play doctor sets crafted for endless joy.",
+    link: "/products?category=RC%20Vehicles%20%26%20Action%20Toys",
+    buttonText: "Discover All Toys"
+  }
+];
+
 const PremiumHero = ({ banners: initialBanners }) => {
   const { isJewels } = useTheme();
   const navigate = useNavigate();
 
-  // Initialize immediately from prop or localStorage cache — ZERO latency, no static banners
+  // Initialize immediately from prop, localStorage cache, or default banners
   const [slides, setSlides] = useState(() => {
     if (typeof window !== 'undefined') {
       try {
@@ -60,7 +96,7 @@ const PremiumHero = ({ banners: initialBanners }) => {
         }
       } catch (e) {}
     }
-    return [];
+    return DEFAULT_BANNERS;
   });
 
   const [current, setCurrent] = useState(0);
@@ -112,8 +148,6 @@ const PremiumHero = ({ banners: initialBanners }) => {
   useEffect(() => {
     loadBannerSlides();
 
-    // Re-load on settings update event (fired after admin saves banners in Site Branding)
-    // Always re-fetch from API — never trust stale localStorage after an admin update
     const handleSettingsUpdate = () => {
       if (typeof window !== 'undefined') {
         localStorage.removeItem('vaugun_banners');
@@ -134,14 +168,11 @@ const PremiumHero = ({ banners: initialBanners }) => {
     };
   }, [loadBannerSlides]);
 
-  const activeSlides = slides;
+  const activeSlides = (slides && slides.length > 0) ? slides : DEFAULT_BANNERS;
 
-  // Smart Ultra-Fast Preloading:
-  // 1. Immediately preload slide #0's screen-specific variant with high fetch priority
-  // 2. Defer other slides to idle time to preserve network bandwidth for main page elements
+  // Smart Ultra-Fast Preloading
   useEffect(() => {
     if (activeSlides && activeSlides.length > 0 && typeof window !== 'undefined') {
-      // First slide — immediate high-priority load
       const firstSlide = activeSlides[0];
       const firstSrc = isMobile
         ? (firstSlide.mobileImage || firstSlide.image)
@@ -152,7 +183,6 @@ const PremiumHero = ({ banners: initialBanners }) => {
         firstImg.src = firstSrc;
       }
 
-      // Remaining slides — preload after a brief delay so initial page render is 100% smooth
       const idleTimer = setTimeout(() => {
         activeSlides.slice(1).forEach((slide) => {
           const src = isMobile
@@ -216,74 +246,14 @@ const PremiumHero = ({ banners: initialBanners }) => {
     touchStartX.current = null;
   };
 
-  if (!activeSlides || activeSlides.length === 0) {
-    return (
-      <section
-        className="mykidzo-hero-section"
-        style={{
-          width: '100%',
-          position: 'relative',
-          backgroundColor: '#0a0a0a',
-          overflow: 'hidden',
-          boxSizing: 'border-box'
-        }}
-      >
-        <div
-          style={{
-            width: '100%',
-            position: 'relative',
-            aspectRatio: isMobile ? '16 / 9' : '3 / 1',
-            minHeight: isMobile ? '200px' : '380px',
-            maxHeight: isMobile ? '260px' : '620px',
-            overflow: 'hidden',
-            backgroundColor: '#18181b',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center'
-          }}
-          className="shimmer-bg"
-        />
-      </section>
-    );
-  }
+  const currentSlide = activeSlides[current] || activeSlides[0] || DEFAULT_BANNERS[0];
 
-  const currentSlide = activeSlides[current] || activeSlides[0] || {};
-
-  const cleanMobile = (currentSlide.mobileImage && !isLegacyDummyImage(currentSlide.mobileImage)) ? currentSlide.mobileImage : '';
-  const cleanDesktop = (currentSlide.image && !isLegacyDummyImage(currentSlide.image)) ? currentSlide.image : '';
-
-  // Guard: if no valid image exists for this slide, show shimmer
-  // (The actual mobile/desktop image selection is done via CSS <picture> + <source media>
-  //  in the render below, not via JS isMobile state, to avoid hydration mismatch.)
-  const hasAnyImage = cleanDesktop || cleanMobile;
-
-  if (!hasAnyImage) {
-    return (
-      <section
-        className="mykidzo-hero-section"
-        style={{
-          width: '100%',
-          position: 'relative',
-          backgroundColor: '#0a0a0a',
-          overflow: 'hidden',
-          boxSizing: 'border-box'
-        }}
-      >
-        <div
-          style={{
-            width: '100%',
-            position: 'relative',
-            aspectRatio: isMobile ? '16 / 9' : '3 / 1',
-            minHeight: isMobile ? '200px' : '380px',
-            maxHeight: isMobile ? '260px' : '620px',
-            overflow: 'hidden',
-            backgroundColor: '#18181b'
-          }}
-          className="shimmer-bg"
-        />
-      </section>
-    );
-  }
+  const cleanMobile = (currentSlide.mobileImage && !isLegacyDummyImage(currentSlide.mobileImage)) 
+    ? currentSlide.mobileImage 
+    : (currentSlide.image || '/assets/banners/toy_frame_banner.jpg');
+  const cleanDesktop = (currentSlide.image && !isLegacyDummyImage(currentSlide.image)) 
+    ? currentSlide.image 
+    : (currentSlide.mobileImage || '/assets/banners/toy_frame_banner.jpg');
 
   return (
     <section
@@ -291,7 +261,7 @@ const PremiumHero = ({ banners: initialBanners }) => {
       style={{
         width: '100%',
         position: 'relative',
-        backgroundColor: '#0a0a0a',
+        backgroundColor: '#ea580c',
         overflow: 'hidden',
         boxSizing: 'border-box'
       }}
@@ -302,21 +272,132 @@ const PremiumHero = ({ banners: initialBanners }) => {
         .mykidzo-hero-aspect-container {
           width: 100%;
           position: relative;
-          aspect-ratio: 3 / 1;
-          min-height: 320px;
+          aspect-ratio: 16 / 7;
+          min-height: 420px;
+          max-height: 560px;
           overflow: hidden;
           display: flex;
           align-items: center;
           justify-content: center;
         }
+        @media (max-width: 1024px) {
+          .mykidzo-hero-aspect-container {
+            aspect-ratio: 16 / 8 !important;
+            min-height: 380px !important;
+            max-height: 480px !important;
+          }
+        }
         @media (max-width: 768px) {
           .mykidzo-hero-aspect-container {
-            aspect-ratio: 16 / 9 !important;
-            min-height: 180px !important;
+            aspect-ratio: 16 / 11 !important;
+            min-height: 320px !important;
+            max-height: 420px !important;
+          }
+        }
+        @media (max-width: 480px) {
+          .mykidzo-hero-aspect-container {
+            aspect-ratio: 4 / 3 !important;
+            min-height: 300px !important;
+          }
+        }
+
+        .mykidzo-hero-center-content {
+          position: absolute;
+          inset: 0;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+          padding: 1.5rem 3rem;
+          z-index: 4;
+          pointer-events: none;
+          max-width: 880px;
+          margin: 0 auto;
+          left: 0;
+          right: 0;
+          box-sizing: border-box;
+        }
+        .mykidzo-hero-title {
+          color: #ffffff;
+          font-size: clamp(2rem, 3.8vw, 3.2rem);
+          font-weight: 900;
+          line-height: 1.15;
+          margin: 0 0 0.85rem 0;
+          letter-spacing: -0.02em;
+          text-shadow: none;
+          pointer-events: auto;
+          max-width: 800px;
+        }
+        .mykidzo-hero-desc {
+          color: #ffffff;
+          font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+          font-weight: 500;
+          line-height: 1.5;
+          margin: 0;
+          max-width: 660px;
+          text-shadow: none;
+          pointer-events: auto;
+          display: -webkit-box;
+          -webkit-line-clamp: 3;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+        }
+
+        @media (max-width: 768px) {
+          .mykidzo-hero-center-content {
+            padding: 3.2rem 1.25rem 3.4rem 1.25rem !important;
+            max-width: 90% !important;
+          }
+          .mykidzo-hero-title {
+            font-size: clamp(1.35rem, 5.5vw, 1.8rem) !important;
+            margin-bottom: 0.4rem !important;
+            font-weight: 800 !important;
+            max-width: 95% !important;
+            line-height: 1.2 !important;
+          }
+          .mykidzo-hero-desc {
+            font-size: clamp(0.78rem, 3vw, 0.9rem) !important;
+            line-height: 1.4 !important;
+            max-width: 90% !important;
+            -webkit-line-clamp: 3 !important;
+          }
+        }
+
+        @media (max-width: 480px) {
+          .mykidzo-hero-center-content {
+            padding: 3.2rem 1rem 3.4rem 1rem !important;
+          }
+          .mykidzo-hero-title {
+            font-size: clamp(1.2rem, 5.2vw, 1.48rem) !important;
+            margin-bottom: 0.35rem !important;
+            line-height: 1.18 !important;
+          }
+          .mykidzo-hero-desc {
+            font-size: clamp(0.72rem, 2.8vw, 0.82rem) !important;
+            line-height: 1.35 !important;
+            max-width: 90% !important;
+            -webkit-line-clamp: 2 !important;
+          }
+        }
+
+        @media (max-width: 360px) {
+          .mykidzo-hero-center-content {
+            padding: 2.8rem 0.75rem 3rem 0.75rem !important;
+          }
+          .mykidzo-hero-title {
+            font-size: 1.12rem !important;
+            margin-bottom: 0.25rem !important;
+          }
+          .mykidzo-hero-desc {
+            font-size: 0.68rem !important;
+            line-height: 1.3 !important;
+            -webkit-line-clamp: 2 !important;
           }
         }
       `}</style>
-      {/* Aspect Ratio Container: 3:1 Desktop, 16:9 Mobile */}
+      
+      {/* Aspect Ratio Container: Responsive on all screens */}
       <div className="mykidzo-hero-aspect-container">
         <AnimatePresence initial={false}>
           <motion.div
@@ -334,204 +415,61 @@ const PremiumHero = ({ banners: initialBanners }) => {
               transform: 'translateZ(0)'
             }}
           >
-            {/* Banner image — uses <picture> with CSS media query so browser picks
-                 the correct mobile/desktop src natively, before JS hydration runs.
-                 Fallback chain: mobileImage → image (mobile), image → mobileImage (desktop). */}
-            {currentSlide.link ? (
-              <a
-                href={currentSlide.link}
+            {/* Banner Background Image */}
+            <picture style={{ display: 'block', width: '100%', height: '100%' }}>
+              {(cleanMobile || cleanDesktop) && (
+                <source
+                  media="(max-width: 768px)"
+                  srcSet={cleanMobile || cleanDesktop}
+                />
+              )}
+              <img
+                src={cleanDesktop || cleanMobile || '/assets/banners/toy_frame_banner.jpg'}
+                alt={currentSlide.title || 'Mykidzo Banner'}
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
                 style={{
-                  display: 'block',
                   width: '100%',
                   height: '100%',
-                  textDecoration: 'none',
-                  cursor: 'pointer'
+                  objectFit: 'cover',
+                  objectPosition: 'center',
+                  display: 'block',
+                  imageRendering: '-webkit-optimize-contrast',
+                  transform: 'translateZ(0)',
+                  backfaceVisibility: 'hidden'
                 }}
-              >
-                <picture style={{ display: 'block', width: '100%', height: '100%' }}>
-                  {/* Mobile: max-width 768px → prefer mobileImage, fallback to desktop image */}
-                  {(cleanMobile || cleanDesktop) && (
-                    <source
-                      media="(max-width: 768px)"
-                      srcSet={cleanMobile || cleanDesktop}
-                    />
-                  )}
-                  {/* Desktop: prefer desktop image, fallback to mobile image */}
-                  <img
-                    src={cleanDesktop || cleanMobile}
-                    alt={currentSlide.title || 'Mykidzo Banner'}
-                    loading="eager"
-                    fetchPriority="high"
-                    decoding="async"
-                    style={{
-                      width: '100%',
-                      height: '100%',
-                      objectFit: 'cover',
-                      objectPosition: 'center',
-                      display: 'block',
-                      imageRendering: '-webkit-optimize-contrast',
-                      transform: 'translateZ(0)',
-                      backfaceVisibility: 'hidden'
-                    }}
-                    onError={(e) => {
-                      const fallback = e.currentTarget.src.includes(cleanDesktop) ? cleanMobile : cleanDesktop;
-                      if (fallback && !e.currentTarget.src.includes(fallback)) {
-                        e.currentTarget.src = fallback;
-                        return;
-                      }
-                      e.currentTarget.style.display = 'none';
-                    }}
-                  />
-                </picture>
-              </a>
-            ) : (
-              <picture style={{ display: 'block', width: '100%', height: '100%' }}>
-                {/* Mobile: max-width 768px → prefer mobileImage, fallback to desktop image */}
-                {(cleanMobile || cleanDesktop) && (
-                  <source
-                    media="(max-width: 768px)"
-                    srcSet={cleanMobile || cleanDesktop}
-                  />
-                )}
-                {/* Desktop: prefer desktop image, fallback to mobile image */}
-                <img
-                  src={cleanDesktop || cleanMobile}
-                  alt={currentSlide.title || 'Mykidzo Banner'}
-                  loading="eager"
-                  fetchPriority="high"
-                  decoding="async"
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'cover',
-                    objectPosition: 'center',
-                    display: 'block',
-                    imageRendering: '-webkit-optimize-contrast',
-                    transform: 'translateZ(0)',
-                    backfaceVisibility: 'hidden'
-                  }}
-                  onError={(e) => {
-                    const fallback = e.currentTarget.src.includes(cleanDesktop) ? cleanMobile : cleanDesktop;
-                    if (fallback && !e.currentTarget.src.includes(fallback)) {
-                      e.currentTarget.src = fallback;
-                      return;
-                    }
-                    e.currentTarget.style.display = 'none';
-                  }}
-                />
-              </picture>
-            )}
+                onError={(e) => {
+                  if (!e.currentTarget.src.includes('toy_frame_banner.jpg')) {
+                    e.currentTarget.src = '/assets/banners/toy_frame_banner.jpg';
+                  }
+                }}
+              />
+            </picture>
+
+            {/* Subtle soft vignette overlay in center for maximum text legibility & pop */}
+            <div
+              style={{
+                position: 'absolute',
+                inset: 0,
+                background: 'radial-gradient(ellipse at center, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0.1) 50%, rgba(0, 0, 0, 0) 75%)',
+                pointerEvents: 'none',
+                zIndex: 2
+              }}
+            />
+
+            {/* CENTER CONTENT: Title & Description in Pure White (No shadows, no buttons, no badges) */}
+            <div className="mykidzo-hero-center-content">
+              <h1 className="mykidzo-hero-title">
+                {currentSlide.title || 'Where Imagination Comes To Play'}
+              </h1>
+
+              <p className="mykidzo-hero-desc">
+                {currentSlide.description || 'Explore certified child-safe wooden toys, STEM puzzles, and fun playsets designed to spark boundless creativity in every child.'}
+              </p>
+            </div>
           </motion.div>
         </AnimatePresence>
-
-        {/* Navigation Arrows */}
-        {activeSlides.length > 0 && (
-          <>
-            <button
-              onClick={prevSlide}
-              style={{
-                position: 'absolute',
-                left: isMobile ? '0.75rem' : '1.5rem',
-                top: '50%',
-                transform: 'translateY(-50%)',
-                zIndex: 10,
-                width: isMobile ? '36px' : '44px',
-                height: isMobile ? '36px' : '44px',
-                borderRadius: '50%',
-                backgroundColor: 'rgba(15, 23, 42, 0.65)',
-                backdropFilter: 'blur(10px)',
-                WebkitBackdropFilter: 'blur(10px)',
-                border: '1px solid rgba(255, 255, 255, 0.3)',
-                color: '#ffffff',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                cursor: 'pointer',
-                boxShadow: '0 4px 14px rgba(0,0,0,0.25)',
-                transition: 'all 0.2s ease',
-                outline: 'none'
-              }}
-              onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#0f172a'; }}
-              onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'rgba(15, 23, 42, 0.65)'; }}
-              aria-label="Previous Slide"
-            >
-              <ChevronLeft size={isMobile ? 18 : 22} strokeWidth={2.5} />
-            </button>
-
-            <button
-              onClick={nextSlide}
-              style={{
-                position: 'absolute',
-                right: isMobile ? '0.75rem' : '1.5rem',
-                top: '50%',
-                transform: 'translateY(-50%)',
-                zIndex: 10,
-                width: isMobile ? '36px' : '44px',
-                height: isMobile ? '36px' : '44px',
-                borderRadius: '50%',
-                backgroundColor: 'rgba(15, 23, 42, 0.65)',
-                backdropFilter: 'blur(10px)',
-                WebkitBackdropFilter: 'blur(10px)',
-                border: '1px solid rgba(255, 255, 255, 0.3)',
-                color: '#ffffff',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                cursor: 'pointer',
-                boxShadow: '0 4px 14px rgba(0,0,0,0.25)',
-                transition: 'all 0.2s ease',
-                outline: 'none'
-              }}
-              onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#0f172a'; }}
-              onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'rgba(15, 23, 42, 0.65)'; }}
-              aria-label="Next Slide"
-            >
-              <ChevronRight size={isMobile ? 18 : 22} strokeWidth={2.5} />
-            </button>
-          </>
-        )}
-
-        {/* Pagination Dots */}
-        {activeSlides.length > 1 && (
-          <div
-            style={{
-              position: 'absolute',
-              bottom: isMobile ? '0.75rem' : '1.25rem',
-              left: '50%',
-              transform: 'translateX(-50%)',
-              zIndex: 10,
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.45rem',
-              backgroundColor: 'rgba(15, 23, 42, 0.65)',
-              backdropFilter: 'blur(10px)',
-              WebkitBackdropFilter: 'blur(10px)',
-              padding: '0.35rem 0.8rem',
-              borderRadius: '100px',
-              border: '1px solid rgba(255, 255, 255, 0.2)',
-              boxShadow: '0 4px 14px rgba(0, 0, 0, 0.2)'
-            }}
-          >
-            {activeSlides.map((_, idx) => (
-              <button
-                key={idx}
-                onClick={() => handleDotClick(idx)}
-                style={{
-                  width: current === idx ? (isMobile ? '18px' : '24px') : (isMobile ? '6px' : '8px'),
-                  height: isMobile ? '6px' : '8px',
-                  borderRadius: '100px',
-                  backgroundColor: current === idx ? '#ffffff' : 'rgba(255, 255, 255, 0.45)',
-                  border: 'none',
-                  padding: 0,
-                  cursor: 'pointer',
-                  transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
-                  outline: 'none'
-                }}
-                aria-label={`Go to slide ${idx + 1}`}
-              />
-            ))}
-          </div>
-        )}
       </div>
     </section>
   );

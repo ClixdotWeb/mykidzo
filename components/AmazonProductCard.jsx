@@ -276,7 +276,7 @@ const AmazonProductCard = ({ product: propProduct }) => {
           position: 'absolute',
           top: '0.75rem',
           left: '0.75rem',
-          background: 'linear-gradient(135deg, #1b52a4 0%, #3b82f6 100%)',
+          background: 'linear-gradient(135deg, #ff8c38 0%, #ea580c 100%)',
           color: '#ffffff',
           fontSize: '0.62rem',
           fontWeight: 800,
@@ -288,7 +288,7 @@ const AmazonProductCard = ({ product: propProduct }) => {
           gap: '0.25rem',
           textTransform: 'uppercase',
           letterSpacing: '0.5px',
-          boxShadow: '0 4px 12px rgba(27, 82, 164, 0.3)'
+          boxShadow: '0 4px 12px rgba(234, 88, 12, 0.3)'
         }}>
           <Flame size={11} fill="#fff" />
           Deal of the Day
@@ -376,7 +376,7 @@ const AmazonProductCard = ({ product: propProduct }) => {
           color: '#0f172a',
           transition: 'color 0.2s'
         }}
-        onMouseEnter={(e) => e.currentTarget.style.color = '#1b52a4'}
+        onMouseEnter={(e) => e.currentTarget.style.color = '#ea580c'}
         onMouseLeave={(e) => e.currentTarget.style.color = '#0f172a'}
         >
           {product.name}
@@ -412,15 +412,15 @@ const AmazonProductCard = ({ product: propProduct }) => {
           display: 'inline-flex',
           alignItems: 'center',
           gap: '3px',
-          background: 'rgba(27, 82, 164, 0.08)',
-          color: '#1b52a4',
-          border: '1px solid rgba(27, 82, 164, 0.15)',
+          background: 'rgba(234, 88, 12, 0.08)',
+          color: '#ea580c',
+          border: '1px solid rgba(234, 88, 12, 0.15)',
           fontSize: '0.6rem',
           fontWeight: 800,
           padding: '0.15rem 0.45rem',
           borderRadius: '20px'
         }}>
-          <CheckCircle size={10} fill="#1b52a4" color="#fff" />
+          <CheckCircle size={10} fill="#ea580c" color="#fff" />
           Mykidzo Assured
         </span>
         <span style={{ fontSize: '0.68rem', color: '#64748b', fontWeight: 600 }}>
@@ -503,9 +503,9 @@ const AmazonProductCard = ({ product: propProduct }) => {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
-              backgroundColor: 'rgba(27, 82, 164, 0.06)',
-              border: '1px solid rgba(27, 82, 164, 0.15)',
-              color: '#1b52a4',
+              backgroundColor: 'rgba(234, 88, 12, 0.06)',
+              border: '1px solid rgba(234, 88, 12, 0.15)',
+              color: '#ea580c',
               borderRadius: '12px',
               padding: '0.5rem 0.8rem',
               boxSizing: 'border-box',
@@ -516,7 +516,7 @@ const AmazonProductCard = ({ product: propProduct }) => {
                 style={{ 
                   background: 'none', 
                   border: 'none', 
-                  color: '#1b52a4', 
+                  color: '#ea580c', 
                   cursor: 'pointer', 
                   padding: '0.2rem 0.4rem', 
                   display: 'flex',
@@ -532,7 +532,7 @@ const AmazonProductCard = ({ product: propProduct }) => {
                 style={{ 
                   background: 'none', 
                   border: 'none', 
-                  color: '#1b52a4', 
+                  color: '#ea580c', 
                   cursor: 'pointer', 
                   padding: '0.2rem 0.4rem', 
                   display: 'flex',
@@ -554,7 +554,7 @@ const AmazonProductCard = ({ product: propProduct }) => {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                background: 'linear-gradient(135deg, #1b52a4 0%, #2563eb 100%)',
+                background: 'linear-gradient(135deg, #ff8c38 0%, #ea580c 100%)',
                 color: '#ffffff',
                 borderRadius: '12px',
                 padding: '0.65rem 1rem',
@@ -563,7 +563,7 @@ const AmazonProductCard = ({ product: propProduct }) => {
                 fontSize: '0.76rem',
                 fontWeight: 800,
                 outline: 'none',
-                boxShadow: '0 4px 14px rgba(27, 82, 164, 0.25)'
+                boxShadow: '0 4px 14px rgba(234, 88, 12, 0.25)'
               }}
             >
               Checkout Now
@@ -621,7 +621,7 @@ const AmazonProductCard = ({ product: propProduct }) => {
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  background: 'linear-gradient(135deg, #1b52a4 0%, #2563eb 100%)',
+                  background: 'linear-gradient(135deg, #ff8c38 0%, #ea580c 100%)',
                   color: '#ffffff',
                   border: 'none',
                   padding: '0.65rem 0.4rem',
@@ -630,7 +630,7 @@ const AmazonProductCard = ({ product: propProduct }) => {
                   fontWeight: 800,
                   cursor: 'pointer',
                   transition: 'all 0.2s',
-                  boxShadow: '0 4px 14px rgba(27, 82, 164, 0.25)',
+                  boxShadow: '0 4px 14px rgba(234, 88, 12, 0.25)',
                   outline: 'none'
                 }}
               >

@@ -113,7 +113,7 @@ const Footer = () => {
   return (
     <footer className="footer-root newsletter-animated-bg" style={{
       color: '#ffffff',
-      backgroundColor: isJewels ? '#8b2c45' : '#123e7e',
+      backgroundColor: isJewels ? '#8b2c45' : '#431407',
       paddingTop: '5rem',
       paddingBottom: '2.5rem',
       position: 'relative',
@@ -193,7 +193,7 @@ const Footer = () => {
                   }}
                   onMouseEnter={(e) => {
                     e.currentTarget.style.backgroundColor = '#ffffff';
-                    e.currentTarget.style.color = '#347ee7';
+                    e.currentTarget.style.color = '#ea580c';
                     e.currentTarget.style.transform = 'translateY(-3px)';
                   }}
                   onMouseLeave={(e) => {
@@ -343,10 +343,10 @@ const Footer = () => {
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', flexWrap: 'wrap' }}>
             <span style={{ fontSize: '0.78rem', color: 'rgba(255, 255, 255, 0.85)', fontWeight: 700, marginRight: '0.25rem' }}>Secure Payments:</span>
             
-            {/* Cashfree Badge */}
+            {/* Razorpay Badge */}
             <div style={{ padding: '0.25rem 0.6rem', backgroundColor: 'rgba(255, 255, 255, 0.08)', border: '1px solid rgba(255, 255, 255, 0.15)', borderRadius: '6px', display: 'flex', alignItems: 'center', gap: '0.35rem', height: '22px' }}>
-              <span style={{ fontSize: '0.65rem', fontWeight: 800, color: '#ffffff', letterSpacing: '0.5px' }}>cashfree</span>
-              <div style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#10b981' }}></div>
+              <span style={{ fontSize: '0.65rem', fontWeight: 800, color: '#ffffff', letterSpacing: '0.5px' }}>Razorpay</span>
+              <div style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#3b82f6' }}></div>
             </div>
 
             {/* UPI Badge */}

@@ -283,7 +283,7 @@ const Home = () => {
     { text: "10% OFF ON YOUR FIRST PURCHASE", icon: "Sparkles" },
     { text: "SMART PRODUCTS & EVERYDAY ESSENTIALS", icon: "Sparkles" },
     { text: "PROUDLY MADE IN INDIA", icon: "Star" },
-    { text: "SECURE COD AVAILABLE", icon: "ShieldCheck" },
+    { text: "100% SECURE ONLINE PAYMENTS", icon: "ShieldCheck" },
     { text: "14-DAY EASY RETURN POLICY", icon: "RefreshCw" }
   ]);
 
@@ -1631,18 +1631,18 @@ const Home = () => {
         }
         .slider-arrow-btn:hover,
         .slider-arrow-btn-next:hover {
-          background-color: #1b52a4 !important;
+          background-color: #ea580c !important;
           color: #ffffff !important;
-          border-color: #1b52a4 !important;
+          border-color: #ea580c !important;
           transform: translateY(-2px) scale(1.08);
-          box-shadow: 0 6px 18px rgba(27, 82, 164, 0.35);
+          box-shadow: 0 6px 18px rgba(234, 88, 12, 0.35);
         }
         .slider-arrow-btn:active,
         .slider-arrow-btn-next:active {
           transform: scale(0.92) !important;
-          background-color: #1b52a4 !important;
+          background-color: #ea580c !important;
           color: #ffffff !important;
-          border-color: #1b52a4 !important;
+          border-color: #ea580c !important;
         }
         [data-theme="jewels"] .slider-arrow-btn-next,
         [data-theme="jewels"] .slider-arrow-btn.active {
@@ -2035,7 +2035,7 @@ const Home = () => {
                 { id: 'combos', label: 'COMBOS', count: tabCombos.length }
               ].map((tab) => {
                 const isActive = activeHomeTab === tab.id;
-                const themeColor = isJewels ? '#C84C6E' : '#1b52a4';
+                const themeColor = isJewels ? '#C84C6E' : '#ea580c';
                 return (
                   <button
                     key={tab.id}
@@ -2887,56 +2887,20 @@ const Home = () => {
       <section style={{ paddingTop: isMobile ? '0.75rem' : '1.5rem', paddingBottom: isMobile ? '1.5rem' : '2rem', backgroundColor: '#FAF8F5' }}>
         <div className="container" style={{ maxWidth: '1560px', margin: '0 auto' }}>
           {dataLoading ? (
-            <>
-              {/* 5-Column Feature Cards Footer Row Skeleton */}
+            <div className="sleek-features-bar-container">
               <div 
-                className="hide-scrollbar"
-                style={{
-                  display: isMobile ? 'flex' : 'grid',
-                  gridTemplateColumns: isMobile ? 'none' : 'repeat(5, 1fr)',
-                  gap: '1.25rem',
-                  marginTop: '0rem',
-                  overflowX: isMobile ? 'auto' : 'visible',
-                  paddingBottom: isMobile ? '0.75rem' : '0',
+                className="sleek-features-bar shimmer-bg" 
+                style={{ 
+                  height: '76px',
                   width: '100%',
-                  boxSizing: 'border-box'
-                }}
-              >
-                {[1, 2, 3, 4, 5].map((i) => (
-                  <div 
-                    key={i}
-                    className="shimmer-bg"
-                    style={{
-                      backgroundColor: '#ffffff',
-                      borderRadius: '20px',
-                      height: '76px',
-                      width: isMobile ? '230px' : 'auto',
-                      flex: isMobile ? '0 0 auto' : '1',
-                      opacity: 0.6,
-                      boxSizing: 'border-box'
-                    }}
-                  />
-                ))}
-              </div>
-            </>
+                  backgroundColor: '#ffffff',
+                  opacity: 0.6
+                }} 
+              />
+            </div>
           ) : (
-            <>
-
-              {/* 4-Column Feature Cards Footer Row */}
-              <div 
-                className="hide-scrollbar"
-                style={{
-                  display: isMobile ? 'flex' : 'grid',
-                  gridTemplateColumns: isMobile ? 'none' : 'repeat(4, 1fr)',
-                  gap: '1.25rem',
-                  marginTop: '0rem',
-                  overflowX: isMobile ? 'auto' : 'visible',
-                  paddingBottom: isMobile ? '0.75rem' : '0',
-                  width: '100%',
-                  WebkitOverflowScrolling: 'touch',
-                  boxSizing: 'border-box'
-                }}
-              >
+            <div className="sleek-features-bar-container">
+              <div className="sleek-features-bar">
                 {(() => {
                   const featureIconMap = {
                     Flame: <Flame size={20} color="currentColor" style={{ flexShrink: 0 }} />,
@@ -2956,68 +2920,99 @@ const Home = () => {
 
                   const getCardTheme = (iconName) => {
                     const themes = {
-                      Flame: { color: '#f97316', bg: 'rgba(249, 115, 22, 0.08)', shadow: 'rgba(249, 115, 22, 0.12)', borderHover: 'rgba(249, 115, 22, 0.25)', lightBg: 'rgba(249, 115, 22, 0.03)' },
-                      Truck: { color: '#347ee7', bg: 'rgba(52, 126, 231, 0.08)', shadow: 'rgba(52, 126, 231, 0.12)', borderHover: 'rgba(52, 126, 231, 0.25)', lightBg: 'rgba(52, 126, 231, 0.03)' },
-                      Sparkles: { color: '#8b5cf6', bg: 'rgba(139, 92, 246, 0.08)', shadow: 'rgba(139, 92, 246, 0.12)', borderHover: 'rgba(139, 92, 246, 0.25)', lightBg: 'rgba(139, 92, 246, 0.03)' },
-                      Sprout: { color: '#10b981', bg: 'rgba(16, 185, 129, 0.08)', shadow: 'rgba(16, 185, 129, 0.12)', borderHover: 'rgba(16, 185, 129, 0.25)', lightBg: 'rgba(16, 185, 129, 0.03)' },
-                      Award: { color: '#f59e0b', bg: 'rgba(245, 158, 11, 0.08)', shadow: 'rgba(245, 158, 11, 0.12)', borderHover: 'rgba(245, 158, 11, 0.25)', lightBg: 'rgba(245, 158, 11, 0.03)' },
-                      Gift: { color: '#ec4899', bg: 'rgba(236, 72, 153, 0.08)', shadow: 'rgba(236, 72, 153, 0.12)', borderHover: 'rgba(236, 72, 153, 0.25)', lightBg: 'rgba(236, 72, 153, 0.03)' }
+                      Flame: { 
+                        color: '#f59e0b', 
+                        bg: 'rgba(245, 158, 11, 0.1)', 
+                        iconColor: '#d97706', 
+                        hoverBg: '#d97706', 
+                        shadow: 'rgba(245, 158, 11, 0.2)',
+                        lightBg: 'rgba(245, 158, 11, 0.04)'
+                      },
+                      Truck: { 
+                        color: '#ea580c', 
+                        bg: 'linear-gradient(135deg, #ff8c38 0%, #ea580c 100%)', 
+                        iconColor: '#ffffff', 
+                        hoverBg: 'linear-gradient(135deg, #ff7a18 0%, #c2410c 100%)', 
+                        shadow: 'rgba(234, 88, 12, 0.35)',
+                        lightBg: 'rgba(234, 88, 12, 0.05)'
+                      },
+                      Sparkles: { 
+                        color: '#7c3aed', 
+                        bg: 'rgba(124, 58, 237, 0.08)', 
+                        iconColor: '#7c3aed', 
+                        hoverBg: '#7c3aed', 
+                        shadow: 'rgba(124, 58, 237, 0.15)',
+                        lightBg: 'rgba(124, 58, 237, 0.04)'
+                      },
+                      Sprout: { 
+                        color: '#059669', 
+                        bg: 'rgba(5, 150, 105, 0.08)', 
+                        iconColor: '#059669', 
+                        hoverBg: '#059669', 
+                        shadow: 'rgba(5, 150, 105, 0.15)',
+                        lightBg: 'rgba(5, 150, 105, 0.04)'
+                      },
+                      Award: { 
+                        color: '#d97706', 
+                        bg: 'rgba(217, 119, 6, 0.08)', 
+                        iconColor: '#d97706', 
+                        hoverBg: '#d97706', 
+                        shadow: 'rgba(217, 119, 6, 0.15)',
+                        lightBg: 'rgba(217, 119, 6, 0.04)'
+                      },
+                      Gift: { 
+                        color: '#db2777', 
+                        bg: 'rgba(219, 39, 119, 0.08)', 
+                        iconColor: '#db2777', 
+                        hoverBg: '#db2777', 
+                        shadow: 'rgba(219, 39, 119, 0.15)',
+                        lightBg: 'rgba(219, 39, 119, 0.04)'
+                      }
                     };
-                    return themes[iconName] || { color: '#6366f1', bg: 'rgba(99, 102, 241, 0.08)', shadow: 'rgba(99, 102, 241, 0.12)', borderHover: 'rgba(99, 102, 241, 0.25)', lightBg: 'rgba(99, 102, 241, 0.03)' };
+                    return themes[iconName] || { 
+                      color: '#4f46e5', 
+                      bg: 'rgba(79, 70, 229, 0.08)', 
+                      iconColor: '#4f46e5', 
+                      hoverBg: '#4f46e5', 
+                      shadow: 'rgba(79, 70, 229, 0.15)',
+                      lightBg: 'rgba(79, 70, 229, 0.04)'
+                    };
                   };
 
                   return featureCards.map((card, idx) => {
                     const theme = getCardTheme(card.icon);
                     return (
-                      <div
-                        key={idx}
-                        className="premium-feature-card"
-                        style={{
-                          flexGrow: isMobile ? 0 : 1,
-                          flexShrink: 0,
-                          flexBasis: isMobile ? 'auto' : '0%',
-                          width: isMobile ? '230px' : 'auto',
-                          '--theme-color': theme.color,
-                          '--theme-bg': theme.bg,
-                          '--theme-shadow': theme.shadow,
-                          '--theme-border-hover': theme.borderHover,
-                          '--theme-light-bg': theme.lightBg
-                        }}
-                      >
-                        <div className="feature-icon-box">
-                          {featureIconMap[card.icon] || featureIconMap['Sparkles']}
+                      <React.Fragment key={idx}>
+                        {idx > 0 && <div className="sleek-features-divider" />}
+                        <div
+                          className="sleek-feature-item"
+                          style={{
+                            '--theme-color': theme.color,
+                            '--theme-bg': theme.bg,
+                            '--theme-icon-color': theme.iconColor,
+                            '--theme-hover-bg': theme.hoverBg,
+                            '--theme-light-bg': theme.lightBg,
+                            '--theme-shadow': theme.shadow
+                          }}
+                        >
+                          <div className="sleek-feature-icon-box">
+                            {featureIconMap[card.icon] || featureIconMap['Sparkles']}
+                          </div>
+                          <div className="sleek-feature-text-content">
+                            <h4 className="sleek-feature-title">
+                              {card.title}
+                            </h4>
+                            <p className="sleek-feature-desc">
+                              {card.desc}
+                            </p>
+                          </div>
                         </div>
-                        <div style={{ minWidth: 0, position: 'relative', zIndex: 2 }}>
-                          <h4 style={{
-                            fontSize: '0.82rem',
-                            fontWeight: 800,
-                            color: '#0a0a0a',
-                            margin: 0,
-                            whiteSpace: 'nowrap',
-                            overflow: 'hidden',
-                            textOverflow: 'ellipsis',
-                            fontFamily: '"Poppins", sans-serif'
-                          }}>
-                            {card.title}
-                          </h4>
-                          <p style={{
-                            fontSize: '0.72rem',
-                            color: '#656565',
-                            margin: '0.15rem 0 0 0',
-                            whiteSpace: 'nowrap',
-                            overflow: 'hidden',
-                            textOverflow: 'ellipsis'
-                          }}>
-                            {card.desc}
-                          </p>
-                        </div>
-                      </div>
+                      </React.Fragment>
                     );
                   });
                 })()}
               </div>
-
-            </>
+            </div>
           )}
         </div>
       </section>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <linearGradient id="kidzoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Orange Squircle Background -->
+  <rect x="16" y="16" width="480" height="480" rx="120" fill="url(#kidzoGrad)"/>
+
+  <!-- Bold, Friendly 'M' with rounded caps -->
+  <path d="M140 310 V185 C140 168 152 156 168 156 C180 156 191 163 196 174 L256 265 L316 174 C321 163 332 156 344 156 C360 156 372 168 372 185 V310 C372 322 362 332 350 332 C338 332 328 322 328 310 V225 L276 304 C268 316 244 316 236 304 L184 225 V310 C184 322 174 332 162 332 C150 332 140 322 140 310 Z" fill="#ffffff"/>
+
+  <!-- Playful Joyful Smile Arc Underneath -->
+  <path d="M172 360 C210 405 302 405 340 360" fill="none" stroke="#ffffff" stroke-width="32" stroke-linecap="round"/>
+</svg>

@@ -38,7 +38,7 @@ export async function GET(req, { params }) {
           (o.userId === userIdStr || 
           (userEmail && o.email?.toLowerCase().trim() === userEmail) ||
           (userPhone && o.phone?.trim() === userPhone)) &&
-          (o.status !== 'Pending Payment' || o.paymentStatus === 'Paid' || o.paymentStatus === 'Partially Paid' || o.paymentMethod?.toLowerCase().includes('cod') || o.paymentMethod?.toLowerCase().includes('cashfree'))
+          (o.status !== 'Pending Payment' || o.paymentStatus === 'Paid' || o.paymentStatus === 'Partially Paid' || o.paymentMethod?.toLowerCase().includes('cod') || o.paymentMethod?.toLowerCase().includes('razorpay') || o.paymentMethod?.toLowerCase().includes('cashfree'))
         );
         return jsonResponse([...filtered].reverse());
       }
@@ -54,7 +54,7 @@ export async function GET(req, { params }) {
             $or: [
               { status: { $ne: 'Pending Payment' } },
               { paymentStatus: { $in: ['Paid', 'Partially Paid'] } },
-              { paymentMethod: { $regex: /cod|cash|cashfree/i } }
+              { paymentMethod: { $regex: /cod|cash|razorpay|cashfree/i } }
             ]
           }
         ]
