@@ -138,7 +138,7 @@ const Footer = () => {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', maxWidth: '440px' }}>
             <Link to="/" style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', width: 'fit-content' }}>
               <img 
-                src="/mykidzo_white_logo.svg" 
+                src="/mykidzo_white_logo.png" 
                 alt="Mykidzo Logo" 
                 style={{ height: '44px', width: 'auto', objectFit: 'contain', display: 'block' }}
               />
@@ -193,7 +193,7 @@ const Footer = () => {
                   }}
                   onMouseEnter={(e) => {
                     e.currentTarget.style.backgroundColor = '#ffffff';
-                    e.currentTarget.style.color = '#ea580c';
+                    e.currentTarget.style.color = '#a24c1b';
                     e.currentTarget.style.transform = 'translateY(-3px)';
                   }}
                   onMouseLeave={(e) => {

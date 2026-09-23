@@ -1404,9 +1404,9 @@ const ProductDetails = () => {
                     <span style={{
                       fontSize: '0.68rem',
                       fontWeight: 800,
-                      color: isOutOfStock ? '#991b1b' : (isLimited ? '#9a3412' : '#166534'),
-                      backgroundColor: isOutOfStock ? '#fee2e2' : (isLimited ? '#ffedd5' : '#dcfce7'),
-                      border: isLimited ? '1px solid #fed7aa' : (isOutOfStock ? '1px solid #fecaca' : 'none'),
+                      color: isOutOfStock ? '#991b1b' : (isLimited ? '#6b2c0d' : '#166534'),
+                      backgroundColor: isOutOfStock ? '#fee2e2' : (isLimited ? '#f3e5d8' : '#dcfce7'),
+                      border: isLimited ? '1px solid #e8ceb9' : (isOutOfStock ? '1px solid #fecaca' : 'none'),
                       padding: '0.2rem 0.65rem',
                       borderRadius: '50px',
                       textTransform: 'uppercase',
@@ -1420,7 +1420,7 @@ const ProductDetails = () => {
                           width: '6px',
                           height: '6px',
                           borderRadius: '50%',
-                          backgroundColor: '#ea580c',
+                          backgroundColor: '#a24c1b',
                           display: 'inline-block'
                         }} />
                       )}
@@ -1447,7 +1447,7 @@ const ProductDetails = () => {
                   { bg: '#FCE7F3', text: '#831843', border: '#FBCFE8' }, // Soft Lavender / Pink
                   { bg: '#FEF3C7', text: '#92400E', border: '#FDE68A' }, // Soft Gold / Warm Yellow
                   { bg: '#DCFCE7', text: '#166534', border: '#BBF7D0' }, // Mint Green
-                  { bg: '#FFEDD5', text: '#9A3412', border: '#FED7AA' }, // Soft Warm Orange
+                  { bg: '#f3e5d8', text: '#6b2c0d', border: '#e8ceb9' }, // Soft Warm Brown
                   { bg: '#F3E8FF', text: '#6B21A8', border: '#E9D5FF' }, // Soft Purple
                 ];
 
@@ -2217,12 +2217,12 @@ const ProductDetails = () => {
                 display: 'grid',
                 gridTemplateColumns: 'repeat(3, 1fr)',
                 gap: '0.4rem',
-                background: 'linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 50%, #FFF7ED 100%)',
-                border: '1.5px solid rgba(234, 88, 12, 0.15)',
+                background: 'linear-gradient(135deg, #faf4ef 0%, #f3e5d8 50%, #faf4ef 100%)',
+                border: '1.5px solid rgba(162, 76, 27, 0.15)',
                 borderRadius: '16px',
                 padding: '0.75rem 0.3rem',
                 boxSizing: 'border-box',
-                boxShadow: '0 4px 16px rgba(234, 88, 12, 0.06)'
+                boxShadow: '0 4px 16px rgba(162, 76, 27, 0.06)'
               }}>
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: '0.35rem' }}>
                   <div style={{
@@ -2245,19 +2245,19 @@ const ProductDetails = () => {
                   alignItems: 'center',
                   textAlign: 'center',
                   gap: '0.35rem',
-                  borderLeft: '1px solid rgba(234, 88, 12, 0.15)',
-                  borderRight: '1px solid rgba(234, 88, 12, 0.15)'
+                  borderLeft: '1px solid rgba(162, 76, 27, 0.15)',
+                  borderRight: '1px solid rgba(162, 76, 27, 0.15)'
                 }}>
                   <div style={{
                     width: '34px',
                     height: '34px',
                     borderRadius: '10px',
-                    backgroundColor: 'rgba(234, 88, 12, 0.12)',
+                    backgroundColor: 'rgba(162, 76, 27, 0.12)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center'
                   }}>
-                    <Truck size={17} color="#ea580c" strokeWidth={2.2} />
+                    <Truck size={17} color="#a24c1b" strokeWidth={2.2} />
                   </div>
                   <span style={{ fontSize: '0.73rem', fontWeight: 800, color: '#1e293b', letterSpacing: '-0.1px', lineHeight: 1.2 }}>Fast Shipping</span>
                 </div>
@@ -2381,9 +2381,9 @@ const ProductDetails = () => {
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1rem', marginTop: '1.5rem' }}>
                   {product.highlights.map((highlight, index) => {
                     const PALETTES = [
-                      { bg: 'linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%)', border: '1.5px solid rgba(234, 88, 12, 0.25)', titleColor: '#9a3412', textColor: '#334155', icon: '✨' },
+                      { bg: 'linear-gradient(135deg, #faf4ef 0%, #f3e5d8 100%)', border: '1.5px solid rgba(162, 76, 27, 0.25)', titleColor: '#6b2c0d', textColor: '#334155', icon: '✨' },
                       { bg: 'linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%)', border: '1.5px solid rgba(16, 185, 129, 0.25)', titleColor: '#065f46', textColor: '#334155', icon: '💧' },
-                      { bg: 'linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%)', border: '1.5px solid rgba(249, 115, 22, 0.25)', titleColor: '#9a3412', textColor: '#334155', icon: '🛡️' },
+                      { bg: 'linear-gradient(135deg, #faf4ef 0%, #f3e5d8 100%)', border: '1.5px solid rgba(184, 88, 32, 0.25)', titleColor: '#6b2c0d', textColor: '#334155', icon: '🛡️' },
                       { bg: 'linear-gradient(135deg, #F5F3FF 0%, #EDE9FE 100%)', border: '1.5px solid rgba(124, 58, 237, 0.25)', titleColor: '#5b21b6', textColor: '#334155', icon: '⚡' },
                       { bg: 'linear-gradient(135deg, #FFF1F2 0%, #FFE4E6 100%)', border: '1.5px solid rgba(244, 63, 94, 0.25)', titleColor: '#9f1239', textColor: '#334155', icon: '🌟' },
                     ];

@@ -864,20 +864,20 @@ export default function Profile() {
                     height: '80px',
                     margin: '0 auto 1rem',
                     borderRadius: '50%',
-                    background: 'linear-gradient(135deg, #ffedd5 0%, #fed7aa 100%)',
+                    background: 'linear-gradient(135deg, #f3e5d8 0%, #e8ceb9 100%)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    color: '#ea580c',
+                    color: '#a24c1b',
                     border: '4px solid #fff',
-                    boxShadow: '0 8px 20px rgba(234, 88, 12, 0.15)'
+                    boxShadow: '0 8px 20px rgba(162, 76, 27, 0.15)'
                   }}>
                     <User size={38} />
                   </div>
                   <h3 style={{ fontSize: '1.1rem', fontWeight: 800, margin: '0 0 0.25rem 0', color: '#0f172a' }}>
                     Guest Customer
                   </h3>
-                  <p style={{ fontSize: '0.78rem', color: '#ea580c', fontWeight: 700, margin: 0 }}>
+                  <p style={{ fontSize: '0.78rem', color: '#a24c1b', fontWeight: 700, margin: 0 }}>
                     Browser Cache Mode
                   </p>
                 </div>
@@ -953,14 +953,14 @@ export default function Profile() {
                     padding: '0.95rem 1.25rem',
                     borderRadius: '12px',
                     border: 'none',
-                    backgroundColor: '#ea580c',
+                    backgroundColor: '#a24c1b',
                     color: '#ffffff',
                     cursor: 'pointer',
                     width: '100%',
                     fontWeight: 700,
                     fontSize: '0.9rem',
                     textDecoration: 'none',
-                    boxShadow: '0 4px 14px rgba(234, 88, 12, 0.25)',
+                    boxShadow: '0 4px 14px rgba(162, 76, 27, 0.25)',
                     transition: 'all 0.2s',
                     textAlign: 'center',
                     boxSizing: 'border-box'
@@ -1035,9 +1035,9 @@ export default function Profile() {
                     marginBottom: '1.5rem',
                     fontSize: '0.9rem',
                     fontWeight: 600,
-                    backgroundColor: message.type === 'error' ? '#fef2f2' : message.type === 'success' ? '#f0fdf4' : '#fff7ed',
-                    color: message.type === 'error' ? '#b91c1c' : message.type === 'success' ? '#15803d' : '#ea580c',
-                    border: `1px solid ${message.type === 'error' ? '#fca5a5' : message.type === 'success' ? '#86efac' : '#fed7aa'}`,
+                    backgroundColor: message.type === 'error' ? '#fef2f2' : message.type === 'success' ? '#f0fdf4' : '#faf4ef',
+                    color: message.type === 'error' ? '#b91c1c' : message.type === 'success' ? '#15803d' : '#a24c1b',
+                    border: `1px solid ${message.type === 'error' ? '#fca5a5' : message.type === 'success' ? '#86efac' : '#e8ceb9'}`,
                     boxShadow: '0 4px 12px rgba(0,0,0,0.02)'
                   }}
                 >
@@ -1088,11 +1088,11 @@ export default function Profile() {
                         height: '64px',
                         margin: '0 auto 1.25rem',
                         borderRadius: '50%',
-                        backgroundColor: '#ffedd5',
+                        backgroundColor: '#f3e5d8',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        color: '#ea580c'
+                        color: '#a24c1b'
                       }}>
                         <User size={32} />
                       </div>
@@ -1107,13 +1107,13 @@ export default function Profile() {
                           to="/login"
                           style={{
                             padding: '0.75rem 1.5rem',
-                            backgroundColor: '#ea580c',
+                            backgroundColor: '#a24c1b',
                             color: '#fff',
                             borderRadius: '10px',
                             fontWeight: 700,
                             fontSize: '0.88rem',
                             textDecoration: 'none',
-                            boxShadow: '0 4px 12px rgba(234, 88, 12, 0.2)'
+                            boxShadow: '0 4px 12px rgba(162, 76, 27, 0.2)'
                           }}
                         >
                           Login / Register
@@ -1215,11 +1215,11 @@ export default function Profile() {
                       <span style={{
                         fontSize: '0.78rem',
                         fontWeight: 700,
-                        color: '#ea580c',
-                        backgroundColor: '#fff7ed',
+                        color: '#a24c1b',
+                        backgroundColor: '#faf4ef',
                         padding: '0.3rem 0.8rem',
                         borderRadius: '20px',
-                        border: '1px solid #fed7aa'
+                        border: '1px solid #e8ceb9'
                       }}>
                         Guest Session
                       </span>
@@ -1234,27 +1234,27 @@ export default function Profile() {
                       gap: '1rem',
                       padding: '1.25rem 1.5rem',
                       borderRadius: '16px',
-                      backgroundColor: '#fff7ed',
-                      border: '1px solid #fed7aa',
+                      backgroundColor: '#faf4ef',
+                      border: '1px solid #e8ceb9',
                       marginBottom: '1.75rem',
-                      boxShadow: '0 4px 12px rgba(234, 88, 12, 0.06)'
+                      boxShadow: '0 4px 12px rgba(162, 76, 27, 0.06)'
                     }}>
                       <div style={{
                         width: '42px',
                         height: '42px',
                         borderRadius: '12px',
-                        backgroundColor: '#ffedd5',
+                        backgroundColor: '#f3e5d8',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        color: '#ea580c',
+                        color: '#a24c1b',
                         flexShrink: 0
                       }}>
                         <AlertTriangle size={22} />
                       </div>
                       <div style={{ flex: 1 }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.35rem', flexWrap: 'wrap' }}>
-                          <h4 style={{ margin: 0, fontSize: '0.98rem', fontWeight: 800, color: '#9a3412' }}>
+                          <h4 style={{ margin: 0, fontSize: '0.98rem', fontWeight: 800, color: '#6b2c0d' }}>
                             Guest Orders Stored in Browser Cache
                           </h4>
                           <span style={{
@@ -1279,12 +1279,12 @@ export default function Profile() {
                             gap: '0.5rem',
                             padding: '0.6rem 1.25rem',
                             borderRadius: '10px',
-                            backgroundColor: '#ea580c',
+                            backgroundColor: '#a24c1b',
                             color: '#ffffff',
                             fontWeight: 700,
                             fontSize: '0.84rem',
                             textDecoration: 'none',
-                            boxShadow: '0 4px 12px rgba(234, 88, 12, 0.25)',
+                            boxShadow: '0 4px 12px rgba(162, 76, 27, 0.25)',
                             transition: 'all 0.2s'
                           }}
                         >
@@ -1412,9 +1412,9 @@ export default function Profile() {
                         return (
                           <div key={order._id}
                             style={{
-                              backgroundColor: order.status === 'Delivered' ? '#f0fdf4' : order.status === 'Shipped' ? '#fff7ed' : order.status === 'Packed' ? '#fff7ed' : '#fffbeb',
+                              backgroundColor: order.status === 'Delivered' ? '#f0fdf4' : order.status === 'Shipped' ? '#faf4ef' : order.status === 'Packed' ? '#faf4ef' : '#fffbeb',
                               borderRadius: '16px',
-                              border: `1px solid ${order.status === 'Delivered' ? '#bbf7d0' : order.status === 'Shipped' ? '#fed7aa' : order.status === 'Packed' ? '#fed7aa' : '#fef08a'}`,
+                              border: `1px solid ${order.status === 'Delivered' ? '#bbf7d0' : order.status === 'Shipped' ? '#e8ceb9' : order.status === 'Packed' ? '#e8ceb9' : '#fef08a'}`,
                               overflow: 'hidden',
                               boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.025)',
                               transition: 'transform 0.2s, box-shadow 0.2s, background-color 0.2s',
@@ -1431,7 +1431,7 @@ export default function Profile() {
                             {/* Card Header: Order Metadata */}
                             <div className="order-card-header" style={{
                               backgroundColor: 'rgba(255, 255, 255, 0.45)',
-                              borderBottom: `1px solid ${order.status === 'Delivered' ? '#bbf7d0' : order.status === 'Shipped' ? '#fed7aa' : order.status === 'Packed' ? '#fed7aa' : '#fef08a'}`,
+                              borderBottom: `1px solid ${order.status === 'Delivered' ? '#bbf7d0' : order.status === 'Shipped' ? '#e8ceb9' : order.status === 'Packed' ? '#e8ceb9' : '#fef08a'}`,
                               backdropFilter: 'blur(4px)'
                             }}>
                               <div>
@@ -1521,9 +1521,9 @@ export default function Profile() {
                                                 display: 'inline-flex',
                                                 alignItems: 'center',
                                                 gap: '0.25rem',
-                                                backgroundColor: '#fff7ed',
-                                                color: '#9a3412',
-                                                border: '1px solid #fed7aa',
+                                                backgroundColor: '#faf4ef',
+                                                color: '#6b2c0d',
+                                                border: '1px solid #e8ceb9',
                                                 padding: '2px 8px',
                                                 borderRadius: '20px',
                                                 fontSize: '0.72rem',
@@ -1538,9 +1538,9 @@ export default function Profile() {
                                                 display: 'inline-flex',
                                                 alignItems: 'center',
                                                 gap: '0.25rem',
-                                                 backgroundColor: '#fff7ed',
-                                                color: '#ea580c',
-                                                border: '1px solid #fed7aa',
+                                                 backgroundColor: '#faf4ef',
+                                                color: '#a24c1b',
+                                                border: '1px solid #e8ceb9',
                                                 padding: '2px 8px',
                                                 borderRadius: '20px',
                                                 fontSize: '0.72rem',
@@ -1564,7 +1564,7 @@ export default function Profile() {
                                       backgroundColor: 'rgba(255, 255, 255, 0.5)',
                                       borderRadius: '12px',
                                       padding: '1rem',
-                                      border: `1px solid ${order.status === 'Delivered' ? '#bbf7d0' : order.status === 'Shipped' ? '#fed7aa' : order.status === 'Packed' ? '#fed7aa' : '#fef08a'}`,
+                                      border: `1px solid ${order.status === 'Delivered' ? '#bbf7d0' : order.status === 'Shipped' ? '#e8ceb9' : order.status === 'Packed' ? '#e8ceb9' : '#fef08a'}`,
                                       marginTop: '0.5rem'
                                     }}>
                                       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '1rem', marginBottom: '0.5rem' }}>
@@ -1664,7 +1664,7 @@ export default function Profile() {
                             {/* Card Footer: Status & Action */}
                             <div className="order-card-footer" style={{
                               backgroundColor: 'rgba(255, 255, 255, 0.45)',
-                              borderTop: `1px solid ${order.status === 'Delivered' ? '#bbf7d0' : order.status === 'Shipped' ? '#fed7aa' : order.status === 'Packed' ? '#fed7aa' : '#fef08a'}`,
+                              borderTop: `1px solid ${order.status === 'Delivered' ? '#bbf7d0' : order.status === 'Shipped' ? '#e8ceb9' : order.status === 'Packed' ? '#e8ceb9' : '#fef08a'}`,
                               backdropFilter: 'blur(4px)'
                             }}>
                               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
@@ -1672,7 +1672,7 @@ export default function Profile() {
                                   width: '8px',
                                   height: '8px',
                                   borderRadius: '50%',
-                                  backgroundColor: order.status === 'Delivered' ? '#ea580c' : order.status === 'Shipped' ? '#f97316' : order.status === 'Packed' ? '#fb923c' : '#f59e0b'
+                                  backgroundColor: order.status === 'Delivered' ? '#a24c1b' : order.status === 'Shipped' ? '#b85820' : order.status === 'Packed' ? '#fb923c' : '#f59e0b'
                                 }} />
                                 <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#475569' }}>
                                   Status: {order.status}
@@ -1888,11 +1888,11 @@ export default function Profile() {
                         height: '64px',
                         margin: '0 auto 1.25rem',
                         borderRadius: '50%',
-                        backgroundColor: '#ffedd5',
+                        backgroundColor: '#f3e5d8',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        color: '#ea580c'
+                        color: '#a24c1b'
                       }}>
                         <Shield size={32} />
                       </div>
@@ -1907,13 +1907,13 @@ export default function Profile() {
                           to="/login"
                           style={{
                             padding: '0.75rem 1.5rem',
-                            backgroundColor: '#ea580c',
+                            backgroundColor: '#a24c1b',
                             color: '#fff',
                             borderRadius: '10px',
                             fontWeight: 700,
                             fontSize: '0.88rem',
                             textDecoration: 'none',
-                            boxShadow: '0 4px 12px rgba(234, 88, 12, 0.2)'
+                            boxShadow: '0 4px 12px rgba(162, 76, 27, 0.2)'
                           }}
                         >
                           Login / Register
@@ -1965,9 +1965,9 @@ export default function Profile() {
                           />
                         </div>
 
-                        <div style={{ padding: '1.25rem', backgroundColor: '#fff7ed', border: '1px solid #fed7aa', borderRadius: '12px', display: 'flex', gap: '1rem', alignItems: 'center' }}>
-                          <div style={{ color: '#ea580c' }}><ShieldCheck size={24} /></div>
-                          <div style={{ fontSize: '0.85rem', color: '#9a3412', lineHeight: '1.4' }}>
+                        <div style={{ padding: '1.25rem', backgroundColor: '#faf4ef', border: '1px solid #e8ceb9', borderRadius: '12px', display: 'flex', gap: '1rem', alignItems: 'center' }}>
+                          <div style={{ color: '#a24c1b' }}><ShieldCheck size={24} /></div>
+                          <div style={{ fontSize: '0.85rem', color: '#6b2c0d', lineHeight: '1.4' }}>
                             <strong>Two-Factor Authentication</strong> is not enabled yet. We recommend enabling it for better security.
                           </div>
                         </div>
@@ -2001,11 +2001,11 @@ export default function Profile() {
                         height: '64px',
                         margin: '0 auto 1.25rem',
                         borderRadius: '50%',
-                        backgroundColor: '#ffedd5',
+                        backgroundColor: '#f3e5d8',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        color: '#ea580c'
+                        color: '#a24c1b'
                       }}>
                         <MapPin size={32} />
                       </div>
@@ -2020,13 +2020,13 @@ export default function Profile() {
                           to="/login"
                           style={{
                             padding: '0.75rem 1.5rem',
-                            backgroundColor: '#ea580c',
+                            backgroundColor: '#a24c1b',
                             color: '#fff',
                             borderRadius: '10px',
                             fontWeight: 700,
                             fontSize: '0.88rem',
                             textDecoration: 'none',
-                            boxShadow: '0 4px 12px rgba(234, 88, 12, 0.2)'
+                            boxShadow: '0 4px 12px rgba(162, 76, 27, 0.2)'
                           }}
                         >
                           Login / Register
@@ -2090,7 +2090,7 @@ export default function Profile() {
                         exit={{ opacity: 0, y: -15, scale: 0.98 }}
                         style={{
                           backgroundColor: '#ffffff',
-                          border: `2px solid ${editingAddressId ? '#ea580c' : '#0a0a0a'}`,
+                          border: `2px solid ${editingAddressId ? '#a24c1b' : '#0a0a0a'}`,
                           borderRadius: '24px',
                           padding: '2rem 1.75rem',
                           marginBottom: '2rem',
@@ -2108,8 +2108,8 @@ export default function Profile() {
                               fontWeight: 800,
                               textTransform: 'uppercase',
                               letterSpacing: '1px',
-                              color: editingAddressId ? '#ea580c' : '#16a34a',
-                              backgroundColor: editingAddressId ? '#ffedd5' : '#dcfce7',
+                              color: editingAddressId ? '#a24c1b' : '#16a34a',
+                              backgroundColor: editingAddressId ? '#f3e5d8' : '#dcfce7',
                               padding: '0.25rem 0.75rem',
                               borderRadius: '100px',
                               marginBottom: '0.4rem'
@@ -2417,13 +2417,13 @@ export default function Profile() {
                           <div
                             key={addr.id}
                             style={{
-                              backgroundColor: isBeingEdited ? '#fff7ed' : addr.isDefault ? '#fdf8f2' : '#fff',
-                              border: `2px solid ${isBeingEdited ? '#ea580c' : addr.isDefault ? '#f5c97b' : '#e2e8f0'}`,
+                              backgroundColor: isBeingEdited ? '#faf4ef' : addr.isDefault ? '#fdf8f2' : '#fff',
+                              border: `2px solid ${isBeingEdited ? '#a24c1b' : addr.isDefault ? '#f5c97b' : '#e2e8f0'}`,
                               borderRadius: '18px',
                               padding: '1.25rem',
                               position: 'relative',
                               transition: 'all 0.25s ease',
-                              boxShadow: isBeingEdited ? '0 0 0 4px rgba(234, 88, 12, 0.15)' : addr.isDefault ? '0 4px 20px rgba(245,201,123,0.2)' : '0 2px 8px rgba(0,0,0,0.04)'
+                              boxShadow: isBeingEdited ? '0 0 0 4px rgba(162, 76, 27, 0.15)' : addr.isDefault ? '0 4px 20px rgba(245,201,123,0.2)' : '0 2px 8px rgba(0,0,0,0.04)'
                             }}
                           >
                             {/* Label + Default Badge + Editing Badge */}
@@ -2452,8 +2452,8 @@ export default function Profile() {
                                   gap: '0.25rem',
                                   fontSize: '0.7rem',
                                   fontWeight: 800,
-                                  color: '#ea580c',
-                                  backgroundColor: '#ffedd5',
+                                  color: '#a24c1b',
+                                  backgroundColor: '#f3e5d8',
                                   padding: '2px 8px',
                                   borderRadius: '20px'
                                 }}>
@@ -2489,7 +2489,7 @@ export default function Profile() {
                               )}
                               <button
                                 onClick={() => handleOpenEditAddress(addr)}
-                                style={{ flex: 1, padding: '0.45rem', backgroundColor: isBeingEdited ? '#ea580c' : '#fff7ed', color: isBeingEdited ? '#fff' : '#9a3412', border: `1px solid ${isBeingEdited ? '#ea580c' : '#fed7aa'}`, borderRadius: '8px', fontSize: '0.72rem', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.3rem' }}
+                                style={{ flex: 1, padding: '0.45rem', backgroundColor: isBeingEdited ? '#a24c1b' : '#faf4ef', color: isBeingEdited ? '#fff' : '#6b2c0d', border: `1px solid ${isBeingEdited ? '#a24c1b' : '#e8ceb9'}`, borderRadius: '8px', fontSize: '0.72rem', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.3rem' }}
                               >
                                 <Edit2 size={12} /> {isBeingEdited ? 'Editing' : 'Edit'}
                               </button>
@@ -2864,8 +2864,8 @@ export default function Profile() {
                       borderRadius: '100px',
                       fontSize: isMobile ? '0.7rem' : '0.75rem',
                       fontWeight: 800,
-                      backgroundColor: selectedOrder.status === 'Delivered' ? '#dcfce7' : selectedOrder.status === 'Shipped' ? '#ffedd5' : selectedOrder.status === 'Packed' ? '#fff7ed' : '#fef3c7',
-                      color: selectedOrder.status === 'Delivered' ? '#166534' : selectedOrder.status === 'Shipped' ? '#c2410c' : selectedOrder.status === 'Packed' ? '#ea580c' : '#92400e'
+                      backgroundColor: selectedOrder.status === 'Delivered' ? '#dcfce7' : selectedOrder.status === 'Shipped' ? '#f3e5d8' : selectedOrder.status === 'Packed' ? '#faf4ef' : '#fef3c7',
+                      color: selectedOrder.status === 'Delivered' ? '#166534' : selectedOrder.status === 'Shipped' ? '#8b3e14' : selectedOrder.status === 'Packed' ? '#a24c1b' : '#92400e'
                     }}>
                       {selectedOrder.status}
                     </span>
@@ -2930,9 +2930,9 @@ export default function Profile() {
                                 <span style={{
                                   display: 'inline-flex',
                                   alignItems: 'center',
-                                  backgroundColor: '#fff7ed',
-                                  color: '#9a3412',
-                                  border: '1px solid #fed7aa',
+                                  backgroundColor: '#faf4ef',
+                                  color: '#6b2c0d',
+                                  border: '1px solid #e8ceb9',
                                   padding: '1px 5px',
                                   borderRadius: '20px',
                                   fontSize: isMobile ? '0.62rem' : '0.68rem',
@@ -2945,9 +2945,9 @@ export default function Profile() {
                                 <span style={{
                                   display: 'inline-flex',
                                   alignItems: 'center',
-                                  backgroundColor: '#fff7ed',
-                                  color: '#ea580c',
-                                  border: '1px solid #fed7aa',
+                                  backgroundColor: '#faf4ef',
+                                  color: '#a24c1b',
+                                  border: '1px solid #e8ceb9',
                                   padding: '1px 5px',
                                   borderRadius: '20px',
                                   fontSize: isMobile ? '0.62rem' : '0.68rem',
@@ -2987,13 +2987,13 @@ export default function Profile() {
                         </div>
                         {discountVal > 0 && (
                           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
-                            <span style={{ fontSize: isMobile ? '0.75rem' : '0.8rem', color: '#ea580c', fontWeight: 600 }}>Discount {selectedOrder.couponCode ? `(${selectedOrder.couponCode})` : ''}</span>
-                            <span style={{ fontSize: isMobile ? '0.75rem' : '0.8rem', fontWeight: 700, color: '#ea580c' }}>-₹{discountVal.toLocaleString()}</span>
+                            <span style={{ fontSize: isMobile ? '0.75rem' : '0.8rem', color: '#a24c1b', fontWeight: 600 }}>Discount {selectedOrder.couponCode ? `(${selectedOrder.couponCode})` : ''}</span>
+                            <span style={{ fontSize: isMobile ? '0.75rem' : '0.8rem', fontWeight: 700, color: '#a24c1b' }}>-₹{discountVal.toLocaleString()}</span>
                           </div>
                         )}
                         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
                           <span style={{ fontSize: isMobile ? '0.75rem' : '0.8rem', color: '#64748b' }}>Shipping</span>
-                          <span style={{ fontSize: isMobile ? '0.75rem' : '0.8rem', fontWeight: 700, color: selectedOrder.shippingCharge > 0 ? '#1e293b' : '#ea580c' }}>
+                          <span style={{ fontSize: isMobile ? '0.75rem' : '0.8rem', fontWeight: 700, color: selectedOrder.shippingCharge > 0 ? '#1e293b' : '#a24c1b' }}>
                             {selectedOrder.shippingCharge > 0 ? `₹${selectedOrder.shippingCharge.toLocaleString()}` : 'FREE'}
                           </span>
                         </div>

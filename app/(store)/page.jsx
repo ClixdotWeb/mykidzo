@@ -1631,18 +1631,18 @@ const Home = () => {
         }
         .slider-arrow-btn:hover,
         .slider-arrow-btn-next:hover {
-          background-color: #ea580c !important;
+          background-color: #a24c1b !important;
           color: #ffffff !important;
-          border-color: #ea580c !important;
+          border-color: #a24c1b !important;
           transform: translateY(-2px) scale(1.08);
-          box-shadow: 0 6px 18px rgba(234, 88, 12, 0.35);
+          box-shadow: 0 6px 18px rgba(162, 76, 27, 0.35);
         }
         .slider-arrow-btn:active,
         .slider-arrow-btn-next:active {
           transform: scale(0.92) !important;
-          background-color: #ea580c !important;
+          background-color: #a24c1b !important;
           color: #ffffff !important;
-          border-color: #ea580c !important;
+          border-color: #a24c1b !important;
         }
         [data-theme="jewels"] .slider-arrow-btn-next,
         [data-theme="jewels"] .slider-arrow-btn.active {
@@ -2035,7 +2035,7 @@ const Home = () => {
                 { id: 'combos', label: 'COMBOS', count: tabCombos.length }
               ].map((tab) => {
                 const isActive = activeHomeTab === tab.id;
-                const themeColor = isJewels ? '#C84C6E' : '#ea580c';
+                const themeColor = isJewels ? '#C84C6E' : '#a24c1b';
                 return (
                   <button
                     key={tab.id}
@@ -2929,12 +2929,12 @@ const Home = () => {
                         lightBg: 'rgba(245, 158, 11, 0.04)'
                       },
                       Truck: { 
-                        color: '#ea580c', 
-                        bg: 'linear-gradient(135deg, #ff8c38 0%, #ea580c 100%)', 
+                        color: '#a24c1b', 
+                        bg: 'linear-gradient(135deg, #c86528 0%, #a24c1b 100%)', 
                         iconColor: '#ffffff', 
-                        hoverBg: 'linear-gradient(135deg, #ff7a18 0%, #c2410c 100%)', 
-                        shadow: 'rgba(234, 88, 12, 0.35)',
-                        lightBg: 'rgba(234, 88, 12, 0.05)'
+                        hoverBg: 'linear-gradient(135deg, #b85820 0%, #8b3e14 100%)', 
+                        shadow: 'rgba(162, 76, 27, 0.35)',
+                        lightBg: 'rgba(162, 76, 27, 0.05)'
                       },
                       Sparkles: { 
                         color: '#7c3aed', 

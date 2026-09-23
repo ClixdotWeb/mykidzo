@@ -39,8 +39,8 @@ export default function AboutPage() {
   }, []);
 
   const stats = [
-    { value: '50,000+', label: 'Smiles Delivered', sub: 'Across 4,000+ Indian pincodes', icon: Smile, color: '#ea580c', bg: 'rgba(234, 88, 12, 0.08)' },
-    { value: '100%', label: 'BIS Certified', sub: 'IS 9873 safety standard compliant', icon: ShieldCheck, color: '#ea580c', bg: 'rgba(234, 88, 12, 0.08)' },
+    { value: '50,000+', label: 'Smiles Delivered', sub: 'Across 4,000+ Indian pincodes', icon: Smile, color: '#a24c1b', bg: 'rgba(162, 76, 27, 0.08)' },
+    { value: '100%', label: 'BIS Certified', sub: 'IS 9873 safety standard compliant', icon: ShieldCheck, color: '#a24c1b', bg: 'rgba(162, 76, 27, 0.08)' },
     { value: '4.9 / 5.0', label: 'Parent Love Rating', sub: 'Rated by 12,000+ happy parents', icon: Star, color: '#f59e0b', bg: 'rgba(245, 158, 11, 0.08)' },
     { value: '200+', label: 'Screen-Free Toys', sub: 'Designed for active discovery', icon: Sparkles, color: '#7c3aed', bg: 'rgba(124, 58, 237, 0.08)' }
   ];
@@ -51,10 +51,10 @@ export default function AboutPage() {
       tag: "Zero Compromise",
       desc: "Every toy is rigorously BIS certified (IS 9873), made with food-grade non-toxic dyes, BPA-free ABS polymers, and satin-smooth rounded edges.",
       icon: ShieldCheck,
-      color: "#ea580c",
-      bg: "linear-gradient(135deg, rgba(234, 88, 12, 0.12) 0%, rgba(234, 88, 12, 0.02) 100%)",
-      borderColor: "rgba(234, 88, 12, 0.18)",
-      iconBg: "rgba(234, 88, 12, 0.1)"
+      color: "#a24c1b",
+      bg: "linear-gradient(135deg, rgba(162, 76, 27, 0.12) 0%, rgba(162, 76, 27, 0.02) 100%)",
+      borderColor: "rgba(162, 76, 27, 0.18)",
+      iconBg: "rgba(162, 76, 27, 0.1)"
     },
     {
       title: "STEM & Cognitive Growth",
@@ -116,7 +116,7 @@ export default function AboutPage() {
             marginBottom: '2.5rem',
             padding: isMobile ? '2.5rem 1.5rem' : '4rem 3.5rem',
             borderRadius: isMobile ? '24px' : '36px',
-            background: 'linear-gradient(135deg, #3d1205 0%, #541c09 40%, #7c2d12 75%, #9a3412 100%)',
+            background: 'linear-gradient(135deg, #3d1205 0%, #541c09 40%, #7c2d12 75%, #6b2c0d 100%)',
             color: '#ffffff',
             position: 'relative',
             overflow: 'hidden',
@@ -132,7 +132,7 @@ export default function AboutPage() {
             width: '380px',
             height: '380px',
             borderRadius: '50%',
-            background: 'radial-gradient(circle, rgba(234, 88, 12, 0.3) 0%, rgba(234, 88, 12, 0) 70%)',
+            background: 'radial-gradient(circle, rgba(162, 76, 27, 0.3) 0%, rgba(162, 76, 27, 0) 70%)',
             filter: 'blur(40px)',
             pointerEvents: 'none'
           }} />
@@ -156,7 +156,7 @@ export default function AboutPage() {
               backgroundColor: 'rgba(255, 255, 255, 0.12)',
               border: '1px solid rgba(255, 255, 255, 0.2)',
               backdropFilter: 'blur(10px)',
-              color: '#fed7aa',
+              color: '#e8ceb9',
               fontSize: '0.75rem',
               fontWeight: 800,
               padding: '0.35rem 1rem',
@@ -165,7 +165,7 @@ export default function AboutPage() {
               letterSpacing: '1.2px',
               marginBottom: '1.5rem'
             }}>
-              <Sparkles size={14} color="#f97316" /> THE MYKIDZO PHILOSOPHY
+              <Sparkles size={14} color="#b85820" /> THE MYKIDZO PHILOSOPHY
             </span>
 
             <h1 style={{
@@ -325,7 +325,7 @@ export default function AboutPage() {
             <span style={{
               fontSize: '0.75rem',
               fontWeight: 800,
-              color: '#ea580c',
+              color: '#a24c1b',
               textTransform: 'uppercase',
               letterSpacing: '1.5px',
               display: 'inline-block',
@@ -352,11 +352,11 @@ export default function AboutPage() {
             <blockquote style={{
               margin: '1.25rem 0',
               padding: '1.2rem 1.5rem',
-              backgroundColor: 'rgba(234, 88, 12, 0.05)',
-              borderLeft: '4px solid #ea580c',
+              backgroundColor: 'rgba(162, 76, 27, 0.05)',
+              borderLeft: '4px solid #a24c1b',
               borderRadius: '0 16px 16px 0',
               fontStyle: 'italic',
-              color: '#9a3412',
+              color: '#6b2c0d',
               fontSize: '1.02rem',
               lineHeight: 1.6,
               fontWeight: 600
@@ -380,11 +380,11 @@ export default function AboutPage() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
             style={{
-              background: 'linear-gradient(145deg, #ffffff 0%, #fff7ed 100%)',
+              background: 'linear-gradient(145deg, #ffffff 0%, #faf4ef 100%)',
               borderRadius: '28px',
               padding: isMobile ? '2rem 1.5rem' : '2.75rem',
-              border: '1px solid rgba(234, 88, 12, 0.15)',
-              boxShadow: '0 15px 40px rgba(234, 88, 12, 0.08)',
+              border: '1px solid rgba(162, 76, 27, 0.15)',
+              boxShadow: '0 15px 40px rgba(162, 76, 27, 0.08)',
               display: 'flex',
               flexDirection: 'column',
               gap: '1.5rem'
@@ -395,12 +395,12 @@ export default function AboutPage() {
                 width: '48px',
                 height: '48px',
                 borderRadius: '16px',
-                background: 'linear-gradient(135deg, #ff8c38 0%, #ea580c 100%)',
+                background: 'linear-gradient(135deg, #c86528 0%, #a24c1b 100%)',
                 color: '#ffffff',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                boxShadow: '0 6px 18px rgba(234, 88, 12, 0.3)'
+                boxShadow: '0 6px 18px rgba(162, 76, 27, 0.3)'
               }}>
                 <HeartHandshake size={26} />
               </div>
@@ -408,7 +408,7 @@ export default function AboutPage() {
                 <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0f172a', margin: 0 }}>
                   The Mykidzo Seal
                 </h3>
-                <span style={{ fontSize: '0.78rem', color: '#ea580c', fontWeight: 700 }}>
+                <span style={{ fontSize: '0.78rem', color: '#a24c1b', fontWeight: 700 }}>
                   Handpicked & Certified with Love
                 </span>
               </div>
@@ -421,7 +421,7 @@ export default function AboutPage() {
                     width: '22px',
                     height: '22px',
                     borderRadius: '50%',
-                    backgroundColor: '#ea580c',
+                    backgroundColor: '#a24c1b',
                     color: '#ffffff',
                     display: 'flex',
                     alignItems: 'center',
@@ -442,10 +442,10 @@ export default function AboutPage() {
               padding: '1.25rem',
               borderRadius: '18px',
               backgroundColor: '#ffffff',
-              border: '1px dashed rgba(234, 88, 12, 0.3)',
+              border: '1px dashed rgba(162, 76, 27, 0.3)',
               textAlign: 'center'
             }}>
-              <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#ea580c' }}>
+              <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#a24c1b' }}>
                 ⭐ 100% Satisfaction Guarantee
               </div>
               <p style={{ fontSize: '0.75rem', color: '#64748b', margin: '0.25rem 0 0 0' }}>
@@ -461,7 +461,7 @@ export default function AboutPage() {
             <span style={{
               fontSize: '0.75rem',
               fontWeight: 800,
-              color: '#ea580c',
+              color: '#a24c1b',
               textTransform: 'uppercase',
               letterSpacing: '1.5px',
               display: 'inline-block',
@@ -652,8 +652,8 @@ export default function AboutPage() {
                 width: '46px',
                 height: '46px',
                 borderRadius: '14px',
-                backgroundColor: 'rgba(234, 88, 12, 0.12)',
-                color: '#ea580c',
+                backgroundColor: 'rgba(162, 76, 27, 0.12)',
+                color: '#a24c1b',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -662,7 +662,7 @@ export default function AboutPage() {
                 <Target size={24} />
               </div>
               <div>
-                <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#ea580c', textTransform: 'uppercase', letterSpacing: '1px' }}>
+                <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#a24c1b', textTransform: 'uppercase', letterSpacing: '1px' }}>
                   OUR DAILY MISSION
                 </span>
                 <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#0f172a', margin: 0 }}>
@@ -685,11 +685,11 @@ export default function AboutPage() {
           transition={{ duration: 0.5 }}
           style={{
             borderRadius: isMobile ? '24px' : '32px',
-            background: 'linear-gradient(135deg, #ff8c38 0%, #ea580c 50%, #c2410c 100%)',
+            background: 'linear-gradient(135deg, #c86528 0%, #a24c1b 50%, #8b3e14 100%)',
             padding: isMobile ? '2.5rem 1.5rem' : '3.75rem 3rem',
             color: '#ffffff',
             textAlign: 'center',
-            boxShadow: '0 25px 50px -10px rgba(234, 88, 12, 0.35)',
+            boxShadow: '0 25px 50px -10px rgba(162, 76, 27, 0.35)',
             position: 'relative',
             overflow: 'hidden'
           }}
@@ -761,7 +761,7 @@ export default function AboutPage() {
                   padding: '1rem 2.25rem',
                   borderRadius: '100px',
                   backgroundColor: '#ffffff',
-                  color: '#ea580c',
+                  color: '#a24c1b',
                   fontSize: '0.95rem',
                   fontWeight: 800,
                   textDecoration: 'none',

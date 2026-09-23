@@ -1581,13 +1581,13 @@ const Checkout = () => {
                         {/* ── Saved Address Selector (only when user has saved addresses) */}
                         {user && savedAddresses.length > 0 && (
                           <div style={{
-                            backgroundColor: '#fff7ed',
-                            border: '1.5px solid #fed7aa',
+                            backgroundColor: '#faf4ef',
+                            border: '1.5px solid #e8ceb9',
                             borderRadius: '12px',
                             padding: '1rem 1.1rem',
                             marginBottom: '0.25rem'
                           }}>
-                            <div style={{ fontSize: '0.75rem', fontWeight: 800, color: '#ea580c', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.6rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                            <div style={{ fontSize: '0.75rem', fontWeight: 800, color: '#a24c1b', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.6rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                               <MapPin size={13} /> Use a Saved Address
                             </div>
                             <div style={{ position: 'relative' }}>
@@ -1597,13 +1597,13 @@ const Checkout = () => {
                                 style={{
                                   display: 'flex', alignItems: 'center', justifyContent: 'space-between',
                                   padding: '0.65rem 0.9rem', backgroundColor: '#fff',
-                                  border: `1.5px solid ${addrDropOpen ? '#ea580c' : '#fed7aa'}`,
+                                  border: `1.5px solid ${addrDropOpen ? '#a24c1b' : '#e8ceb9'}`,
                                   borderRadius: '10px', cursor: 'pointer', userSelect: 'none',
                                   boxShadow: '0 1px 4px rgba(0,0,0,0.05)'
                                 }}
                               >
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', overflow: 'hidden' }}>
-                                  <MapPin size={15} color="#ea580c" style={{ flexShrink: 0 }} />
+                                  <MapPin size={15} color="#a24c1b" style={{ flexShrink: 0 }} />
                                   <div style={{ overflow: 'hidden' }}>
                                     {selectedSavedAddrId && selectedSavedAddrId !== 'new' ? (() => {
                                       const sel = savedAddresses.find(a => a.id === selectedSavedAddrId);
@@ -1624,7 +1624,7 @@ const Checkout = () => {
                                     )}
                                   </div>
                                 </div>
-                                <ChevronDown size={15} color="#ea580c" style={{ transform: addrDropOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.15s', flexShrink: 0 }} />
+                                <ChevronDown size={15} color="#a24c1b" style={{ transform: addrDropOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.15s', flexShrink: 0 }} />
                               </div>
 
                               {/* Click-away backdrop */}
@@ -1642,7 +1642,7 @@ const Checkout = () => {
                                     transition={{ duration: 0.15 }}
                                     style={{
                                       position: 'absolute', top: '100%', left: 0, right: 0, marginTop: '6px',
-                                      backgroundColor: '#fff', border: '1px solid #fed7aa',
+                                      backgroundColor: '#fff', border: '1px solid #e8ceb9',
                                       borderRadius: '12px', boxShadow: '0 12px 35px rgba(0,0,0,0.12)',
                                       zIndex: 9991, overflow: 'hidden'
                                     }}
@@ -1655,8 +1655,8 @@ const Checkout = () => {
                                         style={{
                                           display: 'flex', alignItems: 'flex-start', gap: '0.75rem',
                                           padding: '0.85rem 1rem', cursor: 'pointer',
-                                          backgroundColor: selectedSavedAddrId === addr.id ? '#fff7ed' : '#fff',
-                                          borderBottom: '1px solid #ffedd5',
+                                          backgroundColor: selectedSavedAddrId === addr.id ? '#faf4ef' : '#fff',
+                                          borderBottom: '1px solid #f3e5d8',
                                           transition: 'background 0.1s'
                                         }}
                                         onMouseEnter={e => { if (selectedSavedAddrId !== addr.id) e.currentTarget.style.backgroundColor = '#f8fafc'; }}
@@ -1704,7 +1704,7 @@ const Checkout = () => {
                                         <Plus size={15} color="#64748b" />
                                       </div>
                                       <span style={{ fontSize: '0.83rem', fontWeight: 700, color: '#374151' }}>Enter a new address</span>
-                                      {selectedSavedAddrId === 'new' && <CheckCircle2 size={16} color="#ea580c" style={{ marginLeft: 'auto' }} />}
+                                      {selectedSavedAddrId === 'new' && <CheckCircle2 size={16} color="#a24c1b" style={{ marginLeft: 'auto' }} />}
                                     </div>
                                   </motion.div>
                                 )}
@@ -2078,7 +2078,7 @@ const Checkout = () => {
                           </div>
 
                           <div style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', flexShrink: 0 }}>
-                            <span style={{ fontSize: '0.62rem', fontWeight: 800, backgroundColor: '#ffedd5', color: '#9a3412', padding: '0.2rem 0.5rem', borderRadius: '4px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>100% ONLINE</span>
+                            <span style={{ fontSize: '0.62rem', fontWeight: 800, backgroundColor: '#f3e5d8', color: '#6b2c0d', padding: '0.2rem 0.5rem', borderRadius: '4px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>100% ONLINE</span>
                           </div>
                         </div>
                       </div>
@@ -2163,14 +2163,14 @@ const Checkout = () => {
                     }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                         {getCartTotal() >= freeShippingThreshold ? (
-                          <CheckCircle2 size={16} color="#ea580c" style={{ flexShrink: 0 }} />
+                          <CheckCircle2 size={16} color="#a24c1b" style={{ flexShrink: 0 }} />
                         ) : (
                           <Truck size={16} color="#d97706" style={{ flexShrink: 0 }} />
                         )}
                         <span style={{
                           fontSize: '0.78rem',
                           fontWeight: 700,
-                          color: getCartTotal() >= freeShippingThreshold ? '#ea580c' : '#b45309'
+                          color: getCartTotal() >= freeShippingThreshold ? '#a24c1b' : '#b45309'
                         }}>
                           {getCartTotal() >= freeShippingThreshold
                             ? "Congratulations! Free Shipping Unlocked! 🎉"
@@ -2180,17 +2180,17 @@ const Checkout = () => {
                       </div>
 
                       {/* Interactive Progress Bar */}
-                      <div style={{ width: '100%', height: '6px', backgroundColor: getCartTotal() >= freeShippingThreshold ? '#ffedd5' : '#fef3c7', borderRadius: '100px', overflow: 'hidden' }}>
+                      <div style={{ width: '100%', height: '6px', backgroundColor: getCartTotal() >= freeShippingThreshold ? '#f3e5d8' : '#fef3c7', borderRadius: '100px', overflow: 'hidden' }}>
                         <div style={{
                           width: `${Math.min(100, (getCartTotal() / freeShippingThreshold) * 100)}%`,
                           height: '100%',
-                          backgroundColor: getCartTotal() >= freeShippingThreshold ? '#ea580c' : '#d97706',
+                          backgroundColor: getCartTotal() >= freeShippingThreshold ? '#a24c1b' : '#d97706',
                           borderRadius: '100px',
                           transition: 'width 0.4s cubic-bezier(0.4, 0, 0.2, 1)'
                         }} />
                       </div>
 
-                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.65rem', color: getCartTotal() >= freeShippingThreshold ? '#ea580c' : '#9ca3af', fontWeight: 600 }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.65rem', color: getCartTotal() >= freeShippingThreshold ? '#a24c1b' : '#9ca3af', fontWeight: 600 }}>
                         <span>Subtotal: ₹{getCartTotal().toLocaleString('en-IN')}</span>
                         <span>Goal: ₹{freeShippingThreshold.toLocaleString('en-IN')}</span>
                       </div>
@@ -2516,7 +2516,7 @@ const Checkout = () => {
                               )}
 
                               {couponSuccess && (
-                                <div style={{ color: '#ea580c', fontSize: '0.72rem', marginTop: '0.4rem', fontWeight: 500, lineHeight: '1.4' }}>
+                                <div style={{ color: '#a24c1b', fontSize: '0.72rem', marginTop: '0.4rem', fontWeight: 500, lineHeight: '1.4' }}>
                                   {couponSuccess}
                                 </div>
                               )}
@@ -2529,7 +2529,7 @@ const Checkout = () => {
 
                   {/* Trust guarantees footer */}
                   <div className="checkout-card" style={{ display: 'flex', gap: '0.75rem', backgroundColor: '#fcfcfe' }}>
-                    <ShieldCheck size={20} color="#ea580c" style={{ flexShrink: 0, marginTop: '2px' }} />
+                    <ShieldCheck size={20} color="#a24c1b" style={{ flexShrink: 0, marginTop: '2px' }} />
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#111827' }}>100% Encrypted Transactions</div>
                       <p style={{ fontSize: '0.72rem', color: '#6b7280', margin: '0.2rem 0 0 0', lineHeight: '1.4' }}>We protect your credentials with 256-bit SSL network encryption. Powered securely by PCI-DSS compliant gateways.</p>
@@ -2558,7 +2558,7 @@ const Checkout = () => {
                 boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.05)'
               }}
             >
-              <div style={{ width: '64px', height: '64px', borderRadius: '50%', backgroundColor: '#ffedd5', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ea580c', margin: '0 auto 1.5rem auto' }}>
+              <div style={{ width: '64px', height: '64px', borderRadius: '50%', backgroundColor: '#f3e5d8', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#a24c1b', margin: '0 auto 1.5rem auto' }}>
                 <CheckCircle2 size={36} />
               </div>
 
@@ -2878,7 +2878,7 @@ const Checkout = () => {
                       <span style={{ fontSize: '0.72rem', color: '#ef4444', fontWeight: 600, display: 'block' }}>
                         Requested: {item.quantity}
                       </span>
-                      <span style={{ fontSize: '0.72rem', color: '#ea580c', fontWeight: 600, display: 'block' }}>
+                      <span style={{ fontSize: '0.72rem', color: '#a24c1b', fontWeight: 600, display: 'block' }}>
                         Available: {item.latestStock}
                       </span>
                     </div>
@@ -3005,18 +3005,18 @@ const Checkout = () => {
               {/* Body */}
               <div style={{ padding: '1.5rem' }}>
                 <div style={{
-                  backgroundColor: '#fff7ed',
-                  border: '1px solid #fed7aa',
+                  backgroundColor: '#faf4ef',
+                  border: '1px solid #e8ceb9',
                   borderRadius: '10px',
                   padding: '0.75rem 1rem',
                   fontSize: '0.78rem',
-                  color: '#9a3412',
+                  color: '#6b2c0d',
                   marginBottom: '1.25rem',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '0.5rem'
                 }}>
-                  <ShieldCheck size={18} color="#ea580c" style={{ flexShrink: 0 }} />
+                  <ShieldCheck size={18} color="#a24c1b" style={{ flexShrink: 0 }} />
                   <span>Razorpay test mode active. Complete simulated payment to verify order placement.</span>
                 </div>
 
@@ -3026,7 +3026,7 @@ const Checkout = () => {
                     UPI (Google Pay, PhonePe, Paytm, BHIM)
                   </div>
                   <div style={{ padding: '0.65rem 0.85rem', border: '1px solid #e2e8f0', borderRadius: '8px', display: 'flex', alignItems: 'center', gap: '0.6rem', fontSize: '0.82rem', fontWeight: 600, color: '#334155' }}>
-                    <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#ea580c' }}></div>
+                    <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#a24c1b' }}></div>
                     Cards (Visa, Mastercard, RuPay)
                   </div>
                   <div style={{ padding: '0.65rem 0.85rem', border: '1px solid #e2e8f0', borderRadius: '8px', display: 'flex', alignItems: 'center', gap: '0.6rem', fontSize: '0.82rem', fontWeight: 600, color: '#334155' }}>
@@ -3074,7 +3074,7 @@ const Checkout = () => {
                       padding: '0.75rem',
                       borderRadius: '8px',
                       border: 'none',
-                      backgroundColor: '#ea580c',
+                      backgroundColor: '#a24c1b',
                       color: '#ffffff',
                       fontSize: '0.85rem',
                       fontWeight: 700,
@@ -3083,7 +3083,7 @@ const Checkout = () => {
                       alignItems: 'center',
                       justifyContent: 'center',
                       gap: '0.4rem',
-                      boxShadow: '0 4px 12px rgba(234, 88, 12, 0.35)'
+                      boxShadow: '0 4px 12px rgba(162, 76, 27, 0.35)'
                     }}
                   >
                     <CheckCircle2 size={16} /> Pay ₹{razorpayTestModal.amount} (Success)

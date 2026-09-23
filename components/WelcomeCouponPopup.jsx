@@ -220,7 +220,7 @@ const WelcomeCouponPopup = () => {
               transition: 'all 0.2s',
               boxShadow: '0 2px 8px rgba(0,0,0,0.2)'
             }}
-            onMouseEnter={e => { e.currentTarget.style.backgroundColor = '#ea580c'; }}
+            onMouseEnter={e => { e.currentTarget.style.backgroundColor = '#a24c1b'; }}
             onMouseLeave={e => { e.currentTarget.style.backgroundColor = 'rgba(67, 20, 7, 0.65)'; }}
             aria-label="Close popup"
           >
@@ -233,7 +233,7 @@ const WelcomeCouponPopup = () => {
               style={{
                 width: '100%',
                 aspectRatio: '1 / 1',
-                backgroundColor: '#fff7ed',
+                backgroundColor: '#faf4ef',
                 overflow: 'hidden',
                 position: 'relative',
                 cursor: popupSettings.redirectUrl ? 'pointer' : 'default'
@@ -279,14 +279,14 @@ const WelcomeCouponPopup = () => {
                 fontWeight: 800,
                 textTransform: 'uppercase',
                 letterSpacing: '1px',
-                color: '#ea580c',
-                backgroundColor: '#fff7ed',
-                border: '1px solid #ffedd5',
+                color: '#a24c1b',
+                backgroundColor: '#faf4ef',
+                border: '1px solid #f3e5d8',
                 padding: '0.25rem 0.65rem',
                 borderRadius: '100px',
                 marginBottom: '0.4rem'
               }}>
-                <Sparkles size={11} color="#ea580c" />
+                <Sparkles size={11} color="#a24c1b" />
                 {popupSettings.title || 'WELCOME OFFER'}
               </div>
 
@@ -314,7 +314,7 @@ const WelcomeCouponPopup = () => {
             {/* Promo Code Box */}
             <div style={{
               backgroundColor: '#fffaf5',
-              border: '1.5px dashed #fed7aa',
+              border: '1.5px dashed #e8ceb9',
               borderRadius: '12px',
               padding: '0.65rem 0.85rem',
               display: 'flex',
@@ -338,7 +338,7 @@ const WelcomeCouponPopup = () => {
                   fontSize: '1.15rem',
                   fontWeight: 900,
                   letterSpacing: '1.5px',
-                  color: '#ea580c',
+                  color: '#a24c1b',
                   fontFamily: 'monospace'
                 }}>
                   {couponCode}
@@ -348,7 +348,7 @@ const WelcomeCouponPopup = () => {
               <button
                 onClick={handleCopyCode}
                 style={{
-                  backgroundColor: copied ? '#16a34a' : '#ea580c',
+                  backgroundColor: copied ? '#16a34a' : '#a24c1b',
                   border: 'none',
                   color: '#ffffff',
                   padding: '0.45rem 0.75rem',
@@ -361,10 +361,10 @@ const WelcomeCouponPopup = () => {
                   gap: '0.3rem',
                   transition: 'all 0.2s',
                   whiteSpace: 'nowrap',
-                  boxShadow: copied ? '0 2px 8px rgba(22, 163, 74, 0.3)' : '0 2px 8px rgba(234, 88, 12, 0.35)'
+                  boxShadow: copied ? '0 2px 8px rgba(22, 163, 74, 0.3)' : '0 2px 8px rgba(162, 76, 27, 0.35)'
                 }}
-                onMouseEnter={e => { if (!copied) e.currentTarget.style.backgroundColor = '#c2410c'; }}
-                onMouseLeave={e => { if (!copied) e.currentTarget.style.backgroundColor = '#ea580c'; }}
+                onMouseEnter={e => { if (!copied) e.currentTarget.style.backgroundColor = '#8b3e14'; }}
+                onMouseLeave={e => { if (!copied) e.currentTarget.style.backgroundColor = '#a24c1b'; }}
               >
                 {copied ? <Check size={12} strokeWidth={3} /> : <Copy size={12} />}
                 {copied ? 'COPIED!' : 'COPY'}
@@ -391,7 +391,7 @@ const WelcomeCouponPopup = () => {
                   transition: 'all 0.2s',
                   boxShadow: '0 4px 12px rgba(67, 20, 7, 0.25)'
                 }}
-                onMouseEnter={e => { e.currentTarget.style.backgroundColor = '#ea580c'; }}
+                onMouseEnter={e => { e.currentTarget.style.backgroundColor = '#a24c1b'; }}
                 onMouseLeave={e => { e.currentTarget.style.backgroundColor = '#431407'; }}
               >
                 <span>Shop Now</span>

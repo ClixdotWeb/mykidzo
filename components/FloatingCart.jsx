@@ -185,11 +185,11 @@ const FloatingCart = () => {
               cursor: 'pointer',
               background: isJewels 
                 ? '#ffffff' 
-                : 'linear-gradient(135deg, #ff8c38 0%, #ea580c 100%)',
+                : 'linear-gradient(135deg, #c86528 0%, #a24c1b 100%)',
               color: isJewels ? '#9d174d' : '#ffffff',
               boxShadow: isJewels 
                 ? '0 4px 14px rgba(0, 0, 0, 0.18)' 
-                : '0 3px 10px rgba(234, 88, 12, 0.35)',
+                : '0 3px 10px rgba(162, 76, 27, 0.35)',
               userSelect: 'none'
             }}
           >

@@ -785,8 +785,8 @@ img {
 .product-card-discount {
   font-size: 0.75rem; 
   font-weight: 700; 
-  color: #ea580c;
-  background-color: #fff7ed;
+  color: #a24c1b;
+  background-color: #faf4ef;
   padding: 0.15rem 0.5rem;
   border-radius: 6px;
   margin-left: auto;
@@ -2773,7 +2773,7 @@ img {
 
 /* Animated Moving Gradient for Newsletter & Footer */
 .newsletter-animated-bg {
-  background: linear-gradient(-45deg, #f97316, #ea580c, #c2410c, #9a3412, #f97316);
+  background: linear-gradient(-45deg, #b85820, #a24c1b, #8b3e14, #5a240a, #b85820);
   background-size: 400% 400%;
   animation: moving-gradient 12s ease infinite;
   position: relative;
@@ -2923,7 +2923,7 @@ img {
   height: 44px;
   border-radius: 12px;
   background: var(--theme-bg, rgba(10, 10, 10, 0.05));
-  color: var(--theme-icon-color, var(--theme-color, #ea580c));
+  color: var(--theme-icon-color, var(--theme-color, #a24c1b));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3010,14 +3010,14 @@ img {
   }
 }
 
-/* Global Vibrant Orange Button Overrides */
+/* Global Warm Brown Button Overrides */
 .btn-primary,
 .btn-accent,
 .purchase-cart-btn {
-  background-color: #ea580c !important;
+  background-color: #a24c1b !important;
   color: #ffffff !important;
   font-weight: 800 !important;
-  box-shadow: 0 4px 14px rgba(234, 88, 12, 0.3) !important;
+  box-shadow: 0 4px 14px rgba(162, 76, 27, 0.3) !important;
   border: none !important;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
@@ -3025,9 +3025,9 @@ img {
 .btn-primary:hover,
 .btn-accent:hover,
 .purchase-cart-btn:hover {
-  background-color: #c2410c !important;
+  background-color: #8b3e14 !important;
   color: #ffffff !important;
-  box-shadow: 0 8px 22px rgba(234, 88, 12, 0.45) !important;
+  box-shadow: 0 8px 22px rgba(162, 76, 27, 0.45) !important;
   transform: translateY(-2px) !important;
 }
 

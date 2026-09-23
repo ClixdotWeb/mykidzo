@@ -120,8 +120,8 @@ export default function StoreLayout({ children }) {
               width: '32px',
               height: '32px',
               borderRadius: '50%',
-              backgroundColor: 'rgba(234, 88, 12, 0.15)',
-              color: '#ea580c',
+              backgroundColor: 'rgba(162, 76, 27, 0.15)',
+              color: '#a24c1b',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center'
@@ -186,14 +186,14 @@ export default function StoreLayout({ children }) {
               width: '8px',
               height: '8px',
               borderRadius: '50%',
-              backgroundColor: toast.type === 'error' ? '#ef4444' : '#ea580c',
-              boxShadow: `0 0 10px ${toast.type === 'error' ? '#ef4444' : '#ea580c'}`,
+              backgroundColor: toast.type === 'error' ? '#ef4444' : '#a24c1b',
+              boxShadow: `0 0 10px ${toast.type === 'error' ? '#ef4444' : '#a24c1b'}`,
               flexShrink: 0
             }}></span>
             {toast.type === 'error' ? (
               <AlertTriangle size={14} color="#ef4444" style={{ flexShrink: 0 }} />
             ) : (
-              <CheckCircle2 size={14} color="#ea580c" style={{ flexShrink: 0 }} />
+              <CheckCircle2 size={14} color="#a24c1b" style={{ flexShrink: 0 }} />
             )}
             <span style={{ 
               letterSpacing: '-0.1px',

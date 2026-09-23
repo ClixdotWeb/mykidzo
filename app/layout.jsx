@@ -5,7 +5,7 @@ import Providers from '../components/Providers';
 import PageProgressBar from '../components/PageProgressBar';
 
 export const viewport = {
-  themeColor: '#ea580c',
+  themeColor: '#a24c1b',
   width: 'device-width',
   initialScale: 1.0,
 };

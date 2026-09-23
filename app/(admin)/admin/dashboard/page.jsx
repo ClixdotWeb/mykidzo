@@ -15053,18 +15053,18 @@ const AdminDashboard = () => {
 
                         {/* Mykidzo Theme Live Preview Bar */}
                         <div style={{
-                          backgroundColor: '#ea580c',
-                          background: 'linear-gradient(135deg, #ea580c 0%, #f97316 100%)',
+                          backgroundColor: '#a24c1b',
+                          background: 'linear-gradient(135deg, #a24c1b 0%, #b85820 100%)',
                           borderRadius: '12px',
                           padding: '0.65rem 1.25rem',
                           display: 'flex',
                           alignItems: 'center',
                           gap: '1rem',
                           overflow: 'hidden',
-                          boxShadow: '0 4px 16px rgba(234, 88, 12, 0.25)',
+                          boxShadow: '0 4px 16px rgba(162, 76, 27, 0.25)',
                           border: '1px solid rgba(255,255,255,0.25)'
                         }}>
-                          <span style={{ fontSize: '0.65rem', fontWeight: 900, color: '#fff7ed', backgroundColor: 'rgba(255,255,255,0.18)', padding: '0.2rem 0.5rem', borderRadius: '4px', textTransform: 'uppercase', letterSpacing: '1px', flexShrink: 0 }}>
+                          <span style={{ fontSize: '0.65rem', fontWeight: 900, color: '#faf4ef', backgroundColor: 'rgba(255,255,255,0.18)', padding: '0.2rem 0.5rem', borderRadius: '4px', textTransform: 'uppercase', letterSpacing: '1px', flexShrink: 0 }}>
                             LIVE STORE PREVIEW
                           </span>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', overflowX: 'auto', whiteSpace: 'nowrap' }} className="hide-scrollbar">

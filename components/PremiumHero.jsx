@@ -261,7 +261,7 @@ const PremiumHero = ({ banners: initialBanners }) => {
       style={{
         width: '100%',
         position: 'relative',
-        backgroundColor: '#ea580c',
+        backgroundColor: '#a24c1b',
         overflow: 'hidden',
         boxSizing: 'border-box'
       }}
