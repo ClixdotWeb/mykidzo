@@ -22,11 +22,11 @@ const Contact = () => {
   const [contactSettings, setContactSettings] = useState({
     companyName: 'Mykidzo Store',
     companyEmail: 'support@mykidzo.com',
-    companyPhone: '+91 75108 21228',
-    companyStreet: 'Kuriyedam, Ayikkarapadi',
-    companyCity: 'Malappuram',
+    companyPhone: '+91 89218 52923',
+    companyStreet: 'Kechery',
+    companyCity: 'Thrissur District',
     companyState: 'Kerala',
-    companyPin: '673637',
+    companyPin: '680 501',
     contactEmailSubtitle: 'Drop us a line and our executive concierge team will respond within 4 business hours.',
     contactPhoneSubtitle: 'Mon \u2013 Sat: 9:00 AM to 6:00 PM IST. Standard calling rates apply.',
     contactAddressSubtitle: 'Visit our design flagship experience store or send your return parcels to:'
@@ -73,11 +73,11 @@ const Contact = () => {
           setContactSettings({
             companyName: parsed.companyName || 'Mykidzo Store',
             companyEmail: 'support@mykidzo.com',
-            companyPhone: parsed.companyPhone || '+91 75108 21228',
-            companyStreet: parsed.companyStreet || 'Kuriyedam, Ayikkarapadi',
-            companyCity: parsed.companyCity || 'Malappuram',
-            companyState: parsed.companyState || 'Kerala',
-            companyPin: parsed.companyPin || '673637',
+            companyPhone: (!parsed.companyPhone || parsed.companyPhone.includes('75108') || parsed.companyPhone.includes('75107')) ? '+91 89218 52923' : parsed.companyPhone,
+            companyStreet: (!parsed.companyStreet || parsed.companyStreet.includes('Kuriyedam') || parsed.companyStreet.includes('Kozhikode')) ? 'Kechery' : parsed.companyStreet,
+            companyCity: (!parsed.companyCity || parsed.companyCity.includes('Malappuram') || parsed.companyCity.includes('Kozhikode')) ? 'Thrissur District' : parsed.companyCity,
+            companyState: 'Kerala',
+            companyPin: (!parsed.companyPin || parsed.companyPin.includes('67363') || parsed.companyPin.includes('673001')) ? '680 501' : parsed.companyPin,
             contactEmailSubtitle: parsed.contactEmailSubtitle || 'Drop us a line and our executive concierge team will respond within 4 business hours.',
             contactPhoneSubtitle: parsed.contactPhoneSubtitle || 'Mon \u2013 Sat: 9:00 AM to 6:00 PM IST. Standard calling rates apply.',
             contactAddressSubtitle: parsed.contactAddressSubtitle || 'Visit our design flagship experience store or send your return parcels to:'
@@ -300,8 +300,8 @@ const Contact = () => {
                       {contactSettings.contactAddressSubtitle}
                     </p>
                     <p style={{ fontSize: '1rem', fontWeight: 700, color: '#111', margin: 0, lineHeight: '1.6' }}>
-                      {contactSettings.companyStreet}<br />
-                      {contactSettings.companyCity}, {contactSettings.companyState} – {contactSettings.companyPin}
+                      {contactSettings.companyStreet}, {contactSettings.companyCity}<br />
+                      Pin {contactSettings.companyPin}
                     </p>
                   </div>
                 </div>

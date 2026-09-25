@@ -151,34 +151,64 @@ const Footer = () => {
             }}>
               Mykidzo — India's favorite kids & toy brand. We bring safe, BIS-certified, non-toxic STEM toys, educational puzzles, building blocks, and creative play essentials that spark curiosity and joyful childhoods.
             </p>
+
+            {/* Direct Contact Coordinates */}
+            <div style={{
+              fontSize: '0.85rem',
+              color: 'rgba(255, 255, 255, 0.85)',
+              lineHeight: 1.6,
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '0.35rem',
+              marginTop: '0.25rem',
+              padding: '0.65rem 0.85rem',
+              backgroundColor: 'rgba(255, 255, 255, 0.05)',
+              borderRadius: '10px',
+              border: '1px solid rgba(255, 255, 255, 0.08)'
+            }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <i className="fa-solid fa-location-dot" style={{ fontSize: '13px', color: '#ffb703' }}></i>
+                <span>Kechery, Thrissur District, Pin: 680 501</span>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <i className="fa-solid fa-phone" style={{ fontSize: '13px', color: '#ffb703' }}></i>
+                <span>Contact: <a href="tel:8921852923" style={{ color: '#ffffff', textDecoration: 'none', fontWeight: 700 }}>+91 89218 52923</a></span>
+              </div>
+            </div>
             
             {/* Social Links */}
-            <div style={{ display: 'flex', gap: '0.75rem', marginTop: '0.5rem' }}>
+            <div style={{ display: 'flex', gap: '0.75rem', marginTop: '0.25rem' }}>
               {[
                 {
                   name: 'Instagram',
                   icon: <i className="fa-brands fa-instagram" style={{ fontSize: '18px' }}></i>,
-                  href: isJewels 
-                    ? 'https://www.instagram.com/mykidzojewels' 
-                    : 'https://www.instagram.com/mykidzo'
+                  comingSoon: true
                 },
                 {
                   name: 'Facebook',
                   icon: <i className="fa-brands fa-facebook-f" style={{ fontSize: '16px' }}></i>,
-                  href: 'https://www.facebook.com/profile.php?id=61585091964229&mibextid=ZbWKwL'
+                  comingSoon: true
                 },
                 {
                   name: 'WhatsApp',
                   icon: <i className="fa-brands fa-whatsapp" style={{ fontSize: '18px' }}></i>,
-                  href: 'https://wa.me/917510821228'
+                  href: 'https://wa.me/918921852923',
+                  comingSoon: false
                 }
               ].map((social, i) => (
                 <a
                   key={i}
-                  href={social.href}
-                  aria-label={`Follow MYKIDZO on ${social.name}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={social.comingSoon ? '#coming-soon' : social.href}
+                  aria-label={social.comingSoon ? `${social.name} (Coming Soon)` : `Follow MYKIDZO on ${social.name}`}
+                  title={social.comingSoon ? `${social.name} (Coming Soon)` : `Contact MYKIDZO on ${social.name}`}
+                  target={social.comingSoon ? undefined : "_blank"}
+                  rel={social.comingSoon ? undefined : "noopener noreferrer"}
+                  onClick={(e) => {
+                    if (social.comingSoon) {
+                      e.preventDefault();
+                      showAlert(`Our ${social.name} page is coming soon! Stay tuned. ✨`, 'Coming Soon');
+                    }
+                  }}
                   style={{
                     width: '38px',
                     height: '38px',
@@ -189,7 +219,8 @@ const Footer = () => {
                     justifyContent: 'center',
                     color: 'rgba(255, 255, 255, 0.8)',
                     transition: 'all 0.3s ease',
-                    textDecoration: 'none'
+                    textDecoration: 'none',
+                    cursor: 'pointer'
                   }}
                   onMouseEnter={(e) => {
                     e.currentTarget.style.backgroundColor = '#ffffff';

@@ -132,7 +132,7 @@ const Home = () => {
       "url": typeof window !== 'undefined' ? window.location.origin : 'https://mykidzo.com',
       "logo": typeof window !== 'undefined' ? `${window.location.origin}/logo.png` : 'https://mykidzo.com/logo.png',
       "description": "Premium Smart Products, Gadgets & Lifestyle Store",
-      "telephone": "+91 75108 21228",
+      "telephone": "+91 89218 52923",
       "priceRange": "$$",
       "potentialAction": {
         "@type": "SearchAction",

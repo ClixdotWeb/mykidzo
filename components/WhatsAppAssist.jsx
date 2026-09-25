@@ -67,7 +67,7 @@ const WhatsAppAssist = () => {
 
   if (!mounted) return null;
 
-  const whatsappUrl = "https://wa.me/917510821228?text=Hello%20Mykidzo!%20I'm%20visiting%20your%20website%20and%20have%20a%20question.";
+  const whatsappUrl = "https://wa.me/918921852923?text=Hello%20Mykidzo!%20I'm%20visiting%20your%20website%20and%20have%20a%20question.";
 
   return (
     <AnimatePresence>

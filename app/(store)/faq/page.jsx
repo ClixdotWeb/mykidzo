@@ -124,7 +124,7 @@ const FAQ = () => {
   const [openIndex, setOpenIndex] = useState(0);
   const [contactSettings, setContactSettings] = useState({
     companyEmail: 'support@mykidzo.com',
-    companyPhone: '+91 75108 21228'
+    companyPhone: '+91 89218 52923'
   });
 
   useDocumentSEO({
@@ -159,7 +159,7 @@ const FAQ = () => {
           const parsed = JSON.parse(savedInvoice);
           setContactSettings({
             companyEmail: parsed.companyEmail || 'support@mykidzo.com',
-            companyPhone: parsed.companyPhone || '+91 75108 21228'
+            companyPhone: (!parsed.companyPhone || parsed.companyPhone.includes('75108') || parsed.companyPhone.includes('75107')) ? '+91 89218 52923' : parsed.companyPhone
           });
         }
       } catch (e) {

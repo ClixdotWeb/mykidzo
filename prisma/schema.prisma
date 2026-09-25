@@ -110,6 +110,9 @@ model Order {
   discount           Float    @default(0.0)
   couponCode         String   @default("")
   companyDetails     Json?    @default("{}")
+  trackingId         String   @default("")
+  courierPartner     String   @default("")
+  trackingUrl        String   @default("")
   createdAt          DateTime @default(now())
   updatedAt          DateTime @updatedAt
 

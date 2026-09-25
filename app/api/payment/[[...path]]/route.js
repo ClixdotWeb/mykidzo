@@ -259,12 +259,12 @@ export async function POST(req, { params }) {
         let invoiceSettings = {
           companyName: 'Mykidzo Store',
           companyLogo: '',
-          companyStreet: 'Kuriyedam, Ayikkarapadi',
-          companyCity: 'Malappuram',
+          companyStreet: 'Kechery',
+          companyCity: 'Thrissur District',
           companyState: 'Kerala',
-          companyPin: '673637',
+          companyPin: '680 501',
           companyEmail: 'support@mykidzo.com',
-          companyPhone: '+91 75108 21228',
+          companyPhone: '+91 89218 52923',
           invoicePrefix: 'MKO',
           nextInvoiceNum: 1
         };
@@ -410,12 +410,12 @@ export async function POST(req, { params }) {
           companyDetails: {
             companyName: invoiceSettings.companyName || 'Mykidzo Store',
             companyLogo: invoiceSettings.companyLogo || '',
-            companyStreet: invoiceSettings.companyStreet || 'Mullonkal building, Therthally, Alakode',
-            companyCity: invoiceSettings.companyCity || 'Kannur',
+            companyStreet: invoiceSettings.companyStreet || 'Kechery',
+            companyCity: invoiceSettings.companyCity || 'Thrissur District',
             companyState: invoiceSettings.companyState || 'Kerala',
-            companyPin: invoiceSettings.companyPin || '670571',
+            companyPin: invoiceSettings.companyPin || '680 501',
             companyEmail: invoiceSettings.companyEmail || 'support@mykidzo.com',
-            companyPhone: invoiceSettings.companyPhone || '+91 75108 21228'
+            companyPhone: invoiceSettings.companyPhone || '+91 89218 52923'
           }
         };
 

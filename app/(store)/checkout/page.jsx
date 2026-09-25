@@ -1143,12 +1143,12 @@ const Checkout = () => {
       let invoiceSettings = savedSettingsStr ? JSON.parse(savedSettingsStr) : {
         companyName: 'Mykidzo Store',
         companyLogo: '',
-        companyStreet: 'Mullonkal building, Therthally, Alakode',
-        companyCity: 'Kannur',
+        companyStreet: 'Kechery',
+        companyCity: 'Thrissur District',
         companyState: 'Kerala',
-        companyPin: '670571',
+        companyPin: '680 501',
         companyEmail: 'support@mykidzo.com',
-        companyPhone: '+91 75108 21228',
+        companyPhone: '+91 89218 52923',
         invoicePrefix: 'MKO',
         nextInvoiceNum: 1
       };
@@ -1262,12 +1262,12 @@ const Checkout = () => {
     const doc = new jsPDF();
     const settings = order.companyDetails || JSON.parse(localStorage.getItem('vaugun_invoice_settings')) || {
       companyName: 'Mykidzo Store',
-      companyStreet: 'Mullonkal building, Therthally, Alakode',
-      companyCity: 'Kannur',
+      companyStreet: 'Kechery',
+      companyCity: 'Thrissur District',
       companyState: 'Kerala',
-      companyPin: '670571',
+      companyPin: '680 501',
       companyEmail: 'support@mykidzo.com',
-      companyPhone: '+91 75108 21228'
+      companyPhone: '+91 89218 52923'
     };
 
     // Header

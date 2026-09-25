@@ -915,6 +915,23 @@ const AdminDashboard = () => {
   const [isOrderModalOpen, setIsOrderModalOpen] = useState(false);
   const [zoomedImage, setZoomedImage] = useState(null);
 
+  // Order Tracking States (AWB / Courier Partner management)
+  const [trackingForm, setTrackingForm] = useState({ trackingId: '', courierPartner: 'Delhivery', trackingUrl: '' });
+  const [isSavingTracking, setIsSavingTracking] = useState(false);
+
+  useEffect(() => {
+    if (selectedOrder) {
+      const tId = selectedOrder.trackingId || selectedOrder.companyDetails?.trackingId || '';
+      const cPartner = selectedOrder.courierPartner || selectedOrder.companyDetails?.courierPartner || 'Delhivery';
+      const tUrl = selectedOrder.trackingUrl || selectedOrder.companyDetails?.trackingUrl || '';
+      setTrackingForm({
+        trackingId: tId,
+        courierPartner: cPartner,
+        trackingUrl: tUrl
+      });
+    }
+  }, [selectedOrder]);
+
   // Custom Double-Confirmation Deletion States (Shopify & Stripe Style UI Safeguards)
   const [deleteConfirmStep, setDeleteConfirmStep] = useState(0); // 0 = closed, 1 = first warning, 2 = final confirmation
   const [deleteTarget, setDeleteTarget] = useState(null); // { type: 'single', id: 'xxx', name: 'Product Name' } or { type: 'bulk' }
@@ -1017,12 +1034,12 @@ const AdminDashboard = () => {
       menStoreLogo: '',
       womenStoreName: 'Mykidzo WOMEN',
       womenStoreLogo: '',
-      companyStreet: 'Kuriyedam, Ayikkarappadi',
-      companyCity: 'Malappuram',
+      companyStreet: 'Kechery',
+      companyCity: 'Thrissur District',
       companyState: 'Kerala',
-      companyPin: '673633',
+      companyPin: '680 501',
       companyEmail: 'support@mykidzo.com',
-      companyPhone: '7510717920',
+      companyPhone: '8921852923',
       shippingCustomerId: '1283488482',
       contactEmailSubtitle: 'Drop us a line and our executive concierge team will respond within 4 business hours.',
       contactPhoneSubtitle: 'Mon – Sat: 9:00 AM to 6:00 PM IST. Standard calling rates apply.',
@@ -1057,16 +1074,20 @@ const AdminDashboard = () => {
           updated.shippingCustomerId = '1283488482';
           needsUpdate = true;
         }
-        if (updated.companyPin === '673637' || updated.companyPin === '682030') {
-          updated.companyPin = '673633';
+        if (updated.companyPin === '673637' || updated.companyPin === '682030' || updated.companyPin === '673633') {
+          updated.companyPin = '680 501';
           needsUpdate = true;
         }
-        if (!updated.companyPhone || updated.companyPhone === '+91 75108 21228' || updated.companyPhone === '+91 94460 12345') {
-          updated.companyPhone = '7510717920';
+        if (!updated.companyPhone || updated.companyPhone === '+91 75108 21228' || updated.companyPhone === '+91 94460 12345' || updated.companyPhone === '7510717920') {
+          updated.companyPhone = '8921852923';
           needsUpdate = true;
         }
-        if (!updated.companyStreet || updated.companyStreet === 'Kuriyedam, Ayikkarapadi' || updated.companyStreet === 'Vaugun Corporate Office') {
-          updated.companyStreet = 'Kuriyedam, Ayikkarappadi';
+        if (!updated.companyStreet || updated.companyStreet === 'Kuriyedam, Ayikkarapadi' || updated.companyStreet === 'Kuriyedam, Ayikkarappadi' || updated.companyStreet === 'Vaugun Corporate Office') {
+          updated.companyStreet = 'Kechery';
+          needsUpdate = true;
+        }
+        if (!updated.companyCity || updated.companyCity === 'Malappuram' || updated.companyCity === 'malappuram') {
+          updated.companyCity = 'Thrissur District';
           needsUpdate = true;
         }
         if (parsed.companyName !== 'Mykidzo') {
@@ -2346,10 +2367,10 @@ const AdminDashboard = () => {
 
     const customerId = settings?.shippingCustomerId || '1283488482';
     const compName = settings?.companyName || 'Mykidzo';
-    const compStreet = settings?.companyStreet || 'Kuriyedam,Ayikkarappadi';
-    const compCity = settings?.companyCity || 'malappuram';
-    const compPin = settings?.companyPin || '673633';
-    const compPhone = settings?.companyPhone || '7510717920';
+    const compStreet = settings?.companyStreet || 'Kechery';
+    const compCity = settings?.companyCity || 'Thrissur District';
+    const compPin = settings?.companyPin || '680 501';
+    const compPhone = settings?.companyPhone || '8921852923';
 
     const custName = order.user || 'Customer';
     const custStreet = order.address?.street || '';
@@ -2507,12 +2528,12 @@ const AdminDashboard = () => {
     const invoiceSettings = savedSettingsStr ? JSON.parse(savedSettingsStr) : {
       companyName: 'Mykidzo',
       companyLogo: '',
-      companyStreet: 'Kuriyedam, Ayikkarappadi',
-      companyCity: 'Malappuram',
+      companyStreet: 'Kechery',
+      companyCity: 'Thrissur District',
       companyState: 'Kerala',
-      companyPin: '673633',
+      companyPin: '680 501',
       companyEmail: 'support@mykidzo.com',
-      companyPhone: '7510717920',
+      companyPhone: '8921852923',
       shippingCustomerId: '1283488482',
       invoicePrefix: 'MKO',
       nextInvoiceNum: 1
@@ -4181,6 +4202,165 @@ const AdminDashboard = () => {
           console.error('Failed to trigger order status notification:', err);
         }
       }
+    }
+  };
+
+  // Update order tracking info handler (AWB, Courier Partner, Direct Tracking URL)
+  const handleUpdateOrderTracking = async (orderId) => {
+    if (!orderId) return;
+    setIsSavingTracking(true);
+    try {
+      const cleanedTrackingId = (trackingForm.trackingId || '').trim();
+      const cleanedCourier = (trackingForm.courierPartner || 'Delhivery').trim();
+      let directUrl = (trackingForm.trackingUrl || '').trim();
+
+      // Auto generate tracking URL if not provided based on courier partner
+      if (!directUrl && cleanedTrackingId) {
+        const lowerCourier = cleanedCourier.toLowerCase();
+        if (lowerCourier.includes('delhivery')) {
+          directUrl = `https://www.delhivery.com/track/package/${encodeURIComponent(cleanedTrackingId)}`;
+        } else if (lowerCourier.includes('blue')) {
+          directUrl = `https://www.bluedart.com/tracking`;
+        } else if (lowerCourier.includes('dtdc')) {
+          directUrl = `https://www.dtdc.in/tracking/shipment-tracking.asp`;
+        } else if (lowerCourier.includes('post')) {
+          directUrl = `https://www.indiapost.gov.in/_layouts/15/dpt.cpt.integration/trackconsignment.aspx`;
+        } else if (lowerCourier.includes('xpress')) {
+          directUrl = `https://www.xpressbees.com/shipment/tracking?awb=${encodeURIComponent(cleanedTrackingId)}`;
+        } else if (lowerCourier.includes('shadow')) {
+          directUrl = `https://tracker.shadowfax.in/#/track`;
+        }
+      }
+
+      // 1. Optimistic UI update in orders state
+      setOrders(prev => prev.map(o => {
+        if (o._id === orderId) {
+          return {
+            ...o,
+            trackingId: cleanedTrackingId,
+            courierPartner: cleanedCourier,
+            trackingUrl: directUrl,
+            companyDetails: {
+              ...(o.companyDetails || {}),
+              trackingId: cleanedTrackingId,
+              courierPartner: cleanedCourier,
+              trackingUrl: directUrl
+            }
+          };
+        }
+        return o;
+      }));
+
+      // 2. Update selectedOrder if currently open in modal
+      if (selectedOrder && selectedOrder._id === orderId) {
+        setSelectedOrder(prev => ({
+          ...prev,
+          trackingId: cleanedTrackingId,
+          courierPartner: cleanedCourier,
+          trackingUrl: directUrl,
+          companyDetails: {
+            ...(prev?.companyDetails || {}),
+            trackingId: cleanedTrackingId,
+            courierPartner: cleanedCourier,
+            trackingUrl: directUrl
+          }
+        }));
+      }
+
+      // 3. Update localStorage fallback cache
+      try {
+        const stored = localStorage.getItem('vaugun_orders');
+        if (stored) {
+          const list = JSON.parse(stored);
+          const updated = list.map(o => {
+            if (o._id === orderId) {
+              return {
+                ...o,
+                trackingId: cleanedTrackingId,
+                courierPartner: cleanedCourier,
+                trackingUrl: directUrl,
+                companyDetails: {
+                  ...(o.companyDetails || {}),
+                  trackingId: cleanedTrackingId,
+                  courierPartner: cleanedCourier,
+                  trackingUrl: directUrl
+                }
+              };
+            }
+            return o;
+          });
+          localStorage.setItem('vaugun_orders', JSON.stringify(updated));
+        }
+      } catch (storageErr) {
+        console.warn('LocalStorage tracking sync warning:', storageErr);
+      }
+
+      // 4. Persist to API database
+      const authToken = localStorage.getItem('vaugun_token') || token;
+      const payload = {
+        trackingId: cleanedTrackingId,
+        courierPartner: cleanedCourier,
+        trackingUrl: directUrl,
+        companyDetails: {
+          trackingId: cleanedTrackingId,
+          courierPartner: cleanedCourier,
+          trackingUrl: directUrl
+        }
+      };
+
+      const res = await fetch(`${API_BASE_URL}/orders/${orderId}`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${authToken}`
+        },
+        body: JSON.stringify(payload)
+      });
+
+      if (!res.ok) {
+        // Fallback to tracking specific endpoint
+        await fetch(`${API_BASE_URL}/orders/${orderId}/tracking`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${authToken}`
+          },
+          body: JSON.stringify(payload)
+        }).catch(() => {});
+      }
+
+      // 5. Send notification to user
+      if (cleanedTrackingId && selectedOrder) {
+        let recipientUserId = selectedOrder.userId;
+        if (!recipientUserId && selectedOrder.email) {
+          const matchingUser = users.find(u => u.email?.toLowerCase() === selectedOrder.email?.toLowerCase());
+          if (matchingUser) recipientUserId = matchingUser._id || matchingUser.id;
+        }
+
+        if (recipientUserId) {
+          fetch(`${API_BASE_URL}/notifications`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${authToken}`
+            },
+            body: JSON.stringify({
+              userId: recipientUserId,
+              title: 'Order Tracking ID Added 🚚',
+              message: `Tracking ID ${cleanedTrackingId} via ${cleanedCourier} has been assigned to order ${selectedOrder.invoiceNumber || selectedOrder._id}.`,
+              type: 'order_status',
+              link: '/profile'
+            })
+          }).catch(e => console.error('Notification trigger error:', e));
+        }
+      }
+
+      triggerToast('Tracking ID and Courier updated successfully!', 'success');
+    } catch (err) {
+      console.error('Failed to update tracking ID:', err);
+      triggerToast('Error saving tracking info: ' + (err.message || 'Check console'), 'error');
+    } finally {
+      setIsSavingTracking(false);
     }
   };
 
@@ -11182,6 +11362,26 @@ const AdminDashboard = () => {
                             </span>
                           </div>
                         </div>
+
+                        {/* Mobile Tracking ID info if available */}
+                        {(o.trackingId || o.companyDetails?.trackingId) && (
+                          <div style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '0.4rem',
+                            marginTop: '0.45rem',
+                            padding: '0.25rem 0.6rem',
+                            borderRadius: '6px',
+                            backgroundColor: '#eff6ff',
+                            border: '1px solid #bfdbfe',
+                            fontSize: '0.72rem',
+                            color: '#1e40af'
+                          }}>
+                            <Truck size={13} style={{ flexShrink: 0 }} />
+                            <span style={{ fontWeight: 600 }}>{o.courierPartner || o.companyDetails?.courierPartner || 'Courier'}:</span>
+                            <span style={{ fontFamily: 'monospace', fontWeight: 800 }}>{o.trackingId || o.companyDetails?.trackingId}</span>
+                          </div>
+                        )}
                         
                         <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'flex-end', marginTop: '0.25rem' }}>
                           <button
@@ -11242,6 +11442,7 @@ const AdminDashboard = () => {
                         <th style={{ padding: '0.75rem 1rem', fontSize: '0.75rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Date</th>
                         <th style={{ padding: '0.75rem 1rem', fontSize: '0.75rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Total Price</th>
                         <th style={{ padding: '0.75rem 1rem', fontSize: '0.75rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Status</th>
+                        <th style={{ padding: '0.75rem 1rem', fontSize: '0.75rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Tracking / AWB</th>
                         <th style={{ padding: '0.75rem 1rem', fontSize: '0.75rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em', textAlign: 'right' }}>Details</th>
                       </tr>
                     </thead>
@@ -11295,6 +11496,37 @@ const AdminDashboard = () => {
                             }}>
                               {o.status}
                             </span>
+                          </td>
+
+                          {/* Tracking ID badging */}
+                          <td style={{ padding: '0.75rem 1rem' }}>
+                            {(o.trackingId || o.companyDetails?.trackingId) ? (
+                              <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
+                                <span style={{
+                                  fontFamily: 'monospace',
+                                  fontSize: '0.74rem',
+                                  fontWeight: 700,
+                                  color: '#1e40af',
+                                  backgroundColor: '#eff6ff',
+                                  padding: '2px 6px',
+                                  borderRadius: '4px',
+                                  border: '1px solid #bfdbfe',
+                                  display: 'inline-flex',
+                                  alignItems: 'center',
+                                  gap: '4px',
+                                  width: 'fit-content'
+                                }}>
+                                  <Truck size={11} /> {o.trackingId || o.companyDetails?.trackingId}
+                                </span>
+                                <span style={{ fontSize: '0.68rem', color: '#6b7280', fontWeight: 600 }}>
+                                  {o.courierPartner || o.companyDetails?.courierPartner || 'Courier'}
+                                </span>
+                              </div>
+                            ) : (
+                              <span style={{ fontSize: '0.72rem', color: '#9ca3af', fontStyle: 'italic' }}>
+                                Not Added
+                              </span>
+                            )}
                           </td>
 
                           {/* Order Details Click Actions */}
@@ -11568,6 +11800,228 @@ const AdminDashboard = () => {
                           </div>
 
 
+                        </div>
+
+                        {/* Courier & Tracking ID (AWB) Management Card */}
+                        <div style={{
+                          padding: isMobile ? '1rem' : '1.25rem 1.5rem',
+                          borderRadius: '12px',
+                          border: '1.5px solid #bfdbfe',
+                          backgroundColor: '#f8faff',
+                          boxShadow: '0 2px 8px rgba(37, 99, 235, 0.04)',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          gap: '1rem'
+                        }}>
+                          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem' }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                              <div style={{
+                                width: '32px',
+                                height: '32px',
+                                borderRadius: '8px',
+                                backgroundColor: '#dbeafe',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                color: '#1e40af'
+                              }}>
+                                <Truck size={18} />
+                              </div>
+                              <div>
+                                <h4 style={{ margin: 0, fontSize: '0.88rem', fontWeight: 800, color: '#1e3a8a', textTransform: 'uppercase', letterSpacing: '0.3px' }}>
+                                  Shipment & Tracking Details
+                                </h4>
+                                <span style={{ fontSize: '0.72rem', color: '#64748b' }}>
+                                  Enter Tracking / AWB ID so customer can track in "My Orders"
+                                </span>
+                              </div>
+                            </div>
+                            
+                            {(selectedOrder.trackingId || selectedOrder.companyDetails?.trackingId) && (
+                              <span style={{
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: '0.3rem',
+                                padding: '0.2rem 0.6rem',
+                                borderRadius: '100px',
+                                backgroundColor: '#dcfce7',
+                                color: '#166534',
+                                fontSize: '0.72rem',
+                                fontWeight: 700,
+                                border: '1px solid #bbf7d0'
+                              }}>
+                                <CheckCircle2 size={12} /> Active Tracking
+                              </span>
+                            )}
+                          </div>
+
+                          <div style={{
+                            display: 'grid',
+                            gridTemplateColumns: isMobile ? '1fr' : '1fr 1.5fr',
+                            gap: '0.75rem'
+                          }}>
+                            {/* Courier Partner Selector */}
+                            <div>
+                              <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: '#334155', marginBottom: '0.35rem' }}>
+                                Courier Partner
+                              </label>
+                              <select
+                                value={trackingForm.courierPartner}
+                                onChange={(e) => setTrackingForm(prev => ({ ...prev, courierPartner: e.target.value }))}
+                                style={{
+                                  width: '100%',
+                                  padding: '0.6rem 0.75rem',
+                                  borderRadius: '8px',
+                                  border: '1px solid #cbd5e1',
+                                  backgroundColor: '#ffffff',
+                                  fontSize: '0.82rem',
+                                  fontWeight: 600,
+                                  color: '#0f172a',
+                                  outline: 'none'
+                                }}
+                              >
+                                <option value="Delhivery">Delhivery</option>
+                                <option value="Blue Dart">Blue Dart</option>
+                                <option value="DTDC">DTDC</option>
+                                <option value="India Post">India Post</option>
+                                <option value="Xpressbees">Xpressbees</option>
+                                <option value="Shadowfax">Shadowfax</option>
+                                <option value="Ekart Logistics">Ekart Logistics</option>
+                                <option value="Amazon Shipping">Amazon Shipping</option>
+                                <option value="Professional Couriers">Professional Couriers</option>
+                                <option value="Speed Post">Speed Post</option>
+                                <option value="Other">Other Courier</option>
+                              </select>
+                            </div>
+
+                            {/* Tracking ID / AWB Number */}
+                            <div>
+                              <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: '#334155', marginBottom: '0.35rem' }}>
+                                Tracking ID / AWB Number <span style={{ color: '#ef4444' }}>*</span>
+                              </label>
+                              <div style={{ position: 'relative' }}>
+                                <input
+                                  type="text"
+                                  placeholder="e.g. 142387192837 or DEL12345"
+                                  value={trackingForm.trackingId}
+                                  onChange={(e) => setTrackingForm(prev => ({ ...prev, trackingId: e.target.value }))}
+                                  style={{
+                                    width: '100%',
+                                    padding: '0.6rem 0.75rem',
+                                    borderRadius: '8px',
+                                    border: '1px solid #cbd5e1',
+                                    backgroundColor: '#ffffff',
+                                    fontSize: '0.84rem',
+                                    fontWeight: 700,
+                                    color: '#0f172a',
+                                    letterSpacing: '0.5px',
+                                    outline: 'none',
+                                    boxSizing: 'border-box'
+                                  }}
+                                />
+                              </div>
+                            </div>
+                          </div>
+
+                          {/* Direct Tracking Link (Optional) */}
+                          <div>
+                            <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: '#334155', marginBottom: '0.35rem' }}>
+                              Custom Tracking URL (Optional - will auto-generate if empty)
+                            </label>
+                            <input
+                              type="url"
+                              placeholder="https://track.courier.com/..."
+                              value={trackingForm.trackingUrl}
+                              onChange={(e) => setTrackingForm(prev => ({ ...prev, trackingUrl: e.target.value }))}
+                              style={{
+                                width: '100%',
+                                padding: '0.55rem 0.75rem',
+                                borderRadius: '8px',
+                                border: '1px solid #cbd5e1',
+                                backgroundColor: '#ffffff',
+                                fontSize: '0.8rem',
+                                color: '#475569',
+                                outline: 'none',
+                                boxSizing: 'border-box'
+                              }}
+                            />
+                          </div>
+
+                          {/* Actions: Save button & quick links */}
+                          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', paddingTop: '0.25rem' }}>
+                            <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                              {trackingForm.trackingId && (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    navigator.clipboard.writeText(trackingForm.trackingId);
+                                    triggerToast('Tracking ID copied to clipboard!', 'success');
+                                  }}
+                                  style={{
+                                    padding: '0.45rem 0.75rem',
+                                    borderRadius: '6px',
+                                    border: '1px solid #cbd5e1',
+                                    backgroundColor: '#ffffff',
+                                    color: '#475569',
+                                    fontSize: '0.75rem',
+                                    fontWeight: 600,
+                                    cursor: 'pointer',
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    gap: '0.3rem'
+                                  }}
+                                >
+                                  Copy AWB
+                                </button>
+                              )}
+                              {(selectedOrder.trackingUrl || selectedOrder.companyDetails?.trackingUrl) && (
+                                <a
+                                  href={selectedOrder.trackingUrl || selectedOrder.companyDetails?.trackingUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  style={{
+                                    padding: '0.45rem 0.75rem',
+                                    borderRadius: '6px',
+                                    border: '1px solid #bfdbfe',
+                                    backgroundColor: '#eff6ff',
+                                    color: '#2563eb',
+                                    fontSize: '0.75rem',
+                                    fontWeight: 700,
+                                    textDecoration: 'none',
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    gap: '0.3rem'
+                                  }}
+                                >
+                                  Open Courier Portal ↗
+                                </a>
+                              )}
+                            </div>
+
+                            <button
+                              type="button"
+                              onClick={() => handleUpdateOrderTracking(selectedOrder._id)}
+                              disabled={isSavingTracking}
+                              style={{
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: '0.4rem',
+                                padding: '0.55rem 1.2rem',
+                                borderRadius: '8px',
+                                border: 'none',
+                                backgroundColor: '#2563eb',
+                                color: '#ffffff',
+                                fontSize: '0.8rem',
+                                fontWeight: 700,
+                                cursor: isSavingTracking ? 'not-allowed' : 'pointer',
+                                boxShadow: '0 2px 6px rgba(37, 99, 235, 0.25)',
+                                transition: 'all 0.15s'
+                              }}
+                            >
+                              {isSavingTracking ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}
+                              <span>{isSavingTracking ? 'Saving...' : 'Save Tracking Info'}</span>
+                            </button>
+                          </div>
                         </div>
 
                         {/* Ordered Products List Card */}

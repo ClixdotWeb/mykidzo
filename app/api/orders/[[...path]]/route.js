@@ -248,12 +248,12 @@ export async function POST(req, { params }) {
       let invoiceSettings = {
         companyName: 'Mykidzo Store',
         companyLogo: '',
-        companyStreet: 'Kuriyedam, Ayikkarapadi',
-        companyCity: 'Malappuram',
+        companyStreet: 'Kechery',
+        companyCity: 'Thrissur District',
         companyState: 'Kerala',
-        companyPin: '673637',
+        companyPin: '680 501',
         companyEmail: 'support@mykidzo.com',
-        companyPhone: '+91 75108 21228',
+        companyPhone: '+91 89218 52923',
         invoicePrefix: 'MKO',
         nextInvoiceNum: 1
       };
@@ -294,12 +294,12 @@ export async function POST(req, { params }) {
       companyDetails = {
         companyName: invoiceSettings.companyName || 'Mykidzo Store',
         companyLogo: invoiceSettings.companyLogo || '',
-        companyStreet: invoiceSettings.companyStreet || 'Kuriyedam, Ayikkarapadi',
-        companyCity: invoiceSettings.companyCity || 'Malappuram',
+        companyStreet: invoiceSettings.companyStreet || 'Kechery',
+        companyCity: invoiceSettings.companyCity || 'Thrissur District',
         companyState: invoiceSettings.companyState || 'Kerala',
-        companyPin: invoiceSettings.companyPin || '673637',
+        companyPin: invoiceSettings.companyPin || '680 501',
         companyEmail: invoiceSettings.companyEmail || 'support@mykidzo.com',
-        companyPhone: invoiceSettings.companyPhone || '+91 75108 21228'
+        companyPhone: invoiceSettings.companyPhone || '+91 89218 52923'
       };
     }
 
@@ -401,7 +401,7 @@ export async function POST(req, { params }) {
   }
 }
 
-// PUT /api/orders/:id/status
+// PUT /api/orders/:id, /api/orders/:id/status, /api/orders/:id/tracking
 export async function PUT(req, { params }) {
   await initAPI();
   const user = await getAuthenticatedUser(req);
@@ -415,28 +415,62 @@ export async function PUT(req, { params }) {
 
   if (!id) return errorResponse('Order ID is required', 400);
 
-  if (subAction === 'status') {
+  if (!subAction || subAction === 'status' || subAction === 'tracking') {
     try {
-      const { status } = await req.json();
-      if (!status) return errorResponse('Status is required', 400);
+      const body = await req.json();
+      const { status, trackingId, courierPartner, trackingUrl } = body;
+
+      if (!status && trackingId === undefined && courierPartner === undefined && trackingUrl === undefined) {
+        return errorResponse('No update data provided', 400);
+      }
 
       if (!isDatabaseConnected) {
-        const index = memoryOrders.findIndex(o => o._id === id);
+        const index = memoryOrders.findIndex(o => o._id === id || o.id === id);
         if (index === -1) return errorResponse('Order not found in memory cache', 404);
-        memoryOrders[index].status = status;
+        
+        if (status !== undefined) memoryOrders[index].status = status;
+        if (trackingId !== undefined) memoryOrders[index].trackingId = trackingId;
+        if (courierPartner !== undefined) memoryOrders[index].courierPartner = courierPartner;
+        if (trackingUrl !== undefined) memoryOrders[index].trackingUrl = trackingUrl;
+
+        const existingCompanyDetails = memoryOrders[index].companyDetails || {};
+        memoryOrders[index].companyDetails = {
+          ...existingCompanyDetails,
+          ...(trackingId !== undefined ? { trackingId } : {}),
+          ...(courierPartner !== undefined ? { courierPartner } : {}),
+          ...(trackingUrl !== undefined ? { trackingUrl } : {})
+        };
+
         memoryOrders[index].updatedAt = new Date().toISOString();
         saveMemoryOrders();
-        return jsonResponse(memoryOrders[index], 200, { message: 'Order status updated in memory successfully' });
+        return jsonResponse(memoryOrders[index], 200, { message: 'Order updated successfully' });
       }
+
+      const orderDoc = await Order.findById(id);
+      if (!orderDoc) return errorResponse('Order not found', 404);
+
+      const updatePayload = {};
+      if (status !== undefined) updatePayload.status = status;
+      if (trackingId !== undefined) updatePayload.trackingId = trackingId;
+      if (courierPartner !== undefined) updatePayload.courierPartner = courierPartner;
+      if (trackingUrl !== undefined) updatePayload.trackingUrl = trackingUrl;
+
+      const existingCompanyDetails = (orderDoc.companyDetails && typeof orderDoc.companyDetails === 'object') ? orderDoc.companyDetails : {};
+      updatePayload.companyDetails = {
+        ...existingCompanyDetails,
+        ...(trackingId !== undefined ? { trackingId } : {}),
+        ...(courierPartner !== undefined ? { courierPartner } : {}),
+        ...(trackingUrl !== undefined ? { trackingUrl } : {})
+      };
 
       const updatedOrder = await Order.findByIdAndUpdate(
         id,
-        { status },
+        updatePayload,
         { new: true }
       );
       if (!updatedOrder) return errorResponse('Order not found', 404);
 
-      return jsonResponse(updatedOrder, 200, { message: 'Order status updated successfully' });
+      return jsonResponse(updatedOrder, 200, { message: 'Order updated successfully' });
     } catch (err) {
       return errorResponse(err.message, 500);
     }

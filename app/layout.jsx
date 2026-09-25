@@ -86,14 +86,14 @@ const localBusinessSchema = {
   "name": "Mykidzo Store",
   "image": "https://mykidzo.com/logo.png",
   "url": "https://mykidzo.com",
-  "telephone": "+91-9876543210",
+  "telephone": "+91 89218 52923",
   "priceRange": "₹₹",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "Mykidzo Headquarters",
-    "addressLocality": "Bengaluru",
-    "addressRegion": "Karnataka",
-    "postalCode": "560001",
+    "streetAddress": "Kechery",
+    "addressLocality": "Thrissur District",
+    "addressRegion": "Kerala",
+    "postalCode": "680 501",
     "addressCountry": "IN"
   },
   "openingHoursSpecification": {

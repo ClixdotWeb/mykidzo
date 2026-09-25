@@ -9,7 +9,7 @@ import {
   User, Mail, Shield, ShieldCheck, Heart, ShoppingBag, Lock, Camera,
   LogOut, CheckCircle, CheckCircle2, Clock, Trash2, ArrowRight,
   Settings, CreditCard, MapPin, Bell, HelpCircle, ChevronRight,
-  Package, Truck, RefreshCcw, X, Check, AlertTriangle,
+  Package, Truck, RefreshCcw, X, Check, AlertTriangle, Copy,
   Edit2, Plus, Star, Home, Briefcase, Phone, ChevronDown as ChevronDownIcon
 } from 'lucide-react';
 import { Link, useLocation } from '@/hooks/useRouterShim';
@@ -1661,6 +1661,132 @@ export default function Profile() {
                               })}
                             </div>
 
+                            {/* Tracking Information Banner if dispatched / tracking ID assigned */}
+                            {(order.trackingId || order.companyDetails?.trackingId) && (
+                              <div style={{
+                                padding: '0.85rem 1.25rem',
+                                backgroundColor: '#f0f9ff',
+                                borderTop: '1px solid #bae6fd',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'space-between',
+                                flexWrap: 'wrap',
+                                gap: '0.75rem'
+                              }}>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                                  <div style={{
+                                    width: '32px',
+                                    height: '32px',
+                                    borderRadius: '8px',
+                                    backgroundColor: '#0284c7',
+                                    color: '#ffffff',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    flexShrink: 0
+                                  }}>
+                                    <Truck size={17} />
+                                  </div>
+                                  <div>
+                                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
+                                      <span style={{ fontSize: '0.75rem', fontWeight: 800, color: '#0369a1', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                                        {order.courierPartner || order.companyDetails?.courierPartner || 'Courier Partner'}:
+                                      </span>
+                                      <span style={{
+                                        fontFamily: 'monospace',
+                                        fontSize: '0.85rem',
+                                        fontWeight: 800,
+                                        color: '#0c4a6e',
+                                        backgroundColor: '#e0f2fe',
+                                        padding: '2px 8px',
+                                        borderRadius: '6px',
+                                        border: '1px solid #7dd3fc'
+                                      }}>
+                                        {order.trackingId || order.companyDetails?.trackingId}
+                                      </span>
+                                    </div>
+                                    <span style={{ fontSize: '0.72rem', color: '#0284c7', fontWeight: 500 }}>
+                                      Shipment is tracked live with carrier
+                                    </span>
+                                  </div>
+                                </div>
+
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                                  <button
+                                    type="button"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      const tId = order.trackingId || order.companyDetails?.trackingId;
+                                      navigator.clipboard.writeText(tId);
+                                      alert('Tracking ID copied: ' + tId);
+                                    }}
+                                    title="Copy Tracking ID"
+                                    style={{
+                                      padding: '0.4rem 0.75rem',
+                                      borderRadius: '6px',
+                                      border: '1px solid #7dd3fc',
+                                      backgroundColor: '#ffffff',
+                                      color: '#0369a1',
+                                      fontSize: '0.75rem',
+                                      fontWeight: 700,
+                                      cursor: 'pointer',
+                                      display: 'inline-flex',
+                                      alignItems: 'center',
+                                      gap: '0.3rem',
+                                      transition: 'all 0.15s'
+                                    }}
+                                  >
+                                    <Copy size={13} /> Copy ID
+                                  </button>
+                                  {(order.trackingUrl || order.companyDetails?.trackingUrl) ? (
+                                    <a
+                                      href={order.trackingUrl || order.companyDetails?.trackingUrl}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      onClick={(e) => e.stopPropagation()}
+                                      style={{
+                                        padding: '0.4rem 0.85rem',
+                                        borderRadius: '6px',
+                                        border: 'none',
+                                        backgroundColor: '#0284c7',
+                                        color: '#ffffff',
+                                        fontSize: '0.75rem',
+                                        fontWeight: 700,
+                                        textDecoration: 'none',
+                                        display: 'inline-flex',
+                                        alignItems: 'center',
+                                        gap: '0.3rem',
+                                        boxShadow: '0 2px 4px rgba(2, 132, 199, 0.25)'
+                                      }}
+                                    >
+                                      Track Package ↗
+                                    </a>
+                                  ) : (
+                                    <Link
+                                      to={`/order-tracking?orderId=${encodeURIComponent(order.trackingId || order._id)}`}
+                                      onClick={(e) => e.stopPropagation()}
+                                      style={{
+                                        padding: '0.4rem 0.85rem',
+                                        borderRadius: '6px',
+                                        border: 'none',
+                                        backgroundColor: '#0284c7',
+                                        color: '#ffffff',
+                                        fontSize: '0.75rem',
+                                        fontWeight: 700,
+                                        textDecoration: 'none',
+                                        display: 'inline-flex',
+                                        alignItems: 'center',
+                                        gap: '0.3rem',
+                                        boxShadow: '0 2px 4px rgba(2, 132, 199, 0.25)'
+                                      }}
+                                    >
+                                      Track Package ↗
+                                    </Link>
+                                  )}
+                                </div>
+                              </div>
+                            )}
+
                             {/* Card Footer: Status & Action */}
                             <div className="order-card-footer" style={{
                               backgroundColor: 'rgba(255, 255, 255, 0.45)',
@@ -2912,6 +3038,148 @@ export default function Profile() {
                     })}
                   </div>
                 </div>
+
+                {/* Consignment / Live Tracking ID Card in Modal */}
+                {(selectedOrder.trackingId || selectedOrder.companyDetails?.trackingId) && (
+                  <div style={{
+                    backgroundColor: '#f0f9ff',
+                    borderRadius: '16px',
+                    padding: isMobile ? '1rem' : '1.25rem 1.5rem',
+                    marginBottom: isMobile ? '1.25rem' : '2rem',
+                    border: '1.5px solid #bae6fd',
+                    display: 'flex',
+                    flexDirection: isMobile ? 'column' : 'row',
+                    alignItems: isMobile ? 'flex-start' : 'center',
+                    justifyContent: 'space-between',
+                    gap: '1rem',
+                    boxShadow: '0 4px 12px rgba(2, 132, 199, 0.06)'
+                  }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
+                      <div style={{
+                        width: '42px',
+                        height: '42px',
+                        borderRadius: '12px',
+                        backgroundColor: '#0284c7',
+                        color: '#ffffff',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        flexShrink: 0,
+                        boxShadow: '0 4px 10px rgba(2, 132, 199, 0.2)'
+                      }}>
+                        <Truck size={22} />
+                      </div>
+                      <div>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                          <span style={{ fontSize: '0.74rem', fontWeight: 800, color: '#0369a1', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                            Courier: {selectedOrder.courierPartner || selectedOrder.companyDetails?.courierPartner || 'Courier Partner'}
+                          </span>
+                          <span style={{
+                            backgroundColor: '#e0f2fe',
+                            color: '#0369a1',
+                            fontSize: '0.68rem',
+                            fontWeight: 700,
+                            padding: '2px 8px',
+                            borderRadius: '100px',
+                            border: '1px solid #bae6fd'
+                          }}>
+                            Live Consignment
+                          </span>
+                        </div>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '0.3rem', flexWrap: 'wrap' }}>
+                          <span style={{ fontSize: '0.78rem', color: '#475569', fontWeight: 600 }}>Tracking / AWB ID:</span>
+                          <span style={{
+                            fontFamily: 'monospace',
+                            fontSize: '0.95rem',
+                            fontWeight: 800,
+                            color: '#0c4a6e',
+                            backgroundColor: '#ffffff',
+                            padding: '3px 10px',
+                            borderRadius: '6px',
+                            border: '1px solid #7dd3fc'
+                          }}>
+                            {selectedOrder.trackingId || selectedOrder.companyDetails?.trackingId}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div style={{ display: 'flex', gap: '0.5rem', width: isMobile ? '100%' : 'auto', flexWrap: 'wrap' }}>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const id = selectedOrder.trackingId || selectedOrder.companyDetails?.trackingId;
+                          navigator.clipboard.writeText(id);
+                          alert('Tracking ID copied: ' + id);
+                        }}
+                        style={{
+                          flex: isMobile ? 1 : 'none',
+                          padding: '0.55rem 0.9rem',
+                          borderRadius: '8px',
+                          border: '1px solid #cbd5e1',
+                          backgroundColor: '#ffffff',
+                          color: '#334155',
+                          fontSize: '0.8rem',
+                          fontWeight: 700,
+                          cursor: 'pointer',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          gap: '0.35rem'
+                        }}
+                      >
+                        <Copy size={14} /> Copy ID
+                      </button>
+                      {(selectedOrder.trackingUrl || selectedOrder.companyDetails?.trackingUrl) ? (
+                        <a
+                          href={selectedOrder.trackingUrl || selectedOrder.companyDetails?.trackingUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{
+                            flex: isMobile ? 1 : 'none',
+                            padding: '0.55rem 1.1rem',
+                            borderRadius: '8px',
+                            border: 'none',
+                            backgroundColor: '#0284c7',
+                            color: '#ffffff',
+                            fontSize: '0.8rem',
+                            fontWeight: 700,
+                            textDecoration: 'none',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            gap: '0.35rem',
+                            boxShadow: '0 2px 6px rgba(2, 132, 199, 0.25)'
+                          }}
+                        >
+                          Track on Courier Site ↗
+                        </a>
+                      ) : (
+                        <Link
+                          to={`/order-tracking?orderId=${encodeURIComponent(selectedOrder.trackingId || selectedOrder._id)}`}
+                          style={{
+                            flex: isMobile ? 1 : 'none',
+                            padding: '0.55rem 1.1rem',
+                            borderRadius: '8px',
+                            border: 'none',
+                            backgroundColor: '#0284c7',
+                            color: '#ffffff',
+                            fontSize: '0.8rem',
+                            fontWeight: 700,
+                            textDecoration: 'none',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            gap: '0.35rem',
+                            boxShadow: '0 2px 6px rgba(2, 132, 199, 0.25)'
+                          }}
+                        >
+                          Track Order Live ↗
+                        </Link>
+                      )}
+                    </div>
+                  </div>
+                )}
 
                 {/* Items List */}
                 <div style={{ marginBottom: isMobile ? '1.5rem' : '2rem' }}>

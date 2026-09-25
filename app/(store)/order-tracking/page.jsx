@@ -98,6 +98,8 @@ const OrderTracking = () => {
     const localMatch = localOrders.find(o => 
       (o._id && o._id.toLowerCase() === queryLower) ||
       (o.invoiceNumber && o.invoiceNumber.toLowerCase() === queryLower) ||
+      (o.trackingId && o.trackingId.toLowerCase() === queryLower) ||
+      (o.companyDetails?.trackingId && o.companyDetails.trackingId.toLowerCase() === queryLower) ||
       (o.phone && o.phone.replace(/\D/g, '').includes(query.replace(/\D/g, ''))) ||
       (o.email && o.email.toLowerCase() === queryLower)
     );
@@ -275,6 +277,40 @@ const OrderTracking = () => {
                     <h3 style={{ margin: '0.2rem 0 0 0', fontSize: '1.4rem', fontWeight: 800, color: '#0f172a' }}>
                       #{foundOrder?._id || trackingId.toUpperCase()}
                     </h3>
+                    {(foundOrder?.trackingId || foundOrder?.companyDetails?.trackingId) && (
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginTop: '0.35rem', flexWrap: 'wrap' }}>
+                        <span style={{ fontSize: '0.78rem', color: '#64748b', fontWeight: 600 }}>
+                          {foundOrder.courierPartner || foundOrder.companyDetails?.courierPartner || 'Courier'} AWB:
+                        </span>
+                        <span style={{
+                          fontFamily: 'monospace',
+                          fontSize: '0.85rem',
+                          fontWeight: 800,
+                          color: '#0369a1',
+                          backgroundColor: '#e0f2fe',
+                          padding: '1px 6px',
+                          borderRadius: '4px'
+                        }}>
+                          {foundOrder.trackingId || foundOrder.companyDetails?.trackingId}
+                        </span>
+                        {(foundOrder.trackingUrl || foundOrder.companyDetails?.trackingUrl) && (
+                          <a
+                            href={foundOrder.trackingUrl || foundOrder.companyDetails?.trackingUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            style={{
+                              fontSize: '0.75rem',
+                              color: '#2563eb',
+                              fontWeight: 700,
+                              textDecoration: 'none',
+                              marginLeft: '0.25rem'
+                            }}
+                          >
+                            Live Carrier Status ↗
+                          </a>
+                        )}
+                      </div>
+                    )}
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                     <span style={{

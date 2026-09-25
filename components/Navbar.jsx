@@ -164,7 +164,7 @@ const getFormattedTime = () => {
   return now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 };
 
-const WHATSAPP_NUMBER = '917510821228';
+const WHATSAPP_NUMBER = '918921852923';
 
 const SUGGESTIONS = [
   { 
@@ -1649,22 +1649,48 @@ const Navbar = () => {
               borderBottom: 'none',
               transition: 'padding 0.3s ease'
             }}>
-              {/* Left: Hamburger menu toggle */}
-              <button
-                onClick={() => setIsMenuOpen(true)}
-                style={{
-                  border: 'none',
-                  background: 'none',
-                  cursor: 'pointer',
-                  padding: '0.3rem',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  color: '#ffffff'
-                }}
-              >
-                <Menu size={24} strokeWidth={2.2} color="#ffffff" />
-              </button>
+              {/* Left: Hamburger menu toggle + Direct Home button */}
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                <button
+                  onClick={() => setIsMenuOpen(true)}
+                  style={{
+                    border: 'none',
+                    background: 'none',
+                    cursor: 'pointer',
+                    padding: '0.3rem',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    color: '#ffffff'
+                  }}
+                  title="Open Navigation Menu"
+                  aria-label="Open Navigation Menu"
+                >
+                  <Menu size={24} strokeWidth={2.2} color="#ffffff" />
+                </button>
+                <Link
+                  to="/"
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    width: isScrolled ? '32px' : '34px',
+                    height: isScrolled ? '32px' : '34px',
+                    borderRadius: '50%',
+                    backgroundColor: 'rgba(255, 255, 255, 0.18)',
+                    backdropFilter: 'blur(8px)',
+                    WebkitBackdropFilter: 'blur(8px)',
+                    border: '1px solid rgba(255, 255, 255, 0.2)',
+                    color: '#ffffff',
+                    textDecoration: 'none',
+                    transition: 'all 0.2s ease'
+                  }}
+                  title="Go to Home"
+                  aria-label="Go to Home"
+                >
+                  <Home size={isScrolled ? 16 : 17} strokeWidth={2.2} color="#ffffff" />
+                </Link>
+              </div>
 
               {/* Center Logo */}
               <Link to="/" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }}>
@@ -2118,6 +2144,29 @@ const Navbar = () => {
                 </Link>
 
                 <nav style={{ display: 'flex', alignItems: 'center', gap: '1.75rem' }}>
+                  <Link
+                    to="/"
+                    style={{
+                      fontSize: '0.88rem',
+                      fontWeight: 700,
+                      color: location.pathname === '/' ? '#ffffff' : 'rgba(255, 255, 255, 0.95)',
+                      textDecoration: 'none',
+                      transition: 'all 0.2s ease',
+                      fontFamily: '"Plus Jakarta Sans", sans-serif',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '0.4rem',
+                      opacity: location.pathname === '/' ? 1 : 0.92
+                    }}
+                    onMouseEnter={(e) => { e.currentTarget.style.color = '#ffffff'; e.currentTarget.style.opacity = '1'; }}
+                    onMouseLeave={(e) => { 
+                      e.currentTarget.style.color = location.pathname === '/' ? '#ffffff' : 'rgba(255, 255, 255, 0.95)';
+                      e.currentTarget.style.opacity = location.pathname === '/' ? '1' : '0.92';
+                    }}
+                  >
+                    <Home size={15} strokeWidth={2.4} />
+                    Home
+                  </Link>
                   <Link
                     to="/products"
                     style={{
@@ -3060,8 +3109,39 @@ const Navbar = () => {
               {/* Navigation List Items (Matching all green-ticked items from screenshot) */}
               <div style={{ flex: 1, padding: '0.5rem 0' }}>
 
-
-                {/* Item 2: Best Sellers */}
+                {/* Item 1: Home */}
+                <div
+                  onClick={() => {
+                    setIsLeftMenuOpen(false);
+                    setIsMenuOpen(false);
+                    navigate('/');
+                  }}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    padding: '0.85rem 1.25rem',
+                    borderBottom: '1px solid #f1f5f9',
+                    cursor: 'pointer'
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.9rem' }}>
+                    <div style={{
+                      width: '36px',
+                      height: '36px',
+                      borderRadius: '10px',
+                      backgroundColor: '#fef3c7',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      flexShrink: 0
+                    }}>
+                      <Home size={18} color="#b45309" />
+                    </div>
+                    <span style={{ fontSize: '0.92rem', fontWeight: 600, color: '#1e293b' }}>Home</span>
+                  </div>
+                  <ChevronRight size={16} color="#94a3b8" />
+                </div>
                 <div
                   onClick={() => {
                     setIsLeftMenuOpen(false);

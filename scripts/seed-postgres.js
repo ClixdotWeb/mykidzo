@@ -285,11 +285,11 @@ async function seed() {
       value: {
         companyName: 'Mykidzo',
         companyEmail: 'support@mykidzo.com',
-        companyPhone: '+91 9876543210',
-        companyStreet: 'Kozhikode, Kerala',
-        companyCity: 'Kozhikode',
+        companyPhone: '+91 89218 52923',
+        companyStreet: 'Kechery',
+        companyCity: 'Thrissur District',
         companyState: 'Kerala',
-        companyPin: '673001'
+        companyPin: '680 501'
       }
     }
   ];
