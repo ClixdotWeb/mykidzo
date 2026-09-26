@@ -264,16 +264,7 @@ const Home = () => {
   }, []);
 
 
-  const [categoriesList, setCategoriesList] = useState([
-    { _id: 'cat_stem_educational', name: 'STEM & Educational Toys', image: '/assets/categories/stem_educational.jpg' },
-    { _id: 'cat_building_blocks', name: 'Building Blocks & Tiles', image: '/assets/categories/building_blocks.jpg' },
-    { _id: 'cat_action_rc_vehicles', name: 'RC Vehicles & Action Toys', image: '/assets/categories/rc_vehicles.jpg' },
-    { _id: 'cat_board_games_puzzles', name: 'Board Games & Puzzles', image: '/assets/categories/board_games.jpg' },
-    { _id: 'cat_soft_plush_toys', name: 'Plush & Soft Toys', image: '/assets/categories/soft_toys.jpg' },
-    { _id: 'cat_baby_toddler', name: 'Baby & Toddler (0-3 Yrs)', image: '/assets/categories/baby_toddler.jpg' },
-    { _id: 'cat_arts_crafts_diy', name: 'Arts, Crafts & DIY', image: '/assets/categories/arts_crafts.jpg' },
-    { _id: 'cat_pretend_play', name: 'Pretend & Role Play', image: '/assets/categories/pretend_play.jpg' }
-  ]);
+  const [categoriesList, setCategoriesList] = useState([]);
   const [sizesList, setSizesList] = useState([]);
   const [shuffledPopular, setShuffledPopular] = useState([]);
   const [shuffledHandpicked, setShuffledHandpicked] = useState([]);
@@ -495,9 +486,7 @@ const Home = () => {
           if (res.ok) {
             const data = await res.json();
             const cats = Array.isArray(data) ? data : (data.data || []);
-            if (cats.length > 0) {
-              setCategoriesList(cats);
-            }
+            setCategoriesList(cats);
           }
         } catch (err) {}
       } finally {

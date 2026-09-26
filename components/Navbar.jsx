@@ -1628,14 +1628,14 @@ const Navbar = () => {
         {/* SECTION 3: Main E-Commerce Header - Mobile & Desktop Responsive Structure */}
         {isMobile ? (
           <div
-            className="newsletter-animated-bg"
             style={{
               width: '100%',
-              backgroundColor: isJewels ? '#8C1D3E' : '#8b3e14',
+              backgroundColor: isJewels ? '#8C1D3E' : (isScrolled ? 'rgba(245, 236, 229, 0.96)' : '#F5ECE5'),
               backdropFilter: 'blur(12px)',
               WebkitBackdropFilter: 'blur(12px)',
-              borderBottom: '1px solid rgba(255, 255, 255, 0.18)',
-              boxShadow: isJewels ? '0 4px 20px rgba(140, 29, 62, 0.4)' : '0 4px 20px rgba(162, 76, 27, 0.25)',
+              borderBottom: isJewels ? '1px solid rgba(255, 255, 255, 0.18)' : '1px solid rgba(162, 76, 27, 0.14)',
+              boxShadow: isJewels ? '0 4px 20px rgba(140, 29, 62, 0.4)' : (isScrolled ? '0 4px 16px rgba(67, 20, 7, 0.08)' : '0 2px 10px rgba(67, 20, 7, 0.04)'),
+              transition: 'all 0.3s ease',
               overflow: 'visible'
             }}
           >
@@ -1661,12 +1661,12 @@ const Navbar = () => {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    color: '#ffffff'
+                    color: isJewels ? '#ffffff' : '#431407'
                   }}
                   title="Open Navigation Menu"
                   aria-label="Open Navigation Menu"
                 >
-                  <Menu size={24} strokeWidth={2.2} color="#ffffff" />
+                  <Menu size={24} strokeWidth={2.2} color={isJewels ? '#ffffff' : '#431407'} />
                 </button>
                 <Link
                   to="/"
@@ -1677,27 +1677,28 @@ const Navbar = () => {
                     width: isScrolled ? '32px' : '34px',
                     height: isScrolled ? '32px' : '34px',
                     borderRadius: '50%',
-                    backgroundColor: 'rgba(255, 255, 255, 0.18)',
+                    backgroundColor: isJewels ? 'rgba(255, 255, 255, 0.18)' : '#ffffff',
                     backdropFilter: 'blur(8px)',
                     WebkitBackdropFilter: 'blur(8px)',
-                    border: '1px solid rgba(255, 255, 255, 0.2)',
-                    color: '#ffffff',
+                    border: isJewels ? '1px solid rgba(255, 255, 255, 0.2)' : '1px solid rgba(162, 76, 27, 0.18)',
+                    boxShadow: isJewels ? 'none' : '0 2px 6px rgba(67, 20, 7, 0.06)',
+                    color: isJewels ? '#ffffff' : '#431407',
                     textDecoration: 'none',
                     transition: 'all 0.2s ease'
                   }}
                   title="Go to Home"
                   aria-label="Go to Home"
                 >
-                  <Home size={isScrolled ? 16 : 17} strokeWidth={2.2} color="#ffffff" />
+                  <Home size={isScrolled ? 16 : 17} strokeWidth={2.2} color={isJewels ? '#ffffff' : '#431407'} />
                 </Link>
               </div>
 
               {/* Center Logo */}
               <Link to="/" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }}>
                 <img
-                  src="/mykidzo_white_logo.png"
+                  src={logoUrl || '/logo.png'}
                   alt="Mykidzo"
-                  style={{ height: isScrolled ? '28px' : '32px', width: 'auto', objectFit: 'contain', transition: 'height 0.3s ease' }}
+                  style={{ height: isScrolled ? '34px' : '44px', width: 'auto', objectFit: 'contain', transition: 'height 0.3s ease' }}
                 />
               </Link>
 
@@ -1715,11 +1716,12 @@ const Navbar = () => {
                       width: isScrolled ? '34px' : '36px',
                       height: isScrolled ? '34px' : '36px',
                       borderRadius: '50%',
-                      backgroundColor: 'rgba(255, 255, 255, 0.18)',
+                      backgroundColor: isJewels ? 'rgba(255, 255, 255, 0.18)' : '#ffffff',
                       backdropFilter: 'blur(8px)',
                       WebkitBackdropFilter: 'blur(8px)',
-                      color: '#ffffff',
-                      border: '1px solid rgba(255, 255, 255, 0.2)',
+                      color: isJewels ? '#ffffff' : '#431407',
+                      border: isJewels ? '1px solid rgba(255, 255, 255, 0.2)' : '1px solid rgba(162, 76, 27, 0.18)',
+                      boxShadow: isJewels ? 'none' : '0 2px 6px rgba(67, 20, 7, 0.06)',
                       transition: 'all 0.3s ease',
                       cursor: 'pointer',
                       outline: 'none',
@@ -1728,7 +1730,7 @@ const Navbar = () => {
                     title="Notifications"
                     aria-label="Notifications"
                   >
-                    <Bell size={isScrolled ? 17 : 19} strokeWidth={2} color="#ffffff" />
+                    <Bell size={isScrolled ? 17 : 19} strokeWidth={2} color={isJewels ? '#ffffff' : '#431407'} />
                     {mounted && unreadCount > 0 && (
                       <span style={{
                         position: 'absolute',
@@ -1765,18 +1767,19 @@ const Navbar = () => {
                       width: isScrolled ? '34px' : '36px',
                       height: isScrolled ? '34px' : '36px',
                       borderRadius: '50%',
-                      backgroundColor: 'rgba(255, 255, 255, 0.18)',
+                      backgroundColor: isJewels ? 'rgba(255, 255, 255, 0.18)' : '#ffffff',
                       backdropFilter: 'blur(8px)',
                       WebkitBackdropFilter: 'blur(8px)',
-                      color: '#ffffff',
-                      border: '1px solid rgba(255, 255, 255, 0.2)',
+                      color: isJewels ? '#ffffff' : '#431407',
+                      border: isJewels ? '1px solid rgba(255, 255, 255, 0.2)' : '1px solid rgba(162, 76, 27, 0.18)',
+                      boxShadow: isJewels ? 'none' : '0 2px 6px rgba(67, 20, 7, 0.06)',
                       transition: 'all 0.3s ease',
                       cursor: 'pointer',
                       outline: 'none'
                     }}
                     title="Account Menu"
                   >
-                    <User size={isScrolled ? 17 : 19} strokeWidth={2} color="#ffffff" />
+                    <User size={isScrolled ? 17 : 19} strokeWidth={2} color={isJewels ? '#ffffff' : '#431407'} />
                   </button>
 
                   {/* Account Dropdown Menu on Mobile */}
@@ -1932,22 +1935,23 @@ const Navbar = () => {
                     width: isScrolled ? '34px' : '36px',
                     height: isScrolled ? '34px' : '36px',
                     borderRadius: '50%',
-                    backgroundColor: 'rgba(255, 255, 255, 0.18)',
+                    backgroundColor: isJewels ? 'rgba(255, 255, 255, 0.18)' : '#ffffff',
                     backdropFilter: 'blur(8px)',
                     WebkitBackdropFilter: 'blur(8px)',
-                    border: '1px solid rgba(255, 255, 255, 0.2)',
-                    color: '#ffffff',
+                    border: isJewels ? '1px solid rgba(255, 255, 255, 0.2)' : '1px solid rgba(162, 76, 27, 0.18)',
+                    boxShadow: isJewels ? 'none' : '0 2px 6px rgba(67, 20, 7, 0.06)',
+                    color: isJewels ? '#ffffff' : '#a24c1b',
                     cursor: 'pointer',
                     transition: 'all 0.3s ease'
                   }}
                 >
-                  <ShoppingBag size={isScrolled ? 17 : 19} strokeWidth={2} color="#ffffff" />
+                  <ShoppingBag size={isScrolled ? 17 : 19} strokeWidth={2} color={isJewels ? '#ffffff' : '#a24c1b'} />
                   {getCartCount() > 0 && (
                     <span style={{
                       position: 'absolute',
                       top: '-2px',
                       right: '-2px',
-                      backgroundColor: isJewels ? '#ffffff' : '#ef4444',
+                      backgroundColor: isJewels ? '#ffffff' : '#a24c1b',
                       color: isJewels ? '#9d174d' : '#ffffff',
                       fontSize: '0.62rem',
                       fontWeight: 800,
@@ -2001,14 +2005,14 @@ const Navbar = () => {
                     height: '40px',
                     borderRadius: '10px',
                     backgroundColor: '#ffffff',
-                    border: '1.5px solid rgba(255, 255, 255, 0.4)',
+                    border: isJewels ? '1.5px solid rgba(255, 255, 255, 0.4)' : '1.5px solid rgba(162, 76, 27, 0.2)',
                     padding: '0 2.5rem 0 2.8rem',
                     fontSize: '0.86rem',
                     fontWeight: 600,
                     color: '#0f172a',
                     outline: 'none',
                     boxSizing: 'border-box',
-                    boxShadow: '0 3px 12px rgba(0, 0, 0, 0.12)',
+                    boxShadow: '0 2px 8px rgba(67, 20, 7, 0.06)',
                     fontFamily: '"Plus Jakarta Sans", sans-serif'
                   }}
                 />
@@ -2098,7 +2102,6 @@ const Navbar = () => {
         ) : (
           /* Desktop Header View - Edge-to-Edge Full Width (No Margins/Gaps) */
           <div
-            className="newsletter-animated-bg"
             style={{
               height: '74px',
               width: '100%',
@@ -2107,12 +2110,12 @@ const Navbar = () => {
               justifyContent: 'center',
               boxSizing: 'border-box',
               padding: '0 2rem',
-              backgroundColor: isScrolled ? (isJewels ? 'rgba(140, 29, 62, 0.96)' : 'rgba(139, 62, 20, 0.96)') : (isJewels ? '#8C1D3E' : '#8b3e14'),
+              backgroundColor: isScrolled ? (isJewels ? 'rgba(140, 29, 62, 0.96)' : 'rgba(245, 236, 229, 0.96)') : (isJewels ? '#8C1D3E' : '#F5ECE5'),
               backdropFilter: isScrolled ? 'blur(16px) saturate(180%)' : 'blur(8px)',
               WebkitBackdropFilter: isScrolled ? 'blur(16px) saturate(180%)' : 'blur(8px)',
               borderRadius: '0px',
-              borderBottom: '1px solid rgba(255, 255, 255, 0.18)',
-              boxShadow: isScrolled ? '0 10px 30px rgba(0, 0, 0, 0.25)' : (isJewels ? '0 4px 20px rgba(140, 29, 62, 0.4)' : '0 4px 20px rgba(162, 76, 27, 0.25)'),
+              borderBottom: isJewels ? '1px solid rgba(255, 255, 255, 0.18)' : '1px solid rgba(162, 76, 27, 0.14)',
+              boxShadow: isScrolled ? '0 8px 24px rgba(67, 20, 7, 0.08)' : (isJewels ? '0 4px 20px rgba(140, 29, 62, 0.4)' : '0 2px 10px rgba(67, 20, 7, 0.04)'),
               transition: 'background-color 0.35s ease, backdrop-filter 0.35s ease, box-shadow 0.35s ease',
               overflow: 'visible'
             }}
@@ -2126,17 +2129,17 @@ const Navbar = () => {
               gap: '1.5rem'
             }}>
               {/* Left element: Logo + Navigation links */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', flexShrink: 0 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '2.5rem', flexShrink: 0 }}>
 
                 <Link to="/" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none', transition: 'transform 0.2s ease' }}
                   onMouseEnter={(e) => { e.currentTarget.style.transform = 'scale(1.04)'; }}
                   onMouseLeave={(e) => { e.currentTarget.style.transform = 'scale(1)'; }}
                 >
                   <img
-                    src="/mykidzo_white_logo.png"
+                    src={logoUrl || '/logo.png'}
                     alt="Mykidzo"
                     style={{
-                      height: '38px',
+                      height: '54px',
                       width: 'auto',
                       objectFit: 'contain'
                     }}
@@ -2149,22 +2152,21 @@ const Navbar = () => {
                     style={{
                       fontSize: '0.88rem',
                       fontWeight: 700,
-                      color: location.pathname === '/' ? '#ffffff' : 'rgba(255, 255, 255, 0.95)',
+                      color: location.pathname === '/' ? (isJewels ? '#8C1D3E' : '#a24c1b') : (isJewels ? '#4a1525' : '#431407'),
                       textDecoration: 'none',
                       transition: 'all 0.2s ease',
                       fontFamily: '"Plus Jakarta Sans", sans-serif',
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: '0.4rem',
-                      opacity: location.pathname === '/' ? 1 : 0.92
+                      opacity: 1
                     }}
-                    onMouseEnter={(e) => { e.currentTarget.style.color = '#ffffff'; e.currentTarget.style.opacity = '1'; }}
+                    onMouseEnter={(e) => { e.currentTarget.style.color = isJewels ? '#8C1D3E' : '#a24c1b'; }}
                     onMouseLeave={(e) => { 
-                      e.currentTarget.style.color = location.pathname === '/' ? '#ffffff' : 'rgba(255, 255, 255, 0.95)';
-                      e.currentTarget.style.opacity = location.pathname === '/' ? '1' : '0.92';
+                      e.currentTarget.style.color = location.pathname === '/' ? (isJewels ? '#8C1D3E' : '#a24c1b') : (isJewels ? '#4a1525' : '#431407');
                     }}
                   >
-                    <Home size={15} strokeWidth={2.4} />
+                    <Home size={15} strokeWidth={2.4} color={location.pathname === '/' ? (isJewels ? '#8C1D3E' : '#a24c1b') : (isJewels ? '#4a1525' : '#431407')} />
                     Home
                   </Link>
                   <Link
@@ -2172,13 +2174,13 @@ const Navbar = () => {
                     style={{
                       fontSize: '0.88rem',
                       fontWeight: 700,
-                      color: 'rgba(255, 255, 255, 0.95)',
+                      color: location.pathname === '/products' ? (isJewels ? '#8C1D3E' : '#a24c1b') : (isJewels ? '#4a1525' : '#431407'),
                       textDecoration: 'none',
                       transition: 'all 0.2s ease',
                       fontFamily: '"Plus Jakarta Sans", sans-serif'
                     }}
-                    onMouseEnter={(e) => { e.currentTarget.style.color = '#ffffff'; e.currentTarget.style.opacity = '1'; }}
-                    onMouseLeave={(e) => { e.currentTarget.style.color = 'rgba(255, 255, 255, 0.95)'; }}
+                    onMouseEnter={(e) => { e.currentTarget.style.color = isJewels ? '#8C1D3E' : '#a24c1b'; }}
+                    onMouseLeave={(e) => { e.currentTarget.style.color = location.pathname === '/products' ? (isJewels ? '#8C1D3E' : '#a24c1b') : (isJewels ? '#4a1525' : '#431407'); }}
                   >
                     All Toys
                   </Link>
@@ -2187,45 +2189,15 @@ const Navbar = () => {
                     style={{
                       fontSize: '0.88rem',
                       fontWeight: 700,
-                      color: 'rgba(255, 255, 255, 0.95)',
+                      color: isJewels ? '#4a1525' : '#431407',
                       textDecoration: 'none',
                       transition: 'all 0.2s ease',
                       fontFamily: '"Plus Jakarta Sans", sans-serif'
                     }}
-                    onMouseEnter={(e) => { e.currentTarget.style.color = '#ffffff'; e.currentTarget.style.opacity = '1'; }}
-                    onMouseLeave={(e) => { e.currentTarget.style.color = 'rgba(255, 255, 255, 0.95)'; }}
+                    onMouseEnter={(e) => { e.currentTarget.style.color = isJewels ? '#8C1D3E' : '#a24c1b'; }}
+                    onMouseLeave={(e) => { e.currentTarget.style.color = isJewels ? '#4a1525' : '#431407'; }}
                   >
                     Categories
-                  </Link>
-                  <Link
-                    to="/about"
-                    style={{
-                      fontSize: '0.88rem',
-                      fontWeight: 700,
-                      color: 'rgba(255, 255, 255, 0.95)',
-                      textDecoration: 'none',
-                      transition: 'all 0.2s ease',
-                      fontFamily: '"Plus Jakarta Sans", sans-serif'
-                    }}
-                    onMouseEnter={(e) => { e.currentTarget.style.color = '#ffffff'; e.currentTarget.style.opacity = '1'; }}
-                    onMouseLeave={(e) => { e.currentTarget.style.color = 'rgba(255, 255, 255, 0.95)'; }}
-                  >
-                    About Us
-                  </Link>
-                  <Link
-                    to="/contact"
-                    style={{
-                      fontSize: '0.88rem',
-                      fontWeight: 700,
-                      color: 'rgba(255, 255, 255, 0.95)',
-                      textDecoration: 'none',
-                      transition: 'all 0.2s ease',
-                      fontFamily: '"Plus Jakarta Sans", sans-serif'
-                    }}
-                    onMouseEnter={(e) => { e.currentTarget.style.color = '#ffffff'; e.currentTarget.style.opacity = '1'; }}
-                    onMouseLeave={(e) => { e.currentTarget.style.color = 'rgba(255, 255, 255, 0.95)'; }}
-                  >
-                    Contact
                   </Link>
                 </nav>
               </div>
@@ -2243,15 +2215,15 @@ const Navbar = () => {
                       setIsSearchFocused(true);
                       e.currentTarget.style.backgroundColor = '#ffffff';
                       e.currentTarget.style.color = '#0a0a0a';
-                      e.currentTarget.style.borderColor = '#ffffff';
-                      e.currentTarget.style.boxShadow = '0 6px 24px rgba(0, 0, 0, 0.12)';
+                      e.currentTarget.style.borderColor = isJewels ? '#C84C6E' : '#a24c1b';
+                      e.currentTarget.style.boxShadow = isJewels ? '0 4px 16px rgba(200, 76, 110, 0.15)' : '0 4px 16px rgba(162, 76, 27, 0.15)';
                     }}
                     onBlur={(e) => {
                       setTimeout(() => setIsSearchFocused(false), 250);
-                      e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.18)';
-                      e.currentTarget.style.color = '#ffffff';
-                      e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.25)';
-                      e.currentTarget.style.boxShadow = 'none';
+                      e.currentTarget.style.backgroundColor = '#ffffff';
+                      e.currentTarget.style.color = '#0a0a0a';
+                      e.currentTarget.style.borderColor = isJewels ? 'rgba(255, 255, 255, 0.4)' : 'rgba(162, 76, 27, 0.2)';
+                      e.currentTarget.style.boxShadow = '0 2px 8px rgba(67, 20, 7, 0.04)';
                     }}
                     onChange={(e) => {
                       const val = e.target.value;
@@ -2269,22 +2241,23 @@ const Navbar = () => {
                     }}
                     style={{
                       width: '100%',
-                      height: '40px',
+                      height: '42px',
                       borderRadius: '100px',
-                      backgroundColor: 'rgba(255, 255, 255, 0.18)',
-                      border: '1px solid rgba(255, 255, 255, 0.25)',
+                      backgroundColor: '#ffffff',
+                      border: isJewels ? '1.5px solid rgba(255, 255, 255, 0.4)' : '1.5px solid rgba(162, 76, 27, 0.2)',
                       padding: '0 2.8rem 0 1.25rem',
-                      fontSize: '0.825rem',
+                      fontSize: '0.85rem',
                       fontWeight: 600,
-                      color: '#ffffff',
+                      color: '#0f172a',
                       outline: 'none',
                       transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
-                      fontFamily: '"Plus Jakarta Sans", sans-serif'
+                      fontFamily: '"Plus Jakarta Sans", sans-serif',
+                      boxShadow: '0 2px 8px rgba(67, 20, 7, 0.04)'
                     }}
                   />
                   <Search
-                    size={15}
-                    color="#ffffff"
+                    size={16}
+                    color={isJewels ? '#C84C6E' : '#a24c1b'}
                     style={{
                       position: 'absolute',
                       right: '1.2rem',
@@ -2440,7 +2413,7 @@ const Navbar = () => {
                   alignItems: 'center',
                   gap: '0.65rem',
                   backgroundColor: '#ffffff',
-                  border: '1px solid rgba(255, 255, 255, 0.9)',
+                  border: isJewels ? '1px solid rgba(255, 255, 255, 0.9)' : '1.5px solid rgba(162, 76, 27, 0.2)',
                   padding: '0.45rem 0.45rem 0.45rem 1.25rem',
                   borderRadius: '100px',
                   fontSize: '0.82rem',
@@ -2449,7 +2422,7 @@ const Navbar = () => {
                   textDecoration: 'none',
                   transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
                   marginLeft: '0.25rem',
-                  boxShadow: '0 6px 20px rgba(0, 0, 0, 0.15)',
+                  boxShadow: '0 2px 8px rgba(67, 20, 7, 0.06)',
                   fontFamily: '"Plus Jakarta Sans", sans-serif'
                 }}>
                   Shop Now
@@ -2472,29 +2445,29 @@ const Navbar = () => {
                   onClick={() => setIsCartOpen(true)} 
                   style={{
                     position: 'relative',
-                    color: '#ffffff',
+                    color: isJewels ? '#ffffff' : '#a24c1b',
                     width: '38px',
                     height: '38px',
                     borderRadius: '50%',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    backgroundColor: 'rgba(255, 255, 255, 0.2)',
+                    backgroundColor: isJewels ? 'rgba(255, 255, 255, 0.2)' : '#ffffff',
                     backdropFilter: 'blur(8px)',
                     WebkitBackdropFilter: 'blur(8px)',
-                    border: '1px solid rgba(255, 255, 255, 0.3)',
+                    border: isJewels ? '1px solid rgba(255, 255, 255, 0.3)' : '1.5px solid rgba(162, 76, 27, 0.18)',
                     cursor: 'pointer',
                     transition: 'all 0.3s ease',
                     marginLeft: '0.6rem',
-                    boxShadow: '0 4px 12px rgba(0, 0, 0, 0.05)'
+                    boxShadow: '0 2px 6px rgba(67, 20, 7, 0.05)'
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.backgroundColor = '#ffffff';
-                    e.currentTarget.style.color = isJewels ? '#9d174d' : '#a24c1b';
+                    e.currentTarget.style.backgroundColor = isJewels ? '#ffffff' : '#a24c1b';
+                    e.currentTarget.style.color = isJewels ? '#9d174d' : '#ffffff';
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.2)';
-                    e.currentTarget.style.color = '#ffffff';
+                    e.currentTarget.style.backgroundColor = isJewels ? 'rgba(255, 255, 255, 0.2)' : '#ffffff';
+                    e.currentTarget.style.color = isJewels ? '#ffffff' : '#a24c1b';
                   }}
                 >
                   <ShoppingCart size={16} strokeWidth={2.3} />
@@ -2527,30 +2500,30 @@ const Navbar = () => {
                     onClick={() => setIsNotificationOpen(!isNotificationOpen)}
                     style={{
                       position: 'relative',
-                      color: '#ffffff',
+                      color: isJewels ? '#ffffff' : '#431407',
                       width: '38px',
                       height: '38px',
                       borderRadius: '50%',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      backgroundColor: 'rgba(255, 255, 255, 0.2)',
+                      backgroundColor: isJewels ? 'rgba(255, 255, 255, 0.2)' : '#ffffff',
                       backdropFilter: 'blur(8px)',
                       WebkitBackdropFilter: 'blur(8px)',
-                      border: '1px solid rgba(255, 255, 255, 0.3)',
+                      border: isJewels ? '1px solid rgba(255, 255, 255, 0.3)' : '1.5px solid rgba(162, 76, 27, 0.18)',
                       cursor: 'pointer',
                       transition: 'all 0.3s ease',
                       marginLeft: '0.4rem',
-                      boxShadow: '0 4px 12px rgba(0, 0, 0, 0.05)',
+                      boxShadow: '0 2px 6px rgba(67, 20, 7, 0.05)',
                       outline: 'none'
                     }}
                     onMouseEnter={(e) => {
-                      e.currentTarget.style.backgroundColor = '#ffffff';
-                      e.currentTarget.style.color = '#a24c1b';
+                      e.currentTarget.style.backgroundColor = '#a24c1b';
+                      e.currentTarget.style.color = '#ffffff';
                     }}
                     onMouseLeave={(e) => {
-                      e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.2)';
-                      e.currentTarget.style.color = '#ffffff';
+                      e.currentTarget.style.backgroundColor = isJewels ? 'rgba(255, 255, 255, 0.2)' : '#ffffff';
+                      e.currentTarget.style.color = isJewels ? '#ffffff' : '#431407';
                     }}
                     title="Notifications"
                     aria-label="Notifications"
@@ -2588,30 +2561,30 @@ const Navbar = () => {
                     onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
                     style={{
                       position: 'relative',
-                      color: '#ffffff',
+                      color: isJewels ? '#ffffff' : '#431407',
                       width: '38px',
                       height: '38px',
                       borderRadius: '50%',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      backgroundColor: 'rgba(255, 255, 255, 0.2)',
+                      backgroundColor: isJewels ? 'rgba(255, 255, 255, 0.2)' : '#ffffff',
                       backdropFilter: 'blur(8px)',
                       WebkitBackdropFilter: 'blur(8px)',
-                      border: '1px solid rgba(255, 255, 255, 0.3)',
+                      border: isJewels ? '1px solid rgba(255, 255, 255, 0.3)' : '1.5px solid rgba(162, 76, 27, 0.18)',
                       cursor: 'pointer',
                       transition: 'all 0.3s ease',
                       marginLeft: '0.4rem',
-                      boxShadow: '0 4px 12px rgba(0, 0, 0, 0.05)',
+                      boxShadow: '0 2px 6px rgba(67, 20, 7, 0.05)',
                       outline: 'none'
                     }}
                     onMouseEnter={(e) => {
-                      e.currentTarget.style.backgroundColor = '#ffffff';
-                      e.currentTarget.style.color = '#a24c1b';
+                      e.currentTarget.style.backgroundColor = '#a24c1b';
+                      e.currentTarget.style.color = '#ffffff';
                     }}
                     onMouseLeave={(e) => {
-                      e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.2)';
-                      e.currentTarget.style.color = '#ffffff';
+                      e.currentTarget.style.backgroundColor = isJewels ? 'rgba(255, 255, 255, 0.2)' : '#ffffff';
+                      e.currentTarget.style.color = isJewels ? '#ffffff' : '#431407';
                     }}
                     title="Account Menu"
                   >
@@ -2797,8 +2770,8 @@ const Navbar = () => {
                   style={{
                     height: '38px',
                     boxSizing: 'border-box',
-                    border: '1px solid rgba(255, 255, 255, 0.3)',
-                    background: 'rgba(255, 255, 255, 0.2)',
+                    border: isJewels ? '1px solid rgba(255, 255, 255, 0.3)' : '1.5px solid rgba(162, 76, 27, 0.18)',
+                    background: isJewels ? 'rgba(255, 255, 255, 0.2)' : '#ffffff',
                     cursor: 'pointer',
                     padding: '0 0.9rem',
                     borderRadius: '100px',
@@ -2806,24 +2779,32 @@ const Navbar = () => {
                     alignItems: 'center',
                     justifyContent: 'center',
                     gap: '0.45rem',
-                    color: '#ffffff',
+                    color: isJewels ? '#ffffff' : '#431407',
                     fontSize: '0.82rem',
                     fontWeight: 700,
                     fontFamily: '"Plus Jakarta Sans", sans-serif',
                     transition: 'all 0.2s ease',
-                    boxShadow: '0 4px 12px rgba(0, 0, 0, 0.05)',
+                    boxShadow: '0 2px 6px rgba(67, 20, 7, 0.05)',
                     backdropFilter: 'blur(8px)',
                     WebkitBackdropFilter: 'blur(8px)',
                     marginLeft: '0.4rem',
                     flexShrink: 0,
                     outline: 'none'
                   }}
-                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.28)'; e.currentTarget.style.transform = 'scale(1.03)'; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.2)'; e.currentTarget.style.transform = 'scale(1)'; }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.backgroundColor = '#a24c1b';
+                    e.currentTarget.style.color = '#ffffff';
+                    e.currentTarget.style.transform = 'scale(1.03)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.backgroundColor = isJewels ? 'rgba(255, 255, 255, 0.2)' : '#ffffff';
+                    e.currentTarget.style.color = isJewels ? '#ffffff' : '#431407';
+                    e.currentTarget.style.transform = 'scale(1)';
+                  }}
                   title="Open Navigation Menu"
                   aria-label="Open Navigation Menu"
                 >
-                  <Menu size={16} strokeWidth={2.3} color="#ffffff" />
+                  <Menu size={16} strokeWidth={2.3} color="currentColor" />
                   <span>Menu</span>
                 </button>
               </div>

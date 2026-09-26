@@ -22,38 +22,6 @@ try {
   }
 } catch (e) {}
 
-if (PRODUCTS.length === 0) {
-  PRODUCTS = [
-    {
-      id: 'prod_mykidzo_magnetic_tiles_100',
-      name: 'MYKIDZO 100-Piece 3D Magnetic Building Tiles Set',
-      code: 'MK-MAG-100',
-      price: 1499,
-      mrp: 2499,
-      category: 'Building Blocks & Tiles',
-      subcategory: 'Magnetic Tiles',
-      image: '/assets/products/magnetic_tiles_main.jpg',
-      subImages: [],
-      description: 'Ignite your child\'s creativity and spatial intelligence with MYKIDZO 100-Piece 3D Magnetic Building Tiles. Featuring reinforced ultrasonic welding, extra-strong neodymium magnets, and rainbow jewel transparency.',
-      specifications: [
-        { key: 'Brand', value: 'MYKIDZO' },
-        { key: 'Recommended Age', value: '3+ Years' },
-        { key: 'Material', value: 'BPA-Free Non-Toxic Food-Grade ABS Plastic' }
-      ],
-      highlights: [
-        { title: 'Inspires STEM Learning', description: 'Develops early engineering and geometry.' }
-      ],
-      featured: true,
-      gender: 'learn_stem',
-      colors: [],
-      textures: [],
-      variants: [],
-      inventory: [{ variant: '', color: '', stock: 180 }],
-      views: 320
-    }
-  ];
-}
-
 let CATEGORIES = [];
 try {
   const catPath = path.join(process.cwd(), 'data', 'custom_categories.json');
@@ -64,18 +32,6 @@ try {
     }
   }
 } catch (e) {}
-
-if (CATEGORIES.length === 0) {
-  CATEGORIES = [
-    { name: 'STEM & Educational Toys', image: '', subcategories: ['Science Kits', 'Robotics', 'Math & Counting'] },
-    { name: 'Building Blocks & Tiles', image: '', subcategories: ['Magnetic Tiles', 'Construction Bricks'] },
-    { name: 'RC Vehicles & Action Toys', image: '', subcategories: ['RC Cars & Trucks', 'Action Figures'] },
-    { name: 'Board Games & Puzzles', image: '', subcategories: ['Jigsaw Puzzles', 'Family Games'] },
-    { name: 'Plush & Soft Toys', image: '', subcategories: ['Teddy Bears', 'Stuffed Animals'] },
-    { name: 'Baby & Toddler (0-3 Yrs)', image: '', subcategories: ['Activity Cubes', 'Musical Toys'] },
-    { name: 'Arts, Crafts & DIY', image: '', subcategories: ['Drawing Tablets', 'DIY Kits'] }
-  ];
-}
 
 let COLLECTIONS = [];
 try {

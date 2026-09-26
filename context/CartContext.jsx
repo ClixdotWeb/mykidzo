@@ -107,16 +107,14 @@ export const CartProvider = ({ children }) => {
         const res = await fetch(`/api/products?t=${Date.now()}`);
         const json = await res.json();
         const rawList = json.success && Array.isArray(json.data) ? json.data : (Array.isArray(json) ? json : []);
-        if (rawList.length > 0) {
-          const cacheMap = {};
-          rawList.forEach(p => {
-            const pId = p._id || p.id;
-            if (pId) {
-              cacheMap[pId] = p;
-            }
-          });
-          setLatestProductsMap(cacheMap);
-        }
+        const cacheMap = {};
+        rawList.forEach(p => {
+          const pId = p._id || p.id;
+          if (pId) {
+            cacheMap[pId] = p;
+          }
+        });
+        setLatestProductsMap(cacheMap);
       } catch (err) {
         console.warn('Failed to pre-fetch products for local caching:', err);
       }

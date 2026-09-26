@@ -140,7 +140,7 @@ const Footer = () => {
               <img 
                 src="/mykidzo_white_logo.png" 
                 alt="Mykidzo Logo" 
-                style={{ height: '44px', width: 'auto', objectFit: 'contain', display: 'block' }}
+                style={{ height: isMobile ? '52px' : '64px', width: 'auto', objectFit: 'contain', display: 'block' }}
               />
             </Link>
             <p style={{
