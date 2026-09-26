@@ -8651,23 +8651,15 @@ const AdminDashboard = () => {
               {/* Store Collections Info Banner */}
               <div className="admin-card" style={{ padding: '1.5rem 2rem', backgroundColor: '#fff', borderRadius: '24px', border: '1px solid #eee', display: 'flex', flexWrap: 'wrap', gap: '1.25rem', alignItems: 'center' }}>
                 <div style={{ flex: '1', minWidth: '220px', display: 'flex', alignItems: 'center', gap: '1rem', padding: '1rem 1.25rem', borderRadius: '14px', background: 'linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%)', border: '1px solid #bfdbfe' }}>
-                  <span style={{ fontSize: '1.75rem' }}>🛍️</span>
+                  <span style={{ fontSize: '1.75rem' }}>🏪</span>
                   <div>
-                    <div style={{ fontWeight: 800, fontSize: '1rem', color: '#1b52a4' }}>MYKIDZO</div>
-                    <div style={{ fontSize: '0.78rem', color: '#475569' }}>Main Store — Fashion & Lifestyle</div>
-                    <div style={{ fontSize: '0.72rem', color: '#64748b', marginTop: '0.2rem' }}>{categories.filter(c => !['jewels', 'jewel', 'ring', 'necklace', 'earring', 'pendant', 'bangle', 'bracelet'].some(j => (c.gender || c.name || '').toLowerCase().includes(j) || c.gender === 'jewels')).length} Categories</div>
-                  </div>
-                </div>
-                <div style={{ flex: '1', minWidth: '220px', display: 'flex', alignItems: 'center', gap: '1rem', padding: '1rem 1.25rem', borderRadius: '14px', background: 'linear-gradient(135deg, #FFF0F4 0%, #FFE4EC 100%)', border: '1px solid #fecdd3' }}>
-                  <span style={{ fontSize: '1.75rem' }}>💎</span>
-                  <div>
-                    <div style={{ fontWeight: 800, fontSize: '1rem', color: '#C84C6E' }}>MYKIDZO JEWELS</div>
-                    <div style={{ fontSize: '0.78rem', color: '#475569' }}>Jewels & Accessories Store</div>
-                    <div style={{ fontSize: '0.72rem', color: '#64748b', marginTop: '0.2rem' }}>{categories.filter(c => c.gender === 'jewels' || (c.name || '').toLowerCase().includes('jewel')).length} Categories</div>
+                    <div style={{ fontWeight: 800, fontSize: '1rem', color: '#1b52a4' }}>STEEL COLLECTION</div>
+                    <div style={{ fontSize: '0.78rem', color: '#475569' }}>Main Store</div>
+                    <div style={{ fontSize: '0.72rem', color: '#64748b', marginTop: '0.2rem' }}>{categories.length} Categories</div>
                   </div>
                 </div>
                 <div style={{ fontSize: '0.8rem', color: '#64748b', fontStyle: 'italic', flexBasis: '100%' }}>
-                  ℹ️ These two stores are fixed. Create categories below and assign each to either MYKIDZO or MYKIDZO JEWELS.
+                  ℹ️ Create categories below to organise your Steel Collection products.
                 </div>
               </div>
 
@@ -8722,46 +8714,7 @@ const AdminDashboard = () => {
                       required
                     />
                   </div>
-                  {/* Store Selector — MYKIDZO or MYKIDZO JEWELS */}
-                  <div style={{ flex: '1', minWidth: '200px', position: 'relative' }}>
-                    <button
-                      type="button"
-                      onClick={() => setIsCategoryGenderDropdownOpen(!isCategoryGenderDropdownOpen)}
-                      style={{ width: '100%', padding: '0.85rem 1rem', borderRadius: '12px', border: `1.5px solid ${newCategoryGender === 'jewels' ? '#fecdd3' : newCategoryGender === 'mykidzo' ? '#bfdbfe' : '#ddd'}`, outline: 'none', backgroundColor: newCategoryGender === 'jewels' ? '#fff5f7' : newCategoryGender === 'mykidzo' ? '#f0f7ff' : '#fff', textAlign: 'left', display: 'flex', justifyContent: 'space-between', alignItems: 'center', cursor: 'pointer', height: '48px' }}
-                    >
-                      <span style={{ fontSize: '0.9rem', color: newCategoryGender === 'jewels' ? '#C84C6E' : newCategoryGender === 'mykidzo' ? '#1b52a4' : '#6b7280', fontWeight: 700 }}>
-                        {newCategoryGender === 'jewels' ? '💎 MYKIDZO JEWELS' : newCategoryGender === 'mykidzo' ? '🛍️ MYKIDZO (Main Store)' : 'Select Store...'}
-                      </span>
-                      <ChevronDown size={16} />
-                    </button>
-                    <AnimatePresence>
-                      {isCategoryGenderDropdownOpen && (
-                        <>
-                          <div onClick={() => setIsCategoryGenderDropdownOpen(false)} style={{ position: 'fixed', inset: 0, zIndex: 10 }} />
-                          <motion.div
-                            initial={{ opacity: 0, y: 5 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: 5 }}
-                            style={{ position: 'absolute', top: '105%', left: 0, right: 0, backgroundColor: '#fff', border: '1px solid #eee', borderRadius: '12px', boxShadow: '0 10px 25px rgba(0,0,0,0.15)', zIndex: 11, padding: '0.4rem', overflow: 'hidden' }}
-                          >
-                            {[
-                              { id: 'mykidzo', label: '🛍️ MYKIDZO (Main Store)', color: '#1b52a4', bg: '#f0f7ff', border: '#bfdbfe' },
-                              { id: 'jewels', label: '💎 MYKIDZO JEWELS', color: '#C84C6E', bg: '#fff5f7', border: '#fecdd3' }
-                            ].map(opt => (
-                              <button
-                                key={opt.id}
-                                type="button"
-                                onClick={() => { setNewCategoryGender(opt.id); setIsCategoryGenderDropdownOpen(false); }}
-                                style={{ width: '100%', padding: '0.65rem 1rem', textAlign: 'left', border: `1px solid ${newCategoryGender === opt.id ? opt.border : 'transparent'}`, backgroundColor: newCategoryGender === opt.id ? opt.bg : 'transparent', color: newCategoryGender === opt.id ? opt.color : '#374151', borderRadius: '8px', cursor: 'pointer', fontSize: '0.88rem', fontWeight: newCategoryGender === opt.id ? 800 : 500, transition: 'all 0.15s', marginBottom: '0.2rem' }}
-                              >
-                                {opt.label}
-                              </button>
-                            ))}
-                          </motion.div>
-                        </>
-                      )}
-                    </AnimatePresence>
-                  </div>
+                  {/* Store label — Steel Collection (single store, no selector needed) */}
                   <button
                     type="submit"
                     className="btn btn-primary"
@@ -8856,53 +8809,11 @@ const AdminDashboard = () => {
 
                             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', backgroundColor: '#f9fafb', padding: '0.5rem 0.75rem', borderRadius: '8px', border: '1px solid #f3f4f6' }}>
                               <span style={{ fontSize: '0.75rem', color: '#6b7280' }}>Collection:</span>
-                              {editingCategory === cat._id ? (
-                                <div style={{ position: 'relative', width: '120px' }}>
-                                  <button
-                                    type="button"
-                                    onClick={() => setIsEditCategoryGenderDropdownOpen(cat._id)}
-                                    style={{ width: '100%', padding: '0.35rem 0.5rem', borderRadius: '6px', border: '1px solid #ddd', outline: 'none', backgroundColor: '#fff', textAlign: 'left', display: 'flex', justifyContent: 'space-between', alignItems: 'center', cursor: 'pointer', fontSize: '0.75rem' }}
-                                  >
-                                    <span style={{ textTransform: 'capitalize' }}>
-                                      {editCategoryGender === 'all' ? 'All (Unisex)' : editCategoryGender}
-                                    </span>
-                                    <ChevronDown size={12} />
-                                  </button>
-                                  <AnimatePresence>
-                                    {isEditCategoryGenderDropdownOpen === cat._id && (
-                                      <>
-                                        <div onClick={() => setIsEditCategoryGenderDropdownOpen(null)} style={{ position: 'fixed', inset: 0, zIndex: 10 }} />
-                                        <motion.div
-                                          initial={{ opacity: 0, y: 5 }}
-                                          animate={{ opacity: 1, y: 0 }}
-                                          exit={{ opacity: 0, y: 5 }}
-                                          style={{ position: 'absolute', bottom: '105%', left: 0, right: 0, backgroundColor: '#fff', border: '1px solid #eee', borderRadius: '8px', boxShadow: '0 10px 25px rgba(0,0,0,0.1)', zIndex: 11, padding: '0.3rem', maxHeight: '150px', overflowY: 'auto' }}
-                                        >
-                                           {[
-                                             { id: 'mykidzo', label: '🛍️ MYKIDZO (Main Store)', color: '#1b52a4', bg: '#f0f7ff', border: '#bfdbfe' },
-                                             { id: 'jewels', label: '💎 MYKIDZO JEWELS', color: '#C84C6E', bg: '#fff5f7', border: '#fecdd3' }
-                                           ].map(opt => (
-                                             <button
-                                               key={opt.id}
-                                               type="button"
-                                               onClick={() => { setEditCategoryGender(opt.id); setIsEditCategoryGenderDropdownOpen(null); }}
-                                               style={{ width: '100%', padding: '0.4rem 0.5rem', textAlign: 'left', border: `1px solid ${editCategoryGender === opt.id ? opt.border : 'transparent'}`, backgroundColor: editCategoryGender === opt.id ? opt.bg : 'transparent', color: editCategoryGender === opt.id ? opt.color : '#333', borderRadius: '6px', cursor: 'pointer', fontSize: '0.75rem', fontWeight: editCategoryGender === opt.id ? 800 : 500, transition: 'all 0.1s', marginBottom: '0.15rem' }}
-                                             >
-                                               {opt.label}
-                                             </button>
-                                           ))}
-                                         </motion.div>
-                                      </>
-                                    )}
-                                  </AnimatePresence>
-                                </div>
-                              ) : (
-                                <span style={{ fontSize: '0.75rem', fontWeight: 700 }}>
-                                  <span style={{ backgroundColor: cat.gender === 'jewels' ? '#fff5f7' : '#f0f7ff', color: cat.gender === 'jewels' ? '#C84C6E' : '#1b52a4', padding: '0.2rem 0.6rem', borderRadius: '99px', display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
-                                    {cat.gender === 'jewels' ? '💎 MYKIDZO JEWELS' : '🛍️ MYKIDZO'}
-                                  </span>
+                              <span style={{ fontSize: '0.75rem', fontWeight: 700 }}>
+                                <span style={{ backgroundColor: '#EFF6FF', color: '#1b52a4', padding: '0.2rem 0.6rem', borderRadius: '99px', display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
+                                  🏪 Steel Collection
                                 </span>
-                              )}
+                              </span>
                             </div>
                           </div>
                         ))
@@ -8914,18 +8825,17 @@ const AdminDashboard = () => {
                         <tr style={{ backgroundColor: '#fafafa' }}>
                           <th style={{ padding: '1rem 2rem', fontWeight: 700, color: '#666', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Image</th>
                           <th style={{ padding: '1rem 2rem', fontWeight: 700, color: '#666', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Category Name</th>
-                          <th style={{ padding: '1rem 2rem', fontWeight: 700, color: '#666', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Store</th>
                           <th style={{ padding: '1rem 2rem', fontWeight: 700, color: '#666', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.5px', textAlign: 'right' }}>Actions</th>
                         </tr>
                       </thead>
                       <tbody>
                         {isCategoryLoading && categories.length === 0 ? (
                           <tr>
-                            <td colSpan="4" style={{ padding: '3rem', textAlign: 'center', color: '#999' }}>Loading categories...</td>
+                            <td colSpan="3" style={{ padding: '3rem', textAlign: 'center', color: '#999' }}>Loading categories...</td>
                           </tr>
                         ) : categories.length === 0 ? (
                           <tr>
-                            <td colSpan="4" style={{ padding: '3rem', textAlign: 'center', color: '#999' }}>No categories found.</td>
+                            <td colSpan="3" style={{ padding: '3rem', textAlign: 'center', color: '#999' }}>No categories found.</td>
                           </tr>
                         ) : (
                           categories.map((cat, idx) =>
@@ -8969,47 +8879,7 @@ const AdminDashboard = () => {
                                     style={{ padding: '0.6rem 1rem', borderRadius: '8px', border: '1px solid #ddd', width: '100%', outline: 'none' }}
                                   />
                                 </td>
-                                <td style={{ padding: '1.25rem 2rem' }}>
-                                  <div style={{ position: 'relative', width: '100%' }}>
-                                    <button
-                                      type="button"
-                                      onClick={() => setIsEditCategoryGenderDropdownOpen(cat._id)}
-                                      style={{ width: '100%', padding: '0.6rem 1rem', borderRadius: '8px', border: '1px solid #ddd', outline: 'none', backgroundColor: '#fff', textAlign: 'left', display: 'flex', justifyContent: 'space-between', alignItems: 'center', cursor: 'pointer' }}
-                                    >
-                                      <span style={{ fontSize: '0.85rem', color: editCategoryGender === 'jewels' ? '#C84C6E' : '#1b52a4', fontWeight: 700 }}>
-                                         {editCategoryGender === 'jewels' ? '💎 MYKIDZO JEWELS' : '🛍️ MYKIDZO (Main Store)'}
-                                      </span>
-                                      <ChevronDown size={14} />
-                                    </button>
-                                    <AnimatePresence>
-                                      {isEditCategoryGenderDropdownOpen === cat._id && (
-                                        <>
-                                          <div onClick={() => setIsEditCategoryGenderDropdownOpen(null)} style={{ position: 'fixed', inset: 0, zIndex: 10 }} />
-                                          <motion.div
-                                            initial={{ opacity: 0, y: 5 }}
-                                            animate={{ opacity: 1, y: 0 }}
-                                            exit={{ opacity: 0, y: 5 }}
-                                            style={{ position: 'absolute', top: '105%', left: 0, right: 0, backgroundColor: '#fff', border: '1px solid #eee', borderRadius: '8px', boxShadow: '0 10px 25px rgba(0,0,0,0.1)', zIndex: 11, padding: '0.3rem', maxHeight: '150px', overflowY: 'auto' }}
-                                          >
-                                            {[
-                                              { id: 'mykidzo', label: '🛍️ MYKIDZO (Main Store)', color: '#1b52a4', bg: '#f0f7ff', border: '#bfdbfe' },
-                                              { id: 'jewels', label: '💎 MYKIDZO JEWELS', color: '#C84C6E', bg: '#fff5f7', border: '#fecdd3' }
-                                            ].map(opt => (
-                                              <button
-                                                key={opt.id}
-                                                type="button"
-                                                onClick={() => { setEditCategoryGender(opt.id); setIsEditCategoryGenderDropdownOpen(null); }}
-                                                style={{ width: '100%', padding: '0.5rem 0.75rem', textAlign: 'left', border: `1px solid ${editCategoryGender === opt.id ? opt.border : 'transparent'}`, backgroundColor: editCategoryGender === opt.id ? opt.bg : 'transparent', color: editCategoryGender === opt.id ? opt.color : '#333', borderRadius: '6px', cursor: 'pointer', fontSize: '0.8rem', fontWeight: editCategoryGender === opt.id ? 800 : 500, transition: 'all 0.1s', marginBottom: '0.15rem' }}
-                                              >
-                                                {opt.label}
-                                              </button>
-                                            ))}
-                                          </motion.div>
-                                        </>
-                                      )}
-                                    </AnimatePresence>
-                                  </div>
-                                </td>
+                                {/* Store column removed — single Steel Collection store */}
                                 <td style={{ padding: '1.25rem 2rem', textAlign: 'right' }}>
                                   <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'flex-end' }}>
                                     <button onClick={() => handleUpdateCategory(cat._id)} style={{ padding: '0.5rem 1rem', background: 'var(--color-primary)', color: '#fff', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 600, transition: '0.2s' }}>Save</button>
@@ -9029,11 +8899,7 @@ const AdminDashboard = () => {
                                   )}
                                 </td>
                                 <td style={{ padding: '1.25rem 2rem', fontWeight: 600, color: '#111', textTransform: 'capitalize' }}>{cat.name}</td>
-                                <td style={{ padding: '1.25rem 2rem' }}>
-                                  <span style={{ backgroundColor: cat.gender === 'jewels' ? '#fff5f7' : '#f0f7ff', color: cat.gender === 'jewels' ? '#C84C6E' : '#1b52a4', padding: '0.2rem 0.75rem', borderRadius: '99px', fontSize: '0.78rem', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
-                                    {cat.gender === 'jewels' ? '💎 MYKIDZO JEWELS' : '🛍️ MYKIDZO'}
-                                  </span>
-                                </td>
+                                {/* Store column removed — single Steel Collection store */}
                                 <td style={{ padding: '1.25rem 2rem', textAlign: 'right' }}>
                                   <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'flex-end' }}>
                                     <button
