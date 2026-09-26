@@ -58,7 +58,7 @@ const ADMINS = [
   { 
     email: (process.env.ADMIN_EMAIL || 'admin@mykidzo.com').trim().toLowerCase(), 
     name: process.env.ADMIN_NAME || 'Mykidzo Administrator', 
-    password: process.env.ADMIN_PASSWORD || 'admin@123', 
+    password: process.env.ADMIN_PASSWORD || 'Mykidzo@2026', 
     role: 'admin' 
   },
   { email: 'mykidzoweb@gmail.com', name: 'Mykidzo', password: 'Mykidzoweb@2007', role: 'admin' }
@@ -172,7 +172,7 @@ async function seed() {
     const hashedPassword = await bcrypt.hash(adm.password, 10);
     await prisma.user.upsert({
       where: { email: adm.email },
-      update: { role: adm.role },
+      update: { role: adm.role, password: hashedPassword },
       create: { name: adm.name, email: adm.email, password: hashedPassword, role: adm.role, avatar: '' }
     }).catch(e => console.warn(`  Admin ${adm.email}:`, e.message));
   }
