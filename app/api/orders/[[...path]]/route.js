@@ -3,13 +3,54 @@ import Order from '@/models/Order';
 import User from '@/models/User';
 import Setting from '@/models/Setting';
 import Product from '@/models/Product';
-import { isDatabaseConnected, memoryOrders, memorySettings, memoryUsers, saveMemoryOrders } from '@/lib/db';
+import { isDatabaseConnected, memoryOrders, memorySettings, memoryUsers, saveMemoryOrders, saveMemoryProducts } from '@/lib/db';
 import { notifyAdmins } from '@/lib/admin-notifier';
 import { NextResponse } from 'next/server';
 
 // GET /api/orders
 export async function GET(req, { params }) {
   await initAPI();
+
+  // Public Order Tracking via query parameter ?search=ORD_... or AWB / Invoice Number / Phone
+  const { searchParams } = new URL(req.url);
+  const searchQuery = searchParams.get('search')?.trim();
+
+  if (searchQuery) {
+    try {
+      const qLower = searchQuery.toLowerCase();
+      const qClean = searchQuery.replace(/\D/g, '');
+
+      if (!isDatabaseConnected) {
+        const matched = memoryOrders.filter(o => {
+          if (!o || o.status === 'Pending Payment') return false;
+          const matchesId = (o._id && o._id.toLowerCase() === qLower);
+          const matchesInvoice = (o.invoiceNumber && o.invoiceNumber.toLowerCase() === qLower);
+          const matchesTracking = (o.trackingId && o.trackingId.toLowerCase() === qLower) ||
+            (o.companyDetails?.trackingId && o.companyDetails.trackingId.toLowerCase() === qLower);
+          const matchesPhone = qClean.length >= 10 && o.phone && o.phone.replace(/\D/g, '').includes(qClean);
+          return matchesId || matchesInvoice || matchesTracking || matchesPhone;
+        });
+        return jsonResponse(matched);
+      } else {
+        const orConditions = [
+          { _id: searchQuery },
+          { invoiceNumber: { $regex: new RegExp(`^${searchQuery}$`, 'i') } },
+          { trackingId: { $regex: new RegExp(`^${searchQuery}$`, 'i') } }
+        ];
+        if (qClean.length >= 10) {
+          orConditions.push({ phone: { $regex: qClean } });
+        }
+        const matched = await Order.find({
+          status: { $ne: 'Pending Payment' },
+          $or: orConditions
+        }).sort({ createdAt: -1 });
+        return jsonResponse(matched);
+      }
+    } catch (searchErr) {
+      return errorResponse(searchErr.message, 500);
+    }
+  }
+
   const user = await getAuthenticatedUser(req);
   if (!user) return errorResponse('Not authorized to access orders', 401);
 
@@ -160,12 +201,16 @@ export async function POST(req, { params }) {
           }
         }
 
-        const filtered = memoryOrders.filter(o => 
-          (o.userId === userIdStr || 
-          (userEmail && o.email?.toLowerCase().trim() === userEmail) ||
-          (userPhone && o.phone?.trim() === userPhone)) &&
-          (o.paymentMethod === 'COD' || o.paymentStatus === 'Paid')
-        );
+        const filtered = memoryOrders.filter(o => {
+          const belongsToUser = (o.userId === userIdStr || 
+            (userEmail && o.email?.toLowerCase().trim() === userEmail) ||
+            (userPhone && o.phone?.trim() === userPhone));
+          if (!belongsToUser) return false;
+          if (o.status === 'Pending Payment') return false;
+          const isCOD = o.paymentMethod === 'Cash on Delivery' || o.paymentMethod === 'COD' || o.isPartialCod || /cod|cash/i.test(o.paymentMethod || '');
+          const isPaid = o.paymentStatus === 'Paid' || o.paymentStatus === 'Partially Paid';
+          return isCOD || isPaid;
+        });
         return jsonResponse([...filtered].reverse());
       }
 
@@ -193,8 +238,10 @@ export async function POST(req, { params }) {
           { $or: orConditions },
           {
             $or: [
-              { paymentMethod: 'COD' },
-              { paymentStatus: 'Paid' }
+              { status: { $ne: 'Pending Payment' } },
+              { paymentMethod: { $regex: /cod|cash/i } },
+              { isPartialCod: true },
+              { paymentStatus: { $in: ['Paid', 'Partially Paid'] } }
             ]
           }
         ]
@@ -365,6 +412,7 @@ export async function POST(req, { params }) {
             }
           }
         }
+        saveMemoryProducts();
       }
       isStockDecremented = true;
     }

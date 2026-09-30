@@ -218,13 +218,19 @@ export async function GET(req, { params }) {
       if (isDatabaseConnected) {
         ordersList = await Order.find({
           status: { $ne: 'Pending Payment' },
-          paymentStatus: { $ne: 'Pending' }
+          $or: [
+            { paymentStatus: { $in: ['Paid', 'Partially Paid'] } },
+            { paymentMethod: { $regex: /cod|cash/i } },
+            { isPartialCod: true }
+          ]
         }).sort({ createdAt: -1 });
       } else {
-        ordersList = memoryOrders.filter(o =>
-          o.status !== 'Pending Payment' &&
-          o.paymentStatus !== 'Pending'
-        );
+        ordersList = memoryOrders.filter(o => {
+          if (!o || o.status === 'Pending Payment') return false;
+          const isCOD = o.paymentMethod === 'Cash on Delivery' || o.paymentMethod === 'COD' || o.isPartialCod || /cod|cash/i.test(o.paymentMethod || '');
+          const isPaid = o.paymentStatus === 'Paid' || o.paymentStatus === 'Partially Paid';
+          return isPaid || isCOD;
+        });
       }
 
       // Fetch event logs

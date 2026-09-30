@@ -54,10 +54,12 @@ export async function GET(req, { params }) {
           users: [...memoryUsers].reverse(),
           categories: [...memoryCategories].reverse(),
           productGroups: populatedGroups,
-          orders: [...memoryOrders].filter(o => 
-          o.status !== 'Pending Payment' && 
-          o.paymentStatus !== 'Pending'
-        ).reverse(),
+          orders: [...memoryOrders].filter(o => {
+            if (!o || o.status === 'Pending Payment') return false;
+            const isCOD = o.paymentMethod === 'Cash on Delivery' || o.paymentMethod === 'COD' || o.isPartialCod || /cod|cash/i.test(o.paymentMethod || '');
+            const isPaid = o.paymentStatus === 'Paid' || o.paymentStatus === 'Partially Paid';
+            return isPaid || isCOD;
+          }).reverse(),
           banners: memoryBanners,
           popularSearches: [],
           sizes: memorySizes,
@@ -88,9 +90,13 @@ export async function GET(req, { params }) {
         Category.find({}).sort({ createdAt: -1 }),
         ProductGroup.find({}).populate('products'),
         Order.find({
-        status: { $ne: 'Pending Payment' },
-        paymentStatus: { $ne: 'Pending' }
-      }).sort({ createdAt: -1 }),
+          status: { $ne: 'Pending Payment' },
+          $or: [
+            { paymentStatus: { $in: ['Paid', 'Partially Paid'] } },
+            { paymentMethod: { $regex: /cod|cash/i } },
+            { isPartialCod: true }
+          ]
+        }).sort({ createdAt: -1 }),
         Banner.find({}).sort({ id: 1 }),
         PopularSearch.find({}).sort({ createdAt: -1 }),
         Size.find({}).sort({ createdAt: -1 }),

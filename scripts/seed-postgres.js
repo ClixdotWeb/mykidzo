@@ -172,7 +172,7 @@ async function seed() {
     const hashedPassword = await bcrypt.hash(adm.password, 10);
     await prisma.user.upsert({
       where: { email: adm.email },
-      update: { role: adm.role, password: hashedPassword },
+      update: { role: adm.role }, // Keep role updated, but preserve any password changes made by admin
       create: { name: adm.name, email: adm.email, password: hashedPassword, role: adm.role, avatar: '' }
     }).catch(e => console.warn(`  Admin ${adm.email}:`, e.message));
   }
@@ -182,14 +182,12 @@ async function seed() {
   console.log('5️⃣ Checking Banners...');
   const existingBanners = await prisma.banner.findMany().catch(() => []);
   
-  // Clean out legacy fashion/dummy banners or mismatched count
-  const needsReset = existingBanners.length !== BANNERS.length ||
+  // Clean out legacy fashion/dummy banners only if empty or contains legacy placeholders
+  const needsReset = existingBanners.length === 0 ||
     existingBanners.some(b => 
-      !b.mobileImage || 
-      b.mobileImage === b.image || 
-      b.image.includes('posters__') || 
-      b.image.includes('/assets/b') ||
-      b.image.includes('/assets/B')
+      b.image?.includes('posters__') || 
+      b.image?.includes('/assets/b') ||
+      b.image?.includes('/assets/B')
     );
 
   if (existingBanners.length === 0 || needsReset) {

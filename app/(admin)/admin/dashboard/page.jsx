@@ -2879,11 +2879,12 @@ const AdminDashboard = () => {
           const cleanIncoming = incoming.filter(o => {
             if (!o || ['ord_1', 'ord_2', 'ord_3'].includes(o._id)) return false;
             if (o.status === 'Pending Payment') return false;
+            const isCOD = o.paymentMethod === 'Cash on Delivery' || o.paymentMethod === 'COD' || o.isPartialCod || /cod|cash/i.test(o.paymentMethod || '');
+            if (isCOD) return true;
             const ps = (o.paymentStatus || '').toLowerCase();
             if (ps === 'pending') return false;
-            const isCOD = o.paymentMethod === 'Cash on Delivery' || o.isPartialCod;
             const isPaid = ps === 'paid' || ps === 'partially paid';
-            return isPaid || isCOD;
+            return isPaid;
           });
           setOrders(cleanIncoming);
         }
@@ -2920,11 +2921,12 @@ const AdminDashboard = () => {
                   const cleanOrders = fetchedOrders.filter(o => {
                     if (!o || ['ord_1', 'ord_2', 'ord_3'].includes(o._id)) return false;
                     if (o.status === 'Pending Payment') return false;
+                    const isCOD = o.paymentMethod === 'Cash on Delivery' || o.paymentMethod === 'COD' || o.isPartialCod || /cod|cash/i.test(o.paymentMethod || '');
+                    if (isCOD) return true;
                     const ps = (o.paymentStatus || '').toLowerCase();
                     if (ps === 'pending') return false;
-                    const isCOD = o.paymentMethod === 'Cash on Delivery' || o.isPartialCod;
                     const isPaid = ps === 'paid' || ps === 'partially paid';
-                    return isPaid || isCOD;
+                    return isPaid;
                   });
                   setOrders(cleanOrders);
                   localStorage.setItem('vaugun_orders', JSON.stringify(cleanOrders));
@@ -4526,11 +4528,12 @@ const AdminDashboard = () => {
       id: 'orders', name: 'Orders List', icon: ShoppingCart, count: orders.filter(o => {
         if (!o || ['ord_1', 'ord_2', 'ord_3'].includes(o._id)) return false;
         if (o.status === 'Pending Payment') return false;
+        const isCOD = o.paymentMethod === 'Cash on Delivery' || o.paymentMethod === 'COD' || o.isPartialCod || /cod|cash/i.test(o.paymentMethod || '');
+        if (isCOD) return true;
         const ps = (o.paymentStatus || '').toLowerCase();
         if (ps === 'pending') return false;
-        const isCOD = o.paymentMethod === 'Cash on Delivery' || o.isPartialCod;
         const isPaid = ps === 'paid' || ps === 'partially paid';
-        return isPaid || isCOD;
+        return isPaid;
       }).length
     },
     { id: 'products', name: 'Products', icon: ShoppingBag, count: products.length },
@@ -4571,11 +4574,13 @@ const AdminDashboard = () => {
 
     // Filter out unpaid/abandoned pending payment orders
     if (o.status === 'Pending Payment') return false;
-    const ps = (o.paymentStatus || '').toLowerCase();
-    if (ps === 'pending') return false;
-    const isCOD = o.paymentMethod === 'Cash on Delivery' || o.isPartialCod;
-    const isPaid = ps === 'paid' || ps === 'partially paid';
-    if (!isPaid && !isCOD) return false;
+    const isCOD = o.paymentMethod === 'Cash on Delivery' || o.paymentMethod === 'COD' || o.isPartialCod || /cod|cash/i.test(o.paymentMethod || '');
+    if (!isCOD) {
+      const ps = (o.paymentStatus || '').toLowerCase();
+      if (ps === 'pending') return false;
+      const isPaid = ps === 'paid' || ps === 'partially paid';
+      if (!isPaid) return false;
+    }
 
     // Safely check for search matches
     const search = orderSearchQuery.toLowerCase();
