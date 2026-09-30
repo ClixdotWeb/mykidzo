@@ -52,7 +52,7 @@ export async function POST(req, { params }) {
 
       const isPlaceholder = !key_id || !key_secret || 
         key_id.includes('YourRazorpay') || 
-        key_id.startsWith('rzp_test_511416487');
+        key_id === 'rzp_test_placeholder';
 
       if (isPlaceholder) {
         // Create simulated Razorpay order for local testing when real API keys are not yet configured

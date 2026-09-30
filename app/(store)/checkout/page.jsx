@@ -123,9 +123,18 @@ const recalculateCheckoutItemPrices = (items, productGroups = []) => {
 };
 
 const Checkout = () => {
-  const [mounted, setMounted] = useState(false);
   useEffect(() => {
     setMounted(true);
+    // Preload Razorpay checkout SDK script
+    if (typeof window !== 'undefined' && !window.Razorpay) {
+      const existing = document.querySelector('script[src="https://checkout.razorpay.com/v1/checkout.js"]');
+      if (!existing) {
+        const script = document.createElement('script');
+        script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+        script.async = true;
+        document.body.appendChild(script);
+      }
+    }
   }, []);
 
   const {
@@ -836,23 +845,31 @@ const Checkout = () => {
         resolve(true);
         return;
       }
+      const existing = typeof document !== 'undefined' ? document.querySelector('script[src="https://checkout.razorpay.com/v1/checkout.js"]') : null;
+      if (existing) {
+        if (window.Razorpay) {
+          resolve(true);
+          return;
+        }
+        existing.addEventListener('load', () => resolve(true));
+        existing.addEventListener('error', () => resolve(false));
+        setTimeout(() => resolve(Boolean(window.Razorpay)), 4000);
+        return;
+      }
       const script = document.createElement('script');
       script.src = 'https://checkout.razorpay.com/v1/checkout.js';
       script.async = true;
       script.onload = () => resolve(true);
       script.onerror = () => resolve(false);
       document.body.appendChild(script);
+      setTimeout(() => resolve(Boolean(window.Razorpay)), 5000);
     });
   };
 
   const handleInitiatePayment = async (e) => {
-    e.preventDefault();
-    if (!firstName || !lastName || !phone || !street || !city || !state || !pincode) {
-      triggerAlert('Please fill out all required shipping and contact details', 'Missing Information');
-      return;
-    }
+    if (e && e.preventDefault) e.preventDefault();
 
-    const cleanPhone = phone.replace(/\D/g, '');
+    const cleanPhone = phone ? phone.replace(/\D/g, '') : '';
     if (!cleanPhone || cleanPhone.length < 10) {
       setPhoneError('Please enter a valid 10-digit mobile phone number');
       triggerAlert('Please enter a valid 10-digit mobile phone number for delivery updates (e.g. 9876543210).', 'Invalid Phone Number');
@@ -863,6 +880,32 @@ const Checkout = () => {
       return;
     }
     setPhoneError('');
+
+    if (!firstName || !firstName.trim()) {
+      triggerAlert('Please enter your First Name.', 'Missing Information');
+      return;
+    }
+    if (!lastName || !lastName.trim()) {
+      triggerAlert('Please enter your Last Name.', 'Missing Information');
+      return;
+    }
+    if (!street || !street.trim()) {
+      triggerAlert('Please enter your Street Address.', 'Missing Information');
+      return;
+    }
+    if (!city || !city.trim()) {
+      triggerAlert('Please enter your City.', 'Missing Information');
+      return;
+    }
+    if (!state || !state.trim()) {
+      setIsStateDropdownOpen(true);
+      triggerAlert('Please select your State from the dropdown.', 'Missing Information');
+      return;
+    }
+    if (!pincode || !pincode.trim() || pincode.trim().length < 6) {
+      triggerAlert('Please enter a valid 6-digit PIN Code.', 'Missing Information');
+      return;
+    }
 
     setIsCheckingStock(true);
     const outOfStockItems = [];
@@ -1030,6 +1073,7 @@ const Checkout = () => {
     let dbOrder = null;
     let razorpayOrderId = '';
     let serverKeyId = '';
+    let order = null;
 
     // 1. Ensure Razorpay SDK script is loaded
     const isLoaded = await loadRazorpayScript();
@@ -1047,7 +1091,7 @@ const Checkout = () => {
         body: JSON.stringify({ amount: finalAmount })
       });
       const createOrderData = await createOrderRes.json();
-      const order = createOrderData.order || (createOrderData.data && (createOrderData.data.order || createOrderData.data));
+      order = createOrderData.order || (createOrderData.data && (createOrderData.data.order || createOrderData.data));
       if (!createOrderData.success || !order) {
         throw new Error(createOrderData.message || 'Failed to initialize Razorpay payment order');
       }
@@ -1118,7 +1162,7 @@ const Checkout = () => {
     const razorpayKey = serverKeyId || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || 'rzp_test_511416487d7db7';
 
     // If in test / simulator mode (when real keys are not yet configured), show interactive test modal
-    if (order.is_mock) {
+    if (order && order.is_mock) {
       setPlacedPaymentMethod('Razorpay');
       setRazorpayTestModal({
         isOpen: true,
@@ -1629,7 +1673,7 @@ const Checkout = () => {
 
                 {/* Left Column: Details form */}
                 <div>
-                  <form onSubmit={handleInitiatePayment} style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
+                  <form noValidate onSubmit={handleInitiatePayment} style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
 
                     {/* Contact details section card */}
                     <div className="checkout-card">
