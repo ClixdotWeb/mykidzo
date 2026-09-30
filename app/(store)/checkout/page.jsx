@@ -1160,7 +1160,7 @@ const Checkout = () => {
       setIsCheckingStock(false);
     }
 
-    const razorpayKey = serverKeyId || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || 'rzp_test_511416487d7db7';
+    const razorpayKey = (serverKeyId || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || '').trim().replace(/^["']|["']$/g, '');
 
     // If in test / simulator mode (when real keys are not yet configured), show interactive test modal
     if (order && order.is_mock) {

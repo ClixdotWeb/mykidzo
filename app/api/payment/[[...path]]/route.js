@@ -12,7 +12,8 @@ export async function POST(req, { params }) {
   if (action === 'verify') {
     try {
       const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = await req.json();
-      const key_secret = process.env.RAZORPAY_KEY_SECRET;
+      const rawKeySecret = process.env.RAZORPAY_KEY_SECRET || '';
+      const key_secret = rawKeySecret.trim().replace(/^["']|["']$/g, '');
 
       // Check if it's a simulated order
       if (razorpay_order_id && razorpay_order_id.startsWith('order_mock_')) {
@@ -47,12 +48,16 @@ export async function POST(req, { params }) {
   if (action === 'create-order') {
     try {
       const { amount, currency } = await req.json();
-      const key_id = process.env.RAZORPAY_KEY_ID || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID;
-      const key_secret = process.env.RAZORPAY_KEY_SECRET;
+      const rawKeyId = process.env.RAZORPAY_KEY_ID || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || '';
+      const rawKeySecret = process.env.RAZORPAY_KEY_SECRET || '';
+
+      const key_id = rawKeyId.trim().replace(/^["']|["']$/g, '');
+      const key_secret = rawKeySecret.trim().replace(/^["']|["']$/g, '');
 
       const isPlaceholder = !key_id || !key_secret || 
         key_id.includes('YourRazorpay') || 
-        key_id === 'rzp_test_placeholder';
+        key_id === 'rzp_test_placeholder' ||
+        key_secret.includes('YourRazorpayKeySecret');
 
       if (isPlaceholder) {
         // Create simulated Razorpay order for local testing when real API keys are not yet configured
@@ -73,7 +78,7 @@ export async function POST(req, { params }) {
         key_secret
       });
 
-      // Amount should be in paise
+      // Amount should be in paise (e.g. ₹500 -> 50000)
       const options = {
         amount: Math.round(amount * 100),
         currency: currency || 'INR',
@@ -85,21 +90,11 @@ export async function POST(req, { params }) {
         const razorpayOrder = await razorpay.orders.create(options);
         return jsonResponse(razorpayOrder, 200, { order: razorpayOrder, key_id });
       } catch (rzpErr) {
-        console.warn('Razorpay API error, falling back to simulator if test credentials:', rzpErr);
-        if (rzpErr.statusCode === 401) {
-          const mockOrder = {
-            id: 'order_mock_' + Math.floor(100000 + Math.random() * 900000),
-            entity: 'order',
-            amount: Math.round(amount * 100),
-            currency: currency || 'INR',
-            receipt: 'receipt_order_' + Math.floor(100000 + Math.random() * 900000),
-            status: 'created',
-            is_mock: true,
-            auth_warning: 'Razorpay keys in .env.local failed authentication. Please add valid keys from dashboard.razorpay.com.'
-          };
-          return jsonResponse(mockOrder, 200, { order: mockOrder, key_id: key_id || 'rzp_test_placeholder' });
-        }
-        throw rzpErr;
+        console.error('Razorpay API error on order creation:', rzpErr);
+        const rzpDesc = rzpErr.error?.description || rzpErr.description || rzpErr.message || 'Razorpay authentication failed';
+        
+        // Return clear, actionable error message
+        return errorResponse(`Razorpay Error: ${rzpDesc}. Please verify your RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET in .env.`, rzpErr.statusCode || 400);
       }
     } catch (error) {
       console.error('Razorpay Order Creation Error:', error);
@@ -112,7 +107,8 @@ export async function POST(req, { params }) {
   if (action === 'webhook') {
     try {
       const signature = req.headers.get('x-razorpay-signature');
-      const webhookSecret = process.env.RAZORPAY_WEBHOOK_SECRET;
+      const rawWebhookSecret = process.env.RAZORPAY_WEBHOOK_SECRET || '';
+      const webhookSecret = rawWebhookSecret.trim().replace(/^["']|["']$/g, '');
 
       if (!signature) {
         return errorResponse('Signature missing in webhook request', 400);
