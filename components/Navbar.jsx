@@ -2826,7 +2826,7 @@ const Navbar = () => {
         }}>
           {/* Circular Category Swiper Carousel */}
           {(() => {
-            const displayCategories = (navCategories || []).filter(cat => isJewels ? isJewelsCategory(cat) : !isJewelsCategory(cat));
+            const displayCategories = navCategories || [];
             if (displayCategories.length === 0) return null;
             return (
               <div 

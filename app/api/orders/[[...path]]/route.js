@@ -3,7 +3,8 @@ import Order from '@/models/Order';
 import User from '@/models/User';
 import Setting from '@/models/Setting';
 import Product from '@/models/Product';
-import { isDatabaseConnected, memoryOrders, memorySettings, saveMemoryOrders } from '@/lib/db';
+import { isDatabaseConnected, memoryOrders, memorySettings, memoryUsers, saveMemoryOrders } from '@/lib/db';
+import { notifyAdmins } from '@/lib/admin-notifier';
 import { NextResponse } from 'next/server';
 
 // GET /api/orders
@@ -16,15 +17,21 @@ export async function GET(req, { params }) {
     if (user.role === 'admin') {
       // Admin: retrieve all confirmed orders (COD or Paid/Partially Paid Razorpay)
       if (!isDatabaseConnected) {
-        const filtered = memoryOrders.filter(o => 
-          o.status !== 'Pending Payment' && 
-          o.paymentStatus !== 'Pending'
-        );
+        const filtered = memoryOrders.filter(o => {
+          if (o.status === 'Pending Payment') return false;
+          const isCOD = o.paymentMethod === 'Cash on Delivery' || o.paymentMethod === 'COD' || o.isPartialCod || /cod|cash/i.test(o.paymentMethod || '');
+          const isPaid = o.paymentStatus === 'Paid' || o.paymentStatus === 'Partially Paid';
+          return isPaid || isCOD;
+        });
         return jsonResponse([...filtered].reverse());
       }
       const allOrders = await Order.find({
         status: { $ne: 'Pending Payment' },
-        paymentStatus: { $ne: 'Pending' }
+        $or: [
+          { paymentStatus: { $in: ['Paid', 'Partially Paid'] } },
+          { paymentMethod: { $regex: /cod|cash/i } },
+          { paymentStatus: { $ne: 'Pending' } }
+        ]
       }).sort({ createdAt: -1 });
       return jsonResponse(allOrders);
     } else {
@@ -375,6 +382,20 @@ export async function POST(req, { params }) {
         });
       }
       saveMemoryOrders();
+
+      try {
+        const isCOD = finalOrder.paymentMethod === 'Cash on Delivery' || finalOrder.paymentMethod === 'COD' || /cod|cash/i.test(finalOrder.paymentMethod || '');
+        const orderTypeMsg = isCOD ? 'via Cash on Delivery (COD)' : 'via Online Payment';
+        notifyAdmins({
+          title: isCOD ? 'New COD Order Received 🛍️' : 'New Order Received 🛍️',
+          message: `${finalOrder.user || 'A customer'} placed a new order of ₹${finalOrder.total} ${orderTypeMsg}.`,
+          type: 'new_order',
+          link: '/admin/dashboard?tab=orders'
+        }).catch(err => console.error('[Order Notification Error]', err));
+      } catch (e) {
+        console.warn('Failed to dispatch admin notification:', e);
+      }
+
       return jsonResponse(finalOrder, 201);
     }
 
@@ -393,6 +414,19 @@ export async function POST(req, { params }) {
       resultOrder = await Order.findByIdAndUpdate(finalOrder._id, finalOrder, { new: true });
     } else {
       resultOrder = await Order.create(finalOrder);
+    }
+
+    try {
+      const isCOD = finalOrder.paymentMethod === 'Cash on Delivery' || finalOrder.paymentMethod === 'COD' || /cod|cash/i.test(finalOrder.paymentMethod || '');
+      const orderTypeMsg = isCOD ? 'via Cash on Delivery (COD)' : 'via Online Payment';
+      notifyAdmins({
+        title: isCOD ? 'New COD Order Received 🛍️' : 'New Order Received 🛍️',
+        message: `${finalOrder.user || 'A customer'} placed a new order of ₹${finalOrder.total} ${orderTypeMsg}.`,
+        type: 'new_order',
+        link: '/admin/dashboard?tab=orders'
+      }).catch(err => console.error('[Order Notification Error]', err));
+    } catch (e) {
+      console.warn('Failed to dispatch admin notification:', e);
     }
 
     return jsonResponse(resultOrder, 201);

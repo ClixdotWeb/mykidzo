@@ -621,7 +621,7 @@ const AdminDashboard = () => {
   const [newProdCategory, setNewProdCategory] = useState('');
   const [newProdSubcategory, setNewProdSubcategory] = useState('');
   const [isSubcategoryDropdownOpen, setIsSubcategoryDropdownOpen] = useState(false);
-  const [newProdGender, setNewProdGender] = useState('');
+  const [newProdGender, setNewProdGender] = useState('all');
   const [newProdDesc, setNewProdDesc] = useState('');
   const [newProdFeatured, setNewProdFeatured] = useState(false);
   const [newProdBadge, setNewProdBadge] = useState('');
@@ -973,12 +973,12 @@ const AdminDashboard = () => {
       const parsed = JSON.parse(saved);
       return Array.isArray(parsed) ? parsed.filter(o => {
         if (!o || ['ord_1', 'ord_2', 'ord_3'].includes(o._id)) return false;
-        if (o.status === 'Pending Payment') return false;
+        const isCOD = o.paymentMethod === 'Cash on Delivery' || o.paymentMethod === 'COD' || o.isPartialCod || /cod|cash/i.test(o.paymentMethod || '');
+        if (isCOD) return true;
         const ps = (o.paymentStatus || '').toLowerCase();
         if (ps === 'pending') return false;
-        const isCOD = o.paymentMethod === 'Cash on Delivery' || o.isPartialCod;
         const isPaid = ps === 'paid' || ps === 'partially paid';
-        return isPaid || isCOD;
+        return isPaid;
       }) : [];
     } catch {
       return [];
@@ -1000,11 +1000,12 @@ const AdminDashboard = () => {
             const cleanIncoming = incoming.filter(o => {
               if (!o || ['ord_1', 'ord_2', 'ord_3'].includes(o._id)) return false;
               if (o.status === 'Pending Payment') return false;
+              const isCOD = o.paymentMethod === 'Cash on Delivery' || o.paymentMethod === 'COD' || o.isPartialCod || /cod|cash/i.test(o.paymentMethod || '');
+              if (isCOD) return true;
               const ps = (o.paymentStatus || '').toLowerCase();
               if (ps === 'pending') return false;
-              const isCOD = o.paymentMethod === 'Cash on Delivery' || o.isPartialCod;
               const isPaid = ps === 'paid' || ps === 'partially paid';
-              return isPaid || isCOD;
+              return isPaid;
             });
             setOrders(prev => {
               const merged = [...cleanIncoming];
@@ -2279,11 +2280,12 @@ const AdminDashboard = () => {
               const cleanIncoming = incoming.filter(o => {
                 if (!o || ['ord_1', 'ord_2', 'ord_3'].includes(o._id)) return false;
                 if (o.status === 'Pending Payment') return false;
+                const isCOD = o.paymentMethod === 'Cash on Delivery' || o.paymentMethod === 'COD' || o.isPartialCod || /cod|cash/i.test(o.paymentMethod || '');
+                if (isCOD) return true;
                 const ps = (o.paymentStatus || '').toLowerCase();
                 if (ps === 'pending') return false;
-                const isCOD = o.paymentMethod === 'Cash on Delivery' || o.isPartialCod;
                 const isPaid = ps === 'paid' || ps === 'partially paid';
-                return isPaid || isCOD;
+                return isPaid;
               });
               setOrders(prev => {
                 const merged = [...cleanIncoming];
@@ -7048,98 +7050,7 @@ const AdminDashboard = () => {
                                 </>
                               )}
 
-                               {/* Collection dropdown */}
-                               <div style={{ position: 'relative' }}>
-                                 <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#374151', marginBottom: '0.4rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Store Collection (MYKIDZO vs MYKIDZO JEWELS)</label>
-                                 <button
-                                   type="button"
-                                   onClick={() => setIsNewGenderDropdownOpen(!isNewGenderDropdownOpen)}
-                                   style={{
-                                     width: '100%',
-                                     display: 'flex',
-                                     alignItems: 'center',
-                                     justifyContent: 'space-between',
-                                     padding: '0.6rem 0.8rem',
-                                     borderRadius: '6px',
-                                     border: '1px solid #cbd5e1',
-                                     fontSize: '0.85rem',
-                                     backgroundColor: '#fff',
-                                     color: '#334155',
-                                     cursor: 'pointer',
-                                     outline: 'none',
-                                     fontWeight: 600
-                                   }}
-                                 >
-                                   <span style={{ textTransform: 'capitalize' }}>
-                                     {!newProdGender ? 'Select Store (MYKIDZO / MYKIDZO JEWELS)' : (newProdGender === 'jewels' ? '💎 MYKIDZO JEWELS' : (newProdGender === 'mykidzo' ? '🛍️ MYKIDZO (Main Store)' : (newProdGender === 'all' ? '✨ ALL (Both Stores)' : newProdGender)))}
-                                   </span>
-                                   <ChevronDown size={14} style={{ transform: isNewGenderDropdownOpen ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.15s' }} />
-                                 </button>
 
-                                 <AnimatePresence>
-                                   {isNewGenderDropdownOpen && (
-                                     <>
-                                       <div onClick={() => setIsNewGenderDropdownOpen(false)} style={{ position: 'fixed', inset: 0, zIndex: 998 }} />
-                                       <motion.div
-                                         initial={{ opacity: 0, y: 5 }}
-                                         animate={{ opacity: 1, y: 0 }}
-                                         exit={{ opacity: 0, y: 5 }}
-                                         style={{
-                                           position: 'absolute',
-                                           top: '105%',
-                                           left: 0,
-                                           right: 0,
-                                           backgroundColor: '#ffffff',
-                                           border: '1px solid #cbd5e1',
-                                           borderRadius: '6px',
-                                           boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.05)',
-                                           zIndex: 999,
-                                           padding: '0.25rem',
-                                           overflow: 'hidden'
-                                         }}
-                                       >
-                                         {[
-                                           { id: 'mykidzo', name: 'mykidzo', label: '🛍️ MYKIDZO (Main Store)' },
-                                           { id: 'jewels', name: 'jewels', label: '💎 MYKIDZO JEWELS' },
-                                           { id: 'all', name: 'all', label: '✨ ALL (Both Stores)' }
-                                         ].map((col) => {
-                                           const isSelected = newProdGender === col.name;
-                                           return (
-                                             <button
-                                               key={col.id || col._id || col.name}
-                                               type="button"
-                                               onClick={() => {
-                                                 setNewProdGender(col.name);
-                                                 setIsNewGenderDropdownOpen(false);
-                                                 setNewProdCategory('');
-                                               }}
-                                               style={{
-                                                 width: '100%',
-                                                 padding: '0.55rem 0.75rem',
-                                                 textAlign: 'left',
-                                                 border: 'none',
-                                                 backgroundColor: isSelected ? '#fdfbf9' : 'transparent',
-                                                 color: isSelected ? '#a67c52' : '#334155',
-                                                 fontSize: '0.8rem',
-                                                 fontWeight: isSelected ? 700 : 500,
-                                                 cursor: 'pointer',
-                                                 borderRadius: '4px',
-                                                 transition: 'all 0.1s',
-                                                 display: 'flex',
-                                                 alignItems: 'center',
-                                                 justifyContent: 'space-between'
-                                               }}
-                                             >
-                                               <span>{col.label || (col.name === 'all' ? '✨ ALL (Both Stores)' : col.name)}</span>
-                                               {isSelected && <CheckCircle2 size={12} color={themeSettings.menAccentColor || "#a67c52"} />}
-                                             </button>
-                                           );
-                                         })}
-                                       </motion.div>
-                                     </>
-                                   )}
-                                 </AnimatePresence>
-                               </div>
 
                               {/* Product Category dropdown */}
                               <div style={{ position: 'relative' }}>
@@ -19690,95 +19601,7 @@ const AdminDashboard = () => {
                       </>
                     )}
 
-                    {/* Collection dropdown (Edit Modal) */}
-                    <div style={{ position: 'relative' }}>
-                      <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#374151', marginBottom: '0.4rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Collection</label>
-                      <button
-                        type="button"
-                        onClick={() => setIsEditGenderDropdownOpen(!isEditGenderDropdownOpen)}
-                        style={{
-                          width: '100%',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'space-between',
-                          padding: '0.6rem 0.8rem',
-                          borderRadius: '6px',
-                          border: '1px solid #cbd5e1',
-                          fontSize: '0.85rem',
-                          backgroundColor: '#fff',
-                          color: '#334155',
-                          cursor: 'pointer',
-                          outline: 'none',
-                          fontWeight: 600
-                        }}
-                      >
-                        <span style={{ textTransform: 'capitalize' }}>
-                          {!editProdGender ? 'Select Store (MYKIDZO / MYKIDZO JEWELS)' : (editProdGender === 'jewels' ? '💎 MYKIDZO JEWELS' : (editProdGender === 'mykidzo' ? '🛍️ MYKIDZO (Main Store)' : (editProdGender === 'all' ? '✨ ALL (Both Stores)' : editProdGender)))}
-                        </span>
-                        <ChevronDown size={14} style={{ transform: isEditGenderDropdownOpen ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.15s' }} />
-                      </button>
 
-                      <AnimatePresence>
-                        {isEditGenderDropdownOpen && (
-                          <>
-                            <div onClick={() => setIsEditGenderDropdownOpen(false)} style={{ position: 'fixed', inset: 0, zIndex: 998 }} />
-                            <motion.div
-                              initial={{ opacity: 0, y: 5 }}
-                              animate={{ opacity: 1, y: 0 }}
-                              exit={{ opacity: 0, y: 5 }}
-                              style={{
-                                position: 'absolute',
-                                top: '105%',
-                                left: 0,
-                                right: 0,
-                                backgroundColor: '#ffffff',
-                                border: '1px solid #cbd5e1',
-                                borderRadius: '6px',
-                                boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.05)',
-                                zIndex: 999,
-                                padding: '0.25rem',
-                                overflow: 'hidden'
-                              }}
-                            >
-                              {[
-                                { id: 'mykidzo', name: 'mykidzo', label: '🛍️ MYKIDZO (Main Store)' },
-                                { id: 'jewels', name: 'jewels', label: '💎 MYKIDZO JEWELS' },
-                                { id: 'all', name: 'all', label: '✨ ALL (Both Stores)' }
-                              ].map(col => (
-                                <button
-                                  key={col.id || col._id || col.name}
-                                  type="button"
-                                  onClick={() => { 
-                                    setEditProdGender(col.name); 
-                                    setIsEditGenderDropdownOpen(false); 
-                                    setEditProdCategory('');
-                                  }}
-                                  style={{
-                                    width: '100%',
-                                    padding: '0.55rem 0.75rem',
-                                    textAlign: 'left',
-                                    border: 'none',
-                                    backgroundColor: editProdGender === col.name ? '#fdfbf9' : 'transparent',
-                                    color: editProdGender === col.name ? '#a67c52' : '#334155',
-                                    borderRadius: '4px',
-                                    cursor: 'pointer',
-                                    transition: 'all 0.1s',
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    justifyContent: 'space-between',
-                                    fontSize: '0.8rem',
-                                    fontWeight: editProdGender === col.name ? 700 : 500
-                                  }}
-                                >
-                                  <span>{col.label || (col.name === 'all' ? '✨ ALL (Both Stores)' : col.name)}</span>
-                                  {editProdGender === col.name && <CheckCircle2 size={12} color={themeSettings.menAccentColor || "#a67c52"} />}
-                                </button>
-                              ))}
-                            </motion.div>
-                          </>
-                        )}
-                      </AnimatePresence>
-                    </div>
 
                     {/* Category dropdown (Edit Modal) */}
                     <div style={{ position: 'relative' }}>

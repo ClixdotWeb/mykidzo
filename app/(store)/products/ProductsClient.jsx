@@ -301,12 +301,7 @@ const ProductList = () => {
   // Handle active product catalog filtering (Live search as you type!)
   useEffect(() => {
     let result = [...allProducts];
-    // Filter by Mykidzo vs Mykidzo Jewels Theme
-    if (isJewels) {
-      result = result.filter(p => isJewelsProduct(p));
-    } else {
-      result = result.filter(p => !isJewelsProduct(p));
-    }
+    // Single unified collection: show all products
 
     // Filter by Category
     if (activeCategory !== 'all') {

@@ -307,7 +307,8 @@ const Checkout = () => {
   const [pincode, setPincode] = useState('');
   const [isStateDropdownOpen, setIsStateDropdownOpen] = useState(false);
   const [stateSearchQuery, setStateSearchQuery] = useState('');
-  const [paymentMethod, setPaymentMethod] = useState('Razorpay');
+  const [paymentMethod, setPaymentMethod] = useState('COD');
+  const [placedPaymentMethod, setPlacedPaymentMethod] = useState('Cash on Delivery');
   const [stockAlertModal, setStockAlertModal] = useState({ isOpen: false, items: [] });
   const [razorpayTestModal, setRazorpayTestModal] = useState({ isOpen: false, orderId: '', amount: 0 });
 
@@ -908,7 +909,122 @@ const Checkout = () => {
     const savedSettingsStr = localStorage.getItem('vaugun_invoice_settings');
     const invoiceSettings = savedSettingsStr ? JSON.parse(savedSettingsStr) : { companyLogo: '' };
 
-    // --- Pre-create Order & Launch Razorpay Gateway ---
+    // --- 1. CASH ON DELIVERY (COD) FLOW ---
+    if (paymentMethod === 'COD' || paymentMethod === 'Cash on Delivery') {
+      setIsCheckingStock(true);
+      const codOrderId = 'ORD_' + Math.floor(100000 + Math.random() * 900000);
+
+      // Retrieve dynamic invoice serial index configuration
+      let savedInvoiceSettings = savedSettingsStr ? JSON.parse(savedSettingsStr) : {
+        invoicePrefix: 'MKO',
+        nextInvoiceNum: 1
+      };
+      const prefix = savedInvoiceSettings.invoicePrefix || 'MKO';
+      const serialNum = savedInvoiceSettings.nextInvoiceNum || 1;
+      const fallbackInvoiceNumber = `${prefix}${String(serialNum).padStart(6, '0')}`;
+
+      const codOrder = {
+        _id: codOrderId,
+        razorpay_payment_id: 'COD_ORDER',
+        invoiceNumber: fallbackInvoiceNumber,
+        user: `${firstName} ${lastName}`,
+        email,
+        phone,
+        total: finalAmount,
+        advanceAmount: 0,
+        remainingAmount: finalAmount,
+        isPartialCod: false,
+        codPercent: 0,
+        shippingCharge: shippingCharge,
+        discount: getCouponDiscount(),
+        couponCode: appliedCoupon ? appliedCoupon.code : '',
+        status: 'Processing',
+        paymentStatus: 'Pending',
+        paymentMethod: 'Cash on Delivery',
+        time: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true }),
+        date: new Date().toISOString().split('T')[0],
+        address: { street, city, state, pincode, country: 'India' },
+        itemsList: cartItems.map(item => ({
+          productId: item.id || item._id,
+          name: item.name,
+          qty: item.quantity,
+          price: item.price,
+          image: item.image,
+          size: item.selectedVariant ? item.selectedVariant.name : '',
+          color: item.selectedColor ? item.selectedColor.name : (item.selectedTexture ? item.selectedTexture.name : '')
+        })),
+        isGuest: !user,
+        userId: user ? (user._id || user.id) : null,
+        utmData: getCapturedAdParameters()
+      };
+
+      try {
+        const createRes = await fetch(`${API_BASE_URL}/orders`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            ...(token ? { 'Authorization': `Bearer ${token}` } : {})
+          },
+          body: JSON.stringify(codOrder)
+        });
+        const createData = await createRes.json();
+        const savedOrder = (createData.success && createData.data) ? createData.data : codOrder;
+        const confirmedId = savedOrder._id || codOrderId;
+
+        // Save order info locally
+        const savedOrders = JSON.parse(localStorage.getItem('vaugun_orders') || '[]');
+        const filtered = savedOrders.filter(o => o._id !== confirmedId);
+        localStorage.setItem('vaugun_orders', JSON.stringify([savedOrder, ...filtered]));
+
+        // Save entered address to profile
+        saveEnteredAddressToProfileIfNeeded();
+
+        // Update coupon usage
+        if (appliedCoupon) {
+          const key = `${appliedCoupon.code}_${phone.trim()}`;
+          const updatedUsage = {
+            ...couponUsage,
+            [key]: (couponUsage[key] || 0) + 1
+          };
+          setCouponUsage(updatedUsage);
+          localStorage.setItem('vaugun_coupon_usage', JSON.stringify(updatedUsage));
+        }
+
+        // Dispatch Meta Pixel Purchase Event
+        try {
+          const prodIds = cartItems.map(i => (i.id || i._id || '').toString()).filter(Boolean);
+          trackMetaPixelEvent('Purchase', {
+            content_name: `Order ${confirmedId}`,
+            content_ids: prodIds,
+            content_type: 'product',
+            value: finalAmount,
+            currency: 'INR',
+            num_items: cartItems.reduce((acc, curr) => acc + (curr.quantity || 1), 0),
+            order_id: confirmedId
+          }, { email, phone });
+        } catch (e) {}
+
+        // Clear cart
+        if (location.state?.checkoutItems) {
+          location.state.checkoutItems.forEach(item => removeFromCart(item.id || item._id));
+        } else {
+          clearCart();
+        }
+
+        setPlacedPaymentMethod('Cash on Delivery');
+        setPlacedOrderId(confirmedId);
+        setOrderSuccess(true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (codErr) {
+        console.error('Failed to create COD order:', codErr);
+        triggerAlert('Failed to place Cash on Delivery order. Please check your internet connection and try again.', 'Order Error');
+      } finally {
+        setIsCheckingStock(false);
+      }
+      return;
+    }
+
+    // --- 2. ONLINE RAZORPAY GATEWAY FLOW ---
     setIsCheckingStock(true);
     let actualOrderId = 'ORD_' + Math.floor(100000 + Math.random() * 900000);
     let dbOrder = null;
@@ -1003,27 +1119,27 @@ const Checkout = () => {
 
     // If in test / simulator mode (when real keys are not yet configured), show interactive test modal
     if (order.is_mock) {
+      setPlacedPaymentMethod('Razorpay');
       setRazorpayTestModal({
         isOpen: true,
         orderId: actualOrderId,
         dbOrder,
         razorpayOrderId,
-        amount: advanceAmount,
-        isCodPayment,
-        dynamicCodPercent
+        amount: finalAmount
       });
       return;
     }
 
     const options = {
       key: razorpayKey,
-      amount: advanceAmount * 100, // Amount in paise
+      amount: Math.round(finalAmount * 100), // Amount in paise
       currency: "INR",
       name: "Mykidzo Store",
-      description: isCodPayment ? `${dynamicCodPercent}% Advance Deposit Payment (COD)` : "Complete your purchase",
+      description: "Complete your online purchase",
       image: invoiceSettings.companyLogo || '',
       order_id: razorpayOrderId,
       handler: function (response) {
+        setPlacedPaymentMethod('Razorpay');
         handleExecutePayment(
           response.razorpay_payment_id,
           actualOrderId,
@@ -1359,6 +1475,13 @@ const Checkout = () => {
     
     currentY += 5;
     doc.text(`Shipping: ${order.shippingCharge > 0 ? 'INR ' + order.shippingCharge.toLocaleString('en-IN') : 'FREE'}`, 190, currentY, { align: 'right' });
+
+    doc.setFontSize(9);
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(80, 80, 80);
+    const payMethodStr = order.paymentMethod === 'Cash on Delivery' ? 'Cash on Delivery (COD)' : (order.paymentMethod || 'Cash on Delivery');
+    doc.text(`Payment Method: ${payMethodStr}`, 20, currentY + 10);
+    doc.text(`Payment Status: ${order.paymentStatus || 'Pending'}`, 20, currentY + 15);
 
     doc.setFontSize(12);
     doc.setFont('helvetica', 'bold');
@@ -2033,29 +2156,81 @@ const Checkout = () => {
                         <CreditCard size={18} color="#0a0a0a" /> Payment Method
                       </h3>
 
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
 
-                        {/* Gateway option 1 - Razorpay Full Online */}
+                        {/* Payment Option 1: Cash on Delivery (COD) */}
                         <div
-                          onClick={() => setPaymentMethod('Razorpay')}
+                          onClick={() => setPaymentMethod('COD')}
                           style={{
-                            padding: '1rem',
-                            border: paymentMethod === 'Razorpay' ? '1.5px solid #0a0a0a' : '1.5px solid #e5e7eb',
-                            backgroundColor: paymentMethod === 'Razorpay' ? '#fdfbf9' : '#ffffff',
-                            borderRadius: '10px',
+                            padding: '1.1rem',
+                            border: (paymentMethod === 'COD' || paymentMethod === 'Cash on Delivery') ? '2px solid #0a0a0a' : '1.5px solid #e5e7eb',
+                            backgroundColor: (paymentMethod === 'COD' || paymentMethod === 'Cash on Delivery') ? '#fdfbf9' : '#ffffff',
+                            borderRadius: '12px',
                             display: 'flex',
                             alignItems: 'flex-start',
                             justifyContent: 'space-between',
                             cursor: 'pointer',
-                            transition: 'all 0.15s',
-                            gap: '0.5rem',
-                            flexWrap: 'wrap'
+                            transition: 'all 0.18s ease',
+                            gap: '0.75rem',
+                            boxShadow: (paymentMethod === 'COD' || paymentMethod === 'Cash on Delivery') ? '0 4px 12px rgba(10, 10, 10, 0.06)' : 'none'
                           }}
                         >
-                          <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', flex: 1, minWidth: 0 }}>
+                          <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.85rem', flex: 1, minWidth: 0 }}>
                             <div style={{
-                              width: '16px',
-                              height: '16px',
+                              width: '18px',
+                              height: '18px',
+                              borderRadius: '50%',
+                              border: '2px solid ' + ((paymentMethod === 'COD' || paymentMethod === 'Cash on Delivery') ? '#0a0a0a' : '#d1d5db'),
+                              backgroundColor: '#ffffff',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              flexShrink: 0,
+                              marginTop: '2px'
+                            }}>
+                              {(paymentMethod === 'COD' || paymentMethod === 'Cash on Delivery') && (
+                                <div style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#0a0a0a' }} />
+                              )}
+                            </div>
+                            <div style={{ minWidth: 0 }}>
+                              <div style={{ fontSize: '0.92rem', fontWeight: 700, color: '#111827', display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
+                                <Truck size={17} color="#059669" />
+                                <span>Cash on Delivery (COD)</span>
+                              </div>
+                              <div style={{ fontSize: '0.78rem', color: '#6b7280', marginTop: '0.25rem', lineHeight: '1.4' }}>
+                                Pay via Cash or UPI when your parcel is delivered at your doorstep
+                              </div>
+                            </div>
+                          </div>
+
+                          <div style={{ display: 'flex', alignItems: 'center', flexShrink: 0 }}>
+                            <span style={{ fontSize: '0.65rem', fontWeight: 800, backgroundColor: '#ecfdf5', color: '#047857', border: '1px solid #a7f3d0', padding: '0.25rem 0.55rem', borderRadius: '6px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                              PAY ON DELIVERY
+                            </span>
+                          </div>
+                        </div>
+
+                        {/* Payment Option 2: Razorpay Full Online */}
+                        <div
+                          onClick={() => setPaymentMethod('Razorpay')}
+                          style={{
+                            padding: '1.1rem',
+                            border: paymentMethod === 'Razorpay' ? '2px solid #0a0a0a' : '1.5px solid #e5e7eb',
+                            backgroundColor: paymentMethod === 'Razorpay' ? '#fdfbf9' : '#ffffff',
+                            borderRadius: '12px',
+                            display: 'flex',
+                            alignItems: 'flex-start',
+                            justifyContent: 'space-between',
+                            cursor: 'pointer',
+                            transition: 'all 0.18s ease',
+                            gap: '0.75rem',
+                            boxShadow: paymentMethod === 'Razorpay' ? '0 4px 12px rgba(10, 10, 10, 0.06)' : 'none'
+                          }}
+                        >
+                          <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.85rem', flex: 1, minWidth: 0 }}>
+                            <div style={{
+                              width: '18px',
+                              height: '18px',
                               borderRadius: '50%',
                               border: '2px solid ' + (paymentMethod === 'Razorpay' ? '#0a0a0a' : '#d1d5db'),
                               backgroundColor: '#ffffff',
@@ -2070,17 +2245,23 @@ const Checkout = () => {
                               )}
                             </div>
                             <div style={{ minWidth: 0 }}>
-                              <div style={{ fontSize: '0.875rem', fontWeight: 700, color: '#111827', wordBreak: 'break-word', lineHeight: '1.35' }}>
-                                Full Online Payment (UPI / Card / NetBanking)
+                              <div style={{ fontSize: '0.92rem', fontWeight: 700, color: '#111827', display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
+                                <CreditCard size={17} color="#2563eb" />
+                                <span>Online Payment (UPI / Cards / NetBanking)</span>
                               </div>
-                              <div style={{ fontSize: '0.75rem', color: '#6b7280', marginTop: '0.2rem' }}>Pay 100% online for instant order confirmation</div>
+                              <div style={{ fontSize: '0.78rem', color: '#6b7280', marginTop: '0.25rem', lineHeight: '1.4' }}>
+                                Fast, encrypted payment via Razorpay for instant order confirmation
+                              </div>
                             </div>
                           </div>
 
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', flexShrink: 0 }}>
-                            <span style={{ fontSize: '0.62rem', fontWeight: 800, backgroundColor: '#f3e5d8', color: '#6b2c0d', padding: '0.2rem 0.5rem', borderRadius: '4px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>100% ONLINE</span>
+                          <div style={{ display: 'flex', alignItems: 'center', flexShrink: 0 }}>
+                            <span style={{ fontSize: '0.65rem', fontWeight: 800, backgroundColor: '#eff6ff', color: '#1d4ed8', border: '1px solid #bfdbfe', padding: '0.25rem 0.55rem', borderRadius: '6px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                              100% SECURE
+                            </span>
                           </div>
                         </div>
+
                       </div>
                     </div>
 
@@ -2132,7 +2313,9 @@ const Checkout = () => {
                       <span>
                         {isCheckingStock
                           ? 'Checking inventory...'
-                          : `Pay & Place Order • ₹${getFinalTotal().toLocaleString('en-IN')}`}
+                          : (paymentMethod === 'COD' || paymentMethod === 'Cash on Delivery')
+                            ? `Place Order (Cash on Delivery) • ₹${getFinalTotal().toLocaleString('en-IN')}`
+                            : `Pay Online • ₹${getFinalTotal().toLocaleString('en-IN')}`}
                       </span>
                       <ChevronRight size={18} />
                     </button>
@@ -2558,16 +2741,28 @@ const Checkout = () => {
                 boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.05)'
               }}
             >
-              <div style={{ width: '64px', height: '64px', borderRadius: '50%', backgroundColor: '#f3e5d8', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#a24c1b', margin: '0 auto 1.5rem auto' }}>
+              <div style={{
+                width: '64px',
+                height: '64px',
+                borderRadius: '50%',
+                backgroundColor: placedPaymentMethod === 'Cash on Delivery' ? '#ecfdf5' : '#f3e5d8',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: placedPaymentMethod === 'Cash on Delivery' ? '#059669' : '#a24c1b',
+                margin: '0 auto 1.5rem auto'
+              }}>
                 <CheckCircle2 size={36} />
               </div>
 
               <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#111827', margin: '0 0 0.5rem 0' }}>
-                Payment Complete!
+                {placedPaymentMethod === 'Cash on Delivery' ? 'Order Placed Successfully! 🎉' : 'Payment Complete! 🎉'}
               </h2>
 
               <p style={{ fontSize: '0.875rem', color: '#4b5563', lineHeight: '1.6', margin: '0 0 2rem 0' }}>
-                Congratulations! Your payment has been received successfully. We are processing your delivery details.
+                {placedPaymentMethod === 'Cash on Delivery'
+                  ? 'Thank you for shopping with Mykidzo! Your Cash on Delivery order has been placed and is being prepared for dispatch. Please keep cash or UPI ready when our delivery partner arrives.'
+                  : 'Congratulations! Your online payment has been received successfully. We are processing your delivery details.'}
               </p>
 
               {/* Order Processing info card */}
@@ -2584,7 +2779,12 @@ const Checkout = () => {
               }}>
                 <Package size={20} color="#0a0a0a" />
                 <div>
-                  <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#111827' }}>Order Confirmed & Processing</div>
+                  <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#111827' }}>
+                    {placedPaymentMethod === 'Cash on Delivery' ? 'Cash on Delivery (COD) Order Confirmed' : 'Order Confirmed & Processing'}
+                  </div>
+                  <div style={{ fontSize: '0.75rem', color: '#6b7280', marginTop: '0.2rem' }}>
+                    {placedPaymentMethod === 'Cash on Delivery' ? 'Pay directly to delivery agent at your doorstep' : 'Payment verified • Preparing for shipment'}
+                  </div>
                 </div>
               </div>
 
