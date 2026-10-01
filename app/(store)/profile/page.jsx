@@ -1473,9 +1473,18 @@ export default function Profile() {
                                 gap: '0.5rem',
                                 justifyContent: 'space-between',
                                 alignItems: 'center'
-                              }}>
-                                <span>💵 Cash on Delivery (30% Paid Online: ₹{(order.advanceAmount || Math.round(orderTotal * 0.3)).toLocaleString('en-IN')})</span>
-                                <span>70% Remaining Due on Delivery: ₹{(order.remainingAmount || (orderTotal - Math.round(orderTotal * 0.3))).toLocaleString('en-IN')}</span>
+                               }}>
+                                {(() => {
+                                  const tot = Number(orderTotal || order.total) || 0;
+                                  const adv = (order.advanceAmount && order.advanceAmount < tot) ? order.advanceAmount : Math.round(tot * 0.3);
+                                  const rem = (order.remainingAmount && order.remainingAmount < tot) ? order.remainingAmount : Math.max(0, tot - adv);
+                                  return (
+                                    <>
+                                      <span>💵 Cash on Delivery (30% Paid Online: ₹{adv.toLocaleString('en-IN')})</span>
+                                      <span>70% Remaining Due on Delivery: ₹{rem.toLocaleString('en-IN')}</span>
+                                    </>
+                                  );
+                                })()}
                               </div>
                             )}
 

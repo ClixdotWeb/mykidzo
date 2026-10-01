@@ -91,11 +91,19 @@ export async function GET(req, { params }) {
       }
 
       // Admin: retrieve all orders
-      if (!isDatabaseConnected) {
-        return jsonResponse([...memoryOrders].reverse());
-      }
-      const allOrders = await Order.find({}).sort({ createdAt: -1 });
-      const finalOrders = allOrders.filter(o => {
+      const rawList = isDatabaseConnected ? (await Order.find({}).sort({ createdAt: -1 })) : [...memoryOrders].reverse();
+      const finalOrders = rawList.map(o => {
+        const doc = typeof o.toObject === 'function' ? o.toObject() : { ...o };
+        if (doc.isPartialCod || doc.paymentMethod === 'Cash on Delivery') {
+          const tot = Number(doc.total) || 0;
+          const adv = (doc.advanceAmount && doc.advanceAmount < tot) ? doc.advanceAmount : Math.round(tot * 0.3);
+          doc.advanceAmount = adv;
+          doc.remainingAmount = Math.max(0, tot - adv);
+          doc.isPartialCod = true;
+          doc.codPercent = 30;
+        }
+        return doc;
+      }).filter(o => {
         const userName = (o.user || '').toLowerCase();
         const isRasheed = userName.includes('rasheed') || userName.includes('muhammedkutty');
         if (isRasheed) return true; // KEEP Rasheed Muhammedkutty
@@ -388,8 +396,27 @@ export async function POST(req, { params }) {
 
     const utmData = orderData.utmData || (exists && exists.companyDetails?.utmData) || (exists && exists.utmData) || {};
 
+    const totalAmountVal = Number(orderData.total) || 0;
+    let advanceAmount = orderData.advanceAmount;
+    let remainingAmount = orderData.remainingAmount;
+    let isPartialCod = Boolean(orderData.isPartialCod);
+    let codPercent = orderData.codPercent || 0;
+
+    if (isPartialCod || orderData.paymentMethod === 'Cash on Delivery') {
+      isPartialCod = true;
+      codPercent = 30;
+      advanceAmount = (orderData.advanceAmount && orderData.advanceAmount < totalAmountVal)
+        ? orderData.advanceAmount
+        : Math.round(totalAmountVal * 0.3);
+      remainingAmount = Math.max(0, totalAmountVal - advanceAmount);
+    }
+
     const finalOrder = {
       ...orderData,
+      advanceAmount,
+      remainingAmount,
+      isPartialCod,
+      codPercent,
       invoiceNumber,
       userId: userId || orderData.userId || null,
       isGuest: userId ? false : (orderData.isGuest !== undefined ? orderData.isGuest : isGuest),

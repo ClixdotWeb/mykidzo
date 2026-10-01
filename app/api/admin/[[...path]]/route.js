@@ -131,12 +131,25 @@ export async function GET(req, { params }) {
         console.warn('Error purging admin test order:', purgeErr);
       }
 
+      const normalizedOrdersList = (cleanOrdersList || []).map(o => {
+        const doc = typeof o.toObject === 'function' ? o.toObject() : { ...o };
+        if (doc.isPartialCod || doc.paymentMethod === 'Cash on Delivery') {
+          const tot = Number(doc.total) || 0;
+          const adv = (doc.advanceAmount && doc.advanceAmount < tot) ? doc.advanceAmount : Math.round(tot * 0.3);
+          doc.advanceAmount = adv;
+          doc.remainingAmount = Math.max(0, tot - adv);
+          doc.isPartialCod = true;
+          doc.codPercent = 30;
+        }
+        return doc;
+      });
+
       return jsonResponse({
         stats,
         users,
         categories,
         productGroups,
-        orders: cleanOrdersList,
+        orders: normalizedOrdersList,
         banners,
         popularSearches,
         sizes,

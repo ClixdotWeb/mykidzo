@@ -2342,10 +2342,16 @@ const AdminDashboard = () => {
   // Generate Shipping / Dispatch Label HTML matching user's exact theme layout
   const generateShippingLabelHTML = (order, settings) => {
     const isCOD = order.paymentMethod === 'Cash on Delivery';
-    const isPartialCod = order.isPartialCod;
-    const codAmount = isPartialCod
-      ? (order.remainingAmount || Math.max(0, (order.total || 0) - Math.round((order.total || 0) * 0.3)))
-      : (order.total || 0);
+    const isPartialCod = order.isPartialCod || isCOD;
+    const totalAmt = Number(order.total) || 0;
+    const advanceAmt = (order.advanceAmount && order.advanceAmount < totalAmt)
+      ? order.advanceAmount
+      : Math.round(totalAmt * 0.3);
+    const remainingAmt = (order.remainingAmount && order.remainingAmount < totalAmt)
+      ? order.remainingAmount
+      : Math.max(0, totalAmt - advanceAmt);
+
+    const codAmount = (order.isPartialCod || isCOD) ? remainingAmt : totalAmt;
 
     const paymentLine = (isCOD || isPartialCod)
       ? `COD- RS ( ${codAmount} ) - ${numberToWords(codAmount)} Only`
@@ -2673,18 +2679,27 @@ const AdminDashboard = () => {
                 <span>Total Order Amount</span>
                 <span style="color: #a67c52;">₹${order.total?.toLocaleString('en-IN')}</span>
               </div>
-              ${(order.isPartialCod || order.paymentMethod === 'Cash on Delivery') ? `
-                <div style="margin-top: 0.4rem; background-color: #fef3c7; border: 1px solid #fde68a; border-radius: 6px; padding: 0.5rem; font-size: 0.72rem; display: flex; flex-direction: column; gap: 0.2rem;">
-                  <div style="display: flex; justify-content: space-between; color: #92400e; font-weight: 700;">
-                    <span>30% Paid Online (Razorpay Advance):</span>
-                    <span>₹${(order.advanceAmount || Math.round((order.total || 0) * 0.3)).toLocaleString('en-IN')}</span>
+              ${(order.isPartialCod || order.paymentMethod === 'Cash on Delivery') ? (() => {
+                const totalAmt = Number(order.total) || 0;
+                const advanceAmt = (order.advanceAmount && order.advanceAmount < totalAmt)
+                  ? order.advanceAmount
+                  : Math.round(totalAmt * 0.3);
+                const remainingAmt = (order.remainingAmount && order.remainingAmount < totalAmt)
+                  ? order.remainingAmount
+                  : Math.max(0, totalAmt - advanceAmt);
+                return `
+                  <div style="margin-top: 0.4rem; background-color: #fef3c7; border: 1px solid #fde68a; border-radius: 6px; padding: 0.5rem; font-size: 0.72rem; display: flex; flex-direction: column; gap: 0.2rem;">
+                    <div style="display: flex; justify-content: space-between; color: #92400e; font-weight: 700;">
+                      <span>30% Paid Online (Razorpay Advance):</span>
+                      <span>₹${advanceAmt.toLocaleString('en-IN')}</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; color: #78350f; font-weight: 800;">
+                      <span>70% Remaining Balance Payable on Delivery:</span>
+                      <span>₹${remainingAmt.toLocaleString('en-IN')}</span>
+                    </div>
                   </div>
-                  <div style="display: flex; justify-content: space-between; color: #78350f; font-weight: 800;">
-                    <span>70% Remaining Balance Payable on Delivery:</span>
-                    <span>₹${(order.remainingAmount || ((order.total || 0) - Math.round((order.total || 0) * 0.3))).toLocaleString('en-IN')}</span>
-                  </div>
-                </div>
-              ` : ''}
+                `;
+              })() : ''}
             </div>
           </div>
         </div>
@@ -12240,28 +12255,38 @@ const AdminDashboard = () => {
                                       <span style={{ fontSize: '0.85rem', fontWeight: 800, color: '#111827' }}>Grand Total</span>
                                       <span style={{ fontSize: '1.15rem', fontWeight: 900, color: themeSettings.menAccentColor || '#a67c52' }}>₹{selectedOrder.total?.toLocaleString('en-IN')}</span>
                                     </div>
-                                    {(selectedOrder.isPartialCod || selectedOrder.paymentMethod === 'Cash on Delivery') && (
-                                      <div style={{
-                                        marginTop: '0.4rem',
-                                        backgroundColor: '#fef3c7',
-                                        border: '1px solid #fde68a',
-                                        borderRadius: '8px',
-                                        padding: '0.6rem 0.75rem',
-                                        fontSize: '0.75rem',
-                                        display: 'flex',
-                                        flexDirection: 'column',
-                                        gap: '0.3rem'
-                                      }}>
-                                        <div style={{ display: 'flex', justifyContent: 'space-between', color: '#92400e', fontWeight: 800 }}>
-                                          <span>30% Advance (Paid Online via Razorpay):</span>
-                                          <span>₹{(selectedOrder.advanceAmount || Math.round((selectedOrder.total || 0) * 0.3)).toLocaleString('en-IN')}</span>
+                                    {(selectedOrder.isPartialCod || selectedOrder.paymentMethod === 'Cash on Delivery') && (() => {
+                                      const totalAmt = Number(selectedOrder.total) || 0;
+                                      const advanceAmt = (selectedOrder.advanceAmount && selectedOrder.advanceAmount < totalAmt)
+                                        ? selectedOrder.advanceAmount
+                                        : Math.round(totalAmt * 0.3);
+                                      const remainingAmt = (selectedOrder.remainingAmount && selectedOrder.remainingAmount < totalAmt)
+                                        ? selectedOrder.remainingAmount
+                                        : Math.max(0, totalAmt - advanceAmt);
+
+                                      return (
+                                        <div style={{
+                                          marginTop: '0.4rem',
+                                          backgroundColor: '#fef3c7',
+                                          border: '1px solid #fde68a',
+                                          borderRadius: '8px',
+                                          padding: '0.6rem 0.75rem',
+                                          fontSize: '0.75rem',
+                                          display: 'flex',
+                                          flexDirection: 'column',
+                                          gap: '0.3rem'
+                                        }}>
+                                          <div style={{ display: 'flex', justifyContent: 'space-between', color: '#92400e', fontWeight: 800 }}>
+                                            <span>30% Advance (Paid Online via Razorpay):</span>
+                                            <span>₹{advanceAmt.toLocaleString('en-IN')}</span>
+                                          </div>
+                                          <div style={{ display: 'flex', justifyContent: 'space-between', color: '#78350f', fontWeight: 800 }}>
+                                            <span>70% Remaining Balance (Payable on Delivery):</span>
+                                            <span>₹{remainingAmt.toLocaleString('en-IN')}</span>
+                                          </div>
                                         </div>
-                                        <div style={{ display: 'flex', justifyContent: 'space-between', color: '#78350f', fontWeight: 800 }}>
-                                          <span>70% Remaining Balance (Payable on Delivery):</span>
-                                          <span>₹{(selectedOrder.remainingAmount || ((selectedOrder.total || 0) - Math.round((selectedOrder.total || 0) * 0.3))).toLocaleString('en-IN')}</span>
-                                        </div>
-                                      </div>
-                                    )}
+                                      );
+                                    })()}
                                   </div>
                                 );
                               })()}
@@ -12340,9 +12365,15 @@ const AdminDashboard = () => {
                               const itemsSubtotal = selectedOrder.itemsList ? selectedOrder.itemsList.reduce((acc, item) => acc + (item.price * item.qty), 0) : 0;
                               const discountVal = selectedOrder.discount !== undefined && selectedOrder.discount !== null ? selectedOrder.discount : Math.max(0, itemsSubtotal + (selectedOrder.shippingCharge || 0) - selectedOrder.total);
                               const shipping = selectedOrder.shippingCharge || 0;
-                              const grandTotal = selectedOrder.total || 0;
-                              const isCOD = selectedOrder.paymentMethod === 'Cash on Delivery';
-                              const paymentLabel = isCOD ? 'COD - COLLECT CASH' : 'PAID ONLINE - DO NOT COLLECT';
+                              const grandTotal = Number(selectedOrder.total) || 0;
+                              const isCOD = selectedOrder.paymentMethod === 'Cash on Delivery' || selectedOrder.isPartialCod;
+                              const advanceAmt = (selectedOrder.advanceAmount && selectedOrder.advanceAmount < grandTotal)
+                                ? selectedOrder.advanceAmount
+                                : Math.round(grandTotal * 0.3);
+                              const remainingAmt = (selectedOrder.remainingAmount && selectedOrder.remainingAmount < grandTotal)
+                                ? selectedOrder.remainingAmount
+                                : Math.max(0, grandTotal - advanceAmt);
+                              const paymentLabel = isCOD ? `PARTIAL COD - COLLECT ₹${remainingAmt}` : 'PAID ONLINE - DO NOT COLLECT';
                               const itemsHtml = (selectedOrder.itemsList || []).map((item, idx) => `
                                 <div style="margin-bottom: 6px; font-size: 11px;">
                                   <div style="font-weight: bold; color: #000;">${idx + 1}. ${item.name}</div>
@@ -12456,6 +12487,16 @@ const AdminDashboard = () => {
                                       <span>GRAND TOTAL:</span>
                                       <span>₹${grandTotal.toLocaleString('en-IN')}</span>
                                     </div>
+                                    ${isCOD ? `
+                                    <div class="total-row" style="margin-top: 4px; font-size: 11px;">
+                                      <span>30% Advance (Paid):</span>
+                                      <span>₹${advanceAmt.toLocaleString('en-IN')}</span>
+                                    </div>
+                                    <div class="total-row big-text" style="margin-top: 2px; font-size: 12.5px; font-weight: 900;">
+                                      <span>70% Collect on Delivery:</span>
+                                      <span>₹${remainingAmt.toLocaleString('en-IN')}</span>
+                                    </div>
+                                    ` : ''}
                                     
                                     <div class="dashed-line"></div>
                                     
