@@ -3012,39 +3012,8 @@ const Navbar = () => {
                     }} />
                   </div>
                   <div>
-                    <div style={{ fontSize: '0.95rem', fontWeight: 700, color: '#ffffff', display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '0.25rem' }}>
-                      <span>Hi,</span>
-                      {(() => {
-                        const name = user ? (user.name || 'Member') : 'Guest';
-                        const mykidzoRegex = /(mykidzo)/i;
-                        if (mykidzoRegex.test(name)) {
-                          const parts = name.split(mykidzoRegex);
-                          return parts.map((part, idx) => {
-                            if (part.toLowerCase() === 'mykidzo') {
-                              return (
-                                <span
-                                  key={idx}
-                                  style={{
-                                    backgroundColor: '#ffffff',
-                                    color: '#a24c1b',
-                                    padding: '1px 7px',
-                                    borderRadius: '6px',
-                                    fontWeight: 800,
-                                    fontSize: '0.9rem',
-                                    boxShadow: '0 2px 6px rgba(0, 0, 0, 0.15)',
-                                    display: 'inline-flex',
-                                    alignItems: 'center'
-                                  }}
-                                >
-                                  {part}
-                                </span>
-                              );
-                            }
-                            return part ? <span key={idx}>{part}</span> : null;
-                          });
-                        }
-                        return <span>{name}</span>;
-                      })()}
+                    <div style={{ fontSize: '0.95rem', fontWeight: 700, color: '#ffffff' }}>
+                      Hi, {user ? (user.name || 'Member') : 'Guest'}
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginTop: '0.2rem' }}>
                       <button
