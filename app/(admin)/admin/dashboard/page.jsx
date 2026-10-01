@@ -964,31 +964,18 @@ const AdminDashboard = () => {
 
 
 
-  // Real Orders State — loaded purely from localStorage (only confirmed/paid orders)
+  // Real Orders State — loaded from localStorage
   const [orders, setOrders] = useState(() => {
     if (typeof window === 'undefined') return [];
     const saved = localStorage.getItem('vaugun_orders');
     if (!saved) return [];
     try {
       const parsed = JSON.parse(saved);
-      return Array.isArray(parsed) ? parsed.filter(o => {
-        if (!o || ['ord_1', 'ord_2', 'ord_3'].includes(o._id)) return false;
-        const isCOD = o.paymentMethod === 'Cash on Delivery' || o.paymentMethod === 'COD' || o.isPartialCod || /cod|cash/i.test(o.paymentMethod || '');
-        if (isCOD) return true;
-        const ps = (o.paymentStatus || '').toLowerCase();
-        if (ps === 'pending') return false;
-        const isPaid = ps === 'paid' || ps === 'partially paid';
-        return isPaid;
-      }) : [];
+      return Array.isArray(parsed) ? parsed.filter(o => o && !['ord_1', 'ord_2', 'ord_3'].includes(o._id)) : [];
     } catch {
       return [];
     }
   });
-
-
-
-
-
 
   // Real-time sync: reload orders when Checkout places a new order in another tab/same tab
   useEffect(() => {
@@ -997,16 +984,7 @@ const AdminDashboard = () => {
         try {
           const incoming = JSON.parse(e.newValue);
           if (Array.isArray(incoming)) {
-            const cleanIncoming = incoming.filter(o => {
-              if (!o || ['ord_1', 'ord_2', 'ord_3'].includes(o._id)) return false;
-              if (o.status === 'Pending Payment') return false;
-              const isCOD = o.paymentMethod === 'Cash on Delivery' || o.paymentMethod === 'COD' || o.isPartialCod || /cod|cash/i.test(o.paymentMethod || '');
-              if (isCOD) return true;
-              const ps = (o.paymentStatus || '').toLowerCase();
-              if (ps === 'pending') return false;
-              const isPaid = ps === 'paid' || ps === 'partially paid';
-              return isPaid;
-            });
+            const cleanIncoming = incoming.filter(o => o && !['ord_1', 'ord_2', 'ord_3'].includes(o._id));
             setOrders(prev => {
               const merged = [...cleanIncoming];
               prev.forEach(existing => {
@@ -2277,16 +2255,7 @@ const AdminDashboard = () => {
           try {
             const incoming = JSON.parse(saved);
             if (Array.isArray(incoming)) {
-              const cleanIncoming = incoming.filter(o => {
-                if (!o || ['ord_1', 'ord_2', 'ord_3'].includes(o._id)) return false;
-                if (o.status === 'Pending Payment') return false;
-                const isCOD = o.paymentMethod === 'Cash on Delivery' || o.paymentMethod === 'COD' || o.isPartialCod || /cod|cash/i.test(o.paymentMethod || '');
-                if (isCOD) return true;
-                const ps = (o.paymentStatus || '').toLowerCase();
-                if (ps === 'pending') return false;
-                const isPaid = ps === 'paid' || ps === 'partially paid';
-                return isPaid;
-              });
+              const cleanIncoming = incoming.filter(o => o && !['ord_1', 'ord_2', 'ord_3'].includes(o._id));
               setOrders(prev => {
                 const merged = [...cleanIncoming];
                 prev.forEach(existing => {
@@ -2868,6 +2837,33 @@ const AdminDashboard = () => {
     }
   };
 
+  // Standalone fresh orders fetcher
+  const [ordersRefreshing, setOrdersRefreshing] = useState(false);
+  const fetchOrders = async (silent = false) => {
+    try {
+      if (!silent) setOrdersRefreshing(true);
+      const authToken = token || localStorage.getItem('vaugun_token');
+      const headers = authToken ? { 'Authorization': `Bearer ${authToken}` } : {};
+      const res = await fetch(`${API_BASE_URL}/orders?t=${Date.now()}`, { headers, cache: 'no-store' });
+      if (res.ok) {
+        const json = await res.json();
+        const list = json.success && Array.isArray(json.data) ? json.data : (Array.isArray(json.data) ? json.data : (Array.isArray(json) ? json : []));
+        if (Array.isArray(list)) {
+          const cleanOrders = list.filter(o => o && !['ord_1', 'ord_2', 'ord_3'].includes(o._id));
+          setOrders(cleanOrders);
+          localStorage.setItem('vaugun_orders', JSON.stringify(cleanOrders));
+          if (!silent) {
+            triggerToast(`Orders refreshed successfully (${cleanOrders.length} orders loaded) 📦`, 'success');
+          }
+        }
+      }
+    } catch (err) {
+      console.warn('Could not refresh orders:', err);
+    } finally {
+      if (!silent) setOrdersRefreshing(false);
+    }
+  };
+
   // Fetch Dashboard core data
   const fetchDashboardData = async () => {
     // Always re-read orders from localStorage first (works offline too)
@@ -2876,16 +2872,7 @@ const AdminDashboard = () => {
       try {
         const incoming = JSON.parse(savedOrders);
         if (Array.isArray(incoming)) {
-          const cleanIncoming = incoming.filter(o => {
-            if (!o || ['ord_1', 'ord_2', 'ord_3'].includes(o._id)) return false;
-            if (o.status === 'Pending Payment') return false;
-            const isCOD = o.paymentMethod === 'Cash on Delivery' || o.paymentMethod === 'COD' || o.isPartialCod || /cod|cash/i.test(o.paymentMethod || '');
-            if (isCOD) return true;
-            const ps = (o.paymentStatus || '').toLowerCase();
-            if (ps === 'pending') return false;
-            const isPaid = ps === 'paid' || ps === 'partially paid';
-            return isPaid;
-          });
+          const cleanIncoming = incoming.filter(o => o && !['ord_1', 'ord_2', 'ord_3'].includes(o._id));
           setOrders(cleanIncoming);
         }
       } catch (err) {
@@ -2918,16 +2905,7 @@ const AdminDashboard = () => {
                   setProducts(initProducts);
                 }
                 if (fetchedOrders) {
-                  const cleanOrders = fetchedOrders.filter(o => {
-                    if (!o || ['ord_1', 'ord_2', 'ord_3'].includes(o._id)) return false;
-                    if (o.status === 'Pending Payment') return false;
-                    const isCOD = o.paymentMethod === 'Cash on Delivery' || o.paymentMethod === 'COD' || o.isPartialCod || /cod|cash/i.test(o.paymentMethod || '');
-                    if (isCOD) return true;
-                    const ps = (o.paymentStatus || '').toLowerCase();
-                    if (ps === 'pending') return false;
-                    const isPaid = ps === 'paid' || ps === 'partially paid';
-                    return isPaid;
-                  });
+                  const cleanOrders = fetchedOrders.filter(o => o && !['ord_1', 'ord_2', 'ord_3'].includes(o._id));
                   setOrders(cleanOrders);
                   localStorage.setItem('vaugun_orders', JSON.stringify(cleanOrders));
                 }
@@ -2980,6 +2958,12 @@ const AdminDashboard = () => {
     fetchProducts();
     fetchDashboardData();
   }, [token]);
+
+  useEffect(() => {
+    if (activeTab === 'orders' || activeTab === 'overview') {
+      fetchOrders(true);
+    }
+  }, [activeTab]);
 
   useEffect(() => {
     fetchNotifications();
@@ -4525,16 +4509,7 @@ const AdminDashboard = () => {
     { id: 'overview', name: 'Dashboard', icon: Shield, count: null },
     { id: 'meta-ads', name: 'Meta Ads & Pixel', icon: Target, count: null },
     {
-      id: 'orders', name: 'Orders List', icon: ShoppingCart, count: orders.filter(o => {
-        if (!o || ['ord_1', 'ord_2', 'ord_3'].includes(o._id)) return false;
-        if (o.status === 'Pending Payment') return false;
-        const isCOD = o.paymentMethod === 'Cash on Delivery' || o.paymentMethod === 'COD' || o.isPartialCod || /cod|cash/i.test(o.paymentMethod || '');
-        if (isCOD) return true;
-        const ps = (o.paymentStatus || '').toLowerCase();
-        if (ps === 'pending') return false;
-        const isPaid = ps === 'paid' || ps === 'partially paid';
-        return isPaid;
-      }).length
+      id: 'orders', name: 'Orders List', icon: ShoppingCart, count: orders.filter(o => o && !['ord_1', 'ord_2', 'ord_3'].includes(o._id)).length
     },
     { id: 'products', name: 'Products', icon: ShoppingBag, count: products.length },
     { id: 'product-groups', name: 'Product Groups', icon: Layers, count: productGroups.length },
@@ -4567,20 +4542,10 @@ const AdminDashboard = () => {
     (g.name || '').toLowerCase().includes(groupSearchQuery.toLowerCase())
   );
 
-  // Live filter and search for orders (only showing paid/confirmed orders)
+  // Live filter and search for orders
   const filteredOrders = orders.filter(o => {
     // Hide old demo/mock orders if they exist
     if (!o || ['ord_1', 'ord_2', 'ord_3'].includes(o._id)) return false;
-
-    // Filter out unpaid/abandoned pending payment orders
-    if (o.status === 'Pending Payment') return false;
-    const isCOD = o.paymentMethod === 'Cash on Delivery' || o.paymentMethod === 'COD' || o.isPartialCod || /cod|cash/i.test(o.paymentMethod || '');
-    if (!isCOD) {
-      const ps = (o.paymentStatus || '').toLowerCase();
-      if (ps === 'pending') return false;
-      const isPaid = ps === 'paid' || ps === 'partially paid';
-      if (!isPaid) return false;
-    }
 
     // Safely check for search matches
     const search = orderSearchQuery.toLowerCase();
@@ -4596,7 +4561,8 @@ const AdminDashboard = () => {
     
     // Filter by date (Today vs All)
     const todayStr = new Date().toLocaleDateString('en-CA'); // Get YYYY-MM-DD
-    const matchesDate = orderDateFilter === 'all' || o.date === todayStr;
+    const orderDate = o.date || (o.createdAt ? new Date(o.createdAt).toLocaleDateString('en-CA') : '');
+    const matchesDate = orderDateFilter === 'all' || orderDate === todayStr;
 
     return matchesSearch && matchesStatus && matchesDate;
   });
@@ -11063,6 +11029,32 @@ const AdminDashboard = () => {
                     </button>
                   ))}
                 </div>
+
+                {/* Refresh Orders Button */}
+                <button
+                  onClick={() => fetchOrders(false)}
+                  disabled={ordersRefreshing}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.4rem',
+                    padding: '0.45rem 0.85rem',
+                    borderRadius: '8px',
+                    border: '1px solid #e5e7eb',
+                    backgroundColor: '#ffffff',
+                    color: '#374151',
+                    fontSize: '0.75rem',
+                    fontWeight: 700,
+                    cursor: ordersRefreshing ? 'not-allowed' : 'pointer',
+                    transition: 'all 0.15s ease',
+                    alignSelf: isMobile ? 'stretch' : 'auto',
+                    justifyContent: 'center'
+                  }}
+                  title="Pull latest live orders from database"
+                >
+                  <RefreshCw size={13} className={ordersRefreshing ? 'animate-spin' : ''} />
+                  <span>{ordersRefreshing ? 'Syncing...' : 'Refresh Orders'}</span>
+                </button>
               </div>
 
               {/* Orders Table view */}

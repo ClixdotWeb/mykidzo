@@ -89,14 +89,7 @@ export async function GET(req, { params }) {
         User.find({}).sort({ createdAt: -1 }),
         Category.find({}).sort({ createdAt: -1 }),
         ProductGroup.find({}).populate('products'),
-        Order.find({
-          status: { $ne: 'Pending Payment' },
-          $or: [
-            { paymentStatus: { $in: ['Paid', 'Partially Paid'] } },
-            { paymentMethod: { $regex: /cod|cash/i } },
-            { isPartialCod: true }
-          ]
-        }).sort({ createdAt: -1 }),
+        Order.find({}).sort({ createdAt: -1 }),
         Banner.find({}).sort({ id: 1 }),
         PopularSearch.find({}).sort({ createdAt: -1 }),
         Size.find({}).sort({ createdAt: -1 }),

@@ -56,24 +56,11 @@ export async function GET(req, { params }) {
 
   try {
     if (user.role === 'admin') {
-      // Admin: retrieve all confirmed orders (COD or Paid/Partially Paid Razorpay)
+      // Admin: retrieve all orders
       if (!isDatabaseConnected) {
-        const filtered = memoryOrders.filter(o => {
-          if (o.status === 'Pending Payment') return false;
-          const isCOD = o.paymentMethod === 'Cash on Delivery' || o.paymentMethod === 'COD' || o.isPartialCod || /cod|cash/i.test(o.paymentMethod || '');
-          const isPaid = o.paymentStatus === 'Paid' || o.paymentStatus === 'Partially Paid';
-          return isPaid || isCOD;
-        });
-        return jsonResponse([...filtered].reverse());
+        return jsonResponse([...memoryOrders].reverse());
       }
-      const allOrders = await Order.find({
-        status: { $ne: 'Pending Payment' },
-        $or: [
-          { paymentStatus: { $in: ['Paid', 'Partially Paid'] } },
-          { paymentMethod: { $regex: /cod|cash/i } },
-          { paymentStatus: { $ne: 'Pending' } }
-        ]
-      }).sort({ createdAt: -1 });
+      const allOrders = await Order.find({}).sort({ createdAt: -1 });
       return jsonResponse(allOrders);
     } else {
       // Normal Customer: retrieve only their confirmed orders
