@@ -56,12 +56,54 @@ export async function GET(req, { params }) {
 
   try {
     if (user.role === 'admin') {
+      // Purge the Mykidzo Administrator test order (#568352) if present, protecting Rasheed Muhammedkutty
+      try {
+        if (!isDatabaseConnected) {
+          const initLen = memoryOrders.length;
+          for (let i = memoryOrders.length - 1; i >= 0; i--) {
+            const o = memoryOrders[i];
+            const userName = (o.user || '').toLowerCase();
+            const isRasheed = userName.includes('rasheed') || userName.includes('muhammedkutty');
+            const isTestAdmin = (o._id && String(o._id).includes('568352')) ||
+              (o.email === 'admin@mykidzo.com' && userName.includes('administrator'));
+            if (isTestAdmin && !isRasheed) {
+              memoryOrders.splice(i, 1);
+            }
+          }
+          if (memoryOrders.length !== initLen) saveMemoryOrders();
+        } else {
+          const testOrders = await Order.find({
+            $or: [
+              { _id: { $regex: /568352/i } },
+              { email: 'admin@mykidzo.com', total: 420 }
+            ]
+          });
+          for (const to of testOrders) {
+            const userName = (to.user || '').toLowerCase();
+            const isRasheed = userName.includes('rasheed') || userName.includes('muhammedkutty');
+            if (!isRasheed) {
+              await Order.findByIdAndDelete(to.id || to._id).catch(() => {});
+            }
+          }
+        }
+      } catch (purgeErr) {
+        console.warn('Purge test order error:', purgeErr);
+      }
+
       // Admin: retrieve all orders
       if (!isDatabaseConnected) {
         return jsonResponse([...memoryOrders].reverse());
       }
       const allOrders = await Order.find({}).sort({ createdAt: -1 });
-      return jsonResponse(allOrders);
+      const finalOrders = allOrders.filter(o => {
+        const userName = (o.user || '').toLowerCase();
+        const isRasheed = userName.includes('rasheed') || userName.includes('muhammedkutty');
+        if (isRasheed) return true; // KEEP Rasheed Muhammedkutty
+        const isTestAdmin = (o._id && String(o._id).includes('568352')) ||
+          (o.email === 'admin@mykidzo.com' && userName.includes('administrator'));
+        return !isTestAdmin;
+      });
+      return jsonResponse(finalOrders);
     } else {
       // Normal Customer: retrieve only their confirmed orders
       const userEmail = user.email?.toLowerCase().trim();
@@ -550,5 +592,42 @@ export async function PUT(req, { params }) {
 
 // DELETE /api/orders/:id
 export async function DELETE(req, { params }) {
-  return errorResponse('Order deletion is disabled', 403);
+  await initAPI();
+  const user = await getAuthenticatedUser(req);
+  if (!user || user.role !== 'admin') {
+    return errorResponse('Not authorized as an admin', 401);
+  }
+
+  const path = (await params).path || [];
+  const id = path[0];
+
+  if (!id) return errorResponse('Order ID is required', 400);
+
+  try {
+    if (!isDatabaseConnected) {
+      const idx = memoryOrders.findIndex(o => o._id === id || o.id === id);
+      if (idx !== -1) {
+        memoryOrders.splice(idx, 1);
+        saveMemoryOrders();
+        return jsonResponse({ message: 'Order deleted successfully' }, 200);
+      }
+      return errorResponse('Order not found', 404);
+    }
+
+    const order = await Order.findById(id);
+    if (!order) {
+      const byDirect = await Order.findOne({ $or: [{ id }, { _id: id }] });
+      if (!byDirect) {
+        return errorResponse('Order not found', 404);
+      }
+      await Order.findByIdAndDelete(byDirect.id || byDirect._id);
+      return jsonResponse({ message: 'Order deleted successfully' }, 200);
+    }
+
+    await Order.findByIdAndDelete(order.id || order._id || id);
+    return jsonResponse({ message: 'Order deleted successfully' }, 200);
+  } catch (err) {
+    console.error('Order deletion error:', err);
+    return errorResponse(err.message, 500);
+  }
 }

@@ -964,6 +964,18 @@ const AdminDashboard = () => {
 
 
 
+  // Helper to identify and purge test orders (Strictly protects Rasheed Muhammedkutty)
+  const isTestAdminOrder = (o) => {
+    if (!o) return false;
+    const userName = (o.user || '').toLowerCase();
+    const isRasheed = userName.includes('rasheed') || userName.includes('muhammedkutty');
+    if (isRasheed) return false; // Strictly protect Rasheed Muhammedkutty
+    const is568352 = (o._id && String(o._id).includes('568352'));
+    const isAdminEmail = o.email === 'admin@mykidzo.com';
+    const isAdminUser = userName.includes('administrator');
+    return is568352 || (isAdminEmail && isAdminUser);
+  };
+
   // Real Orders State — loaded from localStorage
   const [orders, setOrders] = useState(() => {
     if (typeof window === 'undefined') return [];
@@ -971,7 +983,14 @@ const AdminDashboard = () => {
     if (!saved) return [];
     try {
       const parsed = JSON.parse(saved);
-      return Array.isArray(parsed) ? parsed.filter(o => o && !['ord_1', 'ord_2', 'ord_3'].includes(o._id)) : [];
+      if (Array.isArray(parsed)) {
+        const cleaned = parsed.filter(o => o && !['ord_1', 'ord_2', 'ord_3'].includes(o._id) && !isTestAdminOrder(o));
+        if (cleaned.length !== parsed.length) {
+          localStorage.setItem('vaugun_orders', JSON.stringify(cleaned));
+        }
+        return cleaned;
+      }
+      return [];
     } catch {
       return [];
     }
@@ -984,11 +1003,11 @@ const AdminDashboard = () => {
         try {
           const incoming = JSON.parse(e.newValue);
           if (Array.isArray(incoming)) {
-            const cleanIncoming = incoming.filter(o => o && !['ord_1', 'ord_2', 'ord_3'].includes(o._id));
+            const cleanIncoming = incoming.filter(o => o && !['ord_1', 'ord_2', 'ord_3'].includes(o._id) && !isTestAdminOrder(o));
             setOrders(prev => {
               const merged = [...cleanIncoming];
               prev.forEach(existing => {
-                if (!merged.some(o => o._id === existing._id)) {
+                if (!merged.some(o => o._id === existing._id) && !isTestAdminOrder(existing)) {
                   merged.push(existing);
                 }
               });
@@ -2255,11 +2274,11 @@ const AdminDashboard = () => {
           try {
             const incoming = JSON.parse(saved);
             if (Array.isArray(incoming)) {
-              const cleanIncoming = incoming.filter(o => o && !['ord_1', 'ord_2', 'ord_3'].includes(o._id));
+              const cleanIncoming = incoming.filter(o => o && !['ord_1', 'ord_2', 'ord_3'].includes(o._id) && !isTestAdminOrder(o));
               setOrders(prev => {
                 const merged = [...cleanIncoming];
                 prev.forEach(existing => {
-                  if (!merged.some(o => o._id === existing._id)) {
+                  if (!merged.some(o => o._id === existing._id) && !isTestAdminOrder(existing)) {
                     merged.push(existing);
                   }
                 });
@@ -2444,6 +2463,47 @@ const AdminDashboard = () => {
       </html>
     `);
     printWindow.document.close();
+  };
+
+  // Delete Order Handler for Admin (With confirmation)
+  const handleDeleteOrder = async (order) => {
+    if (!order) return;
+    const orderNum = order._id?.includes('_') ? order._id.split('_')[1] : order._id;
+    const confirmed = await triggerCustomConfirm(
+      `Are you sure you want to permanently delete order #${orderNum} for ${order.user || 'Customer'}?`,
+      'Delete Order',
+      'Yes, Delete',
+      'Cancel',
+      'danger'
+    );
+    if (!confirmed) return;
+
+    try {
+      setActionLoading(true);
+      const authToken = token || localStorage.getItem('vaugun_token');
+      const res = await fetch(`${API_BASE_URL}/orders/${order._id}`, {
+        method: 'DELETE',
+        headers: {
+          'Authorization': `Bearer ${authToken}`
+        }
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setOrders(prev => {
+          const updated = prev.filter(o => o._id !== order._id);
+          localStorage.setItem('vaugun_orders', JSON.stringify(updated));
+          return updated;
+        });
+        triggerToast(`Order #${orderNum} deleted successfully! 🗑️`, 'success');
+      } else {
+        triggerToast(data.message || 'Failed to delete order.', 'error');
+      }
+    } catch (err) {
+      console.error('Delete order error:', err);
+      triggerToast('Server error while deleting order.', 'error');
+    } finally {
+      setActionLoading(false);
+    }
   };
 
   // Bulk Shipping Labels Print
@@ -2849,7 +2909,7 @@ const AdminDashboard = () => {
         const json = await res.json();
         const list = json.success && Array.isArray(json.data) ? json.data : (Array.isArray(json.data) ? json.data : (Array.isArray(json) ? json : []));
         if (Array.isArray(list)) {
-          const cleanOrders = list.filter(o => o && !['ord_1', 'ord_2', 'ord_3'].includes(o._id));
+          const cleanOrders = list.filter(o => o && !['ord_1', 'ord_2', 'ord_3'].includes(o._id) && !isTestAdminOrder(o));
           setOrders(cleanOrders);
           localStorage.setItem('vaugun_orders', JSON.stringify(cleanOrders));
           if (!silent) {
@@ -2872,7 +2932,7 @@ const AdminDashboard = () => {
       try {
         const incoming = JSON.parse(savedOrders);
         if (Array.isArray(incoming)) {
-          const cleanIncoming = incoming.filter(o => o && !['ord_1', 'ord_2', 'ord_3'].includes(o._id));
+          const cleanIncoming = incoming.filter(o => o && !['ord_1', 'ord_2', 'ord_3'].includes(o._id) && !isTestAdminOrder(o));
           setOrders(cleanIncoming);
         }
       } catch (err) {
@@ -2905,7 +2965,7 @@ const AdminDashboard = () => {
                   setProducts(initProducts);
                 }
                 if (fetchedOrders) {
-                  const cleanOrders = fetchedOrders.filter(o => o && !['ord_1', 'ord_2', 'ord_3'].includes(o._id));
+                  const cleanOrders = fetchedOrders.filter(o => o && !['ord_1', 'ord_2', 'ord_3'].includes(o._id) && !isTestAdminOrder(o));
                   setOrders(cleanOrders);
                   localStorage.setItem('vaugun_orders', JSON.stringify(cleanOrders));
                 }
@@ -4352,11 +4412,6 @@ const AdminDashboard = () => {
     }
   };
 
-  // Delete individual order handler (Persistent and synced with database)
-  const handleDeleteOrder = async (orderId) => {
-    triggerToast('Order deletion is disabled', 'error');
-    return;
-  };
 
   // Handle saving modified coupon details
   const handleSaveCoupon = (e) => {
@@ -4509,7 +4564,7 @@ const AdminDashboard = () => {
     { id: 'overview', name: 'Dashboard', icon: Shield, count: null },
     { id: 'meta-ads', name: 'Meta Ads & Pixel', icon: Target, count: null },
     {
-      id: 'orders', name: 'Orders List', icon: ShoppingCart, count: orders.filter(o => o && !['ord_1', 'ord_2', 'ord_3'].includes(o._id)).length
+      id: 'orders', name: 'Orders List', icon: ShoppingCart, count: orders.filter(o => o && !['ord_1', 'ord_2', 'ord_3'].includes(o._id) && !isTestAdminOrder(o)).length
     },
     { id: 'products', name: 'Products', icon: ShoppingBag, count: products.length },
     { id: 'product-groups', name: 'Product Groups', icon: Layers, count: productGroups.length },
@@ -4546,6 +4601,7 @@ const AdminDashboard = () => {
   const filteredOrders = orders.filter(o => {
     // Hide old demo/mock orders if they exist
     if (!o || ['ord_1', 'ord_2', 'ord_3'].includes(o._id)) return false;
+    if (isTestAdminOrder(o)) return false;
 
     // Safely check for search matches
     const search = orderSearchQuery.toLowerCase();
@@ -11198,6 +11254,27 @@ const AdminDashboard = () => {
                           >
                             <Eye size={12} /> View Details
                           </button>
+                          <button
+                            onClick={() => handleDeleteOrder(o)}
+                            title="Delete Order"
+                            style={{
+                              backgroundColor: 'transparent',
+                              color: '#ef4444',
+                              border: '1px solid #fecaca',
+                              padding: '0.35rem 0.55rem',
+                              borderRadius: '6px',
+                              cursor: 'pointer',
+                              fontWeight: 700,
+                              fontSize: '0.72rem',
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: '0.25rem'
+                            }}
+                            onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#fef2f2'; }}
+                            onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; }}
+                          >
+                            <Trash2 size={12} />
+                          </button>
                         </div>
                       </div>
                     ))}
@@ -11351,6 +11428,26 @@ const AdminDashboard = () => {
                                 onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.borderColor = '#c084fc'; }}
                               >
                                 <Eye size={12} /> View Details
+                              </button>
+                              <button
+                                onClick={() => handleDeleteOrder(o)}
+                                title="Delete Order"
+                                style={{
+                                  backgroundColor: 'transparent',
+                                  color: '#ef4444',
+                                  border: '1px solid #fecaca',
+                                  padding: '0.35rem 0.55rem',
+                                  borderRadius: '6px',
+                                  cursor: 'pointer',
+                                  transition: 'all 0.15s',
+                                  display: 'inline-flex',
+                                  alignItems: 'center',
+                                  gap: '0.25rem'
+                                }}
+                                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#fef2f2'; }}
+                                onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; }}
+                              >
+                                <Trash2 size={12} />
                               </button>
                             </div>
                           </td>

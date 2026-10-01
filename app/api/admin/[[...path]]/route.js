@@ -105,12 +105,38 @@ export async function GET(req, { params }) {
         recentUsers
       };
 
+      // Clean up the specific Mykidzo Administrator test order (#568352) if present
+      let cleanOrdersList = orders;
+      try {
+        const testOrder = (orders || []).find(o => {
+          const userName = (o.user || '').toLowerCase();
+          const isRasheed = userName.includes('rasheed') || userName.includes('muhammedkutty');
+          if (isRasheed) return false;
+          return (o._id && String(o._id).includes('568352')) ||
+            (o.email === 'admin@mykidzo.com' && userName.includes('administrator'));
+        });
+        if (testOrder) {
+          if (isDatabaseConnected) {
+            await Order.findByIdAndDelete(testOrder.id || testOrder._id).catch(() => {});
+          } else {
+            const idx = memoryOrders.findIndex(m => m._id === testOrder._id);
+            if (idx !== -1) {
+              memoryOrders.splice(idx, 1);
+              saveMemoryOrders();
+            }
+          }
+          cleanOrdersList = (orders || []).filter(o => o._id !== testOrder._id);
+        }
+      } catch (purgeErr) {
+        console.warn('Error purging admin test order:', purgeErr);
+      }
+
       return jsonResponse({
         stats,
         users,
         categories,
         productGroups,
-        orders,
+        orders: cleanOrdersList,
         banners,
         popularSearches,
         sizes,
