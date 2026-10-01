@@ -10945,30 +10945,15 @@ const AdminDashboard = () => {
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
                 <div style={{ padding: '1rem', backgroundColor: '#fff', border: '1px solid #e5e7eb', borderRadius: '8px', fontSize: '0.8rem', fontWeight: 600, color: '#4b5563' }}>
                   Total Placed Orders
-                  <div style={{ fontSize: '1.25rem', fontWeight: 700, color: '#111827', marginTop: '0.25rem' }}>{orders.filter(o => {
-                    if (['ord_1', 'ord_2', 'ord_3'].includes(o._id)) return false;
-                    const ps = o.paymentStatus?.toLowerCase();
-                    const isCOD = o.paymentMethod === 'Cash on Delivery';
-                    return !ps || ps === 'paid' || isCOD;
-                  }).length}</div>
+                  <div style={{ fontSize: '1.25rem', fontWeight: 700, color: '#111827', marginTop: '0.25rem' }}>{orders.filter(o => !['ord_1', 'ord_2', 'ord_3'].includes(o._id) && !isTestAdminOrder(o)).length}</div>
                 </div>
                 <div style={{ padding: '1rem', backgroundColor: '#fff', border: '1px solid #e5e7eb', borderRadius: '8px', fontSize: '0.8rem', fontWeight: 600, color: '#4b5563' }}>
                   Pending / Processing
-                  <div style={{ fontSize: '1.25rem', fontWeight: 700, color: '#b45309', marginTop: '0.25rem' }}>{orders.filter(o => {
-                    if (['ord_1', 'ord_2', 'ord_3'].includes(o._id)) return false;
-                    const ps = o.paymentStatus?.toLowerCase();
-                    const isCOD = o.paymentMethod === 'Cash on Delivery';
-                    return (!ps || ps === 'paid' || isCOD) && o.status === 'Processing';
-                  }).length}</div>
+                  <div style={{ fontSize: '1.25rem', fontWeight: 700, color: '#b45309', marginTop: '0.25rem' }}>{orders.filter(o => !['ord_1', 'ord_2', 'ord_3'].includes(o._id) && !isTestAdminOrder(o) && (o.status === 'Processing' || o.status === 'Pending')).length}</div>
                 </div>
                 <div style={{ padding: '1rem', backgroundColor: '#fff', border: '1px solid #e5e7eb', borderRadius: '8px', fontSize: '0.8rem', fontWeight: 600, color: '#4b5563' }}>
                   Delivered Packages
-                  <div style={{ fontSize: '1.25rem', fontWeight: 700, color: '#047857', marginTop: '0.25rem' }}>{orders.filter(o => {
-                    if (['ord_1', 'ord_2', 'ord_3'].includes(o._id)) return false;
-                    const ps = o.paymentStatus?.toLowerCase();
-                    const isCOD = o.paymentMethod === 'Cash on Delivery';
-                    return (!ps || ps === 'paid' || isCOD) && o.status === 'Delivered';
-                  }).length}</div>
+                  <div style={{ fontSize: '1.25rem', fontWeight: 700, color: '#047857', marginTop: '0.25rem' }}>{orders.filter(o => !['ord_1', 'ord_2', 'ord_3'].includes(o._id) && !isTestAdminOrder(o) && o.status === 'Delivered').length}</div>
                 </div>
               </div>
 
