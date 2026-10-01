@@ -659,6 +659,8 @@ export async function POST(req, { params }) {
     const badgeColor = formData.get('badgeColor') || '';
     const initialStockStr = formData.get('initialStock');
     const initialStock = initialStockStr !== null ? Number(initialStockStr) : 50;
+    const codAdvanceStr = formData.get('codAdvance');
+    const codAdvance = codAdvanceStr !== null && codAdvanceStr !== undefined ? Number(codAdvanceStr) : 0;
 
     const parsedColors = parseJsonField(colors);
     const parsedTextures = textures ? parseJsonField(textures) : [];
@@ -727,6 +729,7 @@ export async function POST(req, { params }) {
         variants: parsedVariants,
         colors: parsedColors,
         textures: parsedTextures,
+        codAdvance: Number(codAdvance) || 0,
         createdAt: new Date().toISOString()
       };
 
@@ -760,6 +763,7 @@ export async function POST(req, { params }) {
       code,
       price: Number(price) || 0,
       mrp: Number(mrp) || 0,
+      codAdvance: Number(codAdvance) || 0,
       category: category ? category.toLowerCase() : 'accessories',
       subcategory: subcategory ? subcategory.toLowerCase() : '',
       image: productImageUrl,
@@ -833,6 +837,7 @@ export async function PUT(req, { params }) {
     const badge = formData.get('badge');
     const badgeBg = formData.get('badgeBg');
     const badgeColor = formData.get('badgeColor');
+    const codAdvanceStr = formData.get('codAdvance');
 
     const parsedSpecs = specifications ? parseJsonField(specifications) : undefined;
     const parsedHighlights = highlights ? parseJsonField(highlights) : undefined;
@@ -874,6 +879,7 @@ export async function PUT(req, { params }) {
         if (badgeColor !== null && badgeColor !== undefined) product.badgeColor = badgeColor;
         if (bulkMinQty !== null && bulkMinQty !== undefined) product.bulkMinQty = bulkMinQty ? Number(bulkMinQty) : null;
         if (bulkPrice !== null && bulkPrice !== undefined) product.bulkPrice = bulkPrice ? Number(bulkPrice) : null;
+        if (codAdvanceStr !== null && codAdvanceStr !== undefined) product.codAdvance = Number(codAdvanceStr) || 0;
         if (parsedVariants !== undefined) product.variants = parsedVariants;
         if (parsedColors !== undefined) product.colors = parsedColors;
         if (parsedTextures !== undefined) product.textures = parsedTextures;
@@ -937,6 +943,7 @@ export async function PUT(req, { params }) {
       if (badgeColor !== null && badgeColor !== undefined) product.badgeColor = badgeColor;
       if (bulkMinQty !== null && bulkMinQty !== undefined) product.bulkMinQty = bulkMinQty ? Number(bulkMinQty) : null;
       if (bulkPrice !== null && bulkPrice !== undefined) product.bulkPrice = bulkPrice ? Number(bulkPrice) : null;
+      if (codAdvanceStr !== null && codAdvanceStr !== undefined) product.codAdvance = Number(codAdvanceStr) || 0;
       if (parsedVariants !== undefined) product.variants = parsedVariants;
       if (parsedColors !== undefined) product.colors = parsedColors;
       if (parsedTextures !== undefined) product.textures = parsedTextures;

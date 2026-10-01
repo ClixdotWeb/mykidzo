@@ -618,6 +618,7 @@ const AdminDashboard = () => {
   const [newProdPrice, setNewProdPrice] = useState('');
   const [newProdMRP, setNewProdMRP] = useState('');
   const [newProdDiscount, setNewProdDiscount] = useState('');
+  const [newProdCodAdvance, setNewProdCodAdvance] = useState('');
   const [newProdCategory, setNewProdCategory] = useState('');
   const [newProdSubcategory, setNewProdSubcategory] = useState('');
   const [isSubcategoryDropdownOpen, setIsSubcategoryDropdownOpen] = useState(false);
@@ -655,6 +656,7 @@ const AdminDashboard = () => {
   const [editProdPrice, setEditProdPrice] = useState('');
   const [editProdMRP, setEditProdMRP] = useState('');
   const [editProdDiscount, setEditProdDiscount] = useState('');
+  const [editProdCodAdvance, setEditProdCodAdvance] = useState('');
   const [editProdCategory, setEditProdCategory] = useState('');
   const [editProdSubcategory, setEditProdSubcategory] = useState('');
   const [isEditSubcategoryDropdownOpen, setIsEditSubcategoryDropdownOpen] = useState(false);
@@ -3869,6 +3871,7 @@ const AdminDashboard = () => {
     formData.append('initialStock', newProdInitialStock);
     formData.append('price', priceToSubmit);
     formData.append('mrp', mrpToSubmit);
+    formData.append('codAdvance', newProdCodAdvance || '0');
     formData.append('category', newProdCategory);
     formData.append('subcategory', newProdSubcategory);
     formData.append('gender', newProdGender);
@@ -3909,6 +3912,7 @@ const AdminDashboard = () => {
         setNewProdInitialStock('50');
         setNewProdPrice('');
         setNewProdMRP('');
+        setNewProdCodAdvance('');
         setNewProdCategory('');
         setNewProdSubcategory('');
         setNewProdGender('');
@@ -3959,6 +3963,7 @@ const AdminDashboard = () => {
     } else {
       setEditProdDiscount('');
     }
+    setEditProdCodAdvance(p.codAdvance !== undefined && p.codAdvance !== null ? String(p.codAdvance) : '');
     setEditProdCategory(p.category || 'electronics');
     setEditProdSubcategory(p.subcategory || '');
     setEditProdGender(p.gender || 'all');
@@ -4013,6 +4018,7 @@ const AdminDashboard = () => {
     formData.append('code', editProdCode);
     formData.append('price', priceToSubmit);
     formData.append('mrp', mrpToSubmit);
+    formData.append('codAdvance', editProdCodAdvance || '0');
     formData.append('category', editProdCategory);
     formData.append('subcategory', editProdSubcategory);
     formData.append('gender', editProdGender);
@@ -4059,6 +4065,7 @@ const AdminDashboard = () => {
         setEditProdName('');
         setEditProdCode('');
         setEditProdPrice('');
+        setEditProdCodAdvance('');
         setEditProdDesc('');
         setEditProdFeatured(false);
         setEditProdBadge('');
@@ -6475,6 +6482,11 @@ const AdminDashboard = () => {
                                     </span>
                                   </>
                                 )}
+                                {p.codAdvance > 0 && (
+                                  <span style={{ fontSize: '0.65rem', fontWeight: 700, color: '#b45309', backgroundColor: '#fef3c7', padding: '0.05rem 0.3rem', borderRadius: '4px' }}>
+                                    COD Adv: ₹{p.codAdvance}
+                                  </span>
+                                )}
                               </div>
                             </div>
                           </div>
@@ -6723,6 +6735,11 @@ const AdminDashboard = () => {
                                 </div>
                                 {p.mrp > p.price && (
                                   <span style={{ fontSize: '0.75rem', color: '#9ca3af', textDecoration: 'line-through' }}>₹{p.mrp.toLocaleString('en-IN')}</span>
+                                )}
+                                {p.codAdvance > 0 && (
+                                  <span style={{ fontSize: '0.68rem', fontWeight: 700, color: '#b45309', backgroundColor: '#fef3c7', padding: '0.1rem 0.35rem', borderRadius: '4px', width: 'fit-content', marginTop: '0.15rem' }}>
+                                    COD Adv: ₹{p.codAdvance}
+                                  </span>
                                 )}
                               </div>
                             </td>
@@ -7092,7 +7109,24 @@ const AdminDashboard = () => {
                                 </>
                               )}
 
-
+                              {/* Custom COD Advance Amount */}
+                              <div>
+                                <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#374151', marginBottom: '0.4rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                                  COD Advance Amount (INR)
+                                </label>
+                                <input
+                                  type="number"
+                                  placeholder="e.g. 100 or 150 (Default: 100)"
+                                  value={newProdCodAdvance}
+                                  onChange={(e) => setNewProdCodAdvance(e.target.value)}
+                                  style={{ width: '100%', padding: '0.6rem 0.8rem', borderRadius: '6px', border: '1px solid #d1d5db', outline: 'none', fontSize: '0.85rem', backgroundColor: '#fff', color: '#111827' }}
+                                  onFocus={(e) => e.target.style.borderColor = themeSettings.menAccentColor || '#a67c52'}
+                                  onBlur={(e) => e.target.style.borderColor = '#d1d5db'}
+                                />
+                                <p style={{ fontSize: '0.72rem', color: '#6b7280', marginTop: '0.3rem', marginBottom: 0 }}>
+                                  Fixed online advance required via Razorpay when a customer places Cash on Delivery for this product.
+                                </p>
+                              </div>
 
                               {/* Product Category dropdown */}
                               <div style={{ position: 'relative' }}>
@@ -19721,7 +19755,24 @@ const AdminDashboard = () => {
                       </>
                     )}
 
-
+                    {/* Custom COD Advance Amount */}
+                    <div>
+                      <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#374151', marginBottom: '0.4rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                        COD Advance Amount (INR)
+                      </label>
+                      <input
+                        type="number"
+                        placeholder="e.g. 100 or 150 (Default: 100)"
+                        value={editProdCodAdvance}
+                        onChange={(e) => setEditProdCodAdvance(e.target.value)}
+                        style={{ width: '100%', padding: '0.6rem 0.8rem', borderRadius: '6px', border: '1px solid #d1d5db', outline: 'none', fontSize: '0.85rem', backgroundColor: '#fff', color: '#111827' }}
+                        onFocus={(e) => e.target.style.borderColor = themeSettings.menAccentColor || '#a67c52'}
+                        onBlur={(e) => e.target.style.borderColor = '#d1d5db'}
+                      />
+                      <p style={{ fontSize: '0.72rem', color: '#6b7280', marginTop: '0.3rem', marginBottom: 0 }}>
+                        Fixed online advance required via Razorpay when a customer places Cash on Delivery for this product.
+                      </p>
+                    </div>
 
                     {/* Category dropdown (Edit Modal) */}
                     <div style={{ position: 'relative' }}>
