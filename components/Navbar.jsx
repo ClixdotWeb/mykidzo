@@ -2021,9 +2021,10 @@ const Navbar = () => {
                   color={isJewels ? '#C84C6E' : '#a24c1b'}
                   style={{
                     position: 'absolute',
-                    left: '1.8rem',
+                    left: '1rem',
                     top: '50%',
-                    transform: 'translateY(-50%)'
+                    transform: 'translateY(-50%)',
+                    pointerEvents: 'none'
                   }}
                 />
               </form>
@@ -2109,7 +2110,7 @@ const Navbar = () => {
               alignItems: 'center',
               justifyContent: 'center',
               boxSizing: 'border-box',
-              padding: '0 2rem',
+              padding: '0 var(--gutter)',
               backgroundColor: isScrolled ? (isJewels ? 'rgba(140, 29, 62, 0.96)' : 'rgba(245, 236, 229, 0.96)') : (isJewels ? '#8C1D3E' : '#F5ECE5'),
               backdropFilter: isScrolled ? 'blur(16px) saturate(180%)' : 'blur(8px)',
               WebkitBackdropFilter: isScrolled ? 'blur(16px) saturate(180%)' : 'blur(8px)',
@@ -2122,7 +2123,7 @@ const Navbar = () => {
           >
             <div style={{
               width: '100%',
-              maxWidth: '1560px',
+              maxWidth: 'var(--container-max)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',

@@ -1668,18 +1668,10 @@ const Home = () => {
           -ms-overflow-style: none;
         }
 
-        @media (min-width: 769px) {
-          .collections-slider-track {
-            padding-left: max(2rem, (100vw - 1560px) / 2) !important;
-            padding-right: 2rem !important;
-          }
-        }
-
-        @media (max-width: 768px) {
-          .collections-slider-track {
-            padding-left: max(1rem, (100vw - 1560px) / 2) !important;
-            padding-right: max(1rem, (100vw - 1560px) / 2) !important;
-          }
+        .collections-slider-track {
+          padding-left: max(var(--gutter), (100vw - var(--container-max)) / 2) !important;
+          padding-right: max(var(--gutter), (100vw - var(--container-max)) / 2) !important;
+          scroll-padding-left: max(var(--gutter), (100vw - var(--container-max)) / 2);
         }
         .collections-slider-track::-webkit-scrollbar {
           display: none;
@@ -1773,7 +1765,8 @@ const Home = () => {
           }
           .collections-slider-track {
             gap: 0.75rem;
-            padding: 0.75rem 0.25rem;
+            padding-top: 1rem;
+            padding-bottom: 0.75rem;
             margin-bottom: 0;
           }
           .collection-card-square {
@@ -1971,42 +1964,26 @@ const Home = () => {
       <PremiumHero banners={banners} />
 
       {/* 1.5. TABBED PRODUCTS SHOWCASE (NEW ARRIVALS, TRENDING, COMBOS) */}
-      <section style={{ padding: isMobile ? '1.5rem 0.5rem 1rem 0.5rem' : '2.5rem 1.5rem 1.5rem 1.5rem', backgroundColor: '#ffffff', borderBottom: '1px solid rgba(10, 10, 10, 0.05)', width: '100%', boxSizing: 'border-box' }}>
-        <div style={{ maxWidth: '1560px', margin: '0 auto', width: '100%', boxSizing: 'border-box' }}>
+      <section className="mk-section" style={{ paddingBottom: 'var(--section-y)', backgroundColor: '#ffffff', borderBottom: '1px solid rgba(10, 10, 10, 0.05)' }}>
+        <div className="mk-container">
           {/* Section Header & Tab Controls */}
           <div style={{
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'flex-start',
             textAlign: 'left',
-            marginBottom: '1.5rem'
+            marginBottom: 'var(--section-head-gap)'
           }}>
-            <span style={{
-              color: '#8c8c8c',
-              fontSize: '0.68rem',
-              fontWeight: 600,
-              textTransform: 'uppercase',
-              letterSpacing: '2px',
-              marginBottom: '0.2rem'
-            }}>
-              Curated Selection
-            </span>
-            <h2 style={{
-              fontSize: isMobile ? '1.4rem' : '2rem',
-              fontWeight: 800,
-              color: isJewels ? '#3D1620' : '#0a0a0a',
-              fontFamily: "'Plus Jakarta Sans', 'Poppins', sans-serif",
-              margin: 0,
-              letterSpacing: '-0.3px'
-            }}>
-              Featured Showcase
-            </h2>
+            <div className="mk-section-head-text">
+              <span className="mk-eyebrow">Curated Selection</span>
+              <h2 className="mk-section-title">Featured Showcase</h2>
+            </div>
 
             {/* Horizontal Tabs Bar */}
             <div style={{
               display: 'flex',
               alignItems: 'center',
-              gap: isMobile ? '0.75rem' : '2rem',
+              gap: isMobile ? '1.5rem' : '2.5rem',
               marginTop: '1.25rem',
               borderBottom: '2px solid #e2e8f0',
               paddingBottom: '0.2rem',
@@ -2033,7 +2010,7 @@ const Home = () => {
                       position: 'relative',
                       background: 'none',
                       border: 'none',
-                      padding: '0.6rem 0.5rem 0.85rem 0.5rem',
+                      padding: '0.6rem 0 0.85rem 0',
                       fontSize: isMobile ? '0.85rem' : '1rem',
                       fontWeight: isActive ? 800 : 700,
                       color: isActive ? themeColor : '#64748b',
@@ -2401,43 +2378,19 @@ const Home = () => {
 
       {/* HANDPICKED FOR YOU SECTION */}
       {(dataLoading || shuffledHandpicked.length > 0) && (
-        <section style={{ padding: isMobile ? '1.25rem 0.5rem' : '2.25rem 1.5rem', backgroundColor: '#FAF8F5', width: '100%', boxSizing: 'border-box' }}>
-          <div style={{ maxWidth: '1560px', margin: '0 auto', width: '100%', boxSizing: 'border-box' }}>
-            
-            <div style={{ 
-              display: 'flex', 
-              justifyContent: 'space-between', 
-              alignItems: 'center', 
-              marginBottom: '1.25rem' 
-            }}>
+        <section className="mk-section" style={{ backgroundColor: '#FAF8F5' }}>
+          <div className="mk-container">
+
+            <div className="mk-section-head">
               {dataLoading ? (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                   <div className="shimmer-bg" style={{ width: '100px', height: '10px', borderRadius: '4px' }} />
                   <div className="shimmer-bg" style={{ width: '220px', height: '24px', borderRadius: '6px' }} />
                 </div>
               ) : (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem', textAlign: 'left' }}>
-                  <span style={{
-                    color: '#8c8c8c',
-                    fontSize: '0.68rem',
-                    fontWeight: 600,
-                    textTransform: 'uppercase',
-                    letterSpacing: '2px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '4px'
-                  }}>
-                    <Flame size={12} fill="#ef4444" color="#ef4444" />
-                    Tailored Recommendations
-                  </span>
-                  <h2 style={{
-                    fontSize: isMobile ? '1.4rem' : '2rem',
-                    fontWeight: 800,
-                    letterSpacing: '-0.3px',
-                    color: isJewels ? '#3D1620' : '#0a0a0a',
-                    fontFamily: "'Plus Jakarta Sans', 'Poppins', sans-serif",
-                    margin: 0
-                  }}>Handpicked For You</h2>
+                <div className="mk-section-head-text">
+                  <span className="mk-eyebrow">Tailored Recommendations</span>
+                  <h2 className="mk-section-title">Handpicked For You</h2>
                 </div>
               )}
             </div>
@@ -2459,37 +2412,19 @@ const Home = () => {
 
       {/* 3. SHOP BY CATEGORY SECTION */}
       {(dataLoading || categoriesList.length > 0) && (
-        <section style={{ padding: isMobile ? '1.5rem 0 1rem 0' : '2.25rem 0 1.25rem 0', backgroundColor: '#FAF8F5' }}>
-          <div className="collections-container">
-            
-            <div style={{ 
-              display: 'flex', 
-              justifyContent: 'space-between', 
-              alignItems: 'center', 
-              marginBottom: '1.5rem' 
-            }}>
+        <section className="mk-section" style={{ backgroundColor: '#FAF8F5' }}>
+          <div className="mk-container">
+
+            <div className="mk-section-head" style={{ marginBottom: 0 }}>
               {dataLoading ? (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                   <div className="shimmer-bg" style={{ width: '100px', height: '10px', borderRadius: '4px' }} />
                   <div className="shimmer-bg" style={{ width: '220px', height: '24px', borderRadius: '6px' }} />
                 </div>
               ) : (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem', textAlign: 'left' }}>
-                  <span style={{
-                    color: '#8c8c8c',
-                    fontSize: '0.68rem',
-                    fontWeight: 600,
-                    textTransform: 'uppercase',
-                    letterSpacing: '2px'
-                  }}>Toy Categories</span>
-                  <h2 style={{
-                    fontSize: isMobile ? '1.4rem' : '2rem',
-                    fontWeight: 800,
-                    letterSpacing: '-0.3px',
-                    color: '#0a0a0a',
-                    fontFamily: "'Plus Jakarta Sans', 'Poppins', sans-serif",
-                    margin: 0
-                  }}>Shop by Category</h2>
+                <div className="mk-section-head-text">
+                  <span className="mk-eyebrow">Toy Categories</span>
+                  <h2 className="mk-section-title">Shop by Category</h2>
                 </div>
               )}
               
@@ -2564,37 +2499,19 @@ const Home = () => {
 
       {/* POPULAR PICKS SECTION */}
       {(dataLoading || shuffledPopular.length > 0) && (
-        <section style={{ padding: isMobile ? '1.25rem 0.5rem' : '2.25rem 1.5rem', backgroundColor: '#FAF8F5', width: '100%', boxSizing: 'border-box' }}>
-          <div style={{ maxWidth: '1560px', margin: '0 auto', width: '100%', boxSizing: 'border-box' }}>
-            
-            <div style={{ 
-              display: 'flex', 
-              justifyContent: 'space-between', 
-              alignItems: 'center', 
-              marginBottom: '1.25rem' 
-            }}>
+        <section className="mk-section" style={{ backgroundColor: '#FAF8F5' }}>
+          <div className="mk-container">
+
+            <div className="mk-section-head">
               {dataLoading ? (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                   <div className="shimmer-bg" style={{ width: '100px', height: '10px', borderRadius: '4px' }} />
                   <div className="shimmer-bg" style={{ width: '220px', height: '24px', borderRadius: '6px' }} />
                 </div>
               ) : (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem', textAlign: 'left' }}>
-                  <span style={{
-                    color: '#8c8c8c',
-                    fontSize: '0.68rem',
-                    fontWeight: 600,
-                    textTransform: 'uppercase',
-                    letterSpacing: '2px'
-                  }}>Curated Styles</span>
-                  <h2 style={{
-                    fontSize: isMobile ? '1.4rem' : '2rem',
-                    fontWeight: 800,
-                    letterSpacing: '-0.3px',
-                    color: isJewels ? '#3D1620' : '#0a0a0a',
-                    fontFamily: "'Plus Jakarta Sans', 'Poppins', sans-serif",
-                    margin: 0
-                  }}>Popular Picks</h2>
+                <div className="mk-section-head-text">
+                  <span className="mk-eyebrow">Curated Styles</span>
+                  <h2 className="mk-section-title">Popular Picks</h2>
                 </div>
               )}
             </div>
@@ -2822,37 +2739,19 @@ const Home = () => {
 
       {/* LATEST ARRIVALS SECTION */}
       {(dataLoading || latestProducts.length > 0) && (
-        <section style={{ padding: isMobile ? '1.25rem 0.5rem' : '2.25rem 1.5rem', backgroundColor: '#FAF8F5', borderTop: '1px solid rgba(10, 10, 10, 0.03)', width: '100%', boxSizing: 'border-box' }}>
-          <div style={{ maxWidth: '1560px', margin: '0 auto', width: '100%', boxSizing: 'border-box' }}>
-            
-            <div style={{ 
-              display: 'flex', 
-              justifyContent: 'space-between', 
-              alignItems: 'center', 
-              marginBottom: '1.25rem' 
-            }}>
+        <section className="mk-section" style={{ backgroundColor: '#FAF8F5' }}>
+          <div className="mk-container">
+
+            <div className="mk-section-head">
               {dataLoading ? (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                   <div className="shimmer-bg" style={{ width: '100px', height: '10px', borderRadius: '4px' }} />
                   <div className="shimmer-bg" style={{ width: '220px', height: '24px', borderRadius: '6px' }} />
                 </div>
               ) : (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem', textAlign: 'left' }}>
-                  <span style={{
-                    color: '#8c8c8c',
-                    fontSize: '0.68rem',
-                    fontWeight: 600,
-                    textTransform: 'uppercase',
-                    letterSpacing: '2px'
-                  }}>Freshly Added</span>
-                  <h2 style={{
-                    fontSize: isMobile ? '1.4rem' : '2rem',
-                    fontWeight: 800,
-                    letterSpacing: '-0.3px',
-                    color: '#0a0a0a',
-                    fontFamily: "'Plus Jakarta Sans', 'Poppins', sans-serif",
-                    margin: 0
-                  }}>Latest Arrivals</h2>
+                <div className="mk-section-head-text">
+                  <span className="mk-eyebrow">Freshly Added</span>
+                  <h2 className="mk-section-title">Latest Arrivals</h2>
                 </div>
               )}
             </div>
@@ -2873,8 +2772,8 @@ const Home = () => {
       )}
 
 
-      <section style={{ paddingTop: isMobile ? '0.75rem' : '1.5rem', paddingBottom: isMobile ? '1.5rem' : '2rem', backgroundColor: '#FAF8F5' }}>
-        <div className="container" style={{ maxWidth: '1560px', margin: '0 auto' }}>
+      <section className="mk-section" style={{ paddingBottom: 'var(--section-y)', backgroundColor: '#FAF8F5' }}>
+        <div className="mk-container">
           {dataLoading ? (
             <div className="sleek-features-bar-container">
               <div 

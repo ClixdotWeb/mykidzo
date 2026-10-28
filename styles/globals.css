@@ -33,6 +33,12 @@
 
   --transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
 
+  /* Layout system — every page section aligns to these */
+  --container-max: 1320px;
+  --gutter: clamp(1rem, 3vw, 2.5rem);
+  --section-y: clamp(2rem, 4.5vw, 3.5rem);
+  --section-head-gap: clamp(1rem, 2vw, 1.5rem);
+
   --mouse-x: 50%;
   --mouse-y: 50%;
 }
@@ -165,17 +171,64 @@ img {
 }
 
 /* Utility Classes */
-.container {
+.container,
+.mk-container {
   width: 100%;
-  max-width: 1560px;
-  margin: 0 auto;
-  padding: 0 clamp(1rem, 4vw, 3rem);
+  max-width: calc(var(--container-max) + 2 * var(--gutter)) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: var(--gutter) !important;
+  padding-right: var(--gutter) !important;
+  box-sizing: border-box;
 }
 
-@media (max-width: 768px) {
-  .container {
-    padding: 0 1rem !important;
-  }
+.mk-section {
+  width: 100%;
+  padding-top: var(--section-y);
+  padding-bottom: 0;
+  box-sizing: border-box;
+}
+
+.mk-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: var(--section-head-gap);
+}
+
+.mk-section-head-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  text-align: left;
+  min-width: 0;
+}
+
+.mk-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #8c8c8c;
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+.mk-section-title {
+  margin: 0;
+  color: #0a0a0a;
+  font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
+  font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem) !important;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+[data-theme="jewels"] .mk-section-title {
+  color: #3D1620;
 }
 
 .btn {
@@ -315,13 +368,6 @@ img {
 
 .main-content.home-page {
   padding-top: 0;
-}
-
-@media (min-width: 769px) {
-  .container {
-    padding-left: calc(86px + clamp(1rem, 5vw, 4rem)) !important;
-    padding-right: calc(86px + clamp(1rem, 5vw, 4rem)) !important;
-  }
 }
 
 /* Header White */
@@ -1611,16 +1657,12 @@ img {
 }
 
 @media (max-width: 540px) {
-  .container {
-    padding: 0 1rem !important;
-  }
-
   h1 {
-    font-size: 2.5rem !important;
+    font-size: 2rem;
   }
 
   h2 {
-    font-size: 2rem !important;
+    font-size: 1.5rem;
   }
 
   .hero-content-responsive {

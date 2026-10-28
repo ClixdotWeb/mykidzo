@@ -1166,7 +1166,7 @@ const styleTag = (
 
     .store-dropdowns-container {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1rem;
       width: 100%;
       box-sizing: border-box;
@@ -1174,8 +1174,11 @@ const styleTag = (
 
     @media (max-width: 1024px) {
       .store-dropdowns-container {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 0.75rem;
+      }
+      .store-category-wrapper {
+        grid-column: 1 / -1;
       }
     }
 

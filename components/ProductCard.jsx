@@ -544,21 +544,24 @@ const ProductCard = ({ product: propProduct, activeSize }) => {
           <div style={{
             display: 'flex',
             alignItems: 'baseline',
-            gap: '0.35rem',
-            marginBottom: '0.2rem',
-            flexWrap: 'wrap'
+            gap: isMobile ? '0.25rem' : '0.35rem',
+            marginBottom: '0.35rem',
+            flexWrap: 'nowrap',
+            minWidth: 0,
+            whiteSpace: 'nowrap'
           }}>
-            <span style={{ fontSize: isMobile ? '0.95rem' : '1.05rem', fontWeight: 900, color: '#0f172a', lineHeight: 1 }}>
+            <span style={{ fontSize: isMobile ? '0.95rem' : '1.05rem', fontWeight: 900, color: '#0f172a', lineHeight: 1, flexShrink: 0 }}>
               ₹{currentPrice.toLocaleString('en-IN')}
             </span>
             {currentMRP && currentMRP > currentPrice && (
-              <span style={{ fontSize: isMobile ? '0.7rem' : '0.76rem', fontWeight: 500, color: '#94a3b8', textDecoration: 'line-through', lineHeight: 1 }}>
+              <span style={{ fontSize: isMobile ? '0.7rem' : '0.76rem', fontWeight: 500, color: '#94a3b8', textDecoration: 'line-through', lineHeight: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis' }}>
                 ₹{currentMRP.toLocaleString('en-IN')}
               </span>
             )}
             {discountPercent > 0 && (
-              <span style={{ 
-                fontSize: isMobile ? '0.62rem' : '0.68rem', 
+              <span style={{
+                flexShrink: 0,
+                fontSize: isMobile ? '0.62rem' : '0.68rem',
                 fontWeight: 800, 
                 color: '#059669', 
                 backgroundColor: '#e6f9f0',
