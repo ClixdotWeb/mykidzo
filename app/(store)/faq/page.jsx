@@ -185,17 +185,17 @@ const FAQ = () => {
   return (
     <div style={{ backgroundColor: '#fff', minHeight: '100vh' }}>
       <SubPageHeader title="FAQ" subtitle="Frequently Asked Questions" />
-      <main style={{ paddingTop: '1rem', paddingBottom: '10rem' }}>
+      <main style={{ paddingTop: 'clamp(1rem, 2.5vw, 1.75rem)', paddingBottom: 'var(--section-y)' }}>
         <div className="container">
           <Breadcrumbs items={[{ name: 'FAQ & Help', url: '/faq' }]} />
 
           {/* Centered Header Categories */}
-          <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
+          <div style={{ textAlign: 'center', marginBottom: 'clamp(1.5rem, 4vw, 3rem)' }}>
             <motion.div
+              className="faq-cat-row hide-scrollbar"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.3 }}
-              style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}
             >
               {categories.map(cat => (
                 <button
@@ -204,14 +204,15 @@ const FAQ = () => {
                     setActiveCategory(cat);
                     setOpenIndex(0);
                   }}
+                  className="faq-cat-btn"
                   style={{
-                    padding: '0.8rem 2rem',
                     borderRadius: '100px',
-                    fontSize: '0.95rem',
                     fontWeight: 600,
+                    whiteSpace: 'nowrap',
+                    flexShrink: 0,
                     backgroundColor: activeCategory === cat ? 'var(--color-primary)' : 'transparent',
                     color: activeCategory === cat ? '#fff' : '#666',
-                    border: activeCategory === cat ? 'none' : '1px solid #eee',
+                    border: activeCategory === cat ? '1px solid var(--color-primary)' : '1px solid #eee',
                     transition: 'all 0.3s ease',
                     cursor: 'pointer'
                   }}

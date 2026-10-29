@@ -446,18 +446,24 @@ const ProductCard = ({ product: propProduct, activeSize }) => {
             left: '8px',
             backgroundColor: product.badgeBg || '#FEF3C7',
             color: product.badgeColor || '#92400e',
-            fontSize: isMobile ? '0.62rem' : '0.7rem',
+            fontSize: isMobile ? '0.6rem' : '0.68rem',
             fontWeight: 800,
-            padding: '0.2rem 0.55rem',
+            lineHeight: 1.2,
+            padding: isMobile ? '0.2rem 0.45rem' : '0.25rem 0.55rem',
             borderRadius: '6px',
             boxShadow: '0 2px 8px rgba(0, 0, 0, 0.08)',
             border: product.badgeBg ? '1px solid rgba(0,0,0,0.06)' : '1px solid rgba(251, 191, 36, 0.4)',
             zIndex: 4,
             letterSpacing: '0.2px',
             textTransform: 'uppercase',
-            pointerEvents: 'none'
+            pointerEvents: 'none',
+            maxWidth: isMobile ? 'calc(100% - 48px)' : 'calc(100% - 56px)',
+            whiteSpace: 'nowrap',
+            overflow: 'hidden',
+            textOverflow: 'ellipsis',
+            boxSizing: 'border-box'
           }}>
-            {product.badge || (discountPercent > 0 ? `${discountPercent}% OFF` : 'Best Seller')}
+            {(product.badge && String(product.badge).replace(/#[0-9a-f]{3,8}\b/gi, '').trim()) || (discountPercent > 0 ? `${discountPercent}% OFF` : 'Best Seller')}
           </div>
         )}
         
@@ -475,7 +481,9 @@ const ProductCard = ({ product: propProduct, activeSize }) => {
             backdropFilter: 'blur(6px)',
             border: 'none',
             cursor: 'pointer',
-            padding: '0.35rem',
+            width: isMobile ? '28px' : '32px',
+            height: isMobile ? '28px' : '32px',
+            padding: 0,
             borderRadius: '50%',
             display: 'flex',
             alignItems: 'center',
@@ -490,8 +498,8 @@ const ProductCard = ({ product: propProduct, activeSize }) => {
         </button>
       </Link>
 
-      <div style={{ 
-        padding: '0.5rem 0.15rem 0.15rem 0.15rem',
+      <div style={{
+        padding: isMobile ? '0.6rem 0.2rem 0.1rem' : '0.75rem 0.25rem 0.1rem',
         display: 'flex', 
         flexDirection: 'column', 
         flex: 1,
@@ -561,11 +569,11 @@ const ProductCard = ({ product: propProduct, activeSize }) => {
             {discountPercent > 0 && (
               <span style={{
                 flexShrink: 0,
-                fontSize: isMobile ? '0.62rem' : '0.68rem',
-                fontWeight: 800, 
-                color: '#059669', 
+                fontSize: isMobile ? '0.58rem' : '0.68rem',
+                fontWeight: 800,
+                color: '#059669',
                 backgroundColor: '#e6f9f0',
-                padding: '1px 5px',
+                padding: isMobile ? '1px 4px' : '1px 5px',
                 borderRadius: '4px',
                 lineHeight: 1
               }}>
@@ -611,7 +619,8 @@ const ProductCard = ({ product: propProduct, activeSize }) => {
                 backgroundColor: '#FFC20E',
                 color: '#111827',
                 borderRadius: '100px',
-                padding: '0.35rem 0.6rem',
+                height: isMobile ? '36px' : '40px',
+                padding: '0 0.6rem',
                 boxSizing: 'border-box',
                 flex: 1,
                 boxShadow: '0 4px 12px rgba(255, 194, 14, 0.35)'
@@ -661,7 +670,9 @@ const ProductCard = ({ product: propProduct, activeSize }) => {
                   backgroundColor: '#f1f5f9',
                   color: '#94a3b8',
                   borderRadius: '100px',
-                  padding: isMobile ? '0.55rem 0.75rem' : '0.65rem 1rem',
+                  height: isMobile ? '36px' : '40px',
+                  padding: '0 0.75rem',
+                  boxSizing: 'border-box',
                   border: 'none',
                   cursor: 'not-allowed',
                   fontSize: '0.74rem',
@@ -683,7 +694,9 @@ const ProductCard = ({ product: propProduct, activeSize }) => {
                   backgroundColor: '#FFC20E',
                   color: '#111827',
                   borderRadius: '100px',
-                  padding: isMobile ? '0.55rem 0.75rem' : '0.65rem 1rem',
+                  height: isMobile ? '36px' : '40px',
+                  padding: '0 0.75rem',
+                  boxSizing: 'border-box',
                   border: 'none',
                   cursor: 'pointer',
                   fontSize: isMobile ? '0.74rem' : '0.78rem',

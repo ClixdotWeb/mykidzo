@@ -62,7 +62,7 @@ const RefundPolicy = () => {
     <div style={{ backgroundColor: '#fff', minHeight: '100vh' }}>
       <SubPageHeader title={refundSettings.heroTitle} subtitle="Refund Policy" />
 
-      <main style={{ paddingTop: '1rem', paddingBottom: '10rem' }}>
+      <main style={{ paddingTop: 'clamp(1rem, 2.5vw, 1.75rem)', paddingBottom: 'var(--section-y)' }}>
         <div className="container">
           <div style={{ maxWidth: '800px', margin: '0 auto' }}>
             <Breadcrumbs items={[{ name: 'Refund Policy', url: '/refund-policy' }]} />

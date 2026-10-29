@@ -231,6 +231,35 @@ img {
   color: #3D1620;
 }
 
+.faq-cat-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.faq-cat-btn {
+  padding: 0.7rem 1.6rem;
+  font-size: 0.92rem;
+}
+
+@media (max-width: 640px) {
+  .faq-cat-row {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 0.5rem;
+    margin-left: calc(-1 * var(--gutter));
+    margin-right: calc(-1 * var(--gutter));
+    padding: 0 var(--gutter) 0.25rem;
+  }
+
+  .faq-cat-btn {
+    padding: 0.55rem 1.1rem;
+    font-size: 0.85rem;
+  }
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -2095,11 +2124,6 @@ img {
 }
 
 @media (max-width: 768px) {
-  .contact-page-main {
-    padding-top: 110px !important;
-    padding-bottom: 5rem !important;
-  }
-
   .contact-page-header {
     margin-bottom: 3.5rem !important;
   }
@@ -2339,10 +2363,25 @@ img {
   }
 }
 
+.checkout-container input:not([type="checkbox"]):not([type="radio"]),
+.checkout-container select {
+  min-height: 44px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  /* 16px stops iOS Safari from zooming the page when a field is focused */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
 /* --- Small Mobile (≤ 480px) --- */
 @media (max-width: 480px) {
   .checkout-container {
-    padding: 0 0.75rem !important;
+    padding: 0 1rem !important;
   }
   .checkout-card {
     padding: 1rem !important;

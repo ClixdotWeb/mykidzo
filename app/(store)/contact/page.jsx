@@ -143,7 +143,7 @@ const Contact = () => {
     <div style={{ backgroundColor: '#fff', minHeight: '100vh' }}>
       <SubPageHeader title="Contact Us" subtitle="Contact Support" />
 
-      <div className="contact-page-main" style={{ paddingTop: '1rem', paddingBottom: '8rem' }}>
+      <div className="contact-page-main" style={{ paddingTop: '1rem', paddingBottom: 'var(--section-y)' }}>
         <div className="container">
 
           <div className="contact-grid" style={{

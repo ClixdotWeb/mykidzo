@@ -1510,7 +1510,7 @@ const Checkout = () => {
       <div style={{
         backgroundColor: '#ffffff',
         borderBottom: '1px solid #e2e8f0',
-        padding: '0.85rem 1.5rem',
+        padding: '0.85rem max(var(--gutter), calc((100% - 1120px) / 2 + 1.5rem))',
         marginBottom: '2rem',
         boxShadow: '0 2px 10px rgba(0,0,0,0.03)',
         display: 'flex',
@@ -1880,7 +1880,7 @@ const Checkout = () => {
                                 alignItems: 'center',
                                 justifyContent: 'space-between',
                                 userSelect: 'none',
-                                height: '39px',
+                                height: '44px',
                                 boxSizing: 'border-box'
                               }}
                             >
@@ -2159,9 +2159,14 @@ const Checkout = () => {
                               )}
                             </div>
                             <div style={{ minWidth: 0, flex: 1 }}>
-                              <div style={{ fontSize: '0.92rem', fontWeight: 700, color: '#111827', display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
-                                <Truck size={17} color="#059669" />
-                                <span>Cash on Delivery (Advance Required)</span>
+                              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem', marginBottom: '0.35rem' }}>
+                                <Truck size={17} color="#059669" style={{ flexShrink: 0 }} />
+                                <span style={{ fontSize: '0.62rem', fontWeight: 800, backgroundColor: '#ecfdf5', color: '#047857', border: '1px solid #a7f3d0', padding: '0.2rem 0.5rem', borderRadius: '6px', textTransform: 'uppercase', letterSpacing: '0.5px', whiteSpace: 'nowrap' }}>
+                                  PAY ON DELIVERY
+                                </span>
+                              </div>
+                              <div style={{ fontSize: '0.92rem', fontWeight: 700, color: '#111827', lineHeight: 1.35 }}>
+                                Cash on Delivery (Advance Required)
                               </div>
                               <div style={{ fontSize: '0.78rem', color: '#6b7280', marginTop: '0.25rem', lineHeight: '1.4' }}>
                                 Pay ₹{getCodAdvanceAmount().toLocaleString('en-IN')} advance online now. Pay remaining ₹{getRemainingCodAmount().toLocaleString('en-IN')} in cash on delivery.
@@ -2179,23 +2184,17 @@ const Checkout = () => {
                                   flexDirection: 'column',
                                   gap: '0.35rem'
                                 }}>
-                                  <div style={{ display: 'flex', justifyContent: 'space-between', color: '#92400e', fontWeight: 700 }}>
+                                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '0.75rem', color: '#92400e', fontWeight: 700 }}>
                                     <span>💳 Online Advance (Pay Now via UPI/Card):</span>
-                                    <span>₹{getCodAdvanceAmount().toLocaleString('en-IN')}</span>
+                                    <span style={{ flexShrink: 0, whiteSpace: 'nowrap' }}>₹{getCodAdvanceAmount().toLocaleString('en-IN')}</span>
                                   </div>
-                                  <div style={{ display: 'flex', justifyContent: 'space-between', color: '#78350f', fontWeight: 800 }}>
+                                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '0.75rem', color: '#78350f', fontWeight: 800 }}>
                                     <span>📦 Cash on Delivery (Pay to Courier):</span>
-                                    <span>₹{getRemainingCodAmount().toLocaleString('en-IN')}</span>
+                                    <span style={{ flexShrink: 0, whiteSpace: 'nowrap' }}>₹{getRemainingCodAmount().toLocaleString('en-IN')}</span>
                                   </div>
                                 </div>
                               )}
                             </div>
-                          </div>
-
-                          <div style={{ display: 'flex', alignItems: 'center', flexShrink: 0 }}>
-                            <span style={{ fontSize: '0.65rem', fontWeight: 800, backgroundColor: '#ecfdf5', color: '#047857', border: '1px solid #a7f3d0', padding: '0.25rem 0.55rem', borderRadius: '6px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                              PAY ON DELIVERY
-                            </span>
                           </div>
                         </div>
 
@@ -2233,21 +2232,20 @@ const Checkout = () => {
                                 <div style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#0a0a0a' }} />
                               )}
                             </div>
-                            <div style={{ minWidth: 0 }}>
-                              <div style={{ fontSize: '0.92rem', fontWeight: 700, color: '#111827', display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
-                                <CreditCard size={17} color="#2563eb" />
-                                <span>Online Payment (UPI / Cards / NetBanking)</span>
+                            <div style={{ minWidth: 0, flex: 1 }}>
+                              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem', marginBottom: '0.35rem' }}>
+                                <CreditCard size={17} color="#2563eb" style={{ flexShrink: 0 }} />
+                                <span style={{ fontSize: '0.62rem', fontWeight: 800, backgroundColor: '#eff6ff', color: '#1d4ed8', border: '1px solid #bfdbfe', padding: '0.2rem 0.5rem', borderRadius: '6px', textTransform: 'uppercase', letterSpacing: '0.5px', whiteSpace: 'nowrap' }}>
+                                  100% SECURE
+                                </span>
+                              </div>
+                              <div style={{ fontSize: '0.92rem', fontWeight: 700, color: '#111827', lineHeight: 1.35 }}>
+                                Online Payment (UPI / Cards / NetBanking)
                               </div>
                               <div style={{ fontSize: '0.78rem', color: '#6b7280', marginTop: '0.25rem', lineHeight: '1.4' }}>
                                 Fast, encrypted payment via Razorpay for instant order confirmation
                               </div>
                             </div>
-                          </div>
-
-                          <div style={{ display: 'flex', alignItems: 'center', flexShrink: 0 }}>
-                            <span style={{ fontSize: '0.65rem', fontWeight: 800, backgroundColor: '#eff6ff', color: '#1d4ed8', border: '1px solid #bfdbfe', padding: '0.25rem 0.55rem', borderRadius: '6px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                              100% SECURE
-                            </span>
                           </div>
                         </div>
 

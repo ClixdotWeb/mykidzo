@@ -150,8 +150,8 @@ const OrderTracking = () => {
   };
 
   return (
-    <div style={{ backgroundColor: '#fafaf9', minHeight: '100vh', width: '100%', overflowX: 'hidden' }}>
-      <main style={{ paddingTop: isMobile ? '1rem' : '7rem', paddingBottom: '6rem' }}>
+    <div style={{ backgroundColor: '#fafaf9', minHeight: '60vh', width: '100%', overflowX: 'hidden' }}>
+      <main style={{ paddingTop: 'clamp(1rem, 2.5vw, 1.75rem)', paddingBottom: 'var(--section-y)' }}>
         <div className="container" style={{ paddingLeft: '1rem', paddingRight: '1rem', boxSizing: 'border-box' }}>
           <div style={{ maxWidth: '850px', margin: '0 auto', width: '100%' }}>
             <Breadcrumbs items={[{ name: 'Order Tracking', url: '/order-tracking' }]} />

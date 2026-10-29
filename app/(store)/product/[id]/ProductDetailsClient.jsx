@@ -2286,7 +2286,7 @@ const ProductDetails = () => {
         <div
           id="product-tabs-section"
           className="product-sections-container"
-          style={{ maxWidth: '1280px', margin: isMobile ? '0.15rem auto 1.5rem auto' : '0.75rem auto 2.5rem auto', padding: '0 0.5rem', boxSizing: 'border-box' }}
+          style={{ width: '100%', margin: isMobile ? '1rem 0 1.5rem 0' : '2rem 0 2.5rem 0', padding: 0, boxSizing: 'border-box' }}
         >
           {/* Tab Headers */}
           <div className="pd-tabs-container">
@@ -3049,8 +3049,6 @@ const styleTag = (
     }
     @media (max-width: 767px) {
       .pd-main-container {
-        padding-left: 0.5rem !important;
-        padding-right: 0.5rem !important;
         padding-top: 0.1rem !important;
         padding-bottom: 0.1rem !important;
         box-sizing: border-box !important;
@@ -3060,9 +3058,6 @@ const styleTag = (
         padding-bottom: 0.15rem !important;
       }
       .product-sections-container {
-        margin-top: 0.15rem !important;
-        padding-left: 0.5rem !important;
-        padding-right: 0.5rem !important;
         box-sizing: border-box !important;
       }
       .product-detail-grid {

@@ -60,7 +60,7 @@ const ReturnsExchanges = () => {
     <div style={{ backgroundColor: '#fff', minHeight: '100vh' }}>
       <SubPageHeader title={returnsSettings.heroTitle} subtitle="Returns & Exchanges" />
 
-      <main style={{ paddingTop: '1rem', paddingBottom: '10rem' }}>
+      <main style={{ paddingTop: 'clamp(1rem, 2.5vw, 1.75rem)', paddingBottom: 'var(--section-y)' }}>
         <div className="container">
           <div style={{ maxWidth: '800px', margin: '0 auto' }}>
             <Breadcrumbs items={[{ name: 'Returns & Exchanges', url: '/returns-exchanges' }]} />

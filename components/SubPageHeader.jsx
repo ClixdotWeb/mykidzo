@@ -11,10 +11,9 @@ const SubPageHeader = ({ title, subtitle }) => {
   }, []);
 
   return (
-    <div className="subpage-header-wrapper" style={{
-      width: '100%',
-      padding: isMobile ? '0.75rem 1rem 1rem 1rem' : '1.25rem 2rem 1.5rem 2rem',
-      boxSizing: 'border-box',
+    <div className="subpage-header-wrapper mk-container" style={{
+      paddingTop: isMobile ? '0.75rem' : '1.25rem',
+      paddingBottom: isMobile ? '1rem' : '1.5rem',
       backgroundColor: 'transparent'
     }}>
       <div style={{
@@ -74,8 +73,8 @@ const SubPageHeader = ({ title, subtitle }) => {
               fontWeight: 800,
               letterSpacing: '4px',
               textTransform: 'uppercase',
-              color: '#0a0a0a',
-              marginBottom: '0.2rem'
+              color: 'rgba(255, 255, 255, 0.6)',
+              marginBottom: '0.4rem'
             }}>
               {subtitle}
             </div>

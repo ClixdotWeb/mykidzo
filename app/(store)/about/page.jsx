@@ -103,7 +103,7 @@ export default function AboutPage() {
         subtitle="Where Wonder Begins & Imagination Takes Flight" 
       />
 
-      <div style={{ maxWidth: '1440px', margin: '0 auto', padding: '0 1.25rem', boxSizing: 'border-box' }}>
+      <div className="mk-container">
         <Breadcrumbs items={[{ name: 'About Mykidzo', url: '/about' }]} />
         
         {/* HERO STORYTELLING BANNER */}
@@ -304,8 +304,8 @@ export default function AboutPage() {
         <div style={{
           display: 'grid',
           gridTemplateColumns: isMobile ? '1fr' : '1.2fr 0.8fr',
-          gap: isMobile ? '2rem' : '2.5rem',
-          alignItems: 'center',
+          gap: isMobile ? '1.5rem' : '2rem',
+          alignItems: 'start',
           marginBottom: '4rem'
         }}>
           {/* Left: Engaging Story */}

@@ -65,7 +65,7 @@ const TermsOfService = () => {
     <div style={{ backgroundColor: '#fff', minHeight: '100vh' }}>
       <SubPageHeader title={termsSettings.heroTitle} subtitle="Legal Center" />
 
-      <main style={{ paddingTop: '1rem', paddingBottom: '10rem' }}>
+      <main style={{ paddingTop: 'clamp(1rem, 2.5vw, 1.75rem)', paddingBottom: 'var(--section-y)' }}>
         <div className="container">
           <div style={{ maxWidth: '800px', margin: '0 auto' }}>
 
