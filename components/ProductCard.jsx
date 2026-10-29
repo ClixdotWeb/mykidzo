@@ -447,7 +447,7 @@ const ProductCard = ({ product: propProduct, activeSize }) => {
             backgroundColor: product.badgeBg || '#FEF3C7',
             color: product.badgeColor || '#92400e',
             fontSize: isMobile ? '0.6rem' : '0.68rem',
-            fontWeight: 800,
+            fontWeight: 700,
             lineHeight: 1.2,
             padding: isMobile ? '0.2rem 0.45rem' : '0.25rem 0.55rem',
             borderRadius: '6px',
@@ -508,7 +508,7 @@ const ProductCard = ({ product: propProduct, activeSize }) => {
         <div>
           {rawCount > 0 ? (
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', marginBottom: '0.25rem', flexWrap: 'nowrap', overflow: 'hidden' }}>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '2px', color: '#059669', fontSize: isMobile ? '0.72rem' : '0.76rem', fontWeight: 800 }}>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '2px', color: '#059669', fontSize: isMobile ? '0.72rem' : '0.76rem', fontWeight: 700 }}>
                 <Star size={11} fill="#059669" color="#059669" strokeWidth={0} />
                 {displayRating}
               </span>
@@ -522,9 +522,10 @@ const ProductCard = ({ product: propProduct, activeSize }) => {
           <Link to={`/product/${baseId}${sizeParam}`} style={{ textDecoration: 'none', color: 'inherit', display: 'block', marginBottom: '0.2rem' }}>
             <h3 style={{
               fontSize: isMobile ? '0.82rem' : '0.92rem',
-              fontWeight: 800,
+              fontWeight: 600,
               color: '#0f172a',
               margin: 0,
+              letterSpacing: 'normal',
               lineHeight: 1.25,
               height: isMobile ? '2.1rem' : '2.3rem',
               display: '-webkit-box',
@@ -558,7 +559,7 @@ const ProductCard = ({ product: propProduct, activeSize }) => {
             minWidth: 0,
             whiteSpace: 'nowrap'
           }}>
-            <span style={{ fontSize: isMobile ? '0.95rem' : '1.05rem', fontWeight: 900, color: '#0f172a', lineHeight: 1, flexShrink: 0 }}>
+            <span style={{ fontSize: isMobile ? '0.95rem' : '1.05rem', fontWeight: 700, color: '#0f172a', lineHeight: 1, flexShrink: 0 }}>
               ₹{currentPrice.toLocaleString('en-IN')}
             </span>
             {currentMRP && currentMRP > currentPrice && (
@@ -570,7 +571,7 @@ const ProductCard = ({ product: propProduct, activeSize }) => {
               <span style={{
                 flexShrink: 0,
                 fontSize: isMobile ? '0.58rem' : '0.68rem',
-                fontWeight: 800,
+                fontWeight: 700,
                 color: '#059669',
                 backgroundColor: '#e6f9f0',
                 padding: isMobile ? '1px 4px' : '1px 5px',
@@ -588,7 +589,7 @@ const ProductCard = ({ product: propProduct, activeSize }) => {
               alignItems: 'center',
               gap: '4px',
               fontSize: isMobile ? '0.62rem' : '0.68rem',
-              fontWeight: 700,
+              fontWeight: 600,
               color: '#059669',
               backgroundColor: '#ecfdf5',
               border: '1px dashed #a7f3d0',
@@ -640,7 +641,7 @@ const ProductCard = ({ product: propProduct, activeSize }) => {
                 >
                   <Minus size={13} strokeWidth={3} />
                 </button>
-                <span style={{ fontSize: '0.75rem', fontWeight: 800 }}>{quantity} in Cart</span>
+                <span style={{ fontSize: '0.75rem', fontWeight: 700 }}>{quantity} in Cart</span>
                 <button 
                   onClick={handleIncrease} 
                   style={{ 
@@ -676,7 +677,7 @@ const ProductCard = ({ product: propProduct, activeSize }) => {
                   border: 'none',
                   cursor: 'not-allowed',
                   fontSize: '0.74rem',
-                  fontWeight: 800,
+                  fontWeight: 700,
                   outline: 'none'
                 }}
               >
@@ -700,7 +701,7 @@ const ProductCard = ({ product: propProduct, activeSize }) => {
                   border: 'none',
                   cursor: 'pointer',
                   fontSize: isMobile ? '0.74rem' : '0.78rem',
-                  fontWeight: 800,
+                  fontWeight: 700,
                   letterSpacing: '0.4px',
                   boxShadow: '0 4px 14px rgba(255, 194, 14, 0.35)',
                   transition: 'all 0.15s ease',

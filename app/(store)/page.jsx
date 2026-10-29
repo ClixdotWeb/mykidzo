@@ -347,7 +347,7 @@ const Home = () => {
       const timeA = new Date(a.createdAt || a.dateAdded || a._id || 0).getTime();
       const timeB = new Date(b.createdAt || b.dateAdded || b._id || 0).getTime();
       return timeB - timeA;
-    }).slice(0, 8);
+    }).slice(0, 10);
   }, [storeProducts]);
 
   const tabTrending = React.useMemo(() => {
@@ -355,7 +355,7 @@ const Home = () => {
       const countA = Number(a.soldCount || a.ordersCount || 0) + (a.featured ? 20 : 0) + (a.ratingInfo?.count || 0);
       const countB = Number(b.soldCount || b.ordersCount || 0) + (b.featured ? 20 : 0) + (b.ratingInfo?.count || 0);
       return countB - countA;
-    }).slice(0, 8);
+    }).slice(0, 10);
   }, [storeProducts]);
 
   const tabCombos = React.useMemo(() => {
@@ -376,7 +376,7 @@ const Home = () => {
         badge.includes('combo') ||
         p.isCombo === true || String(p.isCombo) === 'true'
       );
-    }).slice(0, 8);
+    }).slice(0, 10);
   }, [storeProducts]);
 
   const activeTabProducts = React.useMemo(() => {
@@ -402,7 +402,7 @@ const Home = () => {
         const j = Math.floor(Math.random() * (i + 1));
         [shuffledHand[i], shuffledHand[j]] = [shuffledHand[j], shuffledHand[i]];
       }
-      setShuffledHandpicked(shuffledHand.slice(0, 8)); // Grab up to 8 products for recommendations
+      setShuffledHandpicked(shuffledHand.slice(0, 10)); // Grab up to 10 products for recommendations
     } else {
       setShuffledPopular([]);
       setShuffledHandpicked([]);
@@ -896,30 +896,6 @@ const Home = () => {
         @media (max-width: 1024px) {
           .category-tabs-container {
             justify-content: flex-start !important;
-          }
-        }
-
-        .home-product-grid {
-          display: grid;
-          grid-template-columns: repeat(4, 1fr);
-          gap: 1.5rem;
-        }
-        @media (max-width: 1024px) {
-          .home-product-grid {
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1rem;
-          }
-        }
-        @media (max-width: 768px) {
-          .home-product-grid {
-            grid-template-columns: repeat(2, 1fr);
-            gap: 0.65rem;
-          }
-        }
-        @media (max-width: 480px) {
-          .home-product-grid {
-            grid-template-columns: repeat(2, 1fr);
-            gap: 0.5rem;
           }
         }
 
@@ -2401,7 +2377,7 @@ const Home = () => {
                   <ProductCardSkeleton key={i} />
                 ))
               ) : (
-                shuffledHandpicked.slice(0, 8).map((product) => (
+                shuffledHandpicked.slice(0, 10).map((product) => (
                   <ProductCard key={product.id || product._id} product={product} />
                 ))
               )}
@@ -2522,7 +2498,7 @@ const Home = () => {
                   <ProductCardSkeleton key={i} />
                 ))
               ) : (
-                shuffledPopular.slice(0, 8).map((product) => (
+                shuffledPopular.slice(0, 10).map((product) => (
                   <ProductCard key={product.id || product._id} product={product} />
                 ))
               )}
@@ -2762,7 +2738,7 @@ const Home = () => {
                   <ProductCardSkeleton key={i} />
                 ))
               ) : (
-                latestProducts.slice(0, 8).map((product) => (
+                latestProducts.slice(0, 10).map((product) => (
                   <ProductCard key={product.id || product._id} product={product} />
                 ))
               )}

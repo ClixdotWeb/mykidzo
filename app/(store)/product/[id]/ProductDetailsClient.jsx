@@ -676,7 +676,7 @@ const ProductDetails = () => {
               .map(p => ({ ...p, id: p._id || p.id }))
               .filter(p => p.id !== mapped.id)
               .sort(() => Math.random() - 0.5)
-              .slice(0, 4);
+              .slice(0, 5);
             setRelatedProducts(shuffled);
           } else {
             try {
@@ -687,7 +687,7 @@ const ProductDetails = () => {
                 const shuffled = mappedDbProducts
                   .filter(p => p.id !== mapped.id)
                   .sort(() => Math.random() - 0.5)
-                  .slice(0, 4);
+                  .slice(0, 5);
                 setRelatedProducts(shuffled);
               } else {
                 setRelatedProducts([]);
@@ -720,7 +720,7 @@ const ProductDetails = () => {
         .map(p => ({ ...p, id: p._id || p.id }))
         .filter(p => p.id !== (product.id || product._id))
         .sort(() => Math.random() - 0.5)
-        .slice(0, 4);
+        .slice(0, 5);
       setRelatedProducts(shuffled);
     }
   }, [latestProductsMap, product, relatedProducts.length]);
@@ -3019,8 +3019,16 @@ const styleTag = (
     }
     .related-products-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1.25rem;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    @media (max-width: 1199px) {
+      .related-products-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .related-products-grid > :nth-child(n+5) {
+        display: none !important;
+      }
     }
     .spec-row {
       transition: background-color 0.2s;

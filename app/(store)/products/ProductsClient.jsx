@@ -1018,8 +1018,8 @@ const ProductList = () => {
         {dataLoading ? (
           <div style={{
             display: 'grid',
-            gridTemplateColumns: isMobile ? 'repeat(2, 1fr)' : 'repeat(auto-fill, minmax(min(100%, 240px), 1fr))',
-            gap: isMobile ? '0.75rem' : '1.5rem',
+            gridTemplateColumns: isMobile ? 'repeat(2, 1fr)' : 'repeat(auto-fill, minmax(min(100%, 220px), 1fr))',
+            gap: isMobile ? '0.75rem' : '1rem',
             marginTop: '1.5rem',
             marginBottom: isMobile ? '3.5rem' : '2.5rem'
           }}>
@@ -1041,8 +1041,8 @@ const ProductList = () => {
               </div>
               <div style={{
                 display: 'grid',
-                gridTemplateColumns: isMobile ? 'repeat(2, 1fr)' : 'repeat(auto-fill, minmax(min(100%, 240px), 1fr))',
-                gap: isMobile ? '0.75rem' : '1.5rem',
+                gridTemplateColumns: isMobile ? 'repeat(2, 1fr)' : 'repeat(auto-fill, minmax(min(100%, 220px), 1fr))',
+                gap: isMobile ? '0.75rem' : '1rem',
                 marginTop: '1rem',
                 marginBottom: isMobile ? '3.5rem' : '2.5rem'
               }}>
