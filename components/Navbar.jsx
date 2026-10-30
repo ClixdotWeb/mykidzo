@@ -14,6 +14,7 @@ import { useAuth } from '@/context/AuthContext';
 import { useTheme } from '@/context/ThemeContext';
 import { motion, AnimatePresence } from 'framer-motion';
 import { API_BASE_URL } from '@/config';
+import { getOptimizedImageUrl } from '@/lib/image-optimizer';
 const defaultLogo = '/logo.png';
 
 const tickerIconMap = {
@@ -894,8 +895,14 @@ const Navbar = () => {
     </AnimatePresence>
   );
 
-  // Animated Search Bar Typewriter Placeholder Effect
-  const [animatedPlaceholder, setAnimatedPlaceholder] = useState('Search for |');
+  // Animated Search Bar Typewriter Placeholder Effect.
+  // Written straight to the inputs' placeholder attribute: keeping it in state
+  // re-rendered the whole Navbar every ~50ms.
+  const setAnimatedPlaceholder = (text) => {
+    document.querySelectorAll('input[data-animated-search]').forEach((el) => {
+      el.placeholder = text;
+    });
+  };
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -1982,7 +1989,8 @@ const Navbar = () => {
               <form onSubmit={handleSearchSubmit} style={{ position: 'relative', width: '100%' }}>
                 <input
                   type="text"
-                  placeholder={animatedPlaceholder || placeholderText || "Search for products..."}
+                  data-animated-search=""
+                  placeholder="Search for products..."
                   value={searchQuery}
                   onChange={(e) => {
                     const val = e.target.value;
@@ -2079,7 +2087,7 @@ const Navbar = () => {
                               }}
                             >
                               <div style={{ width: '32px', height: '32px', borderRadius: '6px', overflow: 'hidden', flexShrink: 0 }}>
-                                <img src={typeof product.image === 'string' ? product.image : (product.image?.url || defaultLogo)} alt={product.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                                <img src={getOptimizedImageUrl(typeof product.image === 'string' ? product.image : (product.image?.url || defaultLogo), 128)} alt={product.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                               </div>
                               <div style={{ flex: 1, minWidth: 0 }}>
                                 <h5 style={{ margin: 0, fontSize: '0.78rem', fontWeight: 700, color: '#111827', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{product.name}</h5>
@@ -2210,7 +2218,8 @@ const Navbar = () => {
                     ref={searchInputRef}
                     type="text"
                     className="search-bar-input"
-                    placeholder={animatedPlaceholder || placeholderText || "Search products..."}
+                    data-animated-search=""
+                    placeholder="Search products..."
                     value={searchQuery}
                     onFocus={(e) => {
                       setIsSearchFocused(true);
@@ -2355,7 +2364,7 @@ const Navbar = () => {
                               >
                                 <div style={{ width: '42px', height: '42px', borderRadius: '8px', overflow: 'hidden', flexShrink: 0, backgroundColor: '#f9fafb', border: '1px solid #f1f5f9' }}>
                                   <img
-                                    src={typeof product.image === 'string' ? product.image : (product.image?.url || defaultLogo)}
+                                    src={getOptimizedImageUrl(typeof product.image === 'string' ? product.image : (product.image?.url || defaultLogo), 128)}
                                     alt={product.name}
                                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                                   />
@@ -2886,7 +2895,7 @@ const Navbar = () => {
                       transition: 'transform 0.2s ease, box-shadow 0.2s ease'
                     }}>
                       <img
-                        src={cat.image || 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect fill="%23f1f5f9" width="100" height="100"/><text fill="%2394a3b8" font-family="sans-serif" font-size="12" font-weight="bold" x="50%" y="54%" text-anchor="middle">MYKIDZO</text></svg>'}
+                        src={getOptimizedImageUrl(cat.image, 256) || 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect fill="%23f1f5f9" width="100" height="100"/><text fill="%2394a3b8" font-family="sans-serif" font-size="12" font-weight="bold" x="50%" y="54%" text-anchor="middle">MYKIDZO</text></svg>'}
                         alt={cat.name}
                         style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                         onError={(e) => {
@@ -3973,7 +3982,7 @@ const Navbar = () => {
                           }}
                         >
                           <img
-                            src={product.image || defaultLogo}
+                            src={getOptimizedImageUrl(product.image || defaultLogo, 128)}
                             alt={product.name}
                             style={{ width: '48px', height: '48px', borderRadius: '8px', objectFit: 'cover' }}
                           />

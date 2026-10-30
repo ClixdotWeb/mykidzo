@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { Link, useLocation } from '@/hooks/useRouterShim';
 import { API_BASE_URL } from '@/config';
+import { getOptimizedImageUrl } from '@/lib/image-optimizer';
 
 export default function Profile() {
   const { user, logout, updateAvatar, updateProfile, updatePassword } = useAuth();
@@ -1515,7 +1516,7 @@ export default function Profile() {
                                         backgroundColor: '#f8fafc',
                                         flexShrink: 0
                                       }}>
-                                        <img src={item.image} alt={item.name} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+                                        <img src={getOptimizedImageUrl(item.image, 128) || undefined} alt={item.name} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
                                       </div>
 
                                       {/* Item Description */}
@@ -3197,7 +3198,7 @@ export default function Profile() {
                     {selectedOrder.itemsList?.map((item, i) => (
                       <div key={i} style={{ display: 'flex', gap: isMobile ? '0.75rem' : '1rem', alignItems: 'center' }}>
                         <div style={{ width: isMobile ? '50px' : '60px', height: isMobile ? '50px' : '60px', borderRadius: '10px', overflow: 'hidden', border: '1px solid #f1f5f9', backgroundColor: '#f8fafc', flexShrink: 0 }}>
-                          <img src={item.image} alt={item.name} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+                          <img src={getOptimizedImageUrl(item.image, 128) || undefined} alt={item.name} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
                         </div>
                         <div style={{ flex: 1, minWidth: 0 }}>
                           <h5 style={{ fontSize: isMobile ? '0.78rem' : '0.85rem', fontWeight: 700, margin: '0 0 0.15rem 0', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{item.name}</h5>

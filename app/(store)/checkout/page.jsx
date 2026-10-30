@@ -144,7 +144,8 @@ const Checkout = () => {
     clearCart,
     updateQuantity: originalUpdateQuantity,
     removeFromCart: originalRemoveFromCart,
-    latestProductsMap
+    latestProductsMap,
+    isCartLoaded
   } = useCart();
   const { user, login, signup, token } = useAuth();
   const navigate = useNavigate();
@@ -318,12 +319,14 @@ const Checkout = () => {
     }
   };
 
-  // Redirect to collection if cart is empty
+  // Redirect to collection if cart is empty (wait for the saved cart to load on refresh)
   useEffect(() => {
-    if (checkoutItems.length === 0 && !orderSuccess) {
+    if (!isCartLoaded) return;
+    const cartStillHasItems = !location.state?.checkoutItems && originalCartItems.length > 0;
+    if (checkoutItems.length === 0 && !cartStillHasItems && !orderSuccess) {
       navigate('/products');
     }
-  }, [checkoutItems, navigate, orderSuccess]);
+  }, [checkoutItems, originalCartItems, isCartLoaded, navigate, orderSuccess]);
 
   // Form states
   const [firstName, setFirstName] = useState(user?.name?.split(' ')[0] || '');

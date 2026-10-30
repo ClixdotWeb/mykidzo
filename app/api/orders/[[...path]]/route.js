@@ -7,6 +7,27 @@ import { isDatabaseConnected, memoryOrders, memorySettings, memoryUsers, saveMem
 import { notifyAdmins } from '@/lib/admin-notifier';
 import { NextResponse } from 'next/server';
 
+// Public tracking only needs status/shipping info; never send customer contact or address details.
+const toPublicTrackingOrder = (order) => {
+  const o = order && typeof order.toObject === 'function' ? order.toObject() : (order || {});
+  const cd = (o.companyDetails && typeof o.companyDetails === 'object') ? o.companyDetails : {};
+  return {
+    _id: o._id || o.id,
+    invoiceNumber: o.invoiceNumber,
+    status: o.status,
+    date: o.date,
+    createdAt: o.createdAt,
+    total: o.total,
+    trackingId: o.trackingId,
+    trackingUrl: o.trackingUrl,
+    courierPartner: o.courierPartner,
+    companyDetails: { trackingId: cd.trackingId, trackingUrl: cd.trackingUrl, courierPartner: cd.courierPartner },
+    itemsList: (Array.isArray(o.itemsList) ? o.itemsList : []).filter(Boolean).map(item => ({
+      name: item.name, image: item.image, price: item.price, qty: item.qty, size: item.size, color: item.color
+    }))
+  };
+};
+
 // GET /api/orders
 export async function GET(req, { params }) {
   await initAPI();
@@ -16,6 +37,11 @@ export async function GET(req, { params }) {
   const searchQuery = searchParams.get('search')?.trim();
 
   if (searchQuery) {
+    // Order IDs, invoice numbers, AWBs and phones only use these characters; anything else
+    // (e.g. "|" or ".*") could turn the lookup into a wildcard that exposes other orders.
+    if (!/^[\w\-#\/+ ]{3,64}$/.test(searchQuery)) {
+      return jsonResponse([]);
+    }
     try {
       const qLower = searchQuery.toLowerCase();
       const qClean = searchQuery.replace(/\D/g, '');
@@ -30,7 +56,7 @@ export async function GET(req, { params }) {
           const matchesPhone = qClean.length >= 10 && o.phone && o.phone.replace(/\D/g, '').includes(qClean);
           return matchesId || matchesInvoice || matchesTracking || matchesPhone;
         });
-        return jsonResponse(matched);
+        return jsonResponse(matched.map(toPublicTrackingOrder));
       } else {
         const orConditions = [
           { _id: searchQuery },
@@ -44,7 +70,7 @@ export async function GET(req, { params }) {
           status: { $ne: 'Pending Payment' },
           $or: orConditions
         }).sort({ createdAt: -1 });
-        return jsonResponse(matched);
+        return jsonResponse(matched.map(toPublicTrackingOrder));
       }
     } catch (searchErr) {
       return errorResponse(searchErr.message, 500);

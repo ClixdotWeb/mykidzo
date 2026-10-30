@@ -102,10 +102,16 @@ export const CartProvider = ({ children }) => {
 
   // Pre-fetch all products to populate memory cache and support 0ms details page loading
   useEffect(() => {
+    let lastSnapshot = '';
     const fetchAllProducts = async () => {
+      // Skip background tabs; the next visible poll picks up any changes
+      if (typeof document !== 'undefined' && document.hidden && lastSnapshot) return;
       try {
         const res = await fetch(`/api/products?t=${Date.now()}`);
-        const json = await res.json();
+        const text = await res.text();
+        // Unchanged data: skip the state update so the whole tree doesn't re-render
+        if (text === lastSnapshot) return;
+        const json = JSON.parse(text);
         const rawList = json.success && Array.isArray(json.data) ? json.data : (Array.isArray(json) ? json : []);
         const cacheMap = {};
         rawList.forEach(p => {
@@ -114,6 +120,7 @@ export const CartProvider = ({ children }) => {
             cacheMap[pId] = p;
           }
         });
+        lastSnapshot = text;
         setLatestProductsMap(cacheMap);
       } catch (err) {
         console.warn('Failed to pre-fetch products for local caching:', err);
@@ -121,7 +128,8 @@ export const CartProvider = ({ children }) => {
     };
     fetchAllProducts();
 
-    const interval = setInterval(fetchAllProducts, 8000);
+    // Live changes arrive over the SSE stream below; this is only a safety net
+    const interval = setInterval(fetchAllProducts, 30000);
     return () => clearInterval(interval);
   }, []);
 
@@ -234,14 +242,20 @@ export const CartProvider = ({ children }) => {
       });
     };
 
+    let lastFallbackSnapshot = '';
     const startPollingFallback = () => {
       if (pollInterval) return;
       console.log('Starting polling fallback for price updates...');
       pollInterval = setInterval(async () => {
+        if (document.hidden) return;
         try {
           const res = await fetch(`/api/products?t=${Date.now()}`);
           if (res.ok) {
-            const json = await res.json();
+            const text = await res.text();
+            // Nothing changed since the last poll: skip the per-product state updates
+            if (text === lastFallbackSnapshot) return;
+            lastFallbackSnapshot = text;
+            const json = JSON.parse(text);
             if (json.success && Array.isArray(json.data)) {
               json.data.forEach(p => {
                 handleProductUpdate({
@@ -482,7 +496,8 @@ export const CartProvider = ({ children }) => {
       setIsCartOpen,
       clearCart,
       latestProductsMap,
-      trackRecentlyViewed
+      trackRecentlyViewed,
+      isCartLoaded: isLoaded
     }}>
       {children}
     </CartContext.Provider>

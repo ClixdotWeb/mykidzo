@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Paytone+One&family=Outfit:wght@600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
 
 
 :root {
@@ -2853,17 +2852,42 @@ img {
 }
 
 /* Animated Moving Gradient for Newsletter & Footer */
+/* The gradient lives on an oversized ::after layer that slides with transform,
+   so the browser composites it on the GPU instead of repainting every frame
+   (animating background-position repainted the whole footer ~60x a second). */
 .newsletter-animated-bg {
-  background: linear-gradient(-45deg, #b85820, #a24c1b, #8b3e14, #5a240a, #b85820);
-  background-size: 400% 400%;
-  animation: moving-gradient 12s ease infinite;
+  background-color: #8b3e14;
   position: relative;
-  overflow: visible;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.newsletter-animated-bg::after {
+  content: '';
+  position: absolute;
+  top: -150%;
+  left: 0;
+  width: 400%;
+  height: 400%;
+  background: linear-gradient(-45deg, #b85820, #a24c1b, #8b3e14, #5a240a, #b85820);
+  animation: moving-gradient 12s ease infinite;
+  will-change: transform;
+  pointer-events: none;
+  z-index: -1;
 }
 
 [data-theme="jewels"] .newsletter-animated-bg {
-  background: linear-gradient(-45deg, #70142C, #962244, #5A0E22, #831B39, #70142C) !important;
-  background-size: 400% 400% !important;
+  background-color: #70142C !important;
+}
+
+[data-theme="jewels"] .newsletter-animated-bg::after {
+  background: linear-gradient(-45deg, #70142C, #962244, #5A0E22, #831B39, #70142C);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .newsletter-animated-bg::after {
+    animation: none;
+  }
 }
 
 .newsletter-animated-bg::before {
@@ -2877,13 +2901,13 @@ img {
 
 @keyframes moving-gradient {
   0% {
-    background-position: 0% 50%;
+    transform: translateX(0);
   }
   50% {
-    background-position: 100% 50%;
+    transform: translateX(-75%);
   }
   100% {
-    background-position: 0% 50%;
+    transform: translateX(0);
   }
 }
 

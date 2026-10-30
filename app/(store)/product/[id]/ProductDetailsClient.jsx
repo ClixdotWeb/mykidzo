@@ -165,7 +165,7 @@ const ProductDetails = () => {
     const safeUrl = getSafeImageUrl(img);
     if (!safeUrl) return getDetailsFallback();
 
-    return getOptimizedImageUrl(safeUrl, 800);
+    return getOptimizedImageUrl(safeUrl, 1080);
   };
 
   const allImages = useMemo(() => {
