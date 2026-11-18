@@ -448,7 +448,7 @@ const isJewelsProduct = (prod) => {
   const subcat = String(prod.subcategory || '').toLowerCase().trim();
   const name = String(prod.name || '').toLowerCase().trim();
   const keywords = ['stem', 'learning', 'educational', 'science', 'robot', 'puzzle', 'blocks', 'montessori', 'math', 'magnetic'];
-  return keywords.some(k => catLower.includes(k) || subcat.includes(k) || name.includes(k) || tags.includes(k));
+  return keywords.some(k => catLower.includes(k) || subcat.includes(k));
 };
 
 const Navbar = () => {

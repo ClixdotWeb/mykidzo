@@ -30,7 +30,7 @@ const isJewelsProduct = (prod) => {
   const name = String(prod.name || '').toLowerCase().trim();
   const tags = Array.isArray(prod.tags) ? prod.tags.join(' ').toLowerCase() : String(prod.tags || '').toLowerCase();
   const keywords = ['stem', 'learning', 'educational', 'science', 'robot', 'puzzle', 'blocks', 'montessori', 'math', 'magnetic'];
-  return keywords.some(k => catLower.includes(k) || subcat.includes(k) || name.includes(k) || tags.includes(k));
+  return keywords.some(k => catLower.includes(k) || subcat.includes(k));
 };
 
 const isCategoryMatch = (prodCategory, filterCategory) => {
