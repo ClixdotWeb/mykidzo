@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "_id": "cat_179498426530916fdi9",
+    "name": "soft toys",
+    "image": "/uploads/1794984265306-Gemini_Generated_Image_e81o5ne81o5ne81o__1_.png",
+    "gender": "all",
+    "subcategories": [],
+    "createdAt": "2026-11-18T06:44:25.309Z"
+  }
+]

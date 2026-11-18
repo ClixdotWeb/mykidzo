@@ -7655,6 +7655,11 @@ const AdminDashboard = () => {
                                           overflow: 'hidden'
                                         }}
                                       >
+                                        {categories.filter(cat => !newProdGender || newProdGender === 'all' || cat.gender === 'all' || cat.gender === newProdGender).length === 0 && (
+                                          <div style={{ padding: '0.6rem 0.75rem', fontSize: '0.8rem', color: '#6b7280' }}>
+                                            No categories found. Add one from the Categories tab first.
+                                          </div>
+                                        )}
                                         {categories.filter(cat => !newProdGender || newProdGender === 'all' || cat.gender === 'all' || cat.gender === newProdGender).map((cat) => {
                                           const catValue = cat.name.toLowerCase();
                                           const isSelected = newProdCategory === catValue;
@@ -20360,6 +20365,11 @@ const AdminDashboard = () => {
                                 overflow: 'hidden'
                               }}
                             >
+                              {categories.filter(cat => !editProdGender || editProdGender === 'all' || cat.gender === 'all' || cat.gender === editProdGender).length === 0 && (
+                                <div style={{ padding: '0.6rem 0.75rem', fontSize: '0.8rem', color: '#6b7280' }}>
+                                  No categories found. Add one from the Categories tab first.
+                                </div>
+                              )}
                               {categories.filter(cat => !editProdGender || editProdGender === 'all' || cat.gender === 'all' || cat.gender === editProdGender).map((cat) => {
                                 const catValue = cat.name.toLowerCase();
                                 const isSelected = editProdCategory === catValue;

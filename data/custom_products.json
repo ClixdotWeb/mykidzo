@@ -1,1 +1,37 @@
-[]
+[
+  {
+    "_id": "mem_prod_1794984424502",
+    "name": "test product",
+    "code": "test22",
+    "price": 500,
+    "mrp": 500,
+    "category": "soft toys",
+    "subcategory": "",
+    "image": "/uploads/1794984422935-Gemini_Generated_Image_e81o5ne81o5ne81o__1_.png",
+    "subImages": [
+      "/uploads/1794984424499-WhatsApp_Image_2026-11-06_at_3.21.42_PM.jpeg"
+    ],
+    "description": "premium soft toys",
+    "specifications": [],
+    "highlights": [],
+    "featured": false,
+    "gender": "all",
+    "badge": "New Arrival ✨",
+    "badgeBg": "#dcfce7",
+    "badgeColor": "#166534",
+    "bulkMinQty": null,
+    "bulkPrice": null,
+    "variants": [],
+    "colors": [],
+    "textures": [],
+    "codAdvance": 100,
+    "createdAt": "2026-11-18T06:47:04.502Z",
+    "inventory": [
+      {
+        "variant": "",
+        "color": "",
+        "stock": 50
+      }
+    ]
+  }
+]

@@ -240,7 +240,8 @@ const ProductList = () => {
       }
     };
     fetchCats();
-    setDataLoading(false);
+    // Loading ends only when the product fetch finishes; ending it here showed
+    // "No Toys Found" before any products had arrived.
   }, [allProducts]);
 
 

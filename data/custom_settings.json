@@ -135,5 +135,70 @@
         "text": "Surprise Gift Included with Every Order! 🎁"
       }
     ]
+  },
+  {
+    "key": "shipping_zones",
+    "value": [
+      {
+        "id": "zone_1",
+        "name": "South India Logistics",
+        "rate": 75,
+        "states": [
+          "Kerala",
+          "Tamil Nadu",
+          "Karnataka",
+          "Andhra Pradesh",
+          "Telangana",
+          "Puducherry",
+          "Lakshadweep"
+        ],
+        "rules": []
+      },
+      {
+        "id": "zone_2",
+        "name": "North India Express",
+        "rate": 150,
+        "states": [
+          "Delhi",
+          "Punjab",
+          "Haryana",
+          "Uttar Pradesh",
+          "Rajasthan",
+          "Himachal Pradesh",
+          "Jammu and Kashmir",
+          "Uttarakhand",
+          "Ladakh",
+          "Chandigarh"
+        ],
+        "rules": []
+      },
+      {
+        "id": "zone_3",
+        "name": "Middle India Cargo",
+        "rate": 120,
+        "states": [
+          "Maharashtra",
+          "Gujarat",
+          "Madhya Pradesh",
+          "Chhattisgarh",
+          "Goa",
+          "Bihar",
+          "Jharkhand",
+          "West Bengal",
+          "Odisha",
+          "Sikkim",
+          "Assam",
+          "Arunachal Pradesh",
+          "Meghalaya",
+          "Mizoram",
+          "Manipur",
+          "Nagaland",
+          "Tripura",
+          "Andaman and Nicobar Islands",
+          "Dadra and Nagar Haveli and Daman and Diu"
+        ],
+        "rules": []
+      }
+    ]
   }
 ]
