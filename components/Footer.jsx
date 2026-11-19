@@ -188,7 +188,8 @@ const Footer = () => {
                 {
                   name: 'Facebook',
                   icon: <i className="fa-brands fa-facebook-f" style={{ fontSize: '16px' }}></i>,
-                  comingSoon: true
+                  href: 'https://www.facebook.com/share/1EV3fKwqBa/',
+                  comingSoon: false
                 },
                 {
                   name: 'WhatsApp',
