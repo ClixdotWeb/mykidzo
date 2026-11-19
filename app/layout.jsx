@@ -76,7 +76,7 @@ const organizationSchema = {
   "slogan": "Brand Of Problem Solving",
   "description": "Mykidzo is a purpose-driven brand built around a simple belief: everyday problems deserve better solutions.",
   "sameAs": [
-    "https://www.instagram.com/mykidzo"
+    "https://www.instagram.com/my_kidzo"
   ]
 };
 

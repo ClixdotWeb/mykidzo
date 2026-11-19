@@ -182,7 +182,8 @@ const Footer = () => {
                 {
                   name: 'Instagram',
                   icon: <i className="fa-brands fa-instagram" style={{ fontSize: '18px' }}></i>,
-                  comingSoon: true
+                  href: 'https://www.instagram.com/my_kidzo',
+                  comingSoon: false
                 },
                 {
                   name: 'Facebook',
