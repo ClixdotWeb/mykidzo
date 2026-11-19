@@ -582,6 +582,7 @@ const Navbar = () => {
           if (data?.coupons_enabled !== undefined) {
             localStorage.setItem('vaugun_coupons_enabled', JSON.stringify(data.coupons_enabled));
           }
+          window.dispatchEvent(new Event('vaugun_coupons_updated'));
           if (data?.shipping_policy_settings) {
             localStorage.setItem('vaugun_shipping_policy_settings', JSON.stringify(data.shipping_policy_settings));
           }

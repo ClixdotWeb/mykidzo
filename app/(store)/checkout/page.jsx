@@ -492,11 +492,7 @@ const Checkout = () => {
       const savedCoupons = localStorage.getItem('vaugun_coupons');
       if (savedCoupons) return JSON.parse(savedCoupons);
     }
-    return [
-      { code: 'MYKIDZO10', discountType: 'percentage', discountValue: 10, minPurchase: 500, usageLimit: 1 },
-      { code: 'KERALA500', discountType: 'fixed', discountValue: 500, minPurchase: 2000, usageLimit: 2 },
-      { code: 'FIRSTBUY', discountType: 'percentage', discountValue: 20, minPurchase: 1000, usageLimit: 3 }
-    ];
+    return [];
   });
 
   const [couponsEnabled, setCouponsEnabled] = useState(() => {

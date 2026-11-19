@@ -159,37 +159,25 @@ const ProductCard = ({ product: propProduct, activeSize }) => {
 
   const [localInventory, setLocalInventory] = React.useState(product.inventory || []);
 
-  const defaultCoupons = [
-    { code: 'MYKIDZO10', discountType: 'percentage', discountValue: 10 },
-    { code: 'FIRSTBUY', discountType: 'percentage', discountValue: 20 },
-    { code: 'FLAT20', discountType: 'percentage', discountValue: 20 },
-    { code: 'KERALA500', discountType: 'fixed', discountValue: 500 }
-  ];
-
-  const [availableCoupons, setAvailableCoupons] = React.useState(() => {
-    if (typeof window !== 'undefined') {
-      try {
-        const saved = localStorage.getItem('vaugun_coupons');
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-        }
-      } catch (e) {}
+  // Only coupons created by the admin are shown (no built-in sample coupons)
+  const readSavedCoupons = () => {
+    if (typeof window === 'undefined') return [];
+    try {
+      const enabled = localStorage.getItem('vaugun_coupons_enabled');
+      if (enabled !== null && JSON.parse(enabled) === false) return [];
+      const saved = localStorage.getItem('vaugun_coupons');
+      const parsed = saved ? JSON.parse(saved) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      return [];
     }
-    return defaultCoupons;
-  });
+  };
+
+  const [availableCoupons, setAvailableCoupons] = React.useState(readSavedCoupons);
 
   React.useEffect(() => {
     const handleCouponsUpdate = () => {
-      try {
-        const saved = localStorage.getItem('vaugun_coupons');
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            setAvailableCoupons(parsed);
-          }
-        }
-      } catch (e) {}
+      setAvailableCoupons(readSavedCoupons());
     };
 
     window.addEventListener('storage', handleCouponsUpdate);
@@ -351,27 +339,28 @@ const ProductCard = ({ product: propProduct, activeSize }) => {
 
   const keyBenefit = product.subtitle || (Array.isArray(product.highlights) && product.highlights[0] ? (typeof product.highlights[0] === 'string' ? product.highlights[0] : product.highlights[0].title) : (product.category ? product.category.toUpperCase() : 'Premium Quality'));
 
-  // Match & shuffle created coupons for this product
-  const activeCouponsList = availableCoupons && availableCoupons.length > 0 ? availableCoupons : defaultCoupons;
-  const matchingCoupons = activeCouponsList.filter(c => {
-    if (!c || !c.code) return false;
-    if (!c.category || c.category === 'all' || !product.category) return true;
-    return c.category.toLowerCase().trim() === product.category.toLowerCase().trim();
+  // Pick an admin-created coupon that applies to this product; none -> no coupon badge
+  const standardCouponCategories = ['welcome', 'referral', 'festival', 'other'];
+  const productCategory = String(typeof product.category === 'object' ? (product.category?.name || product.category?.slug || '') : (product.category || '')).toLowerCase().trim();
+  const eligibleCoupons = (availableCoupons || []).filter(c => {
+    if (!c || !c.code || !(Number(c.discountValue) > 0)) return false;
+    if (Number(c.minPurchase) > 0 && currentPrice < Number(c.minPurchase)) return false;
+    const cat = String(c.category || '').toLowerCase().trim();
+    if (!cat || cat === 'all' || standardCouponCategories.includes(cat)) return true;
+    return cat === productCategory;
   });
-  const eligibleCoupons = matchingCoupons.length > 0 ? matchingCoupons : activeCouponsList;
-  
-  // Stable shuffle hash based on product ID
+
+  // Stable pick based on product ID
   const pIdStr = String(baseId || 'mykidzo');
   const hash = pIdStr.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
-  const selectedCoupon = eligibleCoupons[hash % eligibleCoupons.length] || eligibleCoupons[0];
+  const selectedCoupon = eligibleCoupons.length > 0 ? eligibleCoupons[hash % eligibleCoupons.length] : null;
 
-  // Calculate discounted price with this coupon
+  // Calculate discounted price with this coupon (same rule as checkout)
   let couponDiscountAmount = 0;
   if (selectedCoupon && selectedCoupon.discountType === 'fixed') {
-    couponDiscountAmount = Math.min(Math.round(currentPrice * 0.5), Number(selectedCoupon.discountValue) || 50);
+    couponDiscountAmount = Math.min(currentPrice, Number(selectedCoupon.discountValue));
   } else if (selectedCoupon) {
-    const pct = Number(selectedCoupon.discountValue) || 10;
-    couponDiscountAmount = Math.round((currentPrice * pct) / 100);
+    couponDiscountAmount = Math.round((currentPrice * Number(selectedCoupon.discountValue)) / 100);
   }
   const priceWithCoupon = Math.max(1, currentPrice - couponDiscountAmount);
 

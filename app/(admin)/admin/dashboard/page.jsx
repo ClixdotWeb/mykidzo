@@ -2489,11 +2489,7 @@ const AdminDashboard = () => {
 
   // Coupons State (Loaded from localStorage or initialized with defaults)
   const [coupons, setCoupons] = useState(() => {
-    const defaults = [
-      { code: 'MYKIDZO10', discountType: 'percentage', discountValue: 10, minPurchase: 500, usageLimit: 1 },
-      { code: 'KERALA500', discountType: 'fixed', discountValue: 500, minPurchase: 2000, usageLimit: 2 },
-      { code: 'FIRSTBUY', discountType: 'percentage', discountValue: 20, minPurchase: 1000, usageLimit: 3 }
-    ];
+    const defaults = [];
     if (typeof window === 'undefined') return defaults;
     const savedCoupons = localStorage.getItem('vaugun_coupons');
     if (savedCoupons) return JSON.parse(savedCoupons);
@@ -2516,7 +2512,13 @@ const AdminDashboard = () => {
   });
 
   // Whenever coupons change, save them to localStorage and DB
+  // (skip the first render so opening the dashboard never overwrites saved coupons)
+  const couponsLoadedRef = React.useRef(false);
   useEffect(() => {
+    if (!couponsLoadedRef.current) {
+      couponsLoadedRef.current = true;
+      return;
+    }
     localStorage.setItem('vaugun_coupons', JSON.stringify(coupons));
     
     const saveCouponsToDB = async () => {
