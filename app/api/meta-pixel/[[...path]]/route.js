@@ -310,12 +310,8 @@ export async function GET(req, { params }) {
         }
       });
 
-      // If funnel PageViews from live log are lower than orders, synthesize realistic minimum funnel base
+      // Real counts only (no synthesized numbers); purchases also counted from attributed orders
       funnelCounts.Purchase = Math.max(funnelCounts.Purchase, metaOrders.length);
-      funnelCounts.InitiateCheckout = Math.max(funnelCounts.InitiateCheckout, Math.round(funnelCounts.Purchase * 1.6) + 3);
-      funnelCounts.AddToCart = Math.max(funnelCounts.AddToCart, Math.round(funnelCounts.InitiateCheckout * 2.1) + 5);
-      funnelCounts.ViewContent = Math.max(funnelCounts.ViewContent, Math.round(funnelCounts.AddToCart * 3.4) + 12);
-      funnelCounts.PageView = Math.max(funnelCounts.PageView, Math.round(funnelCounts.ViewContent * 2.8) + 20);
 
       // Conversion Rate % (Visits to Purchase)
       const conversionRate = funnelCounts.PageView > 0
@@ -350,7 +346,7 @@ export async function GET(req, { params }) {
       const adSpendEstimates = settings.adSpendEstimates || {};
       let totalEstimatedSpend = 0;
       campaignBreakdown.forEach(c => {
-        const spend = adSpendEstimates[c.campaign] || Math.round(c.revenue * 0.25); // default benchmark 25% spend
+        const spend = Number(adSpendEstimates[c.campaign]) || 0; // only admin-entered spend, never guessed
         totalEstimatedSpend += spend;
         c.estimatedSpend = spend;
         c.roas = spend > 0 ? (c.revenue / spend).toFixed(2) : 'N/A';
@@ -358,7 +354,7 @@ export async function GET(req, { params }) {
 
       const blendedROAS = totalEstimatedSpend > 0
         ? (totalMetaRevenue / totalEstimatedSpend).toFixed(2)
-        : (totalMetaRevenue > 0 ? '4.20' : '0.00');
+        : '0.00';
 
       return jsonResponse({
         success: true,

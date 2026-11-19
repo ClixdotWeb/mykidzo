@@ -62,17 +62,20 @@ export async function GET(req, { params }) {
     }
   }
 
+  // Settings that must never be exposed publicly (visitor IPs, API tokens)
+  const PRIVATE_SETTING_KEYS = ['meta_pixel_events_log', 'meta_pixel_settings'];
+
   // GET /api/public/settings
   if (action === 'settings') {
     try {
       if (!isDatabaseConnected) {
         const result = {};
-        memorySettings.forEach(s => { result[s.key] = s.value; });
+        memorySettings.forEach(s => { if (!PRIVATE_SETTING_KEYS.includes(s.key)) result[s.key] = s.value; });
         return jsonResponse(result);
       }
       const settings = await Setting.find({});
       const result = {};
-      settings.forEach(s => { result[s.key] = s.value; });
+      settings.forEach(s => { if (!PRIVATE_SETTING_KEYS.includes(s.key)) result[s.key] = s.value; });
       return jsonResponse(result);
     } catch (err) {
       return jsonResponse({ free_shipping_threshold: 600 });

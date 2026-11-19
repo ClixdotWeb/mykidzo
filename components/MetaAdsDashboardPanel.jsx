@@ -93,7 +93,8 @@ export default function MetaAdsDashboardPanel({ token, triggerToast, isMobile })
       });
       const data = await res.json();
       if (data.success) {
-        setAnalyticsData(data);
+        // API wraps the payload in { success, data: {...} }
+        setAnalyticsData(data.data || data);
       }
     } catch (err) {
       console.error('Error fetching Meta analytics:', err);
