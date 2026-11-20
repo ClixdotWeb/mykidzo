@@ -6,6 +6,7 @@ import { useAlert } from '@/context/AlertContext';
 import { useTheme } from '@/context/ThemeContext';
 
 import { API_BASE_URL } from '@/config';
+import { trackMetaPixelEvent } from '@/lib/meta-pixel';
 const defaultLogo = '/logo.png';
 
 const Footer = () => {
@@ -87,6 +88,18 @@ const Footer = () => {
       });
       const data = await res.json();
       if (data.success) {
+        // Track Meta Pixel Lead Event
+        try {
+          trackMetaPixelEvent('Lead', {
+            content_name: 'Newsletter Subscription',
+            content_category: 'Footer Newsletter',
+            value: 0,
+            currency: 'INR'
+          }, { email: newsletterEmail.trim() });
+        } catch (err) {
+          // Non-blocking
+        }
+
         showAlert(data.message || 'Successfully subscribed! ✉️', 'Newsletter');
         setNewsletterEmail('');
       } else {

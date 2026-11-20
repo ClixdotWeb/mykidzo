@@ -9,6 +9,7 @@ import { useAlert } from '@/context/AlertContext';
 import { API_BASE_URL } from '@/config';
 import SubPageHeader from '@/components/SubPageHeader';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import { trackMetaPixelEvent } from '@/lib/meta-pixel';
 
 const Contact = () => {
   const { showAlert } = useAlert();
@@ -117,6 +118,18 @@ const Contact = () => {
       });
       const data = await res.json();
       if (data.success) {
+        // Track Meta Pixel Lead Event
+        try {
+          trackMetaPixelEvent('Lead', {
+            content_name: formData.subject || 'Contact Form Enquiry',
+            content_category: 'Contact Form',
+            value: 0,
+            currency: 'INR'
+          }, { email: formData.email, phone: formData.phone || '' });
+        } catch (err) {
+          // Non-blocking
+        }
+
         setShowSuccessModal(true);
         setFormData({ name: '', email: '', subject: '', message: '' });
       } else {

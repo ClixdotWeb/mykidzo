@@ -38,6 +38,7 @@ import { useAlert } from '@/context/AlertContext';
 import { useTheme } from '@/context/ThemeContext';
 import { API_BASE_URL } from '@/config';
 import PremiumHero from '@/components/PremiumHero';
+import { trackMetaPixelEvent } from '@/lib/meta-pixel';
 import PageLoader from '@/components/PageLoader';
 const deliveryManImg = '/delivery_man.png';
 
@@ -161,6 +162,18 @@ const Home = () => {
       });
       const data = await res.json();
       if (data.success) {
+        // Track Meta Pixel Lead Event
+        try {
+          trackMetaPixelEvent('Lead', {
+            content_name: 'Newsletter Subscription',
+            content_category: 'Homepage Newsletter',
+            value: 0,
+            currency: 'INR'
+          }, { email: newsletterEmail.trim() });
+        } catch (err) {
+          // Non-blocking
+        }
+
         showAlert(data.message || 'Successfully subscribed! ✉️', 'Newsletter');
         setNewsletterEmail('');
       } else {

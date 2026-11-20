@@ -15,6 +15,7 @@ import { useTheme } from '@/context/ThemeContext';
 import { motion, AnimatePresence } from 'framer-motion';
 import { API_BASE_URL } from '@/config';
 import { getOptimizedImageUrl } from '@/lib/image-optimizer';
+import { trackMetaPixelEvent } from '@/lib/meta-pixel';
 const defaultLogo = '/logo.png';
 
 const tickerIconMap = {
@@ -1421,6 +1422,16 @@ const Navbar = () => {
   const handleSearchSubmit = (e) => {
     if (e) e.preventDefault();
     if (searchQuery.trim()) {
+      // Track Meta Pixel Search Event
+      try {
+        trackMetaPixelEvent('Search', {
+          search_string: searchQuery.trim(),
+          content_category: 'Site Search'
+        });
+      } catch (err) {
+        // Non-blocking
+      }
+
       navigate(`/products?search=${encodeURIComponent(searchQuery.trim())}`);
       setSearchResults([]);
       setIsSearchFocused(false);

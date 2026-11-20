@@ -1173,6 +1173,22 @@ export default function MetaAdsDashboardPanel({ token, triggerToast, isMobile })
                 <span style={{ fontSize: '0.72rem', color: '#6b7280', display: 'block', marginTop: '0.25rem' }}>
                   Allows server-side conversions tracking for iOS 14.5+ ad tracking protection bypass.
                 </span>
+
+                {settingsForm.enableCapi && !settingsForm.capiToken?.trim() && (
+                  <div style={{
+                    marginTop: '0.7rem',
+                    padding: '0.7rem 0.85rem',
+                    borderRadius: '8px',
+                    backgroundColor: '#fffbeb',
+                    border: '1px solid #fcd34d',
+                    fontSize: '0.75rem',
+                    color: '#92400e',
+                    lineHeight: 1.5
+                  }}>
+                    ⚠️ <strong>Server-Side CAPI Dispatch is ON but no access token is set.</strong> No
+                    server events are reaching Meta. Paste a token above, or switch the CAPI toggle off.
+                  </div>
+                )}
               </div>
             </div>
 
@@ -1209,7 +1225,8 @@ export default function MetaAdsDashboardPanel({ token, triggerToast, isMobile })
                   { key: 'autoTrackAddToCart', label: 'Track Add to Cart (AddToCart)', desc: 'Fires when an item is added to the cart.' },
                   { key: 'autoTrackInitiateCheckout', label: 'Track Checkout (InitiateCheckout)', desc: 'Fires when customer reaches checkout.' },
                   { key: 'autoTrackPurchase', label: 'Track Purchases (Purchase)', desc: 'Fires with full order revenue and IDs upon order success.' },
-                  { key: 'autoTrackLead', label: 'Track Leads (Lead)', desc: 'Fires on contact messages and newsletter subscriptions.' }
+                  { key: 'autoTrackLead', label: 'Track Leads (Lead)', desc: 'Fires on contact messages and newsletter subscriptions.' },
+                  { key: 'autoTrackSearch', label: 'Track Searches (Search)', desc: 'Fires when a customer searches from the navbar.' }
                 ].map(toggle => (
                   <label
                     key={toggle.key}

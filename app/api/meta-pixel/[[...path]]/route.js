@@ -77,19 +77,37 @@ async function getStoredEvents() {
   return memoryMetaEvents;
 }
 
-// Helper to persist event log
+// Helper to persist event log.
+// The in-memory buffer is empty after every restart/redeploy, so the stored
+// log is re-read first; writing the bare buffer would wipe the history.
 async function appendEventLog(eventObj) {
-  memoryMetaEvents.unshift(eventObj);
-  if (memoryMetaEvents.length > MAX_EVENTS_LOG) {
-    memoryMetaEvents = memoryMetaEvents.slice(0, MAX_EVENTS_LOG);
+  let log = [eventObj];
+
+  try {
+    if (isDatabaseConnected) {
+      const existing = await getStoredEvents();
+      if (Array.isArray(existing) && existing.length > 0) {
+        log = [eventObj, ...existing];
+      }
+    } else {
+      log = [eventObj, ...memoryMetaEvents];
+    }
+  } catch (err) {
+    log = [eventObj, ...memoryMetaEvents];
   }
 
-  // Asynchronously persist to database
+  if (log.length > MAX_EVENTS_LOG) {
+    log = log.slice(0, MAX_EVENTS_LOG);
+  }
+
+  memoryMetaEvents = log;
+
+  // Persist to database
   try {
     if (isDatabaseConnected) {
       await Setting.findOneAndUpdate(
         { key: 'meta_pixel_events_log' },
-        { value: memoryMetaEvents },
+        { value: log },
         { upsert: true }
       );
     }
@@ -104,18 +122,28 @@ async function sendToMetaCAPI(settings, eventPayload) {
   if (!pixelId || !capiToken) return { skipped: true, reason: 'Missing Pixel ID or CAPI Access Token' };
 
   try {
-    const timestamp = Math.floor(Date.now() / 1000);
     const eventName = eventPayload.eventName || 'PageView';
     const eventSourceUrl = eventPayload.userData?.url || 'https://mykidzo.com';
-    const clientIpAddress = eventPayload.clientIp || '127.0.0.1';
-    const clientUserAgent = eventPayload.userData?.userAgent || 'Mozilla/5.0';
+
+    // Use the browser's own event time when supplied so that the server and
+    // browser copies of the same event line up for deduplication.
+    const clientTime = Date.parse(eventPayload.timestamp || '');
+    const timestamp = Number.isFinite(clientTime)
+      ? Math.floor(clientTime / 1000)
+      : Math.floor(Date.now() / 1000);
+
+    // Only send match keys we actually have; placeholder values such as
+    // 127.0.0.1 lower Meta's event match quality score.
+    const user_data = {};
+
+    if (eventPayload.clientIp && eventPayload.clientIp !== '127.0.0.1') {
+      user_data.client_ip_address = eventPayload.clientIp;
+    }
+    if (eventPayload.userData?.userAgent) {
+      user_data.client_user_agent = eventPayload.userData.userAgent;
+    }
 
     // Hash user data where applicable for privacy compliance (SHA-256)
-    const user_data = {
-      client_ip_address: clientIpAddress,
-      client_user_agent: clientUserAgent
-    };
-
     if (eventPayload.userData?.email) {
       user_data.em = [crypto.createHash('sha256').update(eventPayload.userData.email.trim().toLowerCase()).digest('hex')];
     }
@@ -123,8 +151,16 @@ async function sendToMetaCAPI(settings, eventPayload) {
       const cleanPhone = eventPayload.userData.phone.replace(/\D/g, '');
       user_data.ph = [crypto.createHash('sha256').update(cleanPhone).digest('hex')];
     }
-    if (eventPayload.adAttribution?.fbclid) {
-      user_data.fbc = `fb.1.${Date.now()}.${eventPayload.adAttribution.fbclid}`;
+
+    // _fbp / _fbc browser cookies are the strongest match keys Meta accepts.
+    if (eventPayload.userData?.fbp) {
+      user_data.fbp = eventPayload.userData.fbp;
+    }
+    if (eventPayload.userData?.fbc) {
+      user_data.fbc = eventPayload.userData.fbc;
+    } else if (eventPayload.adAttribution?.fbclid) {
+      const clickTime = Number(eventPayload.adAttribution.fbclidTime) || Date.now();
+      user_data.fbc = `fb.1.${clickTime}.${eventPayload.adAttribution.fbclid}`;
     }
 
     const custom_data = {
@@ -140,6 +176,12 @@ async function sendToMetaCAPI(settings, eventPayload) {
       user_data,
       custom_data
     };
+
+    // Shared with the browser pixel so Meta merges the two copies of this
+    // event instead of counting it twice.
+    if (eventPayload.eventId) {
+      serverEvent.event_id = eventPayload.eventId;
+    }
 
     const capiBody = {
       data: [serverEvent]
@@ -479,6 +521,7 @@ export async function POST(req, { params }) {
       const clientIp = req.headers.get('x-forwarded-for')?.split(',')[0] || '127.0.0.1';
       const eventLogEntry = {
         _id: 'ev_' + Date.now() + Math.random().toString(36).substr(2, 6),
+        eventId: payload.eventId || '',
         eventName: payload.eventName,
         eventData: payload.eventData || {},
         userData: payload.userData || {},
