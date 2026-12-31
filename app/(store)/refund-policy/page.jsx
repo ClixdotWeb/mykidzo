@@ -11,9 +11,9 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 const RefundPolicy = () => {
   const [refundSettings, setRefundSettings] = useState({
     heroTitle: "Refund Policy",
-    heroSubtitle: "Safe, secure payments and transparent transaction terms at Mykidzo.",
+    heroSubtitle: "Safe, secure payments and transparent transaction terms at My Cart.",
     policyTitle: "No Refunds Policy",
-    policyBody: "Because we enforce a strict no-returns policy, all payments made on Mykidzo are final and non-refundable. Under no circumstances will refunds be issued for change of mind, size mismatches, or order cancellations after shipment.\n\nIn rare cases of confirmed damages or shipment errors verified by our support desk, a replacement or store credit will be issued instead of a direct cash refund.",
+    policyBody: "Because we enforce a strict no-returns policy, all payments made on My Cart are final and non-refundable. Under no circumstances will refunds be issued for change of mind, size mismatches, or order cancellations after shipment.\n\nIn rare cases of confirmed damages or shipment errors verified by our support desk, a replacement or store credit will be issued instead of a direct cash refund.",
     paymentTitle: "Secure Payments & Razorpay",
     paymentBody: "We partner with Razorpay to support secure checkouts. All major Credit/Debit cards, Net Banking, UPI, and popular Wallets are supported. Transactions are encrypted using bank-grade SSL security.",
     contactTitle: "Refund Assistance Support",
@@ -21,16 +21,16 @@ const RefundPolicy = () => {
   });
 
   useDocumentSEO({
-    title: 'Refund, Returns & Payment Policy | Mykidzo',
+    title: 'Refund, Returns & Payment Policy | My Cart',
     description: 'Understand refund timelines, transaction processing with Razorpay integration, secure payment modes, and custom care resolution assistance.',
     schema: {
       "@context": "https://schema.org",
       "@type": "WebPage",
-      "name": "Refund & Payment Policy - Mykidzo",
+      "name": "Refund & Payment Policy - My Cart",
       "description": "Information about Razorpay SSL transactions, refund processing timeframes, and customer support channels.",
       "publisher": {
         "@type": "Organization",
-        "name": "Mykidzo",
+        "name": "My Cart",
         "url": typeof window !== 'undefined' ? window.location.origin : 'https://mykidzo.com'
       }
     }
@@ -91,11 +91,11 @@ const RefundPolicy = () => {
                 border: '1px solid #f0f0f0',
                 flexWrap: 'wrap'
               }}>
-                <div style={{ width: '50px', height: '50px', borderRadius: '12px', backgroundColor: '#faf5ff', border: '1px solid rgba(10, 10, 10, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                  <RotateCcw size={24} color="#0a0a0a" />
+                <div style={{ width: '50px', height: '50px', borderRadius: '12px', backgroundColor: '#faf5ff', border: '1px solid rgba(11, 31, 75, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <RotateCcw size={24} color="#0B1F4B" />
                 </div>
                 <div style={{ flex: 1, minWidth: '260px' }}>
-                  <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#111', marginBottom: '1rem', marginTop: '0.2rem' }}>
+                  <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#0B1F4B', marginBottom: '1rem', marginTop: '0.2rem' }}>
                     {refundSettings.policyTitle}
                   </h2>
                   <p style={{ color: '#444', lineHeight: 1.8, fontSize: '1.05rem', margin: 0, whiteSpace: 'pre-line' }}>
@@ -114,11 +114,11 @@ const RefundPolicy = () => {
                 border: '1px solid #f0f0f0',
                 flexWrap: 'wrap'
               }}>
-                <div style={{ width: '50px', height: '50px', borderRadius: '12px', backgroundColor: '#faf5ff', border: '1px solid rgba(10, 10, 10, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                  <ShieldCheck size={24} color="#0a0a0a" />
+                <div style={{ width: '50px', height: '50px', borderRadius: '12px', backgroundColor: '#faf5ff', border: '1px solid rgba(11, 31, 75, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <ShieldCheck size={24} color="#0B1F4B" />
                 </div>
                 <div style={{ flex: 1, minWidth: '260px' }}>
-                  <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#111', marginBottom: '1rem', marginTop: '0.2rem' }}>
+                  <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#0B1F4B', marginBottom: '1rem', marginTop: '0.2rem' }}>
                     {refundSettings.paymentTitle}
                   </h2>
                   <p style={{ color: '#444', lineHeight: 1.8, fontSize: '1.05rem', margin: 0, whiteSpace: 'pre-line' }}>
@@ -137,11 +137,11 @@ const RefundPolicy = () => {
                 border: '1px solid #f0f0f0',
                 flexWrap: 'wrap'
               }}>
-                <div style={{ width: '50px', height: '50px', borderRadius: '12px', backgroundColor: '#faf5ff', border: '1px solid rgba(10, 10, 10, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                  <Mail size={24} color="#0a0a0a" />
+                <div style={{ width: '50px', height: '50px', borderRadius: '12px', backgroundColor: '#faf5ff', border: '1px solid rgba(11, 31, 75, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <Mail size={24} color="#0B1F4B" />
                 </div>
                 <div style={{ flex: 1, minWidth: '260px' }}>
-                  <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#111', marginBottom: '1rem', marginTop: '0.2rem' }}>
+                  <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#0B1F4B', marginBottom: '1rem', marginTop: '0.2rem' }}>
                     {refundSettings.contactTitle}
                   </h2>
                   <p style={{ color: '#444', lineHeight: 1.8, fontSize: '1.05rem', margin: 0, whiteSpace: 'pre-line' }}>

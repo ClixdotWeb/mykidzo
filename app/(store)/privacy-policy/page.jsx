@@ -16,7 +16,7 @@ const PrivacyPolicy = () => {
     section2Title: "2. Standard Payment Integrity",
     section2Body: "We collaborate with verified processors like Razorpay to manage secure, encrypted gateways. All transactional flows are executed under state-of-the-art PCI-DSS compliance frameworks.",
     section3Title: "3. Opt-In Communication",
-    section3Body: "Your phone and email are exclusively utilized to transmit express shipment dispatches, digital receipts, and exclusive Mykidzo promotions. You may safely unsubscribe or opt-out at any time.",
+    section3Body: "Your phone and email are exclusively utilized to transmit express shipment dispatches, digital receipts, and exclusive My Cart promotions. You may safely unsubscribe or opt-out at any time.",
     section4Title: "4. Digital Cookie Disclosures",
     section4Body: "We utilize standard performance cookies to cache products in your local cart, retain your premium session log, and analyze network speed to prevent load-time friction.",
     section5Title: "5. Comprehensive Safety Rights",
@@ -24,16 +24,16 @@ const PrivacyPolicy = () => {
   });
 
   useDocumentSEO({
-    title: 'Privacy Policy & Data Security | Mykidzo',
+    title: 'Privacy Policy & Data Security | My Cart',
     description: 'Understand how we protect your personal credentials, collect shipping parameters, coordinate with Razorpay payment networks, and support data erasure rights.',
     schema: {
       "@context": "https://schema.org",
       "@type": "WebPage",
-      "name": "Privacy Policy - Mykidzo",
+      "name": "Privacy Policy - My Cart",
       "description": "Comprehensive disclosures on data collection, Razorpay SSL payment integrity, opt-in alerts, and comprehensive safety rights.",
       "publisher": {
         "@type": "Organization",
-        "name": "Mykidzo",
+        "name": "My Cart",
         "url": typeof window !== 'undefined' ? window.location.origin : 'https://mykidzo.com'
       }
     }
@@ -86,7 +86,7 @@ const PrivacyPolicy = () => {
             >
               {privacySettings.section1Title && (
                 <section style={{ marginBottom: '4rem' }}>
-                  <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#111', marginBottom: '1.5rem' }}>
+                  <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#0B1F4B', marginBottom: '1.5rem' }}>
                     {privacySettings.section1Title}
                   </h2>
                   <p style={{ whiteSpace: 'pre-line' }}>{privacySettings.section1Body}</p>
@@ -95,7 +95,7 @@ const PrivacyPolicy = () => {
 
               {privacySettings.section2Title && (
                 <section style={{ marginBottom: '4rem' }}>
-                  <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#111', marginBottom: '1.5rem' }}>
+                  <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#0B1F4B', marginBottom: '1.5rem' }}>
                     {privacySettings.section2Title}
                   </h2>
                   <p style={{ whiteSpace: 'pre-line' }}>{privacySettings.section2Body}</p>
@@ -104,7 +104,7 @@ const PrivacyPolicy = () => {
 
               {privacySettings.section3Title && (
                 <section style={{ marginBottom: '4rem' }}>
-                  <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#111', marginBottom: '1.5rem' }}>
+                  <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#0B1F4B', marginBottom: '1.5rem' }}>
                     {privacySettings.section3Title}
                   </h2>
                   <p style={{ whiteSpace: 'pre-line' }}>{privacySettings.section3Body}</p>
@@ -113,7 +113,7 @@ const PrivacyPolicy = () => {
 
               {privacySettings.section4Title && (
                 <section style={{ marginBottom: '4rem' }}>
-                  <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#111', marginBottom: '1.5rem' }}>
+                  <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#0B1F4B', marginBottom: '1.5rem' }}>
                     {privacySettings.section4Title}
                   </h2>
                   <p style={{ whiteSpace: 'pre-line' }}>{privacySettings.section4Body}</p>
@@ -122,7 +122,7 @@ const PrivacyPolicy = () => {
 
               {privacySettings.section5Title && (
                 <section style={{ marginBottom: '4rem' }}>
-                  <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#111', marginBottom: '1.5rem' }}>
+                  <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#0B1F4B', marginBottom: '1.5rem' }}>
                     {privacySettings.section5Title}
                   </h2>
                   <p style={{ whiteSpace: 'pre-line' }}>{privacySettings.section5Body}</p>

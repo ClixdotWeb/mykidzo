@@ -1,7 +1,7 @@
 import { execSync } from 'child_process';
 
 async function start() {
-  console.log('🚀 Starting Mykidzo Application Server...');
+  console.log('🚀 Starting My Cart Application Server...');
 
   const dbUrl = process.env.DATABASE_URL;
 

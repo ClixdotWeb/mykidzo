@@ -178,7 +178,7 @@ const Login = () => {
           width: 400px;
           height: 400px;
           border-radius: 50%;
-          background: radial-gradient(circle, rgba(166, 124, 82, 0.09) 0%, rgba(166, 124, 82, 0) 70%);
+          background: radial-gradient(circle, rgba(255, 106, 0, 0.09) 0%, rgba(255, 106, 0, 0) 70%);
           filter: blur(80px);
           z-index: 2;
           pointer-events: none;
@@ -259,7 +259,7 @@ const Login = () => {
 
         .visual-logo-img:hover {
           transform: scale(1.03);
-          filter: drop-shadow(0 0 20px rgba(166, 124, 82, 0.25));
+          filter: drop-shadow(0 0 20px rgba(255, 106, 0, 0.25));
         }
 
         .visual-content {
@@ -285,27 +285,27 @@ const Login = () => {
           font-weight: 600;
           text-transform: uppercase;
           letter-spacing: 2.5px;
-          color: #a67c52; /* Golden Accent */
+          color: #D64000; /* Golden Accent */
           margin-bottom: 1rem;
-          border: 1px solid rgba(166, 124, 82, 0.25);
+          border: 1px solid rgba(255, 106, 0, 0.25);
           padding: 0.4rem 0.9rem;
           border-radius: 100px;
-          background: rgba(166, 124, 82, 0.04);
+          background: rgba(255, 106, 0, 0.04);
         }
 
         .visual-tag-dot {
           width: 6px;
           height: 6px;
-          background-color: #a67c52;
+          background-color: #D64000;
           border-radius: 50%;
           display: inline-block;
-          box-shadow: 0 0 8px #a67c52;
+          box-shadow: 0 0 8px #D64000;
           animation: pulse-dot 1.8s infinite;
         }
 
         @keyframes pulse-dot {
           0% { transform: scale(0.9); opacity: 0.6; }
-          50% { transform: scale(1.2); opacity: 1; box-shadow: 0 0 12px #a67c52; }
+          50% { transform: scale(1.2); opacity: 1; box-shadow: 0 0 12px #D64000; }
           100% { transform: scale(0.9); opacity: 0.6; }
         }
 
@@ -383,7 +383,7 @@ const Login = () => {
           width: 300px;
           height: 300px;
           border-radius: 50%;
-          background: radial-gradient(circle, rgba(189, 155, 59, 0.07) 0%, rgba(0,0,0,0) 70%);
+          background: radial-gradient(circle, rgba(255, 138, 0, 0.07) 0%, rgba(0,0,0,0) 70%);
           pointer-events: none;
           z-index: 1;
           transition: all 1.2s cubic-bezier(0.76, 0, 0.24, 1);
@@ -414,7 +414,7 @@ const Login = () => {
         }
 
         .back-to-store-link:hover {
-          color: #0a0a0a;
+          color: #0B1F4B;
           transform: translateX(-4px);
         }
 
@@ -425,7 +425,7 @@ const Login = () => {
         .form-title {
           font-size: clamp(1.6rem, 3.5vh, 1.95rem);
           font-weight: 800;
-          color: #0a0a0a;
+          color: #0B1F4B;
           letter-spacing: -0.5px;
           margin-bottom: 0.4rem;
         }
@@ -446,14 +446,14 @@ const Login = () => {
           font-size: 0.72rem;
           font-weight: 700;
           text-transform: uppercase;
-          color: #0a0a0a;
+          color: #0B1F4B;
           letter-spacing: 1.5px;
           margin-bottom: 0.4rem;
           transition: color 0.3s ease;
         }
 
         .input-group-minimal:focus-within .label-minimal {
-          color: #0a0a0a;
+          color: #0B1F4B;
         }
 
         .input-wrapper-minimal {
@@ -465,7 +465,7 @@ const Login = () => {
         .input-icon-minimal {
           position: absolute;
           left: 0;
-          color: #0a0a0a;
+          color: #0B1F4B;
           pointer-events: none;
           transition: transform 0.3s ease;
         }
@@ -478,10 +478,10 @@ const Login = () => {
           width: 100%;
           background: transparent;
           border: none;
-          border-bottom: 2px solid rgba(6, 36, 30, 0.08);
+          border-bottom: 2px solid rgba(11, 31, 75, 0.08);
           border-radius: 0;
           padding: 0.75rem 2.5rem 0.75rem 1.6rem;
-          color: #0a0a0a;
+          color: #0B1F4B;
           font-size: 0.95rem;
           outline: none;
           transition: border-color 0.3s ease;
@@ -489,7 +489,7 @@ const Login = () => {
         }
 
         .input-field-minimal:focus {
-          border-bottom-color: #0a0a0a;
+          border-bottom-color: #0B1F4B;
         }
 
         .input-field-minimal::placeholder {
@@ -512,7 +512,7 @@ const Login = () => {
         }
 
         .password-toggle-minimal:hover {
-          color: #0a0a0a;
+          color: #0B1F4B;
         }
 
         .error-box-minimal {
@@ -531,7 +531,7 @@ const Login = () => {
           width: 100%;
           padding: 1.1rem;
           border-radius: 50px;
-          background-color: #0a0a0a;
+          background-color: #0B1F4B;
           color: #ffffff;
           font-size: 0.88rem;
           font-weight: 700;
@@ -545,13 +545,13 @@ const Login = () => {
           justify-content: center;
           gap: 0.5rem;
           margin-top: 1.5rem;
-          box-shadow: 0 8px 25px rgba(6, 36, 30, 0.12);
+          box-shadow: 0 8px 25px rgba(11, 31, 75, 0.12);
         }
 
         .btn-submit-commercial:hover {
           background-color: #041915; /* Darker Green on Hover */
           transform: translateY(-2px);
-          box-shadow: 0 12px 30px rgba(6, 36, 30, 0.18);
+          box-shadow: 0 12px 30px rgba(11, 31, 75, 0.18);
         }
 
         .btn-submit-commercial:active {
@@ -568,7 +568,7 @@ const Login = () => {
         .toggle-link-minimal {
           background: none;
           border: none;
-          color: #0a0a0a;
+          color: #0B1F4B;
           font-weight: 700;
           cursor: pointer;
           padding: 0;
@@ -578,7 +578,7 @@ const Login = () => {
         }
 
         .toggle-link-minimal:hover {
-          color: #0a0a0a;
+          color: #0B1F4B;
           text-decoration: underline;
         }
 
@@ -626,7 +626,7 @@ const Login = () => {
           }}>
             <img 
               src="/assets/login_toys_banner.jpg" 
-              alt="Mykidzo Kids Toys" 
+              alt="My Cart Kids Toys" 
               style={{
                 width: '100%',
                 height: '100%',
@@ -654,7 +654,7 @@ const Login = () => {
             {/* Mobile-only logo */}
             <div className="mobile-logo-wrapper">
               <Link to="/" style={{ display: 'inline-block' }}>
-                <img src={defaultLogo} alt="Mykidzo Logo" className="mobile-logo-img" />
+                <img src={defaultLogo} alt="My Cart Logo" className="mobile-logo-img" />
               </Link>
             </div>
 
@@ -671,7 +671,7 @@ const Login = () => {
               <p className="form-subtitle">
                 {isLogin 
                   ? 'Please enter your details to log in to your account.' 
-                  : 'Join Mykidzo to access exclusive store rewards.'
+                  : 'Join My Cart to access exclusive store rewards.'
                 }
               </p>
             </div>
@@ -754,14 +754,14 @@ const Login = () => {
 
               {/* Submit Button */}
               <button type="submit" className="btn-submit-commercial" style={{ position: 'relative' }}>
-                <span>{isLogin ? 'Sign In' : 'Join Mykidzo'}</span>
+                <span>{isLogin ? 'Sign In' : 'Join My Cart'}</span>
                 <ArrowRight size={16} style={{ position: 'absolute', right: '1.5rem', top: '50%', transform: 'translateY(-50%)' }} />
               </button>
             </form>
 
             {/* Toggle Mode Link */}
             <div className="toggle-text-minimal">
-              {isLogin ? "New to Mykidzo? " : "Already a member? "}
+              {isLogin ? "New to My Cart? " : "Already a member? "}
               <button onClick={toggleMode} className="toggle-link-minimal">
                 {isLogin ? 'Create Account' : 'Sign In'}
               </button>

@@ -113,16 +113,16 @@ export const AlertProvider = ({ children }) => {
                   justifyContent: 'center',
                   border: '1px solid #d1fae5',
                   flexShrink: 0,
-                  color: '#0a0a0a'
+                  color: '#0B1F4B'
                 }}>
                   {dialog.type === 'confirm' ? (
-                    <AlertTriangle size={22} color="#a67c52" />
+                    <AlertTriangle size={22} color="#D64000" />
                   ) : (
-                    <CheckCircle2 size={22} color="#0a0a0a" />
+                    <CheckCircle2 size={22} color="#0B1F4B" />
                   )}
                 </div>
                 <div>
-                  <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#0a0a0a', margin: 0, lineHeight: 1.3 }}>
+                  <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#0B1F4B', margin: 0, lineHeight: 1.3 }}>
                     {dialog.title}
                   </h3>
                   <p style={{ fontSize: '0.85rem', color: '#4b5563', margin: '0.4rem 0 0 0', lineHeight: 1.5, fontWeight: 500, textAlign: 'left' }}>
@@ -164,7 +164,7 @@ export const AlertProvider = ({ children }) => {
                   style={{
                     padding: '0.65rem 1.5rem',
                     borderRadius: '100px',
-                    backgroundColor: '#0a0a0a',
+                    backgroundColor: '#0B1F4B',
                     border: 'none',
                     color: '#ffffff',
                     fontSize: '0.82rem',
@@ -173,8 +173,8 @@ export const AlertProvider = ({ children }) => {
                     boxShadow: '0 4px 6px -1px rgba(6, 61, 51, 0.15)',
                     transition: 'all 0.15s'
                   }}
-                  onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#0a0a0a'}
-                  onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#0a0a0a'}
+                  onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#0B1F4B'}
+                  onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#0B1F4B'}
                 >
                   OK
                 </button>

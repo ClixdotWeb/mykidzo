@@ -10,7 +10,7 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 const ReturnsExchanges = () => {
   const [returnsSettings, setReturnsSettings] = useState({
     heroTitle: "Returns & Exchanges Policy",
-    heroSubtitle: "At Mykidzo, we strive to deliver products of the highest quality standards. To maintain quality control and customer satisfaction, please review our guidelines.",
+    heroSubtitle: "At My Cart, we strive to deliver products of the highest quality standards. To maintain quality control and customer satisfaction, please review our guidelines.",
     policyTitle: "Quality Guaranteed Policy",
     policyBody: "Every item undergoes rigorous quality checking before leaving our warehouse. All products are backed by our dedicated customer support team.",
     processTitle: "Order Inspection & Inquiries",
@@ -20,16 +20,16 @@ const ReturnsExchanges = () => {
   });
 
   useDocumentSEO({
-    title: 'Returns & Exchanges Policy - Mykidzo',
-    description: 'Mykidzo enforces a strict No Returns & No Exchanges policy to maintain exclusivity and hygiene standards. Learn about our quality assurance and inquiries.',
+    title: 'Returns & Exchanges Policy - My Cart',
+    description: 'My Cart enforces a strict No Returns & No Exchanges policy to maintain exclusivity and hygiene standards. Learn about our quality assurance and inquiries.',
     schema: {
       "@context": "https://schema.org",
       "@type": "WebPage",
-      "name": "Returns & Exchanges Policy - Mykidzo",
-      "description": "Returns and exchanges policy details for Mykidzo products.",
+      "name": "Returns & Exchanges Policy - My Cart",
+      "description": "Returns and exchanges policy details for My Cart products.",
       "publisher": {
         "@type": "Organization",
-        "name": "Mykidzo",
+        "name": "My Cart",
         "url": typeof window !== 'undefined' ? window.location.origin : 'https://mykidzo.com'
       }
     }
@@ -89,11 +89,11 @@ const ReturnsExchanges = () => {
                 border: '1px solid #f0f0f0',
                 flexWrap: 'wrap'
               }}>
-                <div style={{ width: '50px', height: '50px', borderRadius: '12px', backgroundColor: '#faf5ff', border: '1px solid rgba(10, 10, 10, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                  <RotateCcw size={24} color="#0a0a0a" />
+                <div style={{ width: '50px', height: '50px', borderRadius: '12px', backgroundColor: '#faf5ff', border: '1px solid rgba(11, 31, 75, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <RotateCcw size={24} color="#0B1F4B" />
                 </div>
                 <div style={{ flex: 1, minWidth: '260px' }}>
-                  <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#111', marginBottom: '1rem', marginTop: '0.2rem' }}>
+                  <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#0B1F4B', marginBottom: '1rem', marginTop: '0.2rem' }}>
                     {returnsSettings.policyTitle}
                   </h2>
                   <p style={{ color: '#444', lineHeight: 1.8, fontSize: '1.05rem', margin: 0, whiteSpace: 'pre-line' }}>
@@ -112,11 +112,11 @@ const ReturnsExchanges = () => {
                 border: '1px solid #f0f0f0',
                 flexWrap: 'wrap'
               }}>
-                <div style={{ width: '50px', height: '50px', borderRadius: '12px', backgroundColor: '#faf5ff', border: '1px solid rgba(10, 10, 10, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                  <Mail size={24} color="#0a0a0a" />
+                <div style={{ width: '50px', height: '50px', borderRadius: '12px', backgroundColor: '#faf5ff', border: '1px solid rgba(11, 31, 75, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <Mail size={24} color="#0B1F4B" />
                 </div>
                 <div style={{ flex: 1, minWidth: '260px' }}>
-                  <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#111', marginBottom: '1rem', marginTop: '0.2rem' }}>
+                  <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#0B1F4B', marginBottom: '1rem', marginTop: '0.2rem' }}>
                     {returnsSettings.processTitle}
                   </h2>
                   <p style={{ color: '#444', lineHeight: 1.8, fontSize: '1.05rem', margin: 0, whiteSpace: 'pre-line' }}>
@@ -135,11 +135,11 @@ const ReturnsExchanges = () => {
                 border: '1px solid #f0f0f0',
                 flexWrap: 'wrap'
               }}>
-                <div style={{ width: '50px', height: '50px', borderRadius: '12px', backgroundColor: '#faf5ff', border: '1px solid rgba(10, 10, 10, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                  <RefreshCw size={24} color="#0a0a0a" />
+                <div style={{ width: '50px', height: '50px', borderRadius: '12px', backgroundColor: '#faf5ff', border: '1px solid rgba(11, 31, 75, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <RefreshCw size={24} color="#0B1F4B" />
                 </div>
                 <div style={{ flex: 1, minWidth: '260px' }}>
-                  <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#111', marginBottom: '1rem', marginTop: '0.2rem' }}>
+                  <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#0B1F4B', marginBottom: '1rem', marginTop: '0.2rem' }}>
                     {returnsSettings.exchangeTitle}
                   </h2>
                   <p style={{ color: '#444', lineHeight: 1.8, fontSize: '1.05rem', margin: 0, whiteSpace: 'pre-line' }}>

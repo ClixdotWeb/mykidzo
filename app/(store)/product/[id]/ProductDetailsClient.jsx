@@ -587,17 +587,17 @@ const ProductDetails = () => {
 
   // High-performance dynamic product page metadata & JSON-LD Google Rich Listing Schema integration
   useDocumentSEO({
-    title: product ? `${product.name} | Mykidzo - Brand Of Problem Solving` : 'Loading Product Details',
-    description: product ? (product.description || `Shop ${product.name} at Mykidzo. Smart solutions for everyday problems.`) : 'Loading product details at Mykidzo.',
+    title: product ? `${product.name} | My Cart - Brand Of Problem Solving` : 'Loading Product Details',
+    description: product ? (product.description || `Shop ${product.name} at My Cart. Smart solutions for everyday problems.`) : 'Loading product details at My Cart.',
     schema: product ? {
       "@context": "https://schema.org",
       "@type": "Product",
       "name": product.name,
       "image": product.image,
-      "description": product.description || `Premium ${product.name} curated by Mykidzo. Quality excellence, guaranteed.`,
+      "description": product.description || `Premium ${product.name} curated by My Cart. Quality excellence, guaranteed.`,
       "brand": {
         "@type": "Brand",
-        "name": "Mykidzo"
+        "name": "My Cart"
       },
       "offers": {
         "@type": "Offer",
@@ -609,7 +609,7 @@ const ProductDetails = () => {
         "availability": "https://schema.org/InStock",
         "seller": {
           "@type": "Organization",
-          "name": "Mykidzo"
+          "name": "My Cart"
         }
       },
       "aggregateRating": reviews.length > 0 ? {
@@ -747,7 +747,7 @@ const ProductDetails = () => {
         <div style={{ textAlign: 'center' }}>
           <div style={{
             width: '40px', height: '40px', borderRadius: '50%',
-            border: '3px solid #f1f5f9', borderTopColor: '#0a0a0a',
+            border: '3px solid #f1f5f9', borderTopColor: '#0B1F4B',
             animation: 'spin 0.7s linear infinite', margin: '0 auto 1rem'
           }} />
           <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
@@ -892,7 +892,7 @@ const ProductDetails = () => {
           productId: currentId,
           user: user?.name || "Guest User",
           email: user?.email || "guest@mykidzo.com",
-          productName: product?.name || "Mykidzo Product",
+          productName: product?.name || "My Cart Product",
           rating: Number(userRating),
           comment: reviewText
         })
@@ -912,7 +912,7 @@ const ProductDetails = () => {
         _id: 'rev_' + Date.now(),
         productId: currentId,
         user: user?.name || "Guest User",
-        productName: product?.name || "Mykidzo Product",
+        productName: product?.name || "My Cart Product",
         rating: Number(userRating),
         comment: reviewText,
         likes: 0,
@@ -1008,8 +1008,8 @@ const ProductDetails = () => {
   const handleShare = () => {
     if (navigator.share) {
       navigator.share({
-        title: `${product.name} | Mykidzo Store`,
-        text: product.description || `Buy ${product.name} at Mykidzo store.`,
+        title: `${product.name} | My Cart Store`,
+        text: product.description || `Buy ${product.name} at My Cart store.`,
         url: window.location.href,
       })
         .catch((error) => console.log('Error sharing', error));
@@ -1062,8 +1062,8 @@ const ProductDetails = () => {
         }
         .pd-share-btn:hover {
           background-color: #f8fafc;
-          border-color: #0a0a0a;
-          color: #0a0a0a;
+          border-color: #0B1F4B;
+          color: #0B1F4B;
           transform: translateY(-1px);
           box-shadow: 0 4px 12px rgba(0,0,0,0.08);
         }
@@ -1208,7 +1208,7 @@ const ProductDetails = () => {
                 minHeight: 'auto',
                 borderRadius: '8px',
                 overflow: 'hidden',
-                backgroundColor: '#FAF8F5'
+                backgroundColor: '#FAFBFF'
               }}
               onTouchStart={handleGalleryTouchStart}
               onTouchEnd={handleGalleryTouchEnd}
@@ -1404,9 +1404,9 @@ const ProductDetails = () => {
                     <span style={{
                       fontSize: '0.68rem',
                       fontWeight: 800,
-                      color: isOutOfStock ? '#991b1b' : (isLimited ? '#6b2c0d' : '#166534'),
-                      backgroundColor: isOutOfStock ? '#fee2e2' : (isLimited ? '#f3e5d8' : '#dcfce7'),
-                      border: isLimited ? '1px solid #e8ceb9' : (isOutOfStock ? '1px solid #fecaca' : 'none'),
+                      color: isOutOfStock ? '#991b1b' : (isLimited ? '#A83200' : '#166534'),
+                      backgroundColor: isOutOfStock ? '#fee2e2' : (isLimited ? '#FFE4D1' : '#dcfce7'),
+                      border: isLimited ? '1px solid #FFCBA8' : (isOutOfStock ? '1px solid #fecaca' : 'none'),
                       padding: '0.2rem 0.65rem',
                       borderRadius: '50px',
                       textTransform: 'uppercase',
@@ -1420,7 +1420,7 @@ const ProductDetails = () => {
                           width: '6px',
                           height: '6px',
                           borderRadius: '50%',
-                          backgroundColor: '#a24c1b',
+                          backgroundColor: '#D64000',
                           display: 'inline-block'
                         }} />
                       )}
@@ -1447,7 +1447,7 @@ const ProductDetails = () => {
                   { bg: '#FCE7F3', text: '#831843', border: '#FBCFE8' }, // Soft Lavender / Pink
                   { bg: '#FEF3C7', text: '#92400E', border: '#FDE68A' }, // Soft Gold / Warm Yellow
                   { bg: '#DCFCE7', text: '#166534', border: '#BBF7D0' }, // Mint Green
-                  { bg: '#f3e5d8', text: '#6b2c0d', border: '#e8ceb9' }, // Soft Warm Brown
+                  { bg: '#FFE4D1', text: '#A83200', border: '#FFCBA8' }, // Soft Warm Brown
                   { bg: '#F3E8FF', text: '#6B21A8', border: '#E9D5FF' }, // Soft Purple
                 ];
 
@@ -1703,7 +1703,7 @@ const ProductDetails = () => {
                     display: 'flex',
                     alignItems: 'center',
                     gap: '0.75rem',
-                    boxShadow: '0 2px 10px rgba(124, 94, 45, 0.04)'
+                    boxShadow: '0 2px 10px rgba(11, 31, 75, 0.04)'
                   }}
                 >
                   <div style={{
@@ -1750,7 +1750,7 @@ const ProductDetails = () => {
                           width: '28px',
                           height: '28px',
                           borderRadius: '50%',
-                          backgroundColor: '#1a1a1a',
+                          backgroundColor: '#14306B',
                           border: 'none',
                           boxShadow: '0 2px 6px rgba(0,0,0,0.15)',
                           display: 'flex',
@@ -1837,7 +1837,7 @@ const ProductDetails = () => {
                               }
                             }}
                             style={{
-                              border: isCurrent ? '2px solid var(--color-primary, #0a0a0a)' : '1px solid #e2e8f0',
+                              border: isCurrent ? '2px solid var(--color-primary, #0B1F4B)' : '1px solid #e2e8f0',
                               backgroundColor: isCurrent ? 'rgba(var(--color-primary-rgb), 0.02)' : '#ffffff',
                               transform: isCurrent ? 'scale(1.02)' : 'scale(1)',
                             }}
@@ -1888,7 +1888,7 @@ const ProductDetails = () => {
                           width: '28px',
                           height: '28px',
                           borderRadius: '50%',
-                          backgroundColor: '#1a1a1a',
+                          backgroundColor: '#14306B',
                           border: 'none',
                           boxShadow: '0 2px 6px rgba(0,0,0,0.15)',
                           display: 'flex',
@@ -2217,12 +2217,12 @@ const ProductDetails = () => {
                 display: 'grid',
                 gridTemplateColumns: 'repeat(3, 1fr)',
                 gap: '0.4rem',
-                background: 'linear-gradient(135deg, #faf4ef 0%, #f3e5d8 50%, #faf4ef 100%)',
-                border: '1.5px solid rgba(162, 76, 27, 0.15)',
+                background: 'linear-gradient(135deg, #FFF4EC 0%, #FFE4D1 50%, #FFF4EC 100%)',
+                border: '1.5px solid rgba(214, 64, 0, 0.15)',
                 borderRadius: '16px',
                 padding: '0.75rem 0.3rem',
                 boxSizing: 'border-box',
-                boxShadow: '0 4px 16px rgba(162, 76, 27, 0.06)'
+                boxShadow: '0 4px 16px rgba(214, 64, 0, 0.06)'
               }}>
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: '0.35rem' }}>
                   <div style={{
@@ -2245,19 +2245,19 @@ const ProductDetails = () => {
                   alignItems: 'center',
                   textAlign: 'center',
                   gap: '0.35rem',
-                  borderLeft: '1px solid rgba(162, 76, 27, 0.15)',
-                  borderRight: '1px solid rgba(162, 76, 27, 0.15)'
+                  borderLeft: '1px solid rgba(214, 64, 0, 0.15)',
+                  borderRight: '1px solid rgba(214, 64, 0, 0.15)'
                 }}>
                   <div style={{
                     width: '34px',
                     height: '34px',
                     borderRadius: '10px',
-                    backgroundColor: 'rgba(162, 76, 27, 0.12)',
+                    backgroundColor: 'rgba(214, 64, 0, 0.12)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center'
                   }}>
-                    <Truck size={17} color="#a24c1b" strokeWidth={2.2} />
+                    <Truck size={17} color="#D64000" strokeWidth={2.2} />
                   </div>
                   <span style={{ fontSize: '0.73rem', fontWeight: 800, color: '#1e293b', letterSpacing: '-0.1px', lineHeight: 1.2 }}>Fast Shipping</span>
                 </div>
@@ -2381,9 +2381,9 @@ const ProductDetails = () => {
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1rem', marginTop: '1.5rem' }}>
                   {product.highlights.map((highlight, index) => {
                     const PALETTES = [
-                      { bg: 'linear-gradient(135deg, #faf4ef 0%, #f3e5d8 100%)', border: '1.5px solid rgba(162, 76, 27, 0.25)', titleColor: '#6b2c0d', textColor: '#334155', icon: '✨' },
+                      { bg: 'linear-gradient(135deg, #FFF4EC 0%, #FFE4D1 100%)', border: '1.5px solid rgba(214, 64, 0, 0.25)', titleColor: '#A83200', textColor: '#334155', icon: '✨' },
                       { bg: 'linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%)', border: '1.5px solid rgba(16, 185, 129, 0.25)', titleColor: '#065f46', textColor: '#334155', icon: '💧' },
-                      { bg: 'linear-gradient(135deg, #faf4ef 0%, #f3e5d8 100%)', border: '1.5px solid rgba(184, 88, 32, 0.25)', titleColor: '#6b2c0d', textColor: '#334155', icon: '🛡️' },
+                      { bg: 'linear-gradient(135deg, #FFF4EC 0%, #FFE4D1 100%)', border: '1.5px solid rgba(242, 85, 0, 0.25)', titleColor: '#A83200', textColor: '#334155', icon: '🛡️' },
                       { bg: 'linear-gradient(135deg, #F5F3FF 0%, #EDE9FE 100%)', border: '1.5px solid rgba(124, 58, 237, 0.25)', titleColor: '#5b21b6', textColor: '#334155', icon: '⚡' },
                       { bg: 'linear-gradient(135deg, #FFF1F2 0%, #FFE4E6 100%)', border: '1.5px solid rgba(244, 63, 94, 0.25)', titleColor: '#9f1239', textColor: '#334155', icon: '🌟' },
                     ];
@@ -2988,7 +2988,7 @@ const styleTag = (
     .product-gallery-container {
       position: relative;
       top: 0 !important;
-      background-color: #FAF8F5;
+      background-color: #FAFBFF;
       border-radius: 8px;
       border: 1px solid rgba(var(--color-primary-rgb), 0.06);
       width: 100%;

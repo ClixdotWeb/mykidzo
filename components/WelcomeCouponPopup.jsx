@@ -24,7 +24,7 @@ const WelcomeCouponPopup = () => {
     redirectUrl: '',
     delaySeconds: 10,
     title: 'WELCOME OFFER',
-    couponCode: 'MYKIDZO10',
+    couponCode: 'MYCART10',
     discountText: '10% OFF'
   });
 
@@ -47,7 +47,7 @@ const WelcomeCouponPopup = () => {
 
         // 2. Check if a welcome coupon exists
         const couponsList = Array.isArray(data?.coupons) ? data.coupons : [];
-        const targetCode = (data?.offer_popup_settings?.couponCode || loadedSettings?.couponCode || 'MYKIDZO10').toUpperCase();
+        const targetCode = (data?.offer_popup_settings?.couponCode || loadedSettings?.couponCode || 'MYCART10').toUpperCase();
 
         const welcomeCoupon = couponsList.find(c => 
           (c && c.category && c.category.toLowerCase() === 'welcome') ||
@@ -61,7 +61,7 @@ const WelcomeCouponPopup = () => {
           loadedSettings = { 
             ...loadedSettings, 
             ...data.offer_popup_settings,
-            couponCode: welcomeCoupon?.code || data.offer_popup_settings.couponCode || 'MYKIDZO10',
+            couponCode: welcomeCoupon?.code || data.offer_popup_settings.couponCode || 'MYCART10',
             discountText: welcomeCoupon
               ? (welcomeCoupon.discountType === 'percentage' ? `${welcomeCoupon.discountValue}% OFF` : `₹${welcomeCoupon.discountValue} OFF`)
               : (data.offer_popup_settings.discountText || '10% OFF')
@@ -133,7 +133,7 @@ const WelcomeCouponPopup = () => {
   };
 
   const handleCopyCode = () => {
-    const code = popupSettings.couponCode || 'MYKIDZO10';
+    const code = popupSettings.couponCode || 'MYCART10';
     navigator.clipboard.writeText(code).catch(() => {});
     localStorage.setItem(PENDING_COUPON_KEY, code);
     setCopied(true);
@@ -143,7 +143,7 @@ const WelcomeCouponPopup = () => {
   // Guard: NEVER show if popup is disabled or no valid welcome coupon exists
   if (!isOpen || user || popupSettings.enabled === false || !hasValidWelcomeCoupon) return null;
 
-  const couponCode = popupSettings.couponCode || 'MYKIDZO10';
+  const couponCode = popupSettings.couponCode || 'MYCART10';
   const hasImage = !!(popupSettings.imageUrl && popupSettings.imageUrl.trim());
 
   return (
@@ -171,7 +171,7 @@ const WelcomeCouponPopup = () => {
           style={{
             position: 'absolute',
             inset: 0,
-            backgroundColor: 'rgba(26, 10, 4, 0.72)',
+            backgroundColor: 'rgba(6, 19, 47, 0.72)',
             backdropFilter: 'blur(6px)',
             WebkitBackdropFilter: 'blur(6px)'
           }}
@@ -189,7 +189,7 @@ const WelcomeCouponPopup = () => {
             maxWidth: '350px',
             backgroundColor: '#ffffff',
             borderRadius: '20px',
-            boxShadow: '0 25px 60px -10px rgba(67, 20, 7, 0.35)',
+            boxShadow: '0 25px 60px -10px rgba(11, 31, 75, 0.35)',
             overflow: 'hidden',
             zIndex: 1,
             display: 'flex',
@@ -205,7 +205,7 @@ const WelcomeCouponPopup = () => {
               top: '10px',
               right: '10px',
               border: 'none',
-              backgroundColor: 'rgba(67, 20, 7, 0.65)',
+              backgroundColor: 'rgba(11, 31, 75, 0.65)',
               backdropFilter: 'blur(6px)',
               WebkitBackdropFilter: 'blur(6px)',
               borderRadius: '50%',
@@ -220,8 +220,8 @@ const WelcomeCouponPopup = () => {
               transition: 'all 0.2s',
               boxShadow: '0 2px 8px rgba(0,0,0,0.2)'
             }}
-            onMouseEnter={e => { e.currentTarget.style.backgroundColor = '#a24c1b'; }}
-            onMouseLeave={e => { e.currentTarget.style.backgroundColor = 'rgba(67, 20, 7, 0.65)'; }}
+            onMouseEnter={e => { e.currentTarget.style.backgroundColor = '#D64000'; }}
+            onMouseLeave={e => { e.currentTarget.style.backgroundColor = 'rgba(11, 31, 75, 0.65)'; }}
             aria-label="Close popup"
           >
             <X size={15} />
@@ -233,7 +233,7 @@ const WelcomeCouponPopup = () => {
               style={{
                 width: '100%',
                 aspectRatio: '1 / 1',
-                backgroundColor: '#faf4ef',
+                backgroundColor: '#FFF4EC',
                 overflow: 'hidden',
                 position: 'relative',
                 cursor: popupSettings.redirectUrl ? 'pointer' : 'default'
@@ -279,14 +279,14 @@ const WelcomeCouponPopup = () => {
                 fontWeight: 800,
                 textTransform: 'uppercase',
                 letterSpacing: '1px',
-                color: '#a24c1b',
-                backgroundColor: '#faf4ef',
-                border: '1px solid #f3e5d8',
+                color: '#D64000',
+                backgroundColor: '#FFF4EC',
+                border: '1px solid #FFE4D1',
                 padding: '0.25rem 0.65rem',
                 borderRadius: '100px',
                 marginBottom: '0.4rem'
               }}>
-                <Sparkles size={11} color="#a24c1b" />
+                <Sparkles size={11} color="#D64000" />
                 {popupSettings.title || 'WELCOME OFFER'}
               </div>
 
@@ -294,7 +294,7 @@ const WelcomeCouponPopup = () => {
                 fontSize: '1.2rem',
                 fontWeight: 900,
                 margin: '0 0 0.25rem 0',
-                color: '#431407',
+                color: '#0B1F4B',
                 letterSpacing: '-0.3px',
                 lineHeight: 1.25
               }}>
@@ -314,7 +314,7 @@ const WelcomeCouponPopup = () => {
             {/* Promo Code Box */}
             <div style={{
               backgroundColor: '#fffaf5',
-              border: '1.5px dashed #e8ceb9',
+              border: '1.5px dashed #FFCBA8',
               borderRadius: '12px',
               padding: '0.65rem 0.85rem',
               display: 'flex',
@@ -338,7 +338,7 @@ const WelcomeCouponPopup = () => {
                   fontSize: '1.15rem',
                   fontWeight: 900,
                   letterSpacing: '1.5px',
-                  color: '#a24c1b',
+                  color: '#D64000',
                   fontFamily: 'monospace'
                 }}>
                   {couponCode}
@@ -348,7 +348,7 @@ const WelcomeCouponPopup = () => {
               <button
                 onClick={handleCopyCode}
                 style={{
-                  backgroundColor: copied ? '#16a34a' : '#a24c1b',
+                  backgroundColor: copied ? '#16a34a' : '#D64000',
                   border: 'none',
                   color: '#ffffff',
                   padding: '0.45rem 0.75rem',
@@ -361,10 +361,10 @@ const WelcomeCouponPopup = () => {
                   gap: '0.3rem',
                   transition: 'all 0.2s',
                   whiteSpace: 'nowrap',
-                  boxShadow: copied ? '0 2px 8px rgba(22, 163, 74, 0.3)' : '0 2px 8px rgba(162, 76, 27, 0.35)'
+                  boxShadow: copied ? '0 2px 8px rgba(22, 163, 74, 0.3)' : '0 2px 8px rgba(214, 64, 0, 0.35)'
                 }}
-                onMouseEnter={e => { if (!copied) e.currentTarget.style.backgroundColor = '#8b3e14'; }}
-                onMouseLeave={e => { if (!copied) e.currentTarget.style.backgroundColor = '#a24c1b'; }}
+                onMouseEnter={e => { if (!copied) e.currentTarget.style.backgroundColor = '#B23400'; }}
+                onMouseLeave={e => { if (!copied) e.currentTarget.style.backgroundColor = '#D64000'; }}
               >
                 {copied ? <Check size={12} strokeWidth={3} /> : <Copy size={12} />}
                 {copied ? 'COPIED!' : 'COPY'}
@@ -381,7 +381,7 @@ const WelcomeCouponPopup = () => {
                   alignItems: 'center',
                   justifyContent: 'center',
                   gap: '0.4rem',
-                  backgroundColor: '#431407',
+                  backgroundColor: '#0B1F4B',
                   color: '#ffffff',
                   padding: '0.65rem 1rem',
                   borderRadius: '10px',
@@ -389,10 +389,10 @@ const WelcomeCouponPopup = () => {
                   fontSize: '0.8rem',
                   textDecoration: 'none',
                   transition: 'all 0.2s',
-                  boxShadow: '0 4px 12px rgba(67, 20, 7, 0.25)'
+                  boxShadow: '0 4px 12px rgba(11, 31, 75, 0.25)'
                 }}
-                onMouseEnter={e => { e.currentTarget.style.backgroundColor = '#a24c1b'; }}
-                onMouseLeave={e => { e.currentTarget.style.backgroundColor = '#431407'; }}
+                onMouseEnter={e => { e.currentTarget.style.backgroundColor = '#D64000'; }}
+                onMouseLeave={e => { e.currentTarget.style.backgroundColor = '#0B1F4B'; }}
               >
                 <span>Shop Now</span>
                 <ChevronRight size={14} />

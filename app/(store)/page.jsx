@@ -39,7 +39,7 @@ import { useTheme } from '@/context/ThemeContext';
 import { API_BASE_URL } from '@/config';
 import PremiumHero from '@/components/PremiumHero';
 import { trackMetaPixelEvent } from '@/lib/meta-pixel';
-import PageLoader from '@/components/PageLoader';
+import PageLoader, { useIsomorphicLayoutEffect } from '@/components/PageLoader';
 const deliveryManImg = '/delivery_man.png';
 
 const isJewelsProduct = (prod) => {
@@ -124,12 +124,12 @@ const isSizeMatch = (variantName, sizeName) => {
 const Home = () => {
   // Advanced SEO & JSON-LD Structured schema
   useDocumentSEO({
-    title: 'Mykidzo | Smart Products for Everyday Problems',
-    description: 'Not just a brand. Smart solutions for everyday life. Mykidzo is a purpose-driven brand built around a simple belief: everyday problems deserve better solutions.',
+    title: 'My Cart | Smart Products for Everyday Problems',
+    description: 'Not just a brand. Smart solutions for everyday life. My Cart is a purpose-driven brand built around a simple belief: everyday problems deserve better solutions.',
     schema: {
       "@context": "https://schema.org",
       "@type": "Store",
-      "name": "Mykidzo",
+      "name": "My Cart",
       "url": typeof window !== 'undefined' ? window.location.origin : 'https://mykidzo.com',
       "logo": typeof window !== 'undefined' ? `${window.location.origin}/logo.png` : 'https://mykidzo.com/logo.png',
       "description": "Premium Smart Products, Gadgets & Lifestyle Store",
@@ -186,12 +186,11 @@ const Home = () => {
       setSubmittingNewsletter(false);
     }
   };
-  const [pageLoading, setPageLoading] = useState(() => {
-    if (typeof window !== 'undefined') {
-      return !sessionStorage.getItem('mykidzo_initial_loaded');
-    }
-    return true;
-  });
+  // Starts true to match the server HTML; repeat visits are detected after hydration
+  const [pageLoading, setPageLoading] = useState(true);
+  useIsomorphicLayoutEffect(() => {
+    if (sessionStorage.getItem('mykidzo_initial_loaded')) setPageLoading(false);
+  }, []);
   const [dataLoading, setDataLoading] = useState(() => {
     if (typeof window !== 'undefined' && latestProductsMap && Object.keys(latestProductsMap).length > 0) {
       return false;
@@ -252,10 +251,10 @@ const Home = () => {
   // Dynamic Feature Cards — syncs from admin dashboard via localStorage
   const [featureCards, setFeatureCards] = useState(() => {
     const defaults = [
-      { title: 'Best prices & offers', desc: `Orders ₹600 or more`, icon: 'Flame', bg: 'rgba(181, 231, 109, 0.08)' },
-      { title: 'Free delivery', desc: '24/7 amazing services', icon: 'Truck', bg: 'rgba(189, 155, 59, 0.08)' },
-      { title: 'Great daily deals', desc: 'When you sign up', icon: 'Sparkles', bg: 'rgba(10, 10, 10, 0.06)' },
-      { title: 'Wide assortment', desc: 'Mega Discounts', icon: 'Sprout', bg: 'rgba(181, 231, 109, 0.08)' }
+      { title: 'Best prices & offers', desc: `Orders ₹600 or more`, icon: 'Flame', bg: 'rgba(255, 179, 0, 0.08)' },
+      { title: 'Free delivery', desc: '24/7 amazing services', icon: 'Truck', bg: 'rgba(255, 138, 0, 0.08)' },
+      { title: 'Great daily deals', desc: 'When you sign up', icon: 'Sparkles', bg: 'rgba(11, 31, 75, 0.06)' },
+      { title: 'Wide assortment', desc: 'Mega Discounts', icon: 'Sprout', bg: 'rgba(255, 179, 0, 0.08)' }
     ];
     if (typeof window === 'undefined') return defaults;
     const saved = localStorage.getItem('vaugun_feature_cards');
@@ -485,7 +484,7 @@ const Home = () => {
     tag: "OUR PRINCIPLES",
     titleLine1: "Playful Learning",
     titleLine2: "Child Safe & Certified.",
-    description: "At Mykidzo, every toy is designed to spark imagination, enhance cognitive learning, and bring endless joy to children. Crafted from 100% non-toxic, child-safe materials under rigorous quality standards.",
+    description: "At My Cart, every toy is designed to spark imagination, enhance cognitive learning, and bring endless joy to children. Crafted from 100% non-toxic, child-safe materials under rigorous quality standards.",
     buttonText: "Explore Our Quality Promise"
   });
 
@@ -886,7 +885,7 @@ const Home = () => {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.5 }}
-          style={{ backgroundColor: '#FAF8F5' }}
+          style={{ backgroundColor: '#FAFBFF' }}
         >
       <style>{`
         .category-tabs-container {
@@ -955,9 +954,9 @@ const Home = () => {
           display: flex;
           flex-direction: column;
           justify-content: space-between;
-          border: 1px solid rgba(10, 10, 10, 0.08);
+          border: 1px solid rgba(11, 31, 75, 0.08);
           overflow: hidden;
-          box-shadow: 0 15px 35px rgba(10, 10, 10, 0.03);
+          box-shadow: 0 15px 35px rgba(11, 31, 75, 0.03);
           min-height: 440px;
         }
         .trending-slider-viewport {
@@ -1092,7 +1091,7 @@ const Home = () => {
           position: relative;
           border-radius: 28px;
           overflow: hidden;
-          box-shadow: 0 10px 30px rgba(10, 10, 10, 0.02);
+          box-shadow: 0 10px 30px rgba(11, 31, 75, 0.02);
           border: 1px solid rgba(255, 255, 255, 0.05);
           transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
           cursor: pointer;
@@ -1199,8 +1198,8 @@ const Home = () => {
           align-items: stretch;
           background: #ffffff;
           border-radius: 14px;
-          border: 1px solid rgba(10, 10, 10, 0.05);
-          box-shadow: 0 4px 12px rgba(10, 10, 10, 0.03);
+          border: 1px solid rgba(11, 31, 75, 0.05);
+          box-shadow: 0 4px 12px rgba(11, 31, 75, 0.03);
           overflow: hidden;
           text-decoration: none;
           color: inherit;
@@ -1209,8 +1208,8 @@ const Home = () => {
         }
         .deal-spotlight-card:hover {
           transform: translateY(-2px);
-          box-shadow: 0 8px 20px rgba(10, 10, 10, 0.08);
-          border-color: rgba(10, 10, 10, 0.08);
+          box-shadow: 0 8px 20px rgba(11, 31, 75, 0.08);
+          border-color: rgba(11, 31, 75, 0.08);
         }
         .deal-spotlight-img-wrap {
           width: 120px;
@@ -1219,7 +1218,7 @@ const Home = () => {
           flex-shrink: 0;
           position: relative;
           overflow: hidden;
-          background: #f5f3f0;
+          background: #F3F6FC;
         }
         .deal-spotlight-img-wrap img {
           width: 100%;
@@ -1279,7 +1278,7 @@ const Home = () => {
           font-weight: 700;
           text-transform: uppercase;
           letter-spacing: 0.5px;
-          background: #0a0a0a;
+          background: #0B1F4B;
           color: #ffffff;
           padding: 0.35rem 0.75rem;
           border-radius: 6px;
@@ -1294,9 +1293,9 @@ const Home = () => {
           width: 32px;
           height: 32px;
           border-radius: 50%;
-          border: 1px solid rgba(10, 10, 10, 0.12);
+          border: 1px solid rgba(11, 31, 75, 0.12);
           background: #ffffff;
-          color: #0a0a0a;
+          color: #0B1F4B;
           display: flex;
           align-items: center;
           justify-content: center;
@@ -1304,9 +1303,9 @@ const Home = () => {
           transition: all 0.2s ease;
         }
         .slider-nav-btn:hover {
-          background: #0a0a0a;
+          background: #0B1F4B;
           color: #ffffff;
-          border-color: #0a0a0a;
+          border-color: #0B1F4B;
         }
         .slider-nav-btn:active {
           transform: scale(0.95);
@@ -1373,8 +1372,8 @@ const Home = () => {
           align-items: stretch;
           background: #ffffff;
           border-radius: 16px;
-          border: 1px solid rgba(10, 10, 10, 0.05);
-          box-shadow: 0 4px 15px rgba(10, 10, 10, 0.02);
+          border: 1px solid rgba(11, 31, 75, 0.05);
+          box-shadow: 0 4px 15px rgba(11, 31, 75, 0.02);
           overflow: hidden;
           text-decoration: none;
           color: inherit;
@@ -1383,8 +1382,8 @@ const Home = () => {
         }
         .keep-shopping-card:hover {
           transform: translateY(-3px);
-          box-shadow: 0 12px 25px rgba(10, 10, 10, 0.08);
-          border-color: rgba(10, 10, 10, 0.08);
+          box-shadow: 0 12px 25px rgba(11, 31, 75, 0.08);
+          border-color: rgba(11, 31, 75, 0.08);
         }
         .keep-shopping-img-wrap {
           width: 120px;
@@ -1392,7 +1391,7 @@ const Home = () => {
           flex-shrink: 0;
           position: relative;
           overflow: hidden;
-          background: #f5f3f0;
+          background: #F3F6FC;
         }
         .keep-shopping-img-wrap img {
           width: 100%;
@@ -1424,7 +1423,7 @@ const Home = () => {
         .keep-shopping-name {
           font-size: 0.82rem;
           font-weight: 700;
-          color: #0c0c0c;
+          color: #0B1F4B;
           line-height: 1.3;
           display: -webkit-box;
           -webkit-line-clamp: 2;
@@ -1441,7 +1440,7 @@ const Home = () => {
         .keep-shopping-price {
           font-size: 0.9rem;
           font-weight: 800;
-          color: #0c0c0c;
+          color: #0B1F4B;
         }
         .keep-shopping-mrp {
           font-size: 0.75rem;
@@ -1463,12 +1462,12 @@ const Home = () => {
           width: 28px;
           height: 28px;
           border-radius: 50%;
-          background: #f5f3f0;
-          color: #0a0a0a;
+          background: #F3F6FC;
+          color: #0B1F4B;
           transition: all 0.3s ease;
         }
         .keep-shopping-card:hover .keep-shopping-arrow {
-          background: #0a0a0a;
+          background: #0B1F4B;
           color: #ffffff;
           transform: translateX(2px);
         }
@@ -1480,7 +1479,7 @@ const Home = () => {
           align-items: stretch;
           background: #ffffff;
           border-radius: 16px;
-          border: 1px solid rgba(10, 10, 10, 0.05);
+          border: 1px solid rgba(11, 31, 75, 0.05);
           overflow: hidden;
         }
         .keep-shopping-skeleton-img {
@@ -1503,8 +1502,8 @@ const Home = () => {
           border-radius: 20px;
           overflow: hidden;
           cursor: pointer;
-          box-shadow: 0 8px 24px rgba(10, 10, 10, 0.02);
-          border: 1px solid rgba(10, 10, 10, 0.04);
+          box-shadow: 0 8px 24px rgba(11, 31, 75, 0.02);
+          border: 1px solid rgba(11, 31, 75, 0.04);
           transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
           display: block;
         }
@@ -1602,25 +1601,25 @@ const Home = () => {
         }
         .slider-arrow-btn-next,
         .slider-arrow-btn.active {
-          background-color: #0a0a0a !important;
+          background-color: #0B1F4B !important;
           color: #ffffff !important;
-          border-color: #0a0a0a !important;
-          box-shadow: 0 4px 12px rgba(10, 10, 10, 0.2);
+          border-color: #0B1F4B !important;
+          box-shadow: 0 4px 12px rgba(11, 31, 75, 0.2);
         }
         .slider-arrow-btn:hover,
         .slider-arrow-btn-next:hover {
-          background-color: #a24c1b !important;
+          background-color: #D64000 !important;
           color: #ffffff !important;
-          border-color: #a24c1b !important;
+          border-color: #D64000 !important;
           transform: translateY(-2px) scale(1.08);
-          box-shadow: 0 6px 18px rgba(162, 76, 27, 0.35);
+          box-shadow: 0 6px 18px rgba(214, 64, 0, 0.35);
         }
         .slider-arrow-btn:active,
         .slider-arrow-btn-next:active {
           transform: scale(0.92) !important;
-          background-color: #a24c1b !important;
+          background-color: #D64000 !important;
           color: #ffffff !important;
-          border-color: #a24c1b !important;
+          border-color: #D64000 !important;
         }
         [data-theme="jewels"] .slider-arrow-btn-next,
         [data-theme="jewels"] .slider-arrow-btn.active {
@@ -1675,8 +1674,8 @@ const Home = () => {
           border-radius: 20px;
           overflow: hidden;
           cursor: pointer;
-          box-shadow: 0 8px 24px rgba(10, 10, 10, 0.02);
-          border: 1px solid rgba(10, 10, 10, 0.04);
+          box-shadow: 0 8px 24px rgba(11, 31, 75, 0.02);
+          border: 1px solid rgba(11, 31, 75, 0.04);
           transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
           display: block;
         }
@@ -1805,8 +1804,8 @@ const Home = () => {
           border-radius: 20px;
           overflow: hidden;
           cursor: pointer;
-          box-shadow: 0 8px 24px rgba(10, 10, 10, 0.02);
-          border: 1px solid rgba(10, 10, 10, 0.08);
+          box-shadow: 0 8px 24px rgba(11, 31, 75, 0.02);
+          border: 1px solid rgba(11, 31, 75, 0.08);
           transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
           display: flex;
           flex-direction: column;
@@ -1820,11 +1819,11 @@ const Home = () => {
         .size-card-square:hover {
           transform: translateY(-6px);
           box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
-          background-color: #0a0a0a;
-          border-color: #0a0a0a;
+          background-color: #0B1F4B;
+          border-color: #0B1F4B;
         }
         .size-card-square-name {
-          color: #0a0a0a;
+          color: #0B1F4B;
           font-family: 'Poppins', sans-serif;
           font-size: 2.25rem;
           font-weight: 600;
@@ -1852,7 +1851,7 @@ const Home = () => {
           display: inline-flex;
           align-items: center;
           gap: 0.3rem;
-          color: #0a0a0a;
+          color: #0B1F4B;
           font-size: 0.68rem;
           font-weight: 600;
           text-transform: uppercase;
@@ -1895,9 +1894,9 @@ const Home = () => {
           transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .size-tab-button:hover {
-          background-color: #0a0a0a !important;
+          background-color: #0B1F4B !important;
           color: #ffffff !important;
-          border-color: #0a0a0a !important;
+          border-color: #0B1F4B !important;
           transform: translateY(-2px);
           box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08) !important;
         }
@@ -1953,7 +1952,7 @@ const Home = () => {
       <PremiumHero banners={banners} />
 
       {/* 1.5. TABBED PRODUCTS SHOWCASE (NEW ARRIVALS, TRENDING, COMBOS) */}
-      <section className="mk-section" style={{ paddingBottom: 'var(--section-y)', backgroundColor: '#ffffff', borderBottom: '1px solid rgba(10, 10, 10, 0.05)' }}>
+      <section className="mk-section" style={{ paddingBottom: 'var(--section-y)', backgroundColor: '#ffffff', borderBottom: '1px solid rgba(11, 31, 75, 0.05)' }}>
         <div className="mk-container">
           {/* Section Header & Tab Controls */}
           <div style={{
@@ -1990,7 +1989,7 @@ const Home = () => {
                 { id: 'combos', label: 'COMBOS', count: tabCombos.length }
               ].map((tab) => {
                 const isActive = activeHomeTab === tab.id;
-                const themeColor = isJewels ? '#C84C6E' : '#a24c1b';
+                const themeColor = isJewels ? '#C84C6E' : '#D64000';
                 return (
                   <button
                     key={tab.id}
@@ -2063,7 +2062,7 @@ const Home = () => {
 
       {/* DEAL SPOTLIGHT SECTION — hidden (static site) */}
       {false && (dataLoading || dealSpotlightProducts.length > 0) && (
-        <section style={{ padding: isMobile ? '1rem 0' : '1.5rem 0', backgroundColor: '#FAF8F5' }}>
+        <section style={{ padding: isMobile ? '1rem 0' : '1.5rem 0', backgroundColor: '#FAFBFF' }}>
           <div className="container" style={{ maxWidth: '1560px', margin: '0 auto', paddingLeft: '2rem', paddingRight: '2rem' }}>
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.5rem', marginBottom: '0.5rem' }}>
               {!dataLoading && !isMobile && (
@@ -2071,7 +2070,7 @@ const Home = () => {
                   <button
                     onClick={() => handleScrollSpotlight('left')}
                     className="slider-nav-btn"
-                    style={{ width: '36px', height: '36px', border: '1px solid rgba(6, 36, 30, 0.1)', backgroundColor: '#ffffff', color: '#0a0a0a', cursor: 'pointer', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                    style={{ width: '36px', height: '36px', border: '1px solid rgba(11, 31, 75, 0.1)', backgroundColor: '#ffffff', color: '#0B1F4B', cursor: 'pointer', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
                     aria-label="Previous slide"
                   >
                     <ChevronLeft size={16} />
@@ -2079,7 +2078,7 @@ const Home = () => {
                   <button
                     onClick={() => handleScrollSpotlight('right')}
                     className="slider-nav-btn"
-                    style={{ width: '36px', height: '36px', border: '1px solid rgba(6, 36, 30, 0.1)', backgroundColor: '#ffffff', color: '#0a0a0a', cursor: 'pointer', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                    style={{ width: '36px', height: '36px', border: '1px solid rgba(11, 31, 75, 0.1)', backgroundColor: '#ffffff', color: '#0B1F4B', cursor: 'pointer', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
                     aria-label="Next slide"
                   >
                     <ChevronRight size={16} />
@@ -2197,7 +2196,7 @@ const Home = () => {
       {/* 2.5. KEEP SHOPPING FOR SECTION (PERSONALIZED ACCORDING TO LAST VIEWED ITEMS) */}
       {/* KEEP SHOPPING — hidden (static site) */}
       {false && (dataLoading || keepShoppingProducts.length > 0) && (
-        <section style={{ padding: isMobile ? '1rem 0' : '1.5rem 0', backgroundColor: '#FAF8F5' }}>
+        <section style={{ padding: isMobile ? '1rem 0' : '1.5rem 0', backgroundColor: '#FAFBFF' }}>
           <div className="container" style={{ maxWidth: '1560px', margin: '0 auto' }}>
             
             <div style={{ 
@@ -2225,7 +2224,7 @@ const Home = () => {
                     fontWeight: 500,
                     textTransform: 'uppercase',
                     letterSpacing: '1px',
-                    color: '#0a0a0a',
+                    color: '#0B1F4B',
                     fontFamily: '"Poppins", sans-serif',
                     margin: 0
                   }}>Pick Up Where You Left Off</h2>
@@ -2239,22 +2238,22 @@ const Home = () => {
                     width: '40px',
                     height: '40px',
                     borderRadius: '50%',
-                    border: '1px solid rgba(6, 36, 30, 0.1)',
+                    border: '1px solid rgba(11, 31, 75, 0.1)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                     backgroundColor: '#ffffff',
-                    color: '#0a0a0a',
+                    color: '#0B1F4B',
                     cursor: 'pointer',
                     transition: 'all 0.2s'
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.backgroundColor = '#0a0a0a';
+                    e.currentTarget.style.backgroundColor = '#0B1F4B';
                     e.currentTarget.style.color = '#ffffff';
                   }}
                   onMouseLeave={(e) => {
                     e.currentTarget.style.backgroundColor = '#ffffff';
-                    e.currentTarget.style.color = '#0a0a0a';
+                    e.currentTarget.style.color = '#0B1F4B';
                   }}
                   aria-label="Scroll left"
                 >
@@ -2266,22 +2265,22 @@ const Home = () => {
                     width: '40px',
                     height: '40px',
                     borderRadius: '50%',
-                    border: '1px solid rgba(6, 36, 30, 0.1)',
+                    border: '1px solid rgba(11, 31, 75, 0.1)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                     backgroundColor: '#ffffff',
-                    color: '#0a0a0a',
+                    color: '#0B1F4B',
                     cursor: 'pointer',
                     transition: 'all 0.2s'
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.backgroundColor = '#0a0a0a';
+                    e.currentTarget.style.backgroundColor = '#0B1F4B';
                     e.currentTarget.style.color = '#ffffff';
                   }}
                   onMouseLeave={(e) => {
                     e.currentTarget.style.backgroundColor = '#ffffff';
-                    e.currentTarget.style.color = '#0a0a0a';
+                    e.currentTarget.style.color = '#0B1F4B';
                   }}
                   aria-label="Scroll right"
                 >
@@ -2367,7 +2366,7 @@ const Home = () => {
 
       {/* HANDPICKED FOR YOU SECTION */}
       {(dataLoading || shuffledHandpicked.length > 0) && (
-        <section className="mk-section" style={{ backgroundColor: '#FAF8F5' }}>
+        <section className="mk-section" style={{ backgroundColor: '#FAFBFF' }}>
           <div className="mk-container">
 
             <div className="mk-section-head">
@@ -2401,7 +2400,7 @@ const Home = () => {
 
       {/* 3. SHOP BY CATEGORY SECTION */}
       {(dataLoading || categoriesList.length > 0) && (
-        <section className="mk-section" style={{ backgroundColor: '#FAF8F5' }}>
+        <section className="mk-section" style={{ backgroundColor: '#FAFBFF' }}>
           <div className="mk-container">
 
             <div className="mk-section-head" style={{ marginBottom: 0 }}>
@@ -2488,7 +2487,7 @@ const Home = () => {
 
       {/* POPULAR PICKS SECTION */}
       {(dataLoading || shuffledPopular.length > 0) && (
-        <section className="mk-section" style={{ backgroundColor: '#FAF8F5' }}>
+        <section className="mk-section" style={{ backgroundColor: '#FAFBFF' }}>
           <div className="mk-container">
 
             <div className="mk-section-head">
@@ -2522,7 +2521,7 @@ const Home = () => {
 
       {/* 3.2. SHOP BY SIZE SECTION — hidden (static site) */}
       {false && (dataLoading || sizesList.length > 0) && (
-        <section style={{ padding: isMobile ? '1rem 0' : '1.5rem 0', backgroundColor: '#FAF8F5' }}>
+        <section style={{ padding: isMobile ? '1rem 0' : '1.5rem 0', backgroundColor: '#FAFBFF' }}>
           <div className="container" style={{ maxWidth: '1560px', margin: '0 auto' }}>
             
             <div style={{ 
@@ -2550,7 +2549,7 @@ const Home = () => {
                     fontWeight: 500,
                     textTransform: 'uppercase',
                     letterSpacing: '1px',
-                    color: '#0a0a0a',
+                    color: '#0B1F4B',
                     fontFamily: '"Poppins", sans-serif',
                     margin: 0
                   }}>Shop by Size</h2>
@@ -2565,22 +2564,22 @@ const Home = () => {
                       width: '40px',
                       height: '40px',
                       borderRadius: '50%',
-                      border: '1px solid rgba(6, 36, 30, 0.1)',
+                      border: '1px solid rgba(11, 31, 75, 0.1)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
                       backgroundColor: '#ffffff',
-                      color: '#0a0a0a',
+                      color: '#0B1F4B',
                       cursor: 'pointer',
                       transition: 'all 0.2s'
                     }}
                     onMouseEnter={(e) => {
-                      e.currentTarget.style.backgroundColor = '#0a0a0a';
+                      e.currentTarget.style.backgroundColor = '#0B1F4B';
                       e.currentTarget.style.color = '#ffffff';
                     }}
                     onMouseLeave={(e) => {
                       e.currentTarget.style.backgroundColor = '#ffffff';
-                      e.currentTarget.style.color = '#0a0a0a';
+                      e.currentTarget.style.color = '#0B1F4B';
                     }}
                     aria-label="Scroll left"
                   >
@@ -2592,22 +2591,22 @@ const Home = () => {
                       width: '40px',
                       height: '40px',
                       borderRadius: '50%',
-                      border: '1px solid rgba(6, 36, 30, 0.1)',
+                      border: '1px solid rgba(11, 31, 75, 0.1)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
                       backgroundColor: '#ffffff',
-                      color: '#0a0a0a',
+                      color: '#0B1F4B',
                       cursor: 'pointer',
                       transition: 'all 0.2s'
                     }}
                     onMouseEnter={(e) => {
-                      e.currentTarget.style.backgroundColor = '#0a0a0a';
+                      e.currentTarget.style.backgroundColor = '#0B1F4B';
                       e.currentTarget.style.color = '#ffffff';
                     }}
                     onMouseLeave={(e) => {
                       e.currentTarget.style.backgroundColor = '#ffffff';
-                      e.currentTarget.style.color = '#0a0a0a';
+                      e.currentTarget.style.color = '#0B1F4B';
                     }}
                     aria-label="Scroll right"
                   >
@@ -2653,23 +2652,23 @@ const Home = () => {
                                 gap: '0.5rem',
                                 padding: '0.65rem 1.25rem',
                                 borderRadius: '50px',
-                                border: '1px solid rgba(10, 10, 10, 0.08)',
+                                border: '1px solid rgba(11, 31, 75, 0.08)',
                                 backgroundColor: '#ffffff',
-                                color: '#0a0a0a',
+                                color: '#0B1F4B',
                                 textDecoration: 'none',
                                 fontSize: '0.85rem',
                                 fontWeight: 600,
-                                boxShadow: '0 4px 12px rgba(10, 10, 10, 0.02)'
+                                boxShadow: '0 4px 12px rgba(11, 31, 75, 0.02)'
                               }}
                             >
                               <span>{s.name}</span>
                               <span className="size-tab-count" style={{
                                 fontSize: '0.7rem',
                                 color: '#7a7a7a',
-                                backgroundColor: '#faf8f5',
+                                backgroundColor: '#FAFBFF',
                                 padding: '0.15rem 0.5rem',
                                 borderRadius: '20px',
-                                border: '1px solid rgba(10, 10, 10, 0.04)',
+                                border: '1px solid rgba(11, 31, 75, 0.04)',
                                 fontWeight: 500,
                                 transition: 'all 0.3s ease'
                               }}>{count}</span>
@@ -2692,23 +2691,23 @@ const Home = () => {
                                 gap: '0.5rem',
                                 padding: '0.65rem 1.25rem',
                                 borderRadius: '50px',
-                                border: '1px solid rgba(10, 10, 10, 0.08)',
+                                border: '1px solid rgba(11, 31, 75, 0.08)',
                                 backgroundColor: '#ffffff',
-                                color: '#0a0a0a',
+                                color: '#0B1F4B',
                                 textDecoration: 'none',
                                 fontSize: '0.85rem',
                                 fontWeight: 600,
-                                boxShadow: '0 4px 12px rgba(10, 10, 10, 0.02)'
+                                boxShadow: '0 4px 12px rgba(11, 31, 75, 0.02)'
                               }}
                             >
                               <span>{s.name}</span>
                               <span className="size-tab-count" style={{
                                 fontSize: '0.7rem',
                                 color: '#7a7a7a',
-                                backgroundColor: '#faf8f5',
+                                backgroundColor: '#FAFBFF',
                                 padding: '0.15rem 0.5rem',
                                 borderRadius: '20px',
-                                border: '1px solid rgba(10, 10, 10, 0.04)',
+                                border: '1px solid rgba(11, 31, 75, 0.04)',
                                 fontWeight: 500,
                                 transition: 'all 0.3s ease'
                               }}>{count}</span>
@@ -2728,7 +2727,7 @@ const Home = () => {
 
       {/* LATEST ARRIVALS SECTION */}
       {(dataLoading || latestProducts.length > 0) && (
-        <section className="mk-section" style={{ backgroundColor: '#FAF8F5' }}>
+        <section className="mk-section" style={{ backgroundColor: '#FAFBFF' }}>
           <div className="mk-container">
 
             <div className="mk-section-head">
@@ -2761,7 +2760,7 @@ const Home = () => {
       )}
 
 
-      <section className="mk-section" style={{ paddingBottom: 'var(--section-y)', backgroundColor: '#FAF8F5' }}>
+      <section className="mk-section" style={{ paddingBottom: 'var(--section-y)', backgroundColor: '#FAFBFF' }}>
         <div className="mk-container">
           {dataLoading ? (
             <div className="sleek-features-bar-container">
@@ -2806,12 +2805,12 @@ const Home = () => {
                         lightBg: 'rgba(245, 158, 11, 0.04)'
                       },
                       Truck: { 
-                        color: '#a24c1b', 
-                        bg: 'linear-gradient(135deg, #c86528 0%, #a24c1b 100%)', 
+                        color: '#D64000', 
+                        bg: 'linear-gradient(135deg, #F25500 0%, #D64000 100%)', 
                         iconColor: '#ffffff', 
-                        hoverBg: 'linear-gradient(135deg, #b85820 0%, #8b3e14 100%)', 
-                        shadow: 'rgba(162, 76, 27, 0.35)',
-                        lightBg: 'rgba(162, 76, 27, 0.05)'
+                        hoverBg: 'linear-gradient(135deg, #E64A00 0%, #B23400 100%)', 
+                        shadow: 'rgba(214, 64, 0, 0.35)',
+                        lightBg: 'rgba(214, 64, 0, 0.05)'
                       },
                       Sparkles: { 
                         color: '#7c3aed', 

@@ -1,16 +1,24 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+
+// useLayoutEffect warns during server rendering, so fall back to useEffect there
+export const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
 export default function PageLoader({ loading }) {
   const [logoUrl, setLogoUrl] = useState('/logo.png');
-  const [isActive, setIsActive] = useState(() => {
-    if (typeof window !== 'undefined') {
-      return !sessionStorage.getItem('mykidzo_initial_loaded');
+  const [isActive, setIsActive] = useState(true);
+  const [skipIntro, setSkipIntro] = useState(false);
+
+  // The first render must match the server HTML, so sessionStorage is only read
+  // after hydration. Runs before paint, so repeat visits skip the intro at once.
+  useIsomorphicLayoutEffect(() => {
+    if (sessionStorage.getItem('mykidzo_initial_loaded')) {
+      setSkipIntro(true);
+      setIsActive(false);
     }
-    return true;
-  });
+  }, []);
 
   // Load brand details from localStorage
   useEffect(() => {
@@ -75,6 +83,8 @@ export default function PageLoader({ loading }) {
     setLogoUrl('/logo.png');
   };
 
+  if (skipIntro) return null;
+
   return (
     <AnimatePresence>
       {isActive && (
@@ -87,7 +97,7 @@ export default function PageLoader({ loading }) {
           style={{
             position: 'fixed',
             inset: 0,
-            backgroundColor: '#FAF8F5',
+            backgroundColor: '#FAFBFF',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
@@ -109,7 +119,7 @@ export default function PageLoader({ loading }) {
             }}
             style={{ 
               position: 'relative',
-              width: '120px',
+              width: 'min(260px, 70vw)',
               height: '120px',
               display: 'flex',
               alignItems: 'center',
@@ -155,7 +165,7 @@ export default function PageLoader({ loading }) {
                 style={{
                   width: '100%',
                   height: '100%',
-                  background: 'linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.85) 45%, rgba(166, 124, 82, 0.6) 50%, rgba(255, 255, 255, 0.85) 55%, transparent 70%)',
+                  background: 'linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.85) 45%, rgba(255, 106, 0, 0.6) 50%, rgba(255, 255, 255, 0.85) 55%, transparent 70%)',
                   transform: 'skewX(-20deg)'
                 }}
               />
@@ -168,7 +178,7 @@ export default function PageLoader({ loading }) {
             bottom: '5rem',
             width: '80px',
             height: '1px',
-            backgroundColor: 'rgba(166, 124, 82, 0.1)',
+            backgroundColor: 'rgba(255, 106, 0, 0.1)',
             overflow: 'hidden'
           }}>
             <motion.div
@@ -181,7 +191,7 @@ export default function PageLoader({ loading }) {
               style={{
                 width: '100%',
                 height: '100%',
-                backgroundColor: '#a67c52'
+                backgroundColor: '#D64000'
               }}
             />
           </div>

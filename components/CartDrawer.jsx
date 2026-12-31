@@ -412,7 +412,7 @@ const CartDrawer = () => {
               <div className="cart-footer" style={{
                 padding: '2rem',
                 borderTop: '1px solid rgba(0, 0, 0, 0.06)',
-                backgroundColor: 'rgba(250, 248, 245, 0.4)',
+                backgroundColor: 'rgba(250, 251, 255, 0.4)',
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '1.25rem'
@@ -432,18 +432,18 @@ const CartDrawer = () => {
                 </div>
                 <motion.button 
                   className="btn btn-primary" 
-                  whileHover={{ scale: 1.01, backgroundColor: '#926a45', boxShadow: '0 10px 25px rgba(166, 124, 82, 0.3)' }}
+                  whileHover={{ scale: 1.01, backgroundColor: '#926a45', boxShadow: '0 10px 25px rgba(255, 106, 0, 0.3)' }}
                   whileTap={{ scale: 0.99 }}
                   style={{ 
                     width: '100%', 
                     padding: '1rem', 
                     fontSize: '0.92rem',
-                    backgroundColor: '#a67c52',
+                    backgroundColor: '#D64000',
                     color: '#ffffff',
                     fontWeight: 800,
                     borderRadius: '100px',
                     border: 'none',
-                    boxShadow: '0 8px 24px rgba(166, 124, 82, 0.2)',
+                    boxShadow: '0 8px 24px rgba(255, 106, 0, 0.2)',
                     cursor: 'pointer',
                     display: 'flex',
                     alignItems: 'center',

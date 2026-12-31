@@ -24,7 +24,7 @@ const ProtectedRoute = ({ children, adminOnly = false }) => {
           animate={{ rotate: 360 }}
           transition={{ repeat: Infinity, duration: 1.2, ease: "linear" }}
         >
-          <Loader2 size={54} color="#a67c52" strokeWidth={2.5} />
+          <Loader2 size={54} color="#D64000" strokeWidth={2.5} />
         </motion.div>
         <motion.div
           initial={{ opacity: 0, y: 10 }}

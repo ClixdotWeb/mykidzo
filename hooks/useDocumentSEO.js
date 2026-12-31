@@ -8,8 +8,8 @@ export default function useDocumentSEO({ title, description, schema }) {
   useEffect(() => {
     // 1. Update document title
     const formattedTitle = title
-      ? (title.includes('MYKIDZO') || title.includes('Mykidzo') ? title : `${title} | MYKIDZO`)
-      : 'MYKIDZO | Smart Products for Everyday Problems';
+      ? (title.includes('MY CART') || title.includes('My Cart') ? title : `${title} | MY CART`)
+      : 'MY CART | Smart Products for Everyday Problems';
     document.title = formattedTitle;
 
     // 2. Manage meta description
@@ -19,7 +19,7 @@ export default function useDocumentSEO({ title, description, schema }) {
       metaDescription.name = 'description';
       document.head.appendChild(metaDescription);
     }
-    const finalDesc = description || 'Not just a brand. Smart solutions for everyday life. MYKIDZO is a purpose-driven brand built around a simple belief: everyday problems deserve better solutions.';
+    const finalDesc = description || 'Not just a brand. Smart solutions for everyday life. MY CART is a purpose-driven brand built around a simple belief: everyday problems deserve better solutions.';
     metaDescription.setAttribute('content', finalDesc);
 
     // 3. Manage Open Graph (Social Sharing) Metadata

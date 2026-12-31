@@ -17,7 +17,7 @@ const Footer = () => {
   const [submittingNewsletter, setSubmittingNewsletter] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [logoUrl, setLogoUrl] = useState('');
-  const [brandName, setBrandName] = useState('Mykidzo');
+  const [brandName, setBrandName] = useState('My Cart');
 
   useEffect(() => {
     const updateBranding = () => {
@@ -33,7 +33,7 @@ const Footer = () => {
           if (settings.companyName) {
             setBrandName(settings.companyName);
           } else {
-            setBrandName('Mykidzo');
+            setBrandName('My Cart');
           }
           return;
         }
@@ -41,7 +41,7 @@ const Footer = () => {
         console.error('Error loading branding settings in footer:', e);
       }
       setLogoUrl('');
-      setBrandName('Mykidzo');
+      setBrandName('My Cart');
     };
 
     updateBranding();
@@ -126,7 +126,7 @@ const Footer = () => {
   return (
     <footer className="footer-root newsletter-animated-bg" style={{
       color: '#ffffff',
-      backgroundColor: isJewels ? '#8b2c45' : '#431407',
+      backgroundColor: isJewels ? '#8b2c45' : '#0B1F4B',
       paddingTop: '5rem',
       paddingBottom: '2.5rem',
       position: 'relative',
@@ -151,8 +151,8 @@ const Footer = () => {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', maxWidth: '440px' }}>
             <Link to="/" style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', width: 'fit-content' }}>
               <img 
-                src="/mykidzo_white_logo.png" 
-                alt="Mykidzo Logo" 
+                src="/mycart_white_logo.png" 
+                alt="My Cart Logo" 
                 style={{ height: isMobile ? '52px' : '64px', width: 'auto', objectFit: 'contain', display: 'block' }}
               />
             </Link>
@@ -162,7 +162,7 @@ const Footer = () => {
               lineHeight: 1.65,
               margin: '0.5rem 0 0 0'
             }}>
-              Mykidzo — India's favorite kids & toy brand. We bring safe, BIS-certified, non-toxic STEM toys, educational puzzles, building blocks, and creative play essentials that spark curiosity and joyful childhoods.
+              My Cart — India's favorite kids & toy brand. We bring safe, BIS-certified, non-toxic STEM toys, educational puzzles, building blocks, and creative play essentials that spark curiosity and joyful childhoods.
             </p>
 
             {/* Direct Contact Coordinates */}
@@ -180,11 +180,11 @@ const Footer = () => {
               border: '1px solid rgba(255, 255, 255, 0.08)'
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <i className="fa-solid fa-location-dot" style={{ fontSize: '13px', color: '#ffb703' }}></i>
+                <i className="fa-solid fa-location-dot" style={{ fontSize: '13px', color: '#FFB300' }}></i>
                 <span>Kechery, Thrissur District, Pin: 680 501</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <i className="fa-solid fa-phone" style={{ fontSize: '13px', color: '#ffb703' }}></i>
+                <i className="fa-solid fa-phone" style={{ fontSize: '13px', color: '#FFB300' }}></i>
                 <span>Contact: <a href="tel:8921852923" style={{ color: '#ffffff', textDecoration: 'none', fontWeight: 700 }}>+91 89218 52923</a></span>
               </div>
             </div>
@@ -214,8 +214,8 @@ const Footer = () => {
                 <a
                   key={i}
                   href={social.comingSoon ? '#coming-soon' : social.href}
-                  aria-label={social.comingSoon ? `${social.name} (Coming Soon)` : `Follow MYKIDZO on ${social.name}`}
-                  title={social.comingSoon ? `${social.name} (Coming Soon)` : `Contact MYKIDZO on ${social.name}`}
+                  aria-label={social.comingSoon ? `${social.name} (Coming Soon)` : `Follow MY CART on ${social.name}`}
+                  title={social.comingSoon ? `${social.name} (Coming Soon)` : `Contact MY CART on ${social.name}`}
                   target={social.comingSoon ? undefined : "_blank"}
                   rel={social.comingSoon ? undefined : "noopener noreferrer"}
                   onClick={(e) => {
@@ -239,7 +239,7 @@ const Footer = () => {
                   }}
                   onMouseEnter={(e) => {
                     e.currentTarget.style.backgroundColor = '#ffffff';
-                    e.currentTarget.style.color = '#a24c1b';
+                    e.currentTarget.style.color = '#D64000';
                     e.currentTarget.style.transform = 'translateY(-3px)';
                   }}
                   onMouseLeave={(e) => {
@@ -302,7 +302,7 @@ const Footer = () => {
             }}>Support</h4>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
               {[
-                { label: 'About MYKIDZO', to: '/about' },
+                { label: 'About MY CART', to: '/about' },
                 { label: 'Contact Us', to: '/contact' },
                 { label: 'Help & FAQs', to: '/faq' },
                 { label: 'Shipping Policy', to: '/shipping-policy' },
@@ -383,7 +383,7 @@ const Footer = () => {
           color: 'rgba(255, 255, 255, 0.75)'
         }}>
           <div style={{ fontSize: '0.76rem', color: 'rgba(255, 255, 255, 0.75)', letterSpacing: '0.6px', fontWeight: 500 }}>
-            &copy; 2026 Mykidzo | powered by <a href="https://clixdot.com/" target="_blank" rel="noopener noreferrer" style={{ color: '#ffffff', textDecoration: 'underline', fontWeight: 700, transition: 'color 0.2s' }}>CLIXDOT</a>
+            &copy; 2026 My Cart | powered by <a href="https://clixdot.com/" target="_blank" rel="noopener noreferrer" style={{ color: '#ffffff', textDecoration: 'underline', fontWeight: 700, transition: 'color 0.2s' }}>CLIXDOT</a>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', flexWrap: 'wrap' }}>

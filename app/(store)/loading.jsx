@@ -2,7 +2,7 @@ export default function StoreLoading() {
   return (
     <div style={{
       minHeight: '100vh',
-      backgroundColor: '#FAF8F5',
+      backgroundColor: '#FAFBFF',
       fontFamily: '"Poppins", sans-serif',
       padding: '100px 2rem 4rem 2rem',
       maxWidth: '1560px',
@@ -15,7 +15,7 @@ export default function StoreLoading() {
           100% { background-position: 400px 0; }
         }
         .skeleton {
-          background: linear-gradient(90deg, #f0ede8 25%, #e8e4de 50%, #f0ede8 75%);
+          background: linear-gradient(90deg, #EAF0FA 25%, #e8e4de 50%, #EAF0FA 75%);
           background-size: 400px 100%;
           animation: skeleton-shimmer 1.4s ease-in-out infinite;
           border-radius: 12px;

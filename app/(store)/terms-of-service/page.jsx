@@ -12,28 +12,28 @@ const TermsOfService = () => {
     heroTitle: "Terms of Service",
     heroSubtitle: "Please review our terms of use, license, disclaimer, and policies carefully.",
     section1Title: "1. Scope of Service & Eligibility",
-    section1Body: "By accessing Mykidzo's digital channels, Home, or retail interfaces, you are declaring that you are at least 18 years of age or accessing under the supervision of a parent/guardian. We reserve the absolute right to limit sales, refuse service, or terminate premium memberships at our sole discretion.",
+    section1Body: "By accessing My Cart's digital channels, Home, or retail interfaces, you are declaring that you are at least 18 years of age or accessing under the supervision of a parent/guardian. We reserve the absolute right to limit sales, refuse service, or terminate premium memberships at our sole discretion.",
     section2Title: "2. Quality Assurance & Product Terms",
-    section2Body: "All products available on Mykidzo are selected under strict quality control standards. We encourage customers to verify all product specifications and details listed on each product page before placing an order. Our support desk is always available to answer any product inquiries.",
+    section2Body: "All products available on My Cart are selected under strict quality control standards. We encourage customers to verify all product specifications and details listed on each product page before placing an order. Our support desk is always available to answer any product inquiries.",
     section3Title: "3. Account Security & Verification",
     section3Body: "Users are solely responsible for maintaining the strict confidentiality of their account credentials. You agree to accept full responsibility for all activities, carts, or checkout purchases occurring under your registered session.",
     section4Title: "4. Intellectual Property & License",
-    section4Body: "All content included on Mykidzo, such as text, graphics, logos, button icons, images, audio clips, digital downloads, data compilations, and software, is the exclusive property of Mykidzo and protected by Indian and international copyright laws.",
+    section4Body: "All content included on My Cart, such as text, graphics, logos, button icons, images, audio clips, digital downloads, data compilations, and software, is the exclusive property of My Cart and protected by Indian and international copyright laws.",
     section5Title: "5. Limitation of Liability",
-    section5Body: "Mykidzo shall not be liable for any direct, indirect, incidental, special, or consequential damages resulting from the use or inability to use our services, products, or unauthorized access to user transmissions."
+    section5Body: "My Cart shall not be liable for any direct, indirect, incidental, special, or consequential damages resulting from the use or inability to use our services, products, or unauthorized access to user transmissions."
   });
 
   useDocumentSEO({
-    title: 'Terms of Service & User Conditions | Mykidzo',
-    description: 'Read the terms of service, premium quality guarantees, delivery estimates, digital notifications, and account security details for Mykidzo.',
+    title: 'Terms of Service & User Conditions | My Cart',
+    description: 'Read the terms of service, premium quality guarantees, delivery estimates, digital notifications, and account security details for My Cart.',
     schema: {
       "@context": "https://schema.org",
       "@type": "WebPage",
-      "name": "Terms of Service - Mykidzo",
+      "name": "Terms of Service - My Cart",
       "description": "User conditions, eligibility rules, and premium quality guarantee disclosures.",
       "publisher": {
         "@type": "Organization",
-        "name": "Mykidzo",
+        "name": "My Cart",
         "url": typeof window !== 'undefined' ? window.location.origin : 'https://mykidzo.com'
       }
     }
@@ -85,7 +85,7 @@ const TermsOfService = () => {
             >
               {termsSettings.section1Title && (
                 <section style={{ marginBottom: '4rem' }}>
-                  <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#111', marginBottom: '1.5rem' }}>
+                  <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#0B1F4B', marginBottom: '1.5rem' }}>
                     {termsSettings.section1Title}
                   </h2>
                   <p style={{ whiteSpace: 'pre-line' }}>{termsSettings.section1Body}</p>
@@ -94,7 +94,7 @@ const TermsOfService = () => {
 
               {termsSettings.section2Title && (
                 <section style={{ marginBottom: '4rem' }}>
-                  <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#111', marginBottom: '1.5rem' }}>
+                  <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#0B1F4B', marginBottom: '1.5rem' }}>
                     {termsSettings.section2Title}
                   </h2>
                   <p style={{ whiteSpace: 'pre-line' }}>{termsSettings.section2Body}</p>
@@ -103,7 +103,7 @@ const TermsOfService = () => {
 
               {termsSettings.section3Title && (
                 <section style={{ marginBottom: '4rem' }}>
-                  <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#111', marginBottom: '1.5rem' }}>
+                  <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#0B1F4B', marginBottom: '1.5rem' }}>
                     {termsSettings.section3Title}
                   </h2>
                   <p style={{ whiteSpace: 'pre-line' }}>{termsSettings.section3Body}</p>
@@ -112,7 +112,7 @@ const TermsOfService = () => {
 
               {termsSettings.section4Title && (
                 <section style={{ marginBottom: '4rem' }}>
-                  <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#111', marginBottom: '1.5rem' }}>
+                  <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#0B1F4B', marginBottom: '1.5rem' }}>
                     {termsSettings.section4Title}
                   </h2>
                   <p style={{ whiteSpace: 'pre-line' }}>{termsSettings.section4Body}</p>
@@ -121,7 +121,7 @@ const TermsOfService = () => {
 
               {termsSettings.section5Title && (
                 <section style={{ marginBottom: '4rem' }}>
-                  <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#111', marginBottom: '1.5rem' }}>
+                  <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#0B1F4B', marginBottom: '1.5rem' }}>
                     {termsSettings.section5Title}
                   </h2>
                   <p style={{ whiteSpace: 'pre-line' }}>{termsSettings.section5Body}</p>

@@ -57,11 +57,11 @@ if (COLLECTIONS.length === 0) {
 const ADMINS = [
   { 
     email: (process.env.ADMIN_EMAIL || 'admin@mykidzo.com').trim().toLowerCase(), 
-    name: process.env.ADMIN_NAME || 'Mykidzo Administrator', 
+    name: process.env.ADMIN_NAME || 'My Cart Administrator', 
     password: process.env.ADMIN_PASSWORD || 'Mykidzo@2026', 
     role: 'admin' 
   },
-  { email: 'mykidzoweb@gmail.com', name: 'Mykidzo', password: 'Mykidzoweb@2007', role: 'admin' }
+  { email: 'mykidzoweb@gmail.com', name: 'My Cart', password: 'Mykidzoweb@2007', role: 'admin' }
 ];
 
 let BANNERS = [];
@@ -78,7 +78,7 @@ try {
           id: b.id || b._id || `banner_${Date.now()}`,
           image: b.image || '',
           mobileImage: b.mobileImage || '',
-          title: b.title || 'Mykidzo Banner',
+          title: b.title || 'My Cart Banner',
           subtitle: b.subtitle || '',
           description: b.description || '',
           link: b.link || '/products',
@@ -233,11 +233,11 @@ async function seed() {
   console.log('6️⃣ Checking Default Settings...');
   const settings = [
     { key: 'free_shipping_threshold', value: 600 },
-    { key: 'company_name', value: 'Mykidzo' },
+    { key: 'company_name', value: 'My Cart' },
     {
       key: 'invoice_settings',
       value: {
-        companyName: 'Mykidzo',
+        companyName: 'My Cart',
         companyEmail: 'support@mykidzo.com',
         companyPhone: '+91 89218 52923',
         companyStreet: 'Kechery',

@@ -20,7 +20,7 @@ export async function GET(req, { params }) {
       const publicNotifications = [
         {
           _id: 'notif_public_1',
-          title: 'Welcome to Mykidzo! 🛍️',
+          title: 'Welcome to My Cart! 🛍️',
           message: 'Discover our newest smart products and essentials with express delivery across India.',
           type: 'general',
           read: false,
@@ -101,8 +101,8 @@ export async function GET(req, { params }) {
           {
             _id: 'notif_welcome_' + userId,
             userId: userId,
-            title: 'Welcome to Mykidzo! 🎉',
-            message: 'Thank you for joining Mykidzo. Explore our collection today!',
+            title: 'Welcome to My Cart! 🎉',
+            message: 'Thank you for joining My Cart. Explore our collection today!',
             type: 'welcome',
             read: false,
             link: '/',
@@ -112,7 +112,7 @@ export async function GET(req, { params }) {
             _id: 'notif_promo_' + userId,
             userId: userId,
             title: 'Exclusive 10% OFF 🏷️',
-            message: 'Use code MYKIDZO10 to get 10% instant discount on your order.',
+            message: 'Use code MYCART10 to get 10% instant discount on your order.',
             type: 'promotion',
             read: false,
             link: '/',
@@ -131,8 +131,8 @@ export async function GET(req, { params }) {
         const defaultNotifs = [
           {
             userId,
-            title: 'Welcome to Mykidzo! 🎉',
-            message: 'Thank you for joining Mykidzo. Explore our collection today!',
+            title: 'Welcome to My Cart! 🎉',
+            message: 'Thank you for joining My Cart. Explore our collection today!',
             type: 'welcome',
             read: false,
             link: '/'
@@ -140,7 +140,7 @@ export async function GET(req, { params }) {
           {
             userId,
             title: 'Exclusive 10% OFF 🏷️',
-            message: 'Use code MYKIDZO10 to get 10% instant discount on your order.',
+            message: 'Use code MYCART10 to get 10% instant discount on your order.',
             type: 'promotion',
             read: false,
             link: '/'

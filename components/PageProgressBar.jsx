@@ -69,13 +69,13 @@ export default function PageProgressBar() {
         style={{
           height: '100%',
           width: `${progress}%`,
-          background: 'linear-gradient(90deg, #b5e76d, #63d68e, #b5e76d)',
+          background: 'linear-gradient(90deg, #FFB300, #FF5A00, #FFB300)',
           backgroundSize: '200% 100%',
           transition: progress === 100
             ? 'width 0.3s ease, opacity 0.4s ease'
             : 'width 0.2s ease',
           opacity: visible ? 1 : 0,
-          boxShadow: '0 0 10px rgba(181, 231, 109, 0.8), 0 0 4px rgba(181, 231, 109, 0.5)',
+          boxShadow: '0 0 10px rgba(255, 179, 0, 0.8), 0 0 4px rgba(255, 179, 0, 0.5)',
           borderRadius: '0 2px 2px 0',
           animation: 'shimmer-bar 1.5s linear infinite',
         }}

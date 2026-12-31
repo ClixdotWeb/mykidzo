@@ -21,11 +21,11 @@ const SubPageHeader = ({ title, subtitle }) => {
         width: '100%',
         height: isMobile ? '160px' : '200px',
         overflow: 'hidden',
-        backgroundColor: '#0a0a0a',
-        backgroundImage: 'linear-gradient(135deg, #0a0a0a 0%, #0a0a0a 100%)',
+        backgroundColor: '#0B1F4B',
+        backgroundImage: 'linear-gradient(135deg, #0B1F4B 0%, #0B1F4B 100%)',
         fontFamily: '"Poppins", sans-serif',
         borderRadius: isMobile ? '20px' : '32px',
-        border: '1px solid rgba(189, 155, 59, 0.18)',
+        border: '1px solid rgba(255, 138, 0, 0.18)',
         boxShadow: '0 15px 35px rgba(6, 61, 51, 0.12)',
         boxSizing: 'border-box'
       }}>

@@ -172,13 +172,13 @@ export async function POST(req, { params }) {
 
         notifyAdmins({
           title: 'New Newsletter Subscriber 📧',
-          message: `${emailTrim} subscribed to Mykidzo drop announcements.`,
+          message: `${emailTrim} subscribed to My Cart drop announcements.`,
           type: 'new_subscriber',
           link: '/admin/dashboard?tab=leads-inbox'
         }).catch(console.error);
 
         return jsonResponse(subscriber, 201, {
-          message: 'Successfully subscribed to Mykidzo drop announcements!'
+          message: 'Successfully subscribed to My Cart drop announcements!'
         });
       }
 
@@ -208,13 +208,13 @@ export async function POST(req, { params }) {
 
       notifyAdmins({
         title: 'New Newsletter Subscriber 📧',
-        message: `${emailTrim} subscribed to Mykidzo drop announcements.`,
+        message: `${emailTrim} subscribed to My Cart drop announcements.`,
         type: 'new_subscriber',
         link: '/admin/dashboard?tab=leads-inbox'
       }).catch(console.error);
 
       return jsonResponse(subscriber, 201, {
-        message: 'Successfully subscribed to Mykidzo drop announcements!'
+        message: 'Successfully subscribed to My Cart drop announcements!'
       });
     } catch (err) {
       return errorResponse(err.message, 500);

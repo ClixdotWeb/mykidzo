@@ -105,7 +105,7 @@ export async function GET(req, { params }) {
         recentUsers
       };
 
-      // Clean up the specific Mykidzo Administrator test order (#568352) if present
+      // Clean up the specific My Cart Administrator test order (#568352) if present
       let cleanOrdersList = orders;
       try {
         const testOrder = (orders || []).find(o => {
@@ -453,7 +453,7 @@ export async function PUT(req, { params }) {
             id: b.id || b._id,
             image: b.image || '',
             mobileImage: b.mobileImage || '',
-            title: b.title || 'Mykidzo Banner',
+            title: b.title || 'My Cart Banner',
             subtitle: b.subtitle || '',
             description: b.description || '',
             link: b.link || '/products',
@@ -477,7 +477,7 @@ export async function PUT(req, { params }) {
             id: bannerId,
             image: b.image || '',
             mobileImage: b.mobileImage || '',
-            title: b.title || 'Mykidzo Banner',
+            title: b.title || 'My Cart Banner',
             subtitle: b.subtitle || '',
             description: b.description || '',
             link: b.link || '/products',

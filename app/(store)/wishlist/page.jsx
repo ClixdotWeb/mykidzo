@@ -32,7 +32,7 @@ const Wishlist = () => {
             width: '80px', 
             height: '80px', 
             borderRadius: '50%', 
-            backgroundColor: '#fdfbf9', 
+            backgroundColor: '#FFFAF6', 
             display: 'flex', 
             alignItems: 'center', 
             justifyContent: 'center',
@@ -40,7 +40,7 @@ const Wishlist = () => {
           }}>
             <Heart size={32} color="var(--color-primary)" fill="var(--color-primary)" />
           </div>
-          <h2 style={{ fontSize: '2rem', fontWeight: 900, marginBottom: '1rem', color: '#111' }}>Wishlist Access</h2>
+          <h2 style={{ fontSize: '2rem', fontWeight: 900, marginBottom: '1rem', color: '#0B1F4B' }}>Wishlist Access</h2>
           <p style={{ color: '#666', fontSize: '1.05rem', lineHeight: 1.6, marginBottom: '2.5rem' }}>
             Please log in to your account to view and manage your saved items.
           </p>

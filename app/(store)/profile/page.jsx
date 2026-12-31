@@ -525,7 +525,7 @@ export default function Profile() {
     const { default: autoTable } = await import('jspdf-autotable');
     const doc = new jsPDF();
     const settings = order.companyDetails || JSON.parse(localStorage.getItem('vaugun_invoice_settings')) || {
-      companyName: 'Mykidzo Store',
+      companyName: 'My Cart Store',
       companyStreet: 'Mullonkal building, Therthally, Alakode',
       companyCity: 'Kannur',
       companyState: 'Kerala',
@@ -536,7 +536,7 @@ export default function Profile() {
 
     // Header
     doc.setFontSize(20);
-    doc.setTextColor(10, 10, 10); // #0a0a0a
+    doc.setTextColor(11, 31, 75); // #0B1F4B
     doc.text(settings.companyName, 20, 20);
 
     doc.setFontSize(10);
@@ -601,7 +601,7 @@ export default function Profile() {
       startY: 100,
       head: [['Item Details', 'Qty', 'Unit Price', 'Total']],
       body: tableData,
-      headStyles: { fillColor: [10, 10, 10] },
+      headStyles: { fillColor: [11, 31, 75] },
       margin: { left: 20, right: 20 },
     });
 
@@ -626,7 +626,7 @@ export default function Profile() {
 
     doc.setFontSize(12);
     doc.setFont('helvetica', 'bold');
-    doc.setTextColor(10, 10, 10);
+    doc.setTextColor(11, 31, 75);
     doc.text(`Total Due: INR ${order.total?.toLocaleString('en-IN')}`, 190, currentY + 10, { align: 'right' });
 
     doc.save(`Invoice_${order.invoiceNumber || order._id}.pdf`);
@@ -819,7 +819,7 @@ export default function Profile() {
                         <div style={{
                           width: '100%',
                           height: '100%',
-                          background: '#0a0a0a',
+                          background: '#0B1F4B',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -851,7 +851,7 @@ export default function Profile() {
                     </div>
                     {uploading && (
                       <div style={{ position: 'absolute', inset: 0, backgroundColor: 'rgba(255,255,255,0.8)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                        <RefreshCcw size={20} className="animate-spin" color="#0a0a0a" />
+                        <RefreshCcw size={20} className="animate-spin" color="#0B1F4B" />
                       </div>
                     )}
                   </div>
@@ -865,20 +865,20 @@ export default function Profile() {
                     height: '80px',
                     margin: '0 auto 1rem',
                     borderRadius: '50%',
-                    background: 'linear-gradient(135deg, #f3e5d8 0%, #e8ceb9 100%)',
+                    background: 'linear-gradient(135deg, #FFE4D1 0%, #FFCBA8 100%)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    color: '#a24c1b',
+                    color: '#D64000',
                     border: '4px solid #fff',
-                    boxShadow: '0 8px 20px rgba(162, 76, 27, 0.15)'
+                    boxShadow: '0 8px 20px rgba(214, 64, 0, 0.15)'
                   }}>
                     <User size={38} />
                   </div>
                   <h3 style={{ fontSize: '1.1rem', fontWeight: 800, margin: '0 0 0.25rem 0', color: '#0f172a' }}>
                     Guest Customer
                   </h3>
-                  <p style={{ fontSize: '0.78rem', color: '#a24c1b', fontWeight: 700, margin: 0 }}>
+                  <p style={{ fontSize: '0.78rem', color: '#D64000', fontWeight: 700, margin: 0 }}>
                     Browser Cache Mode
                   </p>
                 </div>
@@ -903,19 +903,19 @@ export default function Profile() {
                       padding: '1rem',
                       borderRadius: '12px',
                       border: 'none',
-                      backgroundColor: activeTab === item.id ? '#fdf8f5' : 'transparent',
-                      color: activeTab === item.id ? '#0a0a0a' : '#475569',
+                      backgroundColor: activeTab === item.id ? '#FFF8F3' : 'transparent',
+                      color: activeTab === item.id ? '#0B1F4B' : '#475569',
                       cursor: 'pointer',
                       transition: 'all 0.2s ease',
                       textAlign: 'left'
                     }}
                   >
                     <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                      <span style={{ display: 'flex', color: activeTab === item.id ? '#0a0a0a' : '#94a3b8' }}>{item.icon}</span>
+                      <span style={{ display: 'flex', color: activeTab === item.id ? '#0B1F4B' : '#94a3b8' }}>{item.icon}</span>
                       <span style={{ fontWeight: 600, fontSize: '0.9rem' }}>{item.name}</span>
                     </div>
                     {item.count > 0 && (
-                      <span style={{ backgroundColor: activeTab === item.id ? '#0a0a0a' : '#e2e8f0', color: activeTab === item.id ? '#fff' : '#475569', padding: '0.1rem 0.5rem', borderRadius: '20px', fontSize: '0.7rem', fontWeight: 700 }}>{item.count}</span>
+                      <span style={{ backgroundColor: activeTab === item.id ? '#0B1F4B' : '#e2e8f0', color: activeTab === item.id ? '#fff' : '#475569', padding: '0.1rem 0.5rem', borderRadius: '20px', fontSize: '0.7rem', fontWeight: 700 }}>{item.count}</span>
                     )}
                   </button>
                 ))}
@@ -954,14 +954,14 @@ export default function Profile() {
                     padding: '0.95rem 1.25rem',
                     borderRadius: '12px',
                     border: 'none',
-                    backgroundColor: '#a24c1b',
+                    backgroundColor: '#D64000',
                     color: '#ffffff',
                     cursor: 'pointer',
                     width: '100%',
                     fontWeight: 700,
                     fontSize: '0.9rem',
                     textDecoration: 'none',
-                    boxShadow: '0 4px 14px rgba(162, 76, 27, 0.25)',
+                    boxShadow: '0 4px 14px rgba(214, 64, 0, 0.25)',
                     transition: 'all 0.2s',
                     textAlign: 'center',
                     boxSizing: 'border-box'
@@ -1012,7 +1012,7 @@ export default function Profile() {
                   borderRadius: '10px',
                   fontWeight: 600,
                   fontSize: '0.9rem',
-                  color: '#0a0a0a',
+                  color: '#0B1F4B',
                   cursor: 'pointer',
                   width: 'fit-content'
                 }}
@@ -1036,9 +1036,9 @@ export default function Profile() {
                     marginBottom: '1.5rem',
                     fontSize: '0.9rem',
                     fontWeight: 600,
-                    backgroundColor: message.type === 'error' ? '#fef2f2' : message.type === 'success' ? '#f0fdf4' : '#faf4ef',
-                    color: message.type === 'error' ? '#b91c1c' : message.type === 'success' ? '#15803d' : '#a24c1b',
-                    border: `1px solid ${message.type === 'error' ? '#fca5a5' : message.type === 'success' ? '#86efac' : '#e8ceb9'}`,
+                    backgroundColor: message.type === 'error' ? '#fef2f2' : message.type === 'success' ? '#f0fdf4' : '#FFF4EC',
+                    color: message.type === 'error' ? '#b91c1c' : message.type === 'success' ? '#15803d' : '#D64000',
+                    border: `1px solid ${message.type === 'error' ? '#fca5a5' : message.type === 'success' ? '#86efac' : '#FFCBA8'}`,
                     boxShadow: '0 4px 12px rgba(0,0,0,0.02)'
                   }}
                 >
@@ -1089,11 +1089,11 @@ export default function Profile() {
                         height: '64px',
                         margin: '0 auto 1.25rem',
                         borderRadius: '50%',
-                        backgroundColor: '#f3e5d8',
+                        backgroundColor: '#FFE4D1',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        color: '#a24c1b'
+                        color: '#D64000'
                       }}>
                         <User size={32} />
                       </div>
@@ -1108,13 +1108,13 @@ export default function Profile() {
                           to="/login"
                           style={{
                             padding: '0.75rem 1.5rem',
-                            backgroundColor: '#a24c1b',
+                            backgroundColor: '#D64000',
                             color: '#fff',
                             borderRadius: '10px',
                             fontWeight: 700,
                             fontSize: '0.88rem',
                             textDecoration: 'none',
-                            boxShadow: '0 4px 12px rgba(162, 76, 27, 0.2)'
+                            boxShadow: '0 4px 12px rgba(214, 64, 0, 0.2)'
                           }}
                         >
                           Login / Register
@@ -1191,7 +1191,7 @@ export default function Profile() {
                         <div style={{ borderTop: '1px solid #f1f5f9', paddingTop: '1.5rem', marginTop: '1rem' }}>
                           <button
                             type="submit"
-                            style={{ padding: '0.8rem 2rem', backgroundColor: '#0a0a0a', color: '#fff', borderRadius: '10px', border: 'none', fontWeight: 700, fontSize: '0.9rem', cursor: 'pointer', boxShadow: '0 4px 12px rgba(10, 10, 10, 0.2)' }}
+                            style={{ padding: '0.8rem 2rem', backgroundColor: '#0B1F4B', color: '#fff', borderRadius: '10px', border: 'none', fontWeight: 700, fontSize: '0.9rem', cursor: 'pointer', boxShadow: '0 4px 12px rgba(11, 31, 75, 0.2)' }}
                           >
                             Save Changes
                           </button>
@@ -1216,11 +1216,11 @@ export default function Profile() {
                       <span style={{
                         fontSize: '0.78rem',
                         fontWeight: 700,
-                        color: '#a24c1b',
-                        backgroundColor: '#faf4ef',
+                        color: '#D64000',
+                        backgroundColor: '#FFF4EC',
                         padding: '0.3rem 0.8rem',
                         borderRadius: '20px',
-                        border: '1px solid #e8ceb9'
+                        border: '1px solid #FFCBA8'
                       }}>
                         Guest Session
                       </span>
@@ -1235,27 +1235,27 @@ export default function Profile() {
                       gap: '1rem',
                       padding: '1.25rem 1.5rem',
                       borderRadius: '16px',
-                      backgroundColor: '#faf4ef',
-                      border: '1px solid #e8ceb9',
+                      backgroundColor: '#FFF4EC',
+                      border: '1px solid #FFCBA8',
                       marginBottom: '1.75rem',
-                      boxShadow: '0 4px 12px rgba(162, 76, 27, 0.06)'
+                      boxShadow: '0 4px 12px rgba(214, 64, 0, 0.06)'
                     }}>
                       <div style={{
                         width: '42px',
                         height: '42px',
                         borderRadius: '12px',
-                        backgroundColor: '#f3e5d8',
+                        backgroundColor: '#FFE4D1',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        color: '#a24c1b',
+                        color: '#D64000',
                         flexShrink: 0
                       }}>
                         <AlertTriangle size={22} />
                       </div>
                       <div style={{ flex: 1 }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.35rem', flexWrap: 'wrap' }}>
-                          <h4 style={{ margin: 0, fontSize: '0.98rem', fontWeight: 800, color: '#6b2c0d' }}>
+                          <h4 style={{ margin: 0, fontSize: '0.98rem', fontWeight: 800, color: '#A83200' }}>
                             Guest Orders Stored in Browser Cache
                           </h4>
                           <span style={{
@@ -1280,12 +1280,12 @@ export default function Profile() {
                             gap: '0.5rem',
                             padding: '0.6rem 1.25rem',
                             borderRadius: '10px',
-                            backgroundColor: '#a24c1b',
+                            backgroundColor: '#D64000',
                             color: '#ffffff',
                             fontWeight: 700,
                             fontSize: '0.84rem',
                             textDecoration: 'none',
-                            boxShadow: '0 4px 12px rgba(162, 76, 27, 0.25)',
+                            boxShadow: '0 4px 12px rgba(214, 64, 0, 0.25)',
                             transition: 'all 0.2s'
                           }}
                         >
@@ -1328,7 +1328,7 @@ export default function Profile() {
                           boxShadow: '0 2px 4px rgba(0,0,0,0.02)'
                         }}
                       >
-                        <Settings size={18} color={statusFilter !== 'All' ? '#0a0a0a' : '#94a3b8'} />
+                        <Settings size={18} color={statusFilter !== 'All' ? '#0B1F4B' : '#94a3b8'} />
                         {statusFilter === 'All' ? 'Filters' : statusFilter}
                       </button>
 
@@ -1371,8 +1371,8 @@ export default function Profile() {
                                     padding: '0.75rem 1rem',
                                     borderRadius: '10px',
                                     border: 'none',
-                                    backgroundColor: statusFilter === status ? '#fdf8f5' : 'transparent',
-                                    color: statusFilter === status ? '#0a0a0a' : '#475569',
+                                    backgroundColor: statusFilter === status ? '#FFF8F3' : 'transparent',
+                                    color: statusFilter === status ? '#0B1F4B' : '#475569',
                                     fontSize: '0.85rem',
                                     fontWeight: 600,
                                     cursor: 'pointer',
@@ -1401,7 +1401,7 @@ export default function Profile() {
                       <ShoppingBag size={48} color="#cbd5e1" style={{ marginBottom: '1rem' }} />
                       <h4 style={{ fontWeight: 700, margin: '0 0 0.5rem 0' }}>No orders found</h4>
                       <p style={{ fontSize: '0.85rem', color: '#64748b', marginBottom: '1.5rem' }}>Looks like you haven't placed any orders yet.</p>
-                      <Link to="/products" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: '#0a0a0a', fontWeight: 700, textDecoration: 'none', fontSize: '0.9rem' }}>
+                      <Link to="/products" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: '#0B1F4B', fontWeight: 700, textDecoration: 'none', fontSize: '0.9rem' }}>
                         Start Shopping <ArrowRight size={16} />
                       </Link>
                     </div>
@@ -1413,9 +1413,9 @@ export default function Profile() {
                         return (
                           <div key={order._id}
                             style={{
-                              backgroundColor: order.status === 'Delivered' ? '#f0fdf4' : order.status === 'Shipped' ? '#faf4ef' : order.status === 'Packed' ? '#faf4ef' : '#fffbeb',
+                              backgroundColor: order.status === 'Delivered' ? '#f0fdf4' : order.status === 'Shipped' ? '#FFF4EC' : order.status === 'Packed' ? '#FFF4EC' : '#fffbeb',
                               borderRadius: '16px',
-                              border: `1px solid ${order.status === 'Delivered' ? '#bbf7d0' : order.status === 'Shipped' ? '#e8ceb9' : order.status === 'Packed' ? '#e8ceb9' : '#fef08a'}`,
+                              border: `1px solid ${order.status === 'Delivered' ? '#bbf7d0' : order.status === 'Shipped' ? '#FFCBA8' : order.status === 'Packed' ? '#FFCBA8' : '#fef08a'}`,
                               overflow: 'hidden',
                               boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.025)',
                               transition: 'transform 0.2s, box-shadow 0.2s, background-color 0.2s',
@@ -1432,7 +1432,7 @@ export default function Profile() {
                             {/* Card Header: Order Metadata */}
                             <div className="order-card-header" style={{
                               backgroundColor: 'rgba(255, 255, 255, 0.45)',
-                              borderBottom: `1px solid ${order.status === 'Delivered' ? '#bbf7d0' : order.status === 'Shipped' ? '#e8ceb9' : order.status === 'Packed' ? '#e8ceb9' : '#fef08a'}`,
+                              borderBottom: `1px solid ${order.status === 'Delivered' ? '#bbf7d0' : order.status === 'Shipped' ? '#FFCBA8' : order.status === 'Packed' ? '#FFCBA8' : '#fef08a'}`,
                               backdropFilter: 'blur(4px)'
                             }}>
                               <div>
@@ -1443,7 +1443,7 @@ export default function Profile() {
                               </div>
                               <div>
                                 <span style={{ fontSize: '0.75rem', color: '#64748b', fontWeight: 600, textTransform: 'uppercase' }}>Total Amount</span>
-                                <div style={{ fontSize: '0.85rem', color: '#0a0a0a', fontWeight: 800 }}>
+                                <div style={{ fontSize: '0.85rem', color: '#0B1F4B', fontWeight: 800 }}>
                                   ₹{orderTotal.toLocaleString('en-IN')}
                                 </div>
                               </div>
@@ -1531,9 +1531,9 @@ export default function Profile() {
                                                 display: 'inline-flex',
                                                 alignItems: 'center',
                                                 gap: '0.25rem',
-                                                backgroundColor: '#faf4ef',
-                                                color: '#6b2c0d',
-                                                border: '1px solid #e8ceb9',
+                                                backgroundColor: '#FFF4EC',
+                                                color: '#A83200',
+                                                border: '1px solid #FFCBA8',
                                                 padding: '2px 8px',
                                                 borderRadius: '20px',
                                                 fontSize: '0.72rem',
@@ -1548,9 +1548,9 @@ export default function Profile() {
                                                 display: 'inline-flex',
                                                 alignItems: 'center',
                                                 gap: '0.25rem',
-                                                 backgroundColor: '#faf4ef',
-                                                color: '#a24c1b',
-                                                border: '1px solid #e8ceb9',
+                                                 backgroundColor: '#FFF4EC',
+                                                color: '#D64000',
+                                                border: '1px solid #FFCBA8',
                                                 padding: '2px 8px',
                                                 borderRadius: '20px',
                                                 fontSize: '0.72rem',
@@ -1574,11 +1574,11 @@ export default function Profile() {
                                       backgroundColor: 'rgba(255, 255, 255, 0.5)',
                                       borderRadius: '12px',
                                       padding: '1rem',
-                                      border: `1px solid ${order.status === 'Delivered' ? '#bbf7d0' : order.status === 'Shipped' ? '#e8ceb9' : order.status === 'Packed' ? '#e8ceb9' : '#fef08a'}`,
+                                      border: `1px solid ${order.status === 'Delivered' ? '#bbf7d0' : order.status === 'Shipped' ? '#FFCBA8' : order.status === 'Packed' ? '#FFCBA8' : '#fef08a'}`,
                                       marginTop: '0.5rem'
                                     }}>
                                       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '1rem', marginBottom: '0.5rem' }}>
-                                        <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0a0a0a' }}>
+                                        <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0B1F4B' }}>
                                           {reviewState.submitted ? '✓ Rated & Reviewed:' : 'Rate & Review this product:'}
                                         </span>
 
@@ -1592,8 +1592,8 @@ export default function Profile() {
                                                 width="20"
                                                 height="20"
                                                 viewBox="0 0 24 24"
-                                                fill={isFilled ? "#0a0a0a" : "none"}
-                                                stroke={isFilled ? "#0a0a0a" : "#cbd5e1"}
+                                                fill={isFilled ? "#0B1F4B" : "none"}
+                                                stroke={isFilled ? "#0B1F4B" : "#cbd5e1"}
                                                 strokeWidth="2"
                                                 strokeLinecap="round"
                                                 strokeLinejoin="round"
@@ -1647,7 +1647,7 @@ export default function Profile() {
                                             onClick={() => handleRateItem(order._id, item.name, ratingVal, commentVal)}
                                             style={{
                                               padding: '0.5rem 1rem',
-                                              backgroundColor: ratingVal ? '#0a0a0a' : '#cbd5e1',
+                                              backgroundColor: ratingVal ? '#0B1F4B' : '#cbd5e1',
                                               color: '#fff',
                                               border: 'none',
                                               borderRadius: '8px',
@@ -1800,7 +1800,7 @@ export default function Profile() {
                             {/* Card Footer: Status & Action */}
                             <div className="order-card-footer" style={{
                               backgroundColor: 'rgba(255, 255, 255, 0.45)',
-                              borderTop: `1px solid ${order.status === 'Delivered' ? '#bbf7d0' : order.status === 'Shipped' ? '#e8ceb9' : order.status === 'Packed' ? '#e8ceb9' : '#fef08a'}`,
+                              borderTop: `1px solid ${order.status === 'Delivered' ? '#bbf7d0' : order.status === 'Shipped' ? '#FFCBA8' : order.status === 'Packed' ? '#FFCBA8' : '#fef08a'}`,
                               backdropFilter: 'blur(4px)'
                             }}>
                               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
@@ -1808,7 +1808,7 @@ export default function Profile() {
                                   width: '8px',
                                   height: '8px',
                                   borderRadius: '50%',
-                                  backgroundColor: order.status === 'Delivered' ? '#a24c1b' : order.status === 'Shipped' ? '#b85820' : order.status === 'Packed' ? '#fb923c' : '#f59e0b'
+                                  backgroundColor: order.status === 'Delivered' ? '#D64000' : order.status === 'Shipped' ? '#E64A00' : order.status === 'Packed' ? '#fb923c' : '#f59e0b'
                                 }} />
                                 <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#475569' }}>
                                   Status: {order.status}
@@ -1864,7 +1864,7 @@ export default function Profile() {
                       <Heart size={48} color="#cbd5e1" style={{ marginBottom: '1rem' }} />
                       <h4 style={{ fontWeight: 700, margin: '0 0 0.5rem 0' }}>Wishlist is empty</h4>
                       <p style={{ fontSize: '0.85rem', color: '#64748b', marginBottom: '1.5rem' }}>Save items to your wishlist and they will appear here.</p>
-                      <Link to="/products" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: '#0a0a0a', fontWeight: 700, textDecoration: 'none', fontSize: '0.9rem' }}>
+                      <Link to="/products" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: '#0B1F4B', fontWeight: 700, textDecoration: 'none', fontSize: '0.9rem' }}>
                         Browse Products <ArrowRight size={16} />
                       </Link>
                     </div>
@@ -1965,13 +1965,13 @@ export default function Profile() {
                                     alignItems: 'center',
                                     justifyContent: 'center',
                                     padding: '0.7rem',
-                                    backgroundColor: '#0a0a0a',
+                                    backgroundColor: '#0B1F4B',
                                     color: '#fff',
                                     borderRadius: '12px',
                                     textDecoration: 'none',
                                     fontSize: '0.85rem',
                                     fontWeight: 700,
-                                    boxShadow: '0 4px 12px rgba(10, 10, 10, 0.2)',
+                                    boxShadow: '0 4px 12px rgba(11, 31, 75, 0.2)',
                                     transition: 'all 0.2s'
                                   }}
                                   onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.02)'}
@@ -1994,7 +1994,7 @@ export default function Profile() {
                                     cursor: 'pointer',
                                     transition: 'all 0.2s'
                                   }}
-                                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#f8fafc'; e.currentTarget.style.color = '#0a0a0a'; }}
+                                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#f8fafc'; e.currentTarget.style.color = '#0B1F4B'; }}
                                   onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#fff'; e.currentTarget.style.color = '#475569'; }}
                                 >
                                   <ShoppingBag size={20} />
@@ -2024,11 +2024,11 @@ export default function Profile() {
                         height: '64px',
                         margin: '0 auto 1.25rem',
                         borderRadius: '50%',
-                        backgroundColor: '#f3e5d8',
+                        backgroundColor: '#FFE4D1',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        color: '#a24c1b'
+                        color: '#D64000'
                       }}>
                         <Shield size={32} />
                       </div>
@@ -2043,13 +2043,13 @@ export default function Profile() {
                           to="/login"
                           style={{
                             padding: '0.75rem 1.5rem',
-                            backgroundColor: '#a24c1b',
+                            backgroundColor: '#D64000',
                             color: '#fff',
                             borderRadius: '10px',
                             fontWeight: 700,
                             fontSize: '0.88rem',
                             textDecoration: 'none',
-                            boxShadow: '0 4px 12px rgba(162, 76, 27, 0.2)'
+                            boxShadow: '0 4px 12px rgba(214, 64, 0, 0.2)'
                           }}
                         >
                           Login / Register
@@ -2101,9 +2101,9 @@ export default function Profile() {
                           />
                         </div>
 
-                        <div style={{ padding: '1.25rem', backgroundColor: '#faf4ef', border: '1px solid #e8ceb9', borderRadius: '12px', display: 'flex', gap: '1rem', alignItems: 'center' }}>
-                          <div style={{ color: '#a24c1b' }}><ShieldCheck size={24} /></div>
-                          <div style={{ fontSize: '0.85rem', color: '#6b2c0d', lineHeight: '1.4' }}>
+                        <div style={{ padding: '1.25rem', backgroundColor: '#FFF4EC', border: '1px solid #FFCBA8', borderRadius: '12px', display: 'flex', gap: '1rem', alignItems: 'center' }}>
+                          <div style={{ color: '#D64000' }}><ShieldCheck size={24} /></div>
+                          <div style={{ fontSize: '0.85rem', color: '#A83200', lineHeight: '1.4' }}>
                             <strong>Two-Factor Authentication</strong> is not enabled yet. We recommend enabling it for better security.
                           </div>
                         </div>
@@ -2111,7 +2111,7 @@ export default function Profile() {
                         <div style={{ borderTop: '1px solid #f1f5f9', paddingTop: '1.5rem', marginTop: '1rem' }}>
                           <button
                             type="submit"
-                            style={{ padding: '0.8rem 2rem', backgroundColor: '#0a0a0a', color: '#fff', borderRadius: '10px', border: 'none', fontWeight: 700, fontSize: '0.9rem', cursor: 'pointer', boxShadow: '0 4px 12px rgba(10, 10, 10, 0.2)' }}
+                            style={{ padding: '0.8rem 2rem', backgroundColor: '#0B1F4B', color: '#fff', borderRadius: '10px', border: 'none', fontWeight: 700, fontSize: '0.9rem', cursor: 'pointer', boxShadow: '0 4px 12px rgba(11, 31, 75, 0.2)' }}
                           >
                             Update Password
                           </button>
@@ -2137,11 +2137,11 @@ export default function Profile() {
                         height: '64px',
                         margin: '0 auto 1.25rem',
                         borderRadius: '50%',
-                        backgroundColor: '#f3e5d8',
+                        backgroundColor: '#FFE4D1',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        color: '#a24c1b'
+                        color: '#D64000'
                       }}>
                         <MapPin size={32} />
                       </div>
@@ -2156,13 +2156,13 @@ export default function Profile() {
                           to="/login"
                           style={{
                             padding: '0.75rem 1.5rem',
-                            backgroundColor: '#a24c1b',
+                            backgroundColor: '#D64000',
                             color: '#fff',
                             borderRadius: '10px',
                             fontWeight: 700,
                             fontSize: '0.88rem',
                             textDecoration: 'none',
-                            boxShadow: '0 4px 12px rgba(162, 76, 27, 0.2)'
+                            boxShadow: '0 4px 12px rgba(214, 64, 0, 0.2)'
                           }}
                         >
                           Login / Register
@@ -2204,9 +2204,9 @@ export default function Profile() {
                       onClick={handleOpenAddAddress}
                       style={{
                         display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem',
-                        padding: '0.65rem 1.25rem', backgroundColor: '#0a0a0a', color: '#fff',
+                        padding: '0.65rem 1.25rem', backgroundColor: '#0B1F4B', color: '#fff',
                         border: 'none', borderRadius: '12px', fontWeight: 700, fontSize: '0.85rem',
-                        cursor: 'pointer', boxShadow: '0 4px 12px rgba(10,10,10,0.15)', transition: 'all 0.2s',
+                        cursor: 'pointer', boxShadow: '0 4px 12px rgba(11, 31, 75,0.15)', transition: 'all 0.2s',
                         width: isMobile ? '100%' : 'auto'
                       }}
                       onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.03)'}
@@ -2226,11 +2226,11 @@ export default function Profile() {
                         exit={{ opacity: 0, y: -15, scale: 0.98 }}
                         style={{
                           backgroundColor: '#ffffff',
-                          border: `2px solid ${editingAddressId ? '#a24c1b' : '#0a0a0a'}`,
+                          border: `2px solid ${editingAddressId ? '#D64000' : '#0B1F4B'}`,
                           borderRadius: '24px',
                           padding: '2rem 1.75rem',
                           marginBottom: '2rem',
-                          boxShadow: '0 20px 40px rgba(10, 10, 10, 0.08)',
+                          boxShadow: '0 20px 40px rgba(11, 31, 75, 0.08)',
                           scrollMarginTop: '120px'
                         }}
                       >
@@ -2244,8 +2244,8 @@ export default function Profile() {
                               fontWeight: 800,
                               textTransform: 'uppercase',
                               letterSpacing: '1px',
-                              color: editingAddressId ? '#a24c1b' : '#16a34a',
-                              backgroundColor: editingAddressId ? '#f3e5d8' : '#dcfce7',
+                              color: editingAddressId ? '#D64000' : '#16a34a',
+                              backgroundColor: editingAddressId ? '#FFE4D1' : '#dcfce7',
                               padding: '0.25rem 0.75rem',
                               borderRadius: '100px',
                               marginBottom: '0.4rem'
@@ -2265,7 +2265,7 @@ export default function Profile() {
                               alignItems: 'center', justifyContent: 'center', cursor: 'pointer',
                               transition: 'all 0.2s'
                             }}
-                            onMouseEnter={e => { e.currentTarget.style.backgroundColor = '#0a0a0a'; e.currentTarget.style.color = '#ffffff'; }}
+                            onMouseEnter={e => { e.currentTarget.style.backgroundColor = '#0B1F4B'; e.currentTarget.style.color = '#ffffff'; }}
                             onMouseLeave={e => { e.currentTarget.style.backgroundColor = '#f1f5f9'; e.currentTarget.style.color = '#64748b'; }}
                           >
                             <X size={18} />
@@ -2291,8 +2291,8 @@ export default function Profile() {
                                   onClick={() => setAddrForm(f => ({ ...f, label: 'Home' }))}
                                   style={{
                                     display: 'inline-flex', alignItems: 'center',
-                                    padding: '0.4rem 1rem', borderRadius: '20px', border: `2px solid ${addrForm.label === 'Home' ? '#0a0a0a' : '#e2e8f0'}`,
-                                    backgroundColor: addrForm.label === 'Home' ? '#0a0a0a' : '#fff',
+                                    padding: '0.4rem 1rem', borderRadius: '20px', border: `2px solid ${addrForm.label === 'Home' ? '#0B1F4B' : '#e2e8f0'}`,
+                                    backgroundColor: addrForm.label === 'Home' ? '#0B1F4B' : '#fff',
                                     color: addrForm.label === 'Home' ? '#fff' : '#475569',
                                     fontWeight: 700, fontSize: '0.8rem', cursor: 'pointer', transition: 'all 0.15s'
                                   }}
@@ -2307,8 +2307,8 @@ export default function Profile() {
                                   onClick={() => setAddrForm(f => ({ ...f, label: 'Office' }))}
                                   style={{
                                     display: 'inline-flex', alignItems: 'center',
-                                    padding: '0.4rem 1rem', borderRadius: '20px', border: `2px solid ${addrForm.label === 'Office' ? '#0a0a0a' : '#e2e8f0'}`,
-                                    backgroundColor: addrForm.label === 'Office' ? '#0a0a0a' : '#fff',
+                                    padding: '0.4rem 1rem', borderRadius: '20px', border: `2px solid ${addrForm.label === 'Office' ? '#0B1F4B' : '#e2e8f0'}`,
+                                    backgroundColor: addrForm.label === 'Office' ? '#0B1F4B' : '#fff',
                                     color: addrForm.label === 'Office' ? '#fff' : '#475569',
                                     fontWeight: 700, fontSize: '0.8rem', cursor: 'pointer', transition: 'all 0.15s'
                                   }}
@@ -2326,8 +2326,8 @@ export default function Profile() {
                                       onClick={() => setAddrForm(f => ({ ...f, label: isOtherActive ? f.label : 'Friend / Family' }))}
                                       style={{
                                         display: 'inline-flex', alignItems: 'center',
-                                        padding: '0.4rem 1rem', borderRadius: '20px', border: `2px solid ${isOtherActive ? '#0a0a0a' : '#e2e8f0'}`,
-                                        backgroundColor: isOtherActive ? '#0a0a0a' : '#fff',
+                                        padding: '0.4rem 1rem', borderRadius: '20px', border: `2px solid ${isOtherActive ? '#0B1F4B' : '#e2e8f0'}`,
+                                        backgroundColor: isOtherActive ? '#0B1F4B' : '#fff',
                                         color: isOtherActive ? '#fff' : '#475569',
                                         fontWeight: 700, fontSize: '0.8rem', cursor: 'pointer', transition: 'all 0.15s'
                                       }}
@@ -2363,7 +2363,7 @@ export default function Profile() {
                                       outline: 'none',
                                       boxSizing: 'border-box'
                                     }}
-                                    onFocus={e => e.target.style.borderColor = '#0a0a0a'}
+                                    onFocus={e => e.target.style.borderColor = '#0B1F4B'}
                                     onBlur={e => e.target.style.borderColor = '#e2e8f0'}
                                   />
                                 </motion.div>
@@ -2378,7 +2378,7 @@ export default function Profile() {
                               <input type="text" placeholder="First name" value={addrForm.firstName}
                                 onChange={e => setAddrForm(f => ({ ...f, firstName: e.target.value }))}
                                 style={{ width: '100%', padding: '0.6rem 0.85rem', borderRadius: '8px', border: '1.5px solid #e2e8f0', backgroundColor: '#fff', fontSize: '0.88rem', outline: 'none', boxSizing: 'border-box' }}
-                                onFocus={e => e.target.style.borderColor = '#0a0a0a'}
+                                onFocus={e => e.target.style.borderColor = '#0B1F4B'}
                                 onBlur={e => e.target.style.borderColor = '#e2e8f0'}
                               />
                             </div>
@@ -2387,7 +2387,7 @@ export default function Profile() {
                               <input type="text" placeholder="Last name" value={addrForm.lastName}
                                 onChange={e => setAddrForm(f => ({ ...f, lastName: e.target.value }))}
                                 style={{ width: '100%', padding: '0.6rem 0.85rem', borderRadius: '8px', border: '1.5px solid #e2e8f0', backgroundColor: '#fff', fontSize: '0.88rem', outline: 'none', boxSizing: 'border-box' }}
-                                onFocus={e => e.target.style.borderColor = '#0a0a0a'}
+                                onFocus={e => e.target.style.borderColor = '#0B1F4B'}
                                 onBlur={e => e.target.style.borderColor = '#e2e8f0'}
                               />
                             </div>
@@ -2400,7 +2400,7 @@ export default function Profile() {
                               <input type="tel" placeholder="10-digit mobile" value={addrForm.phone}
                                 onChange={e => setAddrForm(f => ({ ...f, phone: e.target.value }))}
                                 style={{ width: '100%', padding: '0.6rem 0.85rem', borderRadius: '8px', border: '1.5px solid #e2e8f0', backgroundColor: '#fff', fontSize: '0.88rem', outline: 'none', boxSizing: 'border-box' }}
-                                onFocus={e => e.target.style.borderColor = '#0a0a0a'}
+                                onFocus={e => e.target.style.borderColor = '#0B1F4B'}
                                 onBlur={e => e.target.style.borderColor = '#e2e8f0'}
                               />
                             </div>
@@ -2409,7 +2409,7 @@ export default function Profile() {
                               <input type="email" placeholder="email@example.com" value={addrForm.email}
                                 onChange={e => setAddrForm(f => ({ ...f, email: e.target.value }))}
                                 style={{ width: '100%', padding: '0.6rem 0.85rem', borderRadius: '8px', border: '1.5px solid #e2e8f0', backgroundColor: '#fff', fontSize: '0.88rem', outline: 'none', boxSizing: 'border-box' }}
-                                onFocus={e => e.target.style.borderColor = '#0a0a0a'}
+                                onFocus={e => e.target.style.borderColor = '#0B1F4B'}
                                 onBlur={e => e.target.style.borderColor = '#e2e8f0'}
                               />
                             </div>
@@ -2421,7 +2421,7 @@ export default function Profile() {
                             <input type="text" placeholder="House no, Street name, Area" value={addrForm.street}
                               onChange={e => setAddrForm(f => ({ ...f, street: e.target.value }))}
                               style={{ width: '100%', padding: '0.6rem 0.85rem', borderRadius: '8px', border: '1.5px solid #e2e8f0', backgroundColor: '#fff', fontSize: '0.88rem', outline: 'none', boxSizing: 'border-box' }}
-                              onFocus={e => e.target.style.borderColor = '#0a0a0a'}
+                              onFocus={e => e.target.style.borderColor = '#0B1F4B'}
                               onBlur={e => e.target.style.borderColor = '#e2e8f0'}
                             />
                           </div>
@@ -2433,7 +2433,7 @@ export default function Profile() {
                               <input type="text" placeholder="Kochi" value={addrForm.city}
                                 onChange={e => setAddrForm(f => ({ ...f, city: e.target.value }))}
                                 style={{ width: '100%', padding: '0.6rem 0.85rem', borderRadius: '8px', border: '1.5px solid #e2e8f0', backgroundColor: '#fff', fontSize: '0.88rem', outline: 'none', boxSizing: 'border-box' }}
-                                onFocus={e => e.target.style.borderColor = '#0a0a0a'}
+                                onFocus={e => e.target.style.borderColor = '#0B1F4B'}
                                 onBlur={e => e.target.style.borderColor = '#e2e8f0'}
                               />
                             </div>
@@ -2443,7 +2443,7 @@ export default function Profile() {
                                 onClick={() => setAddrStateDropOpen(o => !o)}
                                 style={{
                                   padding: '0.6rem 0.85rem', borderRadius: '8px',
-                                  border: `1.5px solid ${addrStateDropOpen ? '#0a0a0a' : '#e2e8f0'}`,
+                                  border: `1.5px solid ${addrStateDropOpen ? '#0B1F4B' : '#e2e8f0'}`,
                                   backgroundColor: '#fff', fontSize: '0.88rem', cursor: 'pointer',
                                   display: 'flex', alignItems: 'center', justifyContent: 'space-between',
                                   color: addrForm.state ? '#111827' : '#9ca3af', userSelect: 'none'
@@ -2498,7 +2498,7 @@ export default function Profile() {
                               <input type="text" placeholder="670001" value={addrForm.pincode}
                                 onChange={e => setAddrForm(f => ({ ...f, pincode: e.target.value.replace(/\D/g, '').slice(0, 6) }))}
                                 style={{ width: '100%', padding: '0.6rem 0.85rem', borderRadius: '8px', border: '1.5px solid #e2e8f0', backgroundColor: '#fff', fontSize: '0.88rem', outline: 'none', boxSizing: 'border-box' }}
-                                onFocus={e => e.target.style.borderColor = '#0a0a0a'}
+                                onFocus={e => e.target.style.borderColor = '#0B1F4B'}
                                 onBlur={e => e.target.style.borderColor = '#e2e8f0'}
                               />
                             </div>
@@ -2511,7 +2511,7 @@ export default function Profile() {
                               onClick={handleSaveAddress}
                               style={{
                                 display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem',
-                                flex: 1, padding: '0.75rem', backgroundColor: '#0a0a0a', color: '#fff', border: 'none', borderRadius: '10px', fontWeight: 700, fontSize: '0.9rem', cursor: 'pointer', boxShadow: '0 4px 12px rgba(10,10,10,0.2)', transition: 'all 0.2s'
+                                flex: 1, padding: '0.75rem', backgroundColor: '#0B1F4B', color: '#fff', border: 'none', borderRadius: '10px', fontWeight: 700, fontSize: '0.9rem', cursor: 'pointer', boxShadow: '0 4px 12px rgba(11, 31, 75,0.2)', transition: 'all 0.2s'
                               }}
                               onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.01)'}
                               onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'}
@@ -2540,7 +2540,7 @@ export default function Profile() {
                       <p style={{ fontSize: '0.85rem', color: '#94a3b8', marginBottom: '1.5rem' }}>Add an address to checkout faster next time.</p>
                       <button
                         onClick={handleOpenAddAddress}
-                        style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.7rem 1.5rem', backgroundColor: '#0a0a0a', color: '#fff', border: 'none', borderRadius: '12px', fontWeight: 700, fontSize: '0.9rem', cursor: 'pointer' }}
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.7rem 1.5rem', backgroundColor: '#0B1F4B', color: '#fff', border: 'none', borderRadius: '12px', fontWeight: 700, fontSize: '0.9rem', cursor: 'pointer' }}
                       >
                         <Plus size={16} /> Add First Address
                       </button>
@@ -2553,13 +2553,13 @@ export default function Profile() {
                           <div
                             key={addr.id}
                             style={{
-                              backgroundColor: isBeingEdited ? '#faf4ef' : addr.isDefault ? '#fdf8f2' : '#fff',
-                              border: `2px solid ${isBeingEdited ? '#a24c1b' : addr.isDefault ? '#f5c97b' : '#e2e8f0'}`,
+                              backgroundColor: isBeingEdited ? '#FFF4EC' : addr.isDefault ? '#fdf8f2' : '#fff',
+                              border: `2px solid ${isBeingEdited ? '#D64000' : addr.isDefault ? '#f5c97b' : '#e2e8f0'}`,
                               borderRadius: '18px',
                               padding: '1.25rem',
                               position: 'relative',
                               transition: 'all 0.25s ease',
-                              boxShadow: isBeingEdited ? '0 0 0 4px rgba(162, 76, 27, 0.15)' : addr.isDefault ? '0 4px 20px rgba(245,201,123,0.2)' : '0 2px 8px rgba(0,0,0,0.04)'
+                              boxShadow: isBeingEdited ? '0 0 0 4px rgba(214, 64, 0, 0.15)' : addr.isDefault ? '0 4px 20px rgba(245,201,123,0.2)' : '0 2px 8px rgba(0,0,0,0.04)'
                             }}
                           >
                             {/* Label + Default Badge + Editing Badge */}
@@ -2588,8 +2588,8 @@ export default function Profile() {
                                   gap: '0.25rem',
                                   fontSize: '0.7rem',
                                   fontWeight: 800,
-                                  color: '#a24c1b',
-                                  backgroundColor: '#f3e5d8',
+                                  color: '#D64000',
+                                  backgroundColor: '#FFE4D1',
                                   padding: '2px 8px',
                                   borderRadius: '20px'
                                 }}>
@@ -2625,7 +2625,7 @@ export default function Profile() {
                               )}
                               <button
                                 onClick={() => handleOpenEditAddress(addr)}
-                                style={{ flex: 1, padding: '0.45rem', backgroundColor: isBeingEdited ? '#a24c1b' : '#faf4ef', color: isBeingEdited ? '#fff' : '#6b2c0d', border: `1px solid ${isBeingEdited ? '#a24c1b' : '#e8ceb9'}`, borderRadius: '8px', fontSize: '0.72rem', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.3rem' }}
+                                style={{ flex: 1, padding: '0.45rem', backgroundColor: isBeingEdited ? '#D64000' : '#FFF4EC', color: isBeingEdited ? '#fff' : '#A83200', border: `1px solid ${isBeingEdited ? '#D64000' : '#FFCBA8'}`, borderRadius: '8px', fontSize: '0.72rem', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.3rem' }}
                               >
                                 <Edit2 size={12} /> {isBeingEdited ? 'Editing' : 'Edit'}
                               </button>
@@ -2689,8 +2689,8 @@ export default function Profile() {
                                   onClick={() => setAddrForm(f => ({ ...f, label: 'Home' }))}
                                   style={{
                                     display: 'inline-flex', alignItems: 'center',
-                                    padding: '0.4rem 1rem', borderRadius: '20px', border: `2px solid ${addrForm.label === 'Home' ? '#0a0a0a' : '#e2e8f0'}`,
-                                    backgroundColor: addrForm.label === 'Home' ? '#0a0a0a' : '#fff',
+                                    padding: '0.4rem 1rem', borderRadius: '20px', border: `2px solid ${addrForm.label === 'Home' ? '#0B1F4B' : '#e2e8f0'}`,
+                                    backgroundColor: addrForm.label === 'Home' ? '#0B1F4B' : '#fff',
                                     color: addrForm.label === 'Home' ? '#fff' : '#475569',
                                     fontWeight: 700, fontSize: '0.8rem', cursor: 'pointer', transition: 'all 0.15s'
                                   }}
@@ -2705,8 +2705,8 @@ export default function Profile() {
                                   onClick={() => setAddrForm(f => ({ ...f, label: 'Office' }))}
                                   style={{
                                     display: 'inline-flex', alignItems: 'center',
-                                    padding: '0.4rem 1rem', borderRadius: '20px', border: `2px solid ${addrForm.label === 'Office' ? '#0a0a0a' : '#e2e8f0'}`,
-                                    backgroundColor: addrForm.label === 'Office' ? '#0a0a0a' : '#fff',
+                                    padding: '0.4rem 1rem', borderRadius: '20px', border: `2px solid ${addrForm.label === 'Office' ? '#0B1F4B' : '#e2e8f0'}`,
+                                    backgroundColor: addrForm.label === 'Office' ? '#0B1F4B' : '#fff',
                                     color: addrForm.label === 'Office' ? '#fff' : '#475569',
                                     fontWeight: 700, fontSize: '0.8rem', cursor: 'pointer', transition: 'all 0.15s'
                                   }}
@@ -2728,8 +2728,8 @@ export default function Profile() {
                                       }}
                                       style={{
                                         display: 'inline-flex', alignItems: 'center',
-                                        padding: '0.4rem 1rem', borderRadius: '20px', border: `2px solid ${isOtherActive ? '#0a0a0a' : '#e2e8f0'}`,
-                                        backgroundColor: isOtherActive ? '#0a0a0a' : '#fff',
+                                        padding: '0.4rem 1rem', borderRadius: '20px', border: `2px solid ${isOtherActive ? '#0B1F4B' : '#e2e8f0'}`,
+                                        backgroundColor: isOtherActive ? '#0B1F4B' : '#fff',
                                         color: isOtherActive ? '#fff' : '#475569',
                                         fontWeight: 700, fontSize: '0.8rem', cursor: 'pointer', transition: 'all 0.15s'
                                       }}
@@ -2767,7 +2767,7 @@ export default function Profile() {
                                       outline: 'none',
                                       boxSizing: 'border-box'
                                     }}
-                                    onFocus={e => e.target.style.borderColor = '#0a0a0a'}
+                                    onFocus={e => e.target.style.borderColor = '#0B1F4B'}
                                     onBlur={e => e.target.style.borderColor = '#e2e8f0'}
                                   />
                                 </motion.div>
@@ -2782,7 +2782,7 @@ export default function Profile() {
                               <input type="text" placeholder="First name" value={addrForm.firstName}
                                 onChange={e => setAddrForm(f => ({ ...f, firstName: e.target.value }))}
                                 style={{ width: '100%', padding: '0.6rem 0.85rem', borderRadius: '8px', border: '1.5px solid #e2e8f0', backgroundColor: '#fff', fontSize: '0.88rem', outline: 'none', boxSizing: 'border-box' }}
-                                onFocus={e => e.target.style.borderColor = '#0a0a0a'}
+                                onFocus={e => e.target.style.borderColor = '#0B1F4B'}
                                 onBlur={e => e.target.style.borderColor = '#e2e8f0'}
                               />
                             </div>
@@ -2791,7 +2791,7 @@ export default function Profile() {
                               <input type="text" placeholder="Last name" value={addrForm.lastName}
                                 onChange={e => setAddrForm(f => ({ ...f, lastName: e.target.value }))}
                                 style={{ width: '100%', padding: '0.6rem 0.85rem', borderRadius: '8px', border: '1.5px solid #e2e8f0', backgroundColor: '#fff', fontSize: '0.88rem', outline: 'none', boxSizing: 'border-box' }}
-                                onFocus={e => e.target.style.borderColor = '#0a0a0a'}
+                                onFocus={e => e.target.style.borderColor = '#0B1F4B'}
                                 onBlur={e => e.target.style.borderColor = '#e2e8f0'}
                               />
                             </div>
@@ -2804,7 +2804,7 @@ export default function Profile() {
                               <input type="tel" placeholder="10-digit mobile" value={addrForm.phone}
                                 onChange={e => setAddrForm(f => ({ ...f, phone: e.target.value.replace(/\D/g, '').slice(0, 10) }))}
                                 style={{ width: '100%', padding: '0.6rem 0.85rem', borderRadius: '8px', border: '1.5px solid #e2e8f0', backgroundColor: '#fff', fontSize: '0.88rem', outline: 'none', boxSizing: 'border-box' }}
-                                onFocus={e => e.target.style.borderColor = '#0a0a0a'}
+                                onFocus={e => e.target.style.borderColor = '#0B1F4B'}
                                 onBlur={e => e.target.style.borderColor = '#e2e8f0'}
                               />
                             </div>
@@ -2813,7 +2813,7 @@ export default function Profile() {
                               <input type="email" placeholder="email@example.com" value={addrForm.email}
                                 onChange={e => setAddrForm(f => ({ ...f, email: e.target.value }))}
                                 style={{ width: '100%', padding: '0.6rem 0.85rem', borderRadius: '8px', border: '1.5px solid #e2e8f0', backgroundColor: '#fff', fontSize: '0.88rem', outline: 'none', boxSizing: 'border-box' }}
-                                onFocus={e => e.target.style.borderColor = '#0a0a0a'}
+                                onFocus={e => e.target.style.borderColor = '#0B1F4B'}
                                 onBlur={e => e.target.style.borderColor = '#e2e8f0'}
                               />
                             </div>
@@ -2825,7 +2825,7 @@ export default function Profile() {
                             <input type="text" placeholder="Flat/House no., Building, Street name..." value={addrForm.street}
                               onChange={e => setAddrForm(f => ({ ...f, street: e.target.value }))}
                               style={{ width: '100%', padding: '0.6rem 0.85rem', borderRadius: '8px', border: '1.5px solid #e2e8f0', backgroundColor: '#fff', fontSize: '0.88rem', outline: 'none', boxSizing: 'border-box' }}
-                              onFocus={e => e.target.style.borderColor = '#0a0a0a'}
+                              onFocus={e => e.target.style.borderColor = '#0B1F4B'}
                               onBlur={e => e.target.style.borderColor = '#e2e8f0'}
                             />
                           </div>
@@ -2837,7 +2837,7 @@ export default function Profile() {
                               <input type="text" placeholder="Kochi" value={addrForm.city}
                                 onChange={e => setAddrForm(f => ({ ...f, city: e.target.value }))}
                                 style={{ width: '100%', padding: '0.6rem 0.85rem', borderRadius: '8px', border: '1.5px solid #e2e8f0', backgroundColor: '#fff', fontSize: '0.88rem', outline: 'none', boxSizing: 'border-box' }}
-                                onFocus={e => e.target.style.borderColor = '#0a0a0a'}
+                                onFocus={e => e.target.style.borderColor = '#0B1F4B'}
                                 onBlur={e => e.target.style.borderColor = '#e2e8f0'}
                               />
                             </div>
@@ -2847,7 +2847,7 @@ export default function Profile() {
                                 onClick={() => setAddrStateDropOpen(o => !o)}
                                 style={{
                                   padding: '0.6rem 0.85rem', borderRadius: '8px',
-                                  border: `1.5px solid ${addrStateDropOpen ? '#0a0a0a' : '#e2e8f0'}`,
+                                  border: `1.5px solid ${addrStateDropOpen ? '#0B1F4B' : '#e2e8f0'}`,
                                   backgroundColor: '#fff', fontSize: '0.88rem', cursor: 'pointer',
                                   display: 'flex', alignItems: 'center', justifyContent: 'space-between',
                                   color: addrForm.state ? '#111827' : '#9ca3af', userSelect: 'none'
@@ -2902,7 +2902,7 @@ export default function Profile() {
                               <input type="text" placeholder="670001" value={addrForm.pincode}
                                 onChange={e => setAddrForm(f => ({ ...f, pincode: e.target.value.replace(/\D/g, '').slice(0, 6) }))}
                                 style={{ width: '100%', padding: '0.6rem 0.85rem', borderRadius: '8px', border: '1.5px solid #e2e8f0', backgroundColor: '#fff', fontSize: '0.88rem', outline: 'none', boxSizing: 'border-box' }}
-                                onFocus={e => e.target.style.borderColor = '#0a0a0a'}
+                                onFocus={e => e.target.style.borderColor = '#0B1F4B'}
                                 onBlur={e => e.target.style.borderColor = '#e2e8f0'}
                               />
                             </div>
@@ -2915,7 +2915,7 @@ export default function Profile() {
                               onClick={handleSaveAddress}
                               style={{
                                 display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem',
-                                flex: 1, padding: '0.75rem', backgroundColor: '#0a0a0a', color: '#fff', border: 'none', borderRadius: '10px', fontWeight: 700, fontSize: '0.9rem', cursor: 'pointer', boxShadow: '0 4px 12px rgba(10,10,10,0.2)', transition: 'all 0.2s'
+                                flex: 1, padding: '0.75rem', backgroundColor: '#0B1F4B', color: '#fff', border: 'none', borderRadius: '10px', fontWeight: 700, fontSize: '0.9rem', cursor: 'pointer', boxShadow: '0 4px 12px rgba(11, 31, 75,0.2)', transition: 'all 0.2s'
                               }}
                               onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.01)'}
                               onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'}
@@ -3000,8 +3000,8 @@ export default function Profile() {
                       borderRadius: '100px',
                       fontSize: isMobile ? '0.7rem' : '0.75rem',
                       fontWeight: 800,
-                      backgroundColor: selectedOrder.status === 'Delivered' ? '#dcfce7' : selectedOrder.status === 'Shipped' ? '#f3e5d8' : selectedOrder.status === 'Packed' ? '#faf4ef' : '#fef3c7',
-                      color: selectedOrder.status === 'Delivered' ? '#166534' : selectedOrder.status === 'Shipped' ? '#8b3e14' : selectedOrder.status === 'Packed' ? '#a24c1b' : '#92400e'
+                      backgroundColor: selectedOrder.status === 'Delivered' ? '#dcfce7' : selectedOrder.status === 'Shipped' ? '#FFE4D1' : selectedOrder.status === 'Packed' ? '#FFF4EC' : '#fef3c7',
+                      color: selectedOrder.status === 'Delivered' ? '#166534' : selectedOrder.status === 'Shipped' ? '#B23400' : selectedOrder.status === 'Packed' ? '#D64000' : '#92400e'
                     }}>
                       {selectedOrder.status}
                     </span>
@@ -3016,7 +3016,7 @@ export default function Profile() {
                       left: isMobile ? '12.5%' : '1rem',
                       width: selectedOrder.status === 'Delivered' ? (isMobile ? '75%' : '100%') : selectedOrder.status === 'Shipped' ? (isMobile ? '50%' : '66%') : selectedOrder.status === 'Packed' ? (isMobile ? '25%' : '33%') : '0%',
                       height: '2px',
-                      backgroundColor: '#0a0a0a',
+                      backgroundColor: '#0B1F4B',
                       zIndex: 1,
                       transition: 'width 0.5s ease'
                     }} />
@@ -3033,8 +3033,8 @@ export default function Profile() {
                             width: '24px',
                             height: '24px',
                             borderRadius: '50%',
-                            backgroundColor: isActive ? '#0a0a0a' : '#fff',
-                            border: `2px solid ${isActive ? '#0a0a0a' : '#e2e8f0'}`,
+                            backgroundColor: isActive ? '#0B1F4B' : '#fff',
+                            border: `2px solid ${isActive ? '#0B1F4B' : '#e2e8f0'}`,
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
@@ -3208,9 +3208,9 @@ export default function Profile() {
                                 <span style={{
                                   display: 'inline-flex',
                                   alignItems: 'center',
-                                  backgroundColor: '#faf4ef',
-                                  color: '#6b2c0d',
-                                  border: '1px solid #e8ceb9',
+                                  backgroundColor: '#FFF4EC',
+                                  color: '#A83200',
+                                  border: '1px solid #FFCBA8',
                                   padding: '1px 5px',
                                   borderRadius: '20px',
                                   fontSize: isMobile ? '0.62rem' : '0.68rem',
@@ -3223,9 +3223,9 @@ export default function Profile() {
                                 <span style={{
                                   display: 'inline-flex',
                                   alignItems: 'center',
-                                  backgroundColor: '#faf4ef',
-                                  color: '#a24c1b',
-                                  border: '1px solid #e8ceb9',
+                                  backgroundColor: '#FFF4EC',
+                                  color: '#D64000',
+                                  border: '1px solid #FFCBA8',
                                   padding: '1px 5px',
                                   borderRadius: '20px',
                                   fontSize: isMobile ? '0.62rem' : '0.68rem',
@@ -3265,19 +3265,19 @@ export default function Profile() {
                         </div>
                         {discountVal > 0 && (
                           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
-                            <span style={{ fontSize: isMobile ? '0.75rem' : '0.8rem', color: '#a24c1b', fontWeight: 600 }}>Discount {selectedOrder.couponCode ? `(${selectedOrder.couponCode})` : ''}</span>
-                            <span style={{ fontSize: isMobile ? '0.75rem' : '0.8rem', fontWeight: 700, color: '#a24c1b' }}>-₹{discountVal.toLocaleString()}</span>
+                            <span style={{ fontSize: isMobile ? '0.75rem' : '0.8rem', color: '#D64000', fontWeight: 600 }}>Discount {selectedOrder.couponCode ? `(${selectedOrder.couponCode})` : ''}</span>
+                            <span style={{ fontSize: isMobile ? '0.75rem' : '0.8rem', fontWeight: 700, color: '#D64000' }}>-₹{discountVal.toLocaleString()}</span>
                           </div>
                         )}
                         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
                           <span style={{ fontSize: isMobile ? '0.75rem' : '0.8rem', color: '#64748b' }}>Shipping</span>
-                          <span style={{ fontSize: isMobile ? '0.75rem' : '0.8rem', fontWeight: 700, color: selectedOrder.shippingCharge > 0 ? '#1e293b' : '#a24c1b' }}>
+                          <span style={{ fontSize: isMobile ? '0.75rem' : '0.8rem', fontWeight: 700, color: selectedOrder.shippingCharge > 0 ? '#1e293b' : '#D64000' }}>
                             {selectedOrder.shippingCharge > 0 ? `₹${selectedOrder.shippingCharge.toLocaleString()}` : 'FREE'}
                           </span>
                         </div>
                         <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: isMobile ? '0.5rem' : '0.75rem', paddingTop: isMobile ? '0.5rem' : '0.75rem', borderTop: '1px dashed #e2e8f0' }}>
                           <span style={{ fontSize: isMobile ? '0.85rem' : '0.9rem', fontWeight: 800 }}>Total Paid</span>
-                          <span style={{ fontSize: isMobile ? '0.85rem' : '0.9rem', fontWeight: 800, color: '#0a0a0a' }}>₹{selectedOrder.total?.toLocaleString()}</span>
+                          <span style={{ fontSize: isMobile ? '0.85rem' : '0.9rem', fontWeight: 800, color: '#0B1F4B' }}>₹{selectedOrder.total?.toLocaleString()}</span>
                         </div>
                       </div>
                     );
@@ -3292,9 +3292,9 @@ export default function Profile() {
                   style={{
                     padding: isMobile ? '0.65rem 1.25rem' : '0.7rem 1.5rem',
                     borderRadius: '12px',
-                    border: '1px solid #0a0a0a',
+                    border: '1px solid #0B1F4B',
                     backgroundColor: '#fff',
-                    color: '#0a0a0a',
+                    color: '#0B1F4B',
                     fontWeight: 700,
                     fontSize: isMobile ? '0.8rem' : '0.85rem',
                     cursor: 'pointer',

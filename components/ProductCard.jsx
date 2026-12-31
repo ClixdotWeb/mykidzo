@@ -408,7 +408,7 @@ const ProductCard = ({ product: propProduct, activeSize }) => {
       >
         <img 
           src={getProductImage((activeTexture && activeTexture.image) ? activeTexture.image : ((activeColor && activeColor.image) ? activeColor.image : (product.image || (Array.isArray(product.images) && product.images[0]))))} 
-          alt={`${product.name} - MYKIDZO`} 
+          alt={`${product.name} - MY CART`} 
           width={300}
           height={300}
           loading="lazy"
@@ -606,7 +606,7 @@ const ProductCard = ({ product: propProduct, activeSize }) => {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                backgroundColor: '#FFC20E',
+                backgroundColor: '#FFB300',
                 color: '#111827',
                 borderRadius: '100px',
                 height: isMobile ? '36px' : '40px',
@@ -681,7 +681,7 @@ const ProductCard = ({ product: propProduct, activeSize }) => {
                   alignItems: 'center',
                   justifyContent: 'center',
                   gap: '0.35rem',
-                  backgroundColor: '#FFC20E',
+                  backgroundColor: '#FFB300',
                   color: '#111827',
                   borderRadius: '100px',
                   height: isMobile ? '36px' : '40px',
@@ -702,7 +702,7 @@ const ProductCard = ({ product: propProduct, activeSize }) => {
                   e.currentTarget.style.boxShadow = '0 6px 18px rgba(255, 194, 14, 0.45)';
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.backgroundColor = '#FFC20E';
+                  e.currentTarget.style.backgroundColor = '#FFB300';
                   e.currentTarget.style.transform = 'translateY(0)';
                   e.currentTarget.style.boxShadow = '0 4px 14px rgba(255, 194, 14, 0.35)';
                 }}

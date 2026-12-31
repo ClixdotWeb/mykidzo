@@ -67,7 +67,7 @@ const WhatsAppAssist = () => {
 
   if (!mounted) return null;
 
-  const whatsappUrl = "https://wa.me/918921852923?text=Hello%20Mykidzo!%20I'm%20visiting%20your%20website%20and%20have%20a%20question.";
+  const whatsappUrl = "https://wa.me/918921852923?text=Hello%20My%20Cart!%20I'm%20visiting%20your%20website%20and%20have%20a%20question.";
 
   return (
     <AnimatePresence>
@@ -123,7 +123,7 @@ const WhatsAppAssist = () => {
               box-shadow: 0 1px 2px rgba(0,0,0,0.2);
             }
             .mobile-wa-expanded-panel {
-              background: rgba(10, 10, 10, 0.94);
+              background: rgba(11, 31, 75, 0.94);
               backdrop-filter: blur(20px);
               -webkit-backdrop-filter: blur(20px);
               border: 1px solid rgba(255, 255, 255, 0.15);
