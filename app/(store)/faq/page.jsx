@@ -35,7 +35,7 @@ const FAQItem = ({ question, answer, isOpen, onClick }) => {
         <h3 style={{
           fontSize: 'clamp(1rem, 3.5vw, 1.25rem)',
           fontWeight: 700,
-          color: isOpen ? 'var(--color-primary)' : '#111',
+          color: isOpen ? 'var(--color-primary)' : '#0B1F4B',
           transition: 'color 0.3s ease',
           lineHeight: 1.4
         }}>
@@ -99,7 +99,7 @@ const defaultFaqs = [
   {
     category: "Returns & Exchanges",
     question: "What is your return and exchange policy?",
-    answer: "To maintain exclusivity and hygiene standards for our premium collections, Mykidzo enforces a strict No Returns & No Exchanges policy. All sales are final once processed and shipped."
+    answer: "To maintain exclusivity and hygiene standards for our premium collections, My Cart enforces a strict No Returns & No Exchanges policy. All sales are final once processed and shipped."
   },
   {
     category: "Returns & Exchanges",
@@ -128,8 +128,8 @@ const FAQ = () => {
   });
 
   useDocumentSEO({
-    title: 'Help & FAQs | Mykidzo - Brand Of Problem Solving',
-    description: 'Find answers to common questions about Mykidzo products, shipping, tracking, returns, and customer service.',
+    title: 'Help & FAQs | My Cart - Brand Of Problem Solving',
+    description: 'Find answers to common questions about My Cart products, shipping, tracking, returns, and customer service.',
     schema: {
       "@context": "https://schema.org",
       "@type": "FAQPage",
@@ -253,14 +253,14 @@ const FAQ = () => {
             style={{
               marginTop: 'clamp(5rem, 15vw, 10rem)',
               padding: 'clamp(3rem, 10vw, 6rem) clamp(1.25rem, 5vw, 3rem)',
-              backgroundColor: '#0a0a0a',
+              backgroundColor: '#0B1F4B',
               borderRadius: '40px',
               textAlign: 'center',
               position: 'relative',
               overflow: 'hidden',
               color: '#fff',
-              border: '1px solid rgba(189, 155, 59, 0.15)',
-              boxShadow: '0 20px 40px rgba(10, 10, 10, 0.15)'
+              border: '1px solid rgba(255, 138, 0, 0.15)',
+              boxShadow: '0 20px 40px rgba(11, 31, 75, 0.15)'
             }}
           >
             {/* Large Ghost Icon */}

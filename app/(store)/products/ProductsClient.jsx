@@ -155,12 +155,12 @@ const ProductList = () => {
   const categoryName = rawCategoryName.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ');
 
   const pageTitle = activeCategory === 'all'
-    ? `All Toys & Games | Mykidzo - Safe & Fun Toys for Kids`
-    : `${categoryName} Toys | Mykidzo - Safe & Fun Toys for Kids`;
+    ? `All Toys & Games | My Cart - Safe & Fun Toys for Kids`
+    : `${categoryName} Toys | My Cart - Safe & Fun Toys for Kids`;
 
   const pageDescription = activeCategory === 'all'
-    ? `Browse Mykidzo's full catalog of certified non-toxic toys, STEM kits, building blocks, puzzles, and games for kids of all ages.`
-    : `Explore Mykidzo's ${categoryName}. Safe, educational, and fun toys designed to inspire imagination and learning.`;
+    ? `Browse My Cart's full catalog of certified non-toxic toys, STEM kits, building blocks, puzzles, and games for kids of all ages.`
+    : `Explore My Cart's ${categoryName}. Safe, educational, and fun toys designed to inspire imagination and learning.`;
 
   useDocumentSEO({
     title: pageTitle,
@@ -513,7 +513,7 @@ const ProductList = () => {
               background: transparent;
               outline: none;
               font-family: inherit;
-              color: #2D2D2D;
+              color: #1E2B4A;
             }
             .store-search-btn {
               position: absolute;
@@ -710,7 +710,7 @@ const ProductList = () => {
                          borderRadius: '10px',
                          border: 'none',
                          backgroundColor: activeCategory === 'all' ? 'rgba(var(--color-primary-rgb), 0.06)' : 'transparent',
-                         color: activeCategory === 'all' ? 'var(--color-primary)' : '#2D2D2D',
+                         color: activeCategory === 'all' ? 'var(--color-primary)' : '#1E2B4A',
                          fontSize: '0.85rem',
                          fontWeight: activeCategory === 'all' ? 800 : 600,
                          textAlign: 'left',
@@ -739,7 +739,7 @@ const ProductList = () => {
                              borderRadius: '10px',
                              border: 'none',
                              backgroundColor: isSelected ? 'rgba(var(--color-primary-rgb), 0.06)' : 'transparent',
-                             color: isSelected ? 'var(--color-primary)' : '#2D2D2D',
+                             color: isSelected ? 'var(--color-primary)' : '#1E2B4A',
                              fontSize: '0.85rem',
                              fontWeight: isSelected ? 800 : 600,
                              textAlign: 'left',
@@ -813,7 +813,7 @@ const ProductList = () => {
                          borderRadius: '10px',
                          border: 'none',
                          backgroundColor: activeSize === 'all' ? 'rgba(var(--color-primary-rgb), 0.06)' : 'transparent',
-                         color: activeSize === 'all' ? 'var(--color-primary)' : '#2D2D2D',
+                         color: activeSize === 'all' ? 'var(--color-primary)' : '#1E2B4A',
                          fontSize: '0.85rem',
                          fontWeight: activeSize === 'all' ? 800 : 600,
                          textAlign: 'left',
@@ -842,7 +842,7 @@ const ProductList = () => {
                              borderRadius: '10px',
                              border: 'none',
                              backgroundColor: isSelected ? 'rgba(var(--color-primary-rgb), 0.06)' : 'transparent',
-                             color: isSelected ? 'var(--color-primary)' : '#2D2D2D',
+                             color: isSelected ? 'var(--color-primary)' : '#1E2B4A',
                              fontSize: '0.85rem',
                              fontWeight: isSelected ? 800 : 600,
                              textAlign: 'left',
@@ -923,7 +923,7 @@ const ProductList = () => {
                           borderRadius: '10px',
                           border: 'none',
                           backgroundColor: sortBy === option.id ? 'rgba(var(--color-primary-rgb), 0.06)' : 'transparent',
-                          color: sortBy === option.id ? 'var(--color-primary)' : '#2D2D2D',
+                          color: sortBy === option.id ? 'var(--color-primary)' : '#1E2B4A',
                           fontSize: '0.85rem',
                           fontWeight: sortBy === option.id ? 800 : 600,
                           textAlign: 'left',
@@ -1088,7 +1088,7 @@ const ProductList = () => {
               </svg>
             </div>
             <div>
-              <h2 style={{ margin: '0 0 0.5rem 0', fontWeight: 900, color: '#1a1a1a', fontSize: isMobile ? '1.35rem' : '1.6rem', letterSpacing: '-0.5px', lineHeight: 1.3 }}>
+              <h2 style={{ margin: '0 0 0.5rem 0', fontWeight: 900, color: '#14306B', fontSize: isMobile ? '1.35rem' : '1.6rem', letterSpacing: '-0.5px', lineHeight: 1.3 }}>
                 No Toys Found
               </h2>
               <p style={{ margin: '0 auto', fontSize: isMobile ? '0.88rem' : '0.95rem', color: '#64748b', lineHeight: 1.6, maxWidth: '340px' }}>
@@ -1112,7 +1112,7 @@ const ProductList = () => {
                     transition: 'all 0.25s ease'
                   }}
                 >
-                  View Mykidzo Store
+                  View My Cart Store
                 </button>
               )}
               <button
@@ -1206,7 +1206,7 @@ const styleTag = (
       background-color: #ffffff;
       font-size: 0.88rem;
       font-weight: 700;
-      color: #2D2D2D;
+      color: #1E2B4A;
       cursor: pointer;
       outline: none;
       font-family: inherit;

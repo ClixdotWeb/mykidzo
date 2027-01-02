@@ -82,7 +82,7 @@ export async function GET(req, { params }) {
 
   try {
     if (user.role === 'admin') {
-      // Purge the Mykidzo Administrator test order (#568352) if present, protecting Rasheed Muhammedkutty
+      // Purge the My Cart Administrator test order (#568352) if present, protecting Rasheed Muhammedkutty
       try {
         if (!isDatabaseConnected) {
           const initLen = memoryOrders.length;
@@ -363,7 +363,7 @@ export async function POST(req, { params }) {
     } else {
       // Fetch latest invoice_settings from database
       let invoiceSettings = {
-        companyName: 'Mykidzo Store',
+        companyName: 'My Cart Store',
         companyLogo: '',
         companyStreet: 'Kechery',
         companyCity: 'Thrissur District',
@@ -409,7 +409,7 @@ export async function POST(req, { params }) {
       }
 
       companyDetails = {
-        companyName: invoiceSettings.companyName || 'Mykidzo Store',
+        companyName: invoiceSettings.companyName || 'My Cart Store',
         companyLogo: invoiceSettings.companyLogo || '',
         companyStreet: invoiceSettings.companyStreet || 'Kechery',
         companyCity: invoiceSettings.companyCity || 'Thrissur District',

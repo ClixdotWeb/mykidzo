@@ -61,7 +61,7 @@ model Banner {
   id          String   @id @default(cuid())
   image       String   @default("")
   mobileImage String   @default("")
-  title       String   @default("Mykidzo Banner")
+  title       String   @default("My Cart Banner")
   subtitle    String   @default("")
   description String   @default("")
   link        String   @default("/products")

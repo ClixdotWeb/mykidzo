@@ -1,16 +1,16 @@
 
 
 :root {
-  --color-bg: #FAF8F5;
+  --color-bg: #FAFBFF;
   --color-surface: #ffffff;
-  --color-primary: #0a0a0a;
-  --color-primary-rgb: 10, 10, 10;
-  --color-secondary: #1a1a1a;
-  --color-accent: #0a0a0a;
-  --color-accent-hover: #333333;
-  --color-border: rgba(10, 10, 10, 0.08);
+  --color-primary: #0B1F4B;
+  --color-primary-rgb: 11, 31, 75;
+  --color-secondary: #14306B;
+  --color-accent: #D64000;
+  --color-accent-hover: #B23400;
+  --color-border: rgba(11, 31, 75, 0.08);
   --color-danger: #ef4444;
-  --color-success: #0a0a0a;
+  --color-success: #0B1F4B;
 
   --jewel-pastel-pink: #FFC5D3;
   --jewel-soft-pink: #FFCCD8;
@@ -42,7 +42,7 @@
   --mouse-y: 50%;
 }
 
-/* Mykidzo Jewels Theme Overrides - Signature Pastel Pink (#FFC5D3 & #FFCCD8) Aesthetic */
+/* My Cart Jewels Theme Overrides - Signature Pastel Pink (#FFC5D3 & #FFCCD8) Aesthetic */
 [data-theme="jewels"] {
   --color-bg: #FFF2F5; /* Ultra soft pastel silk background */
   --color-surface: #FFFFFF;
@@ -60,7 +60,7 @@
 }
 
 html {
-  background-color: #431407;
+  background-color: #0B1F4B;
 }
 
 [data-theme="jewels"] html {
@@ -218,7 +218,7 @@ img {
 
 .mk-section-title {
   margin: 0;
-  color: #0a0a0a;
+  color: #0B1F4B;
   font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
   font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem) !important;
   font-weight: 800;
@@ -277,9 +277,9 @@ img {
 }
 
 .btn-primary:hover {
-  background-color: #1a1a1a;
+  background-color: #14306B;
   transform: translateY(-2px);
-  box-shadow: 0 10px 25px -5px rgba(10, 10, 10, 0.4);
+  box-shadow: 0 10px 25px -5px rgba(11, 31, 75, 0.4);
 }
 
 .btn-accent {
@@ -290,7 +290,7 @@ img {
 .btn-accent:hover {
   background-color: var(--color-primary);
   transform: translateY(-2px);
-  box-shadow: 0 10px 25px -5px rgba(10, 10, 10, 0.4);
+  box-shadow: 0 10px 25px -5px rgba(11, 31, 75, 0.4);
 }
 
 .btn-outline {
@@ -321,7 +321,7 @@ img {
   top: -4px;
   right: -4px;
   background-color: #ffffff;
-  color: #0a0a0a;
+  color: #0B1F4B;
   font-size: 0.6rem;
   font-weight: 900;
   height: 18px;
@@ -331,7 +331,7 @@ img {
   align-items: center;
   justify-content: center;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-  border: 1.5px solid #0a0a0a;
+  border: 1.5px solid #0B1F4B;
   padding: 0;
   line-height: 1;
   z-index: 5;
@@ -373,7 +373,7 @@ img {
   height: 100vh;
   pointer-events: none;
   background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-      rgba(10, 10, 10, 0.05),
+      rgba(11, 31, 75, 0.05),
       transparent 80%);
   z-index: 100;
 }
@@ -465,7 +465,7 @@ img {
 
 .login-input:focus {
   border-color: var(--color-primary) !important;
-  box-shadow: 0 0 0 4px rgba(10, 10, 10, 0.1);
+  box-shadow: 0 0 0 4px rgba(11, 31, 75, 0.1);
 }
 
 @media (min-width: 1025px) {
@@ -745,7 +745,7 @@ img {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 1px;
-  color: #111;
+  color: #0B1F4B;
   box-shadow: 0 4px 10px rgba(0,0,0,0.05);
   width: fit-content;
   white-space: nowrap;
@@ -787,7 +787,7 @@ img {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #111;
+  color: #0B1F4B;
   border: none;
   cursor: pointer;
   box-shadow: 0 4px 10px rgba(0,0,0,0.05);
@@ -828,7 +828,7 @@ img {
 .product-card-title {
   font-size: 1rem; 
   font-weight: 600; 
-  color: #111; 
+  color: #0B1F4B; 
   margin-bottom: 0.4rem; 
   line-height: 1.2;
   letter-spacing: -0.2px;
@@ -859,8 +859,8 @@ img {
 .product-card-discount {
   font-size: 0.75rem; 
   font-weight: 700; 
-  color: #a24c1b;
-  background-color: #faf4ef;
+  color: #D64000;
+  background-color: #FFF4EC;
   padding: 0.15rem 0.5rem;
   border-radius: 6px;
   margin-left: auto;
@@ -878,7 +878,7 @@ img {
   font-size: 0.95rem;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 8px 20px -10px rgba(10, 10, 10, 0.3);
+  box-shadow: 0 8px 20px -10px rgba(11, 31, 75, 0.3);
 }
 
 /* Bento Grid Promo Section Desktop Layout (Untouched Desktop Behavior) */
@@ -908,7 +908,7 @@ img {
 .bento-card-black-story {
   grid-column: span 4 !important;
   grid-row: span 2 !important;
-  background-color: #111 !important;
+  background-color: #0B1F4B !important;
   padding: 1.5rem !important;
   justify-content: flex-end !important;
   color: #fff !important;
@@ -993,7 +993,7 @@ img {
   padding: 0.85rem 1rem;
   border-radius: 12px;
   text-decoration: none;
-  color: #0a0a0a;
+  color: #0B1F4B;
   transition: background-color 0.2s ease;
 }
 
@@ -1002,7 +1002,7 @@ img {
 }
 
 .nav-drawer-link svg {
-  color: #0a0a0a;
+  color: #0B1F4B;
 }
 
 /* Cart Drawer */
@@ -1956,7 +1956,7 @@ img {
     border-radius: 32px !important;
     padding: 3rem 1.75rem !important;
     margin-bottom: 3.5rem !important;
-    box-shadow: 0 25px 50px -12px rgba(10, 10, 10, 0.25) !important;
+    box-shadow: 0 25px 50px -12px rgba(11, 31, 75, 0.25) !important;
     border: 1px solid rgba(255, 255, 255, 0.08) !important;
     display: flex !important;
     flex-direction: column !important;
@@ -2509,7 +2509,7 @@ img {
 
 /* Chat Header */
 .wa-chat-header {
-  background: linear-gradient(135deg, #09090b 0%, #1e1b4b 100%); /* Deep dark indigo/slate */
+  background: linear-gradient(135deg, #0B1F4B 0%, #1e1b4b 100%); /* Deep dark indigo/slate */
   padding: 14px 16px;
   color: #ffffff;
   display: flex;
@@ -2856,7 +2856,7 @@ img {
    so the browser composites it on the GPU instead of repainting every frame
    (animating background-position repainted the whole footer ~60x a second). */
 .newsletter-animated-bg {
-  background-color: #8b3e14;
+  background-color: #B23400;
   position: relative;
   overflow: hidden;
   isolation: isolate;
@@ -2869,7 +2869,7 @@ img {
   left: 0;
   width: 400%;
   height: 400%;
-  background: linear-gradient(-45deg, #b85820, #a24c1b, #8b3e14, #5a240a, #b85820);
+  background: linear-gradient(-45deg, #14306B, #0B1F4B, #0F2A5F, #06132F, #14306B);
   animation: moving-gradient 12s ease infinite;
   will-change: transform;
   pointer-events: none;
@@ -2916,8 +2916,8 @@ img {
   background-color: #ffffff;
   border-radius: 20px;
   padding: 1.25rem 1.15rem;
-  border: 1px solid rgba(10, 10, 10, 0.05);
-  box-shadow: 0 8px 24px rgba(10, 10, 10, 0.02);
+  border: 1px solid rgba(11, 31, 75, 0.05);
+  box-shadow: 0 8px 24px rgba(11, 31, 75, 0.02);
   display: flex;
   align-items: center;
   gap: 0.85rem;
@@ -2992,9 +2992,9 @@ img {
 
 .sleek-features-bar {
   background: #ffffff;
-  border: 1px solid rgba(10, 10, 10, 0.07);
+  border: 1px solid rgba(11, 31, 75, 0.07);
   border-radius: 20px;
-  box-shadow: 0 10px 30px -10px rgba(10, 10, 10, 0.05), 0 2px 8px -2px rgba(10, 10, 10, 0.03);
+  box-shadow: 0 10px 30px -10px rgba(11, 31, 75, 0.05), 0 2px 8px -2px rgba(11, 31, 75, 0.03);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -3019,7 +3019,7 @@ img {
 }
 
 .sleek-feature-item:hover {
-  background-color: var(--theme-light-bg, rgba(10, 10, 10, 0.03));
+  background-color: var(--theme-light-bg, rgba(11, 31, 75, 0.03));
   transform: translateY(-2px);
 }
 
@@ -3027,8 +3027,8 @@ img {
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  background: var(--theme-bg, rgba(10, 10, 10, 0.05));
-  color: var(--theme-icon-color, var(--theme-color, #a24c1b));
+  background: var(--theme-bg, rgba(11, 31, 75, 0.05));
+  color: var(--theme-icon-color, var(--theme-color, #D64000));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3083,7 +3083,7 @@ img {
 .sleek-features-divider {
   width: 1px;
   height: 36px;
-  background: linear-gradient(180deg, rgba(10, 10, 10, 0.02) 0%, rgba(10, 10, 10, 0.09) 50%, rgba(10, 10, 10, 0.02) 100%);
+  background: linear-gradient(180deg, rgba(11, 31, 75, 0.02) 0%, rgba(11, 31, 75, 0.09) 50%, rgba(11, 31, 75, 0.02) 100%);
   flex-shrink: 0;
   margin: 0 0.2rem;
 }
@@ -3119,10 +3119,10 @@ img {
 .btn-primary,
 .btn-accent,
 .purchase-cart-btn {
-  background-color: #a24c1b !important;
+  background-color: #D64000 !important;
   color: #ffffff !important;
   font-weight: 800 !important;
-  box-shadow: 0 4px 14px rgba(162, 76, 27, 0.3) !important;
+  box-shadow: 0 4px 14px rgba(214, 64, 0, 0.3) !important;
   border: none !important;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
@@ -3130,17 +3130,17 @@ img {
 .btn-primary:hover,
 .btn-accent:hover,
 .purchase-cart-btn:hover {
-  background-color: #8b3e14 !important;
+  background-color: #B23400 !important;
   color: #ffffff !important;
-  box-shadow: 0 8px 22px rgba(162, 76, 27, 0.45) !important;
+  box-shadow: 0 8px 22px rgba(214, 64, 0, 0.45) !important;
   transform: translateY(-2px) !important;
 }
 
 /* For Buy Now / Outline Buttons (Streetwear Black contrast) */
 .btn-outline,
 .purchase-buy-btn {
-  border: 2px solid #09090b !important;
-  color: #09090b !important;
+  border: 2px solid #0B1F4B !important;
+  color: #0B1F4B !important;
   background-color: transparent !important;
   font-weight: 800 !important;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
@@ -3148,7 +3148,7 @@ img {
 
 .btn-outline:hover,
 .purchase-buy-btn:hover {
-  background-color: #09090b !important;
+  background-color: #0B1F4B !important;
   color: #ffffff !important;
 }
 

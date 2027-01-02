@@ -14,16 +14,16 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 
 export default function AboutPage() {
   useDocumentSEO({
-    title: 'About Mykidzo — Sparking Joy & Imagination',
-    description: 'Mykidzo is a premier kids & toys brand dedicated to child development, safe play, and inspiring young minds through STEM, creative building, and joyful discovery.',
+    title: 'About My Cart — Sparking Joy & Imagination',
+    description: 'My Cart is a premier kids & toys brand dedicated to child development, safe play, and inspiring young minds through STEM, creative building, and joyful discovery.',
     schema: {
       "@context": "https://schema.org",
       "@type": "AboutPage",
-      "name": "About Mykidzo",
-      "description": "Mykidzo is a premier kids & toys brand dedicated to child development, safe play, and inspiring young minds.",
+      "name": "About My Cart",
+      "description": "My Cart is a premier kids & toys brand dedicated to child development, safe play, and inspiring young minds.",
       "publisher": {
         "@type": "Organization",
-        "name": "Mykidzo",
+        "name": "My Cart",
         "slogan": "Play, Learn & Grow"
       }
     }
@@ -39,8 +39,8 @@ export default function AboutPage() {
   }, []);
 
   const stats = [
-    { value: '50,000+', label: 'Smiles Delivered', sub: 'Across 4,000+ Indian pincodes', icon: Smile, color: '#a24c1b', bg: 'rgba(162, 76, 27, 0.08)' },
-    { value: '100%', label: 'BIS Certified', sub: 'IS 9873 safety standard compliant', icon: ShieldCheck, color: '#a24c1b', bg: 'rgba(162, 76, 27, 0.08)' },
+    { value: '50,000+', label: 'Smiles Delivered', sub: 'Across 4,000+ Indian pincodes', icon: Smile, color: '#D64000', bg: 'rgba(214, 64, 0, 0.08)' },
+    { value: '100%', label: 'BIS Certified', sub: 'IS 9873 safety standard compliant', icon: ShieldCheck, color: '#D64000', bg: 'rgba(214, 64, 0, 0.08)' },
     { value: '4.9 / 5.0', label: 'Parent Love Rating', sub: 'Rated by 12,000+ happy parents', icon: Star, color: '#f59e0b', bg: 'rgba(245, 158, 11, 0.08)' },
     { value: '200+', label: 'Screen-Free Toys', sub: 'Designed for active discovery', icon: Sparkles, color: '#7c3aed', bg: 'rgba(124, 58, 237, 0.08)' }
   ];
@@ -51,10 +51,10 @@ export default function AboutPage() {
       tag: "Zero Compromise",
       desc: "Every toy is rigorously BIS certified (IS 9873), made with food-grade non-toxic dyes, BPA-free ABS polymers, and satin-smooth rounded edges.",
       icon: ShieldCheck,
-      color: "#a24c1b",
-      bg: "linear-gradient(135deg, rgba(162, 76, 27, 0.12) 0%, rgba(162, 76, 27, 0.02) 100%)",
-      borderColor: "rgba(162, 76, 27, 0.18)",
-      iconBg: "rgba(162, 76, 27, 0.1)"
+      color: "#D64000",
+      bg: "linear-gradient(135deg, rgba(214, 64, 0, 0.12) 0%, rgba(214, 64, 0, 0.02) 100%)",
+      borderColor: "rgba(214, 64, 0, 0.18)",
+      iconBg: "rgba(214, 64, 0, 0.1)"
     },
     {
       title: "STEM & Cognitive Growth",
@@ -96,15 +96,15 @@ export default function AboutPage() {
   ];
 
   return (
-    <div style={{ backgroundColor: '#FAF8F5', minHeight: '100vh', paddingBottom: '5rem', fontFamily: '"Poppins", -apple-system, BlinkMacSystemFont, sans-serif' }}>
+    <div style={{ backgroundColor: '#FAFBFF', minHeight: '100vh', paddingBottom: '5rem', fontFamily: '"Poppins", -apple-system, BlinkMacSystemFont, sans-serif' }}>
       {/* SubPage Header */}
       <SubPageHeader 
-        title="About Mykidzo" 
+        title="About My Cart" 
         subtitle="Where Wonder Begins & Imagination Takes Flight" 
       />
 
       <div className="mk-container">
-        <Breadcrumbs items={[{ name: 'About Mykidzo', url: '/about' }]} />
+        <Breadcrumbs items={[{ name: 'About My Cart', url: '/about' }]} />
         
         {/* HERO STORYTELLING BANNER */}
         <motion.div
@@ -116,11 +116,11 @@ export default function AboutPage() {
             marginBottom: '2.5rem',
             padding: isMobile ? '2.5rem 1.5rem' : '4rem 3.5rem',
             borderRadius: isMobile ? '24px' : '36px',
-            background: 'linear-gradient(135deg, #3d1205 0%, #541c09 40%, #7c2d12 75%, #6b2c0d 100%)',
+            background: 'linear-gradient(135deg, #06132F 0%, #0B1F4B 40%, #14306B 75%, #0B1F4B 100%)',
             color: '#ffffff',
             position: 'relative',
             overflow: 'hidden',
-            boxShadow: '0 25px 50px -12px rgba(67, 20, 7, 0.35)',
+            boxShadow: '0 25px 50px -12px rgba(11, 31, 75, 0.35)',
             boxSizing: 'border-box'
           }}
         >
@@ -132,7 +132,7 @@ export default function AboutPage() {
             width: '380px',
             height: '380px',
             borderRadius: '50%',
-            background: 'radial-gradient(circle, rgba(162, 76, 27, 0.3) 0%, rgba(162, 76, 27, 0) 70%)',
+            background: 'radial-gradient(circle, rgba(214, 64, 0, 0.3) 0%, rgba(214, 64, 0, 0) 70%)',
             filter: 'blur(40px)',
             pointerEvents: 'none'
           }} />
@@ -156,7 +156,7 @@ export default function AboutPage() {
               backgroundColor: 'rgba(255, 255, 255, 0.12)',
               border: '1px solid rgba(255, 255, 255, 0.2)',
               backdropFilter: 'blur(10px)',
-              color: '#e8ceb9',
+              color: '#FFCBA8',
               fontSize: '0.75rem',
               fontWeight: 800,
               padding: '0.35rem 1rem',
@@ -165,7 +165,7 @@ export default function AboutPage() {
               letterSpacing: '1.2px',
               marginBottom: '1.5rem'
             }}>
-              <Sparkles size={14} color="#b85820" /> THE MYKIDZO PHILOSOPHY
+              <Sparkles size={14} color="#E64A00" /> THE MY CART PHILOSOPHY
             </span>
 
             <h1 style={{
@@ -263,8 +263,8 @@ export default function AboutPage() {
                   backgroundColor: '#ffffff',
                   borderRadius: '22px',
                   padding: isMobile ? '1.25rem 1rem' : '1.5rem 1.25rem',
-                  border: '1px solid rgba(10, 10, 10, 0.06)',
-                  boxShadow: '0 8px 24px rgba(10, 10, 10, 0.03)',
+                  border: '1px solid rgba(11, 31, 75, 0.06)',
+                  boxShadow: '0 8px 24px rgba(11, 31, 75, 0.03)',
                   display: 'flex',
                   flexDirection: 'column',
                   gap: '0.6rem',
@@ -300,7 +300,7 @@ export default function AboutPage() {
           })}
         </div>
 
-        {/* THE MYKIDZO STORY - SPLIT NARRATIVE SECTION */}
+        {/* THE MY CART STORY - SPLIT NARRATIVE SECTION */}
         <div style={{
           display: 'grid',
           gridTemplateColumns: isMobile ? '1fr' : '1.2fr 0.8fr',
@@ -318,14 +318,14 @@ export default function AboutPage() {
               backgroundColor: '#ffffff',
               borderRadius: '28px',
               padding: isMobile ? '2rem 1.5rem' : '3rem',
-              border: '1px solid rgba(10, 10, 10, 0.06)',
-              boxShadow: '0 12px 35px rgba(10, 10, 10, 0.03)'
+              border: '1px solid rgba(11, 31, 75, 0.06)',
+              boxShadow: '0 12px 35px rgba(11, 31, 75, 0.03)'
             }}
           >
             <span style={{
               fontSize: '0.75rem',
               fontWeight: 800,
-              color: '#a24c1b',
+              color: '#D64000',
               textTransform: 'uppercase',
               letterSpacing: '1.5px',
               display: 'inline-block',
@@ -352,11 +352,11 @@ export default function AboutPage() {
             <blockquote style={{
               margin: '1.25rem 0',
               padding: '1.2rem 1.5rem',
-              backgroundColor: 'rgba(162, 76, 27, 0.05)',
-              borderLeft: '4px solid #a24c1b',
+              backgroundColor: 'rgba(214, 64, 0, 0.05)',
+              borderLeft: '4px solid #D64000',
               borderRadius: '0 16px 16px 0',
               fontStyle: 'italic',
-              color: '#6b2c0d',
+              color: '#A83200',
               fontSize: '1.02rem',
               lineHeight: 1.6,
               fontWeight: 600
@@ -365,11 +365,11 @@ export default function AboutPage() {
             </blockquote>
 
             <p style={{ fontSize: '0.96rem', lineHeight: 1.8, color: '#475569', marginBottom: '1rem' }}>
-              <strong>Mykidzo</strong> was founded with a fierce promise: to create toys that we, as passionate parents, would unconditionally trust in our own children’s hands. 
+              <strong>My Cart</strong> was founded with a fierce promise: to create toys that we, as passionate parents, would unconditionally trust in our own children’s hands. 
             </p>
 
             <p style={{ fontSize: '0.96rem', lineHeight: 1.8, color: '#475569', margin: 0 }}>
-              From sensory wooden Montessori toys for babies to magnetic architectural tiles, brain-boosting puzzles, and high-speed RC vehicles for energetic kids, each Mykidzo creation turns playtime into an extraordinary journey of self-discovery.
+              From sensory wooden Montessori toys for babies to magnetic architectural tiles, brain-boosting puzzles, and high-speed RC vehicles for energetic kids, each My Cart creation turns playtime into an extraordinary journey of self-discovery.
             </p>
           </motion.div>
 
@@ -380,11 +380,11 @@ export default function AboutPage() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
             style={{
-              background: 'linear-gradient(145deg, #ffffff 0%, #faf4ef 100%)',
+              background: 'linear-gradient(145deg, #ffffff 0%, #FFF4EC 100%)',
               borderRadius: '28px',
               padding: isMobile ? '2rem 1.5rem' : '2.75rem',
-              border: '1px solid rgba(162, 76, 27, 0.15)',
-              boxShadow: '0 15px 40px rgba(162, 76, 27, 0.08)',
+              border: '1px solid rgba(214, 64, 0, 0.15)',
+              boxShadow: '0 15px 40px rgba(214, 64, 0, 0.08)',
               display: 'flex',
               flexDirection: 'column',
               gap: '1.5rem'
@@ -395,20 +395,20 @@ export default function AboutPage() {
                 width: '48px',
                 height: '48px',
                 borderRadius: '16px',
-                background: 'linear-gradient(135deg, #c86528 0%, #a24c1b 100%)',
+                background: 'linear-gradient(135deg, #F25500 0%, #D64000 100%)',
                 color: '#ffffff',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                boxShadow: '0 6px 18px rgba(162, 76, 27, 0.3)'
+                boxShadow: '0 6px 18px rgba(214, 64, 0, 0.3)'
               }}>
                 <HeartHandshake size={26} />
               </div>
               <div>
                 <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0f172a', margin: 0 }}>
-                  The Mykidzo Seal
+                  The My Cart Seal
                 </h3>
-                <span style={{ fontSize: '0.78rem', color: '#a24c1b', fontWeight: 700 }}>
+                <span style={{ fontSize: '0.78rem', color: '#D64000', fontWeight: 700 }}>
                   Handpicked & Certified with Love
                 </span>
               </div>
@@ -421,7 +421,7 @@ export default function AboutPage() {
                     width: '22px',
                     height: '22px',
                     borderRadius: '50%',
-                    backgroundColor: '#a24c1b',
+                    backgroundColor: '#D64000',
                     color: '#ffffff',
                     display: 'flex',
                     alignItems: 'center',
@@ -442,10 +442,10 @@ export default function AboutPage() {
               padding: '1.25rem',
               borderRadius: '18px',
               backgroundColor: '#ffffff',
-              border: '1px dashed rgba(162, 76, 27, 0.3)',
+              border: '1px dashed rgba(214, 64, 0, 0.3)',
               textAlign: 'center'
             }}>
-              <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#a24c1b' }}>
+              <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#D64000' }}>
                 ⭐ 100% Satisfaction Guarantee
               </div>
               <p style={{ fontSize: '0.75rem', color: '#64748b', margin: '0.25rem 0 0 0' }}>
@@ -461,7 +461,7 @@ export default function AboutPage() {
             <span style={{
               fontSize: '0.75rem',
               fontWeight: 800,
-              color: '#a24c1b',
+              color: '#D64000',
               textTransform: 'uppercase',
               letterSpacing: '1.5px',
               display: 'inline-block',
@@ -509,7 +509,7 @@ export default function AboutPage() {
                     borderRadius: '24px',
                     padding: isMobile ? '1.75rem 1.25rem' : '2.25rem 2rem',
                     border: `1px solid ${p.borderColor}`,
-                    boxShadow: '0 10px 30px rgba(10, 10, 10, 0.03)',
+                    boxShadow: '0 10px 30px rgba(11, 31, 75, 0.03)',
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'space-between',
@@ -596,8 +596,8 @@ export default function AboutPage() {
               backgroundColor: '#ffffff',
               borderRadius: '26px',
               padding: isMobile ? '1.75rem 1.5rem' : '2.5rem',
-              border: '1px solid rgba(10, 10, 10, 0.06)',
-              boxShadow: '0 12px 35px rgba(10, 10, 10, 0.03)',
+              border: '1px solid rgba(11, 31, 75, 0.06)',
+              boxShadow: '0 12px 35px rgba(11, 31, 75, 0.03)',
               display: 'flex',
               flexDirection: 'column'
             }}
@@ -641,8 +641,8 @@ export default function AboutPage() {
               backgroundColor: '#ffffff',
               borderRadius: '26px',
               padding: isMobile ? '1.75rem 1.5rem' : '2.5rem',
-              border: '1px solid rgba(10, 10, 10, 0.06)',
-              boxShadow: '0 12px 35px rgba(10, 10, 10, 0.03)',
+              border: '1px solid rgba(11, 31, 75, 0.06)',
+              boxShadow: '0 12px 35px rgba(11, 31, 75, 0.03)',
               display: 'flex',
               flexDirection: 'column'
             }}
@@ -652,8 +652,8 @@ export default function AboutPage() {
                 width: '46px',
                 height: '46px',
                 borderRadius: '14px',
-                backgroundColor: 'rgba(162, 76, 27, 0.12)',
-                color: '#a24c1b',
+                backgroundColor: 'rgba(214, 64, 0, 0.12)',
+                color: '#D64000',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -662,7 +662,7 @@ export default function AboutPage() {
                 <Target size={24} />
               </div>
               <div>
-                <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#a24c1b', textTransform: 'uppercase', letterSpacing: '1px' }}>
+                <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#D64000', textTransform: 'uppercase', letterSpacing: '1px' }}>
                   OUR DAILY MISSION
                 </span>
                 <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#0f172a', margin: 0 }}>
@@ -685,11 +685,11 @@ export default function AboutPage() {
           transition={{ duration: 0.5 }}
           style={{
             borderRadius: isMobile ? '24px' : '32px',
-            background: 'linear-gradient(135deg, #c86528 0%, #a24c1b 50%, #8b3e14 100%)',
+            background: 'linear-gradient(135deg, #F25500 0%, #D64000 50%, #B23400 100%)',
             padding: isMobile ? '2.5rem 1.5rem' : '3.75rem 3rem',
             color: '#ffffff',
             textAlign: 'center',
-            boxShadow: '0 25px 50px -10px rgba(162, 76, 27, 0.35)',
+            boxShadow: '0 25px 50px -10px rgba(214, 64, 0, 0.35)',
             position: 'relative',
             overflow: 'hidden'
           }}
@@ -761,7 +761,7 @@ export default function AboutPage() {
                   padding: '1rem 2.25rem',
                   borderRadius: '100px',
                   backgroundColor: '#ffffff',
-                  color: '#a24c1b',
+                  color: '#D64000',
                   fontSize: '0.95rem',
                   fontWeight: 800,
                   textDecoration: 'none',

@@ -41,7 +41,7 @@ const GenderSelectionModal = ({ isOpen, onClose }) => {
           style={{
             width: '100%',
             maxWidth: '440px',
-            backgroundColor: '#0c0c0c',
+            backgroundColor: '#0B1F4B',
             border: '1px solid rgba(255, 255, 255, 0.1)',
             borderRadius: '28px',
             padding: '2.5rem 2rem',
@@ -59,7 +59,7 @@ const GenderSelectionModal = ({ isOpen, onClose }) => {
             transform: 'translateX(-50%)',
             width: '100%',
             height: '100%',
-            background: 'radial-gradient(circle at center, rgba(166, 124, 82, 0.1) 0%, transparent 70%)',
+            background: 'radial-gradient(circle at center, rgba(255, 106, 0, 0.1) 0%, transparent 70%)',
             pointerEvents: 'none'
           }} />
 
@@ -72,11 +72,11 @@ const GenderSelectionModal = ({ isOpen, onClose }) => {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.5rem',
-                backgroundColor: 'rgba(166, 124, 82, 0.1)',
-                border: '1px solid rgba(166, 124, 82, 0.2)',
+                backgroundColor: 'rgba(255, 106, 0, 0.1)',
+                border: '1px solid rgba(255, 106, 0, 0.2)',
                 borderRadius: '100px',
                 padding: '0.4rem 1rem',
-                color: '#a67c52',
+                color: '#D64000',
                 fontSize: '0.65rem',
                 fontWeight: 800,
                 letterSpacing: '1.5px',
@@ -84,7 +84,7 @@ const GenderSelectionModal = ({ isOpen, onClose }) => {
                 marginBottom: '1.5rem'
               }}
             >
-              <Sparkles size={10} /> Mykidzo EXPERIENCE
+              <Sparkles size={10} /> My Cart EXPERIENCE
             </motion.div>
             <h2 style={{
               fontSize: '1.75rem',

@@ -15,7 +15,7 @@ const generateToken = (id) => {
 async function getWelcomeMessage(name) {
   let couponsEnabled = true;
   let coupons = [
-    { code: 'MYKIDZO10', discountType: 'percentage', discountValue: 10, minPurchase: 500, usageLimit: 1, category: 'welcome' },
+    { code: 'MYCART10', discountType: 'percentage', discountValue: 10, minPurchase: 500, usageLimit: 1, category: 'welcome' },
     { code: 'KERALA500', discountType: 'fixed', discountValue: 500, minPurchase: 2000, usageLimit: 2, category: 'festival' },
     { code: 'FIRSTBUY', discountType: 'percentage', discountValue: 20, minPurchase: 1000, usageLimit: 3, category: 'welcome' }
   ];
@@ -48,7 +48,7 @@ async function getWelcomeMessage(name) {
       : `₹${welcomeCoupon.discountValue}`;
     return `We're thrilled to have you, ${name}! As a welcome gift, use coupon code ${welcomeCoupon.code} at checkout to claim ${discountStr} off your first purchase. 🥂`;
   } else {
-    return `We're thrilled to have you, ${name}! Welcome to the Mykidzo Club. Explore our latest smart products and trending deals. 🥂`;
+    return `We're thrilled to have you, ${name}! Welcome to the My Cart Club. Explore our latest smart products and trending deals. 🥂`;
   }
 }
 
@@ -118,7 +118,7 @@ export async function POST(req, { params }) {
         memoryNotifications.push({
           _id: 'notif_welcome_' + Date.now(),
           userId: newUser._id,
-          title: 'Welcome to the Mykidzo Club! ✨',
+          title: 'Welcome to the My Cart Club! ✨',
           message: welcomeMessage,
           type: 'welcome',
           read: false,
@@ -159,7 +159,7 @@ export async function POST(req, { params }) {
           const welcomeMessage = await getWelcomeMessage(name);
           await Notification.create({
             userId: user._id.toString(),
-            title: 'Welcome to the Mykidzo Club! ✨',
+            title: 'Welcome to the My Cart Club! ✨',
             message: welcomeMessage,
             type: 'welcome',
             link: '/products'
@@ -201,7 +201,7 @@ export async function POST(req, { params }) {
       const envAdminEmail = (process.env.ADMIN_EMAIL || 'admin@mykidzo.com').trim().toLowerCase();
       const envAdminPassword = process.env.ADMIN_PASSWORD || 'Mykidzo@2026';
       const envAdminPhone = (process.env.ADMIN_PHONE || '9876543210').trim();
-      const envAdminName = process.env.ADMIN_NAME || 'Mykidzo Administrator';
+      const envAdminName = process.env.ADMIN_NAME || 'My Cart Administrator';
 
       // Check if credentials match Primary Admin or Secondary Admin Credentials
       const isPrimaryAdminLogin = (
@@ -225,7 +225,7 @@ export async function POST(req, { params }) {
 
       if (isEnvAdminLogin) {
         const targetAdminEmail = isSecondaryAdminLogin ? 'mykidzoweb@gmail.com' : envAdminEmail;
-        const targetAdminName = isSecondaryAdminLogin ? 'Mykidzo' : envAdminName;
+        const targetAdminName = isSecondaryAdminLogin ? 'My Cart' : envAdminName;
         const targetAdminPhone = isSecondaryAdminLogin ? '' : envAdminPhone;
 
         if (!isDatabaseConnected) {
@@ -242,7 +242,7 @@ export async function POST(req, { params }) {
               phone: targetAdminPhone,
               password: bcrypt.hashSync(password, 10),
               role: 'admin',
-              avatar: 'https://ui-avatars.com/api/?name=MK&background=4caf50&color=fff&bold=true',
+              avatar: 'https://ui-avatars.com/api/?name=MC&background=4caf50&color=fff&bold=true',
               createdAt: new Date().toISOString()
             };
             memoryUsers.push(user);
@@ -277,7 +277,7 @@ export async function POST(req, { params }) {
             phone: targetAdminPhone || '',
             password: password,
             role: 'admin',
-            avatar: 'https://ui-avatars.com/api/?name=MK&background=4caf50&color=fff&bold=true'
+            avatar: 'https://ui-avatars.com/api/?name=MC&background=4caf50&color=fff&bold=true'
           });
         } else {
           user.role = 'admin';

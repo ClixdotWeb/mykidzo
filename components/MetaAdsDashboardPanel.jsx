@@ -401,7 +401,7 @@ export default function MetaAdsDashboardPanel({ token, triggerToast, isMobile })
                       padding: '0.35rem 0.75rem',
                       borderRadius: '6px',
                       border: 'none',
-                      backgroundColor: dateRange === range ? '#000000' : 'transparent',
+                      backgroundColor: dateRange === range ? '#0B1F4B' : 'transparent',
                       color: dateRange === range ? '#ffffff' : '#4b5563',
                       fontSize: '0.75rem',
                       fontWeight: 600,
@@ -887,7 +887,7 @@ export default function MetaAdsDashboardPanel({ token, triggerToast, isMobile })
                       padding: '0.3rem 0.6rem',
                       borderRadius: '6px',
                       border: 'none',
-                      backgroundColor: eventFilter === evt ? '#000000' : 'transparent',
+                      backgroundColor: eventFilter === evt ? '#0B1F4B' : 'transparent',
                       color: eventFilter === evt ? '#ffffff' : '#4b5563',
                       fontSize: '0.72rem',
                       fontWeight: 600,
@@ -1218,7 +1218,7 @@ export default function MetaAdsDashboardPanel({ token, triggerToast, isMobile })
                 gap: '1rem'
               }}>
                 {[
-                  { key: 'isActive', label: 'Master Pixel Tracking', desc: 'Enable global Meta Pixel tracking on MYKIDZO.' },
+                  { key: 'isActive', label: 'Master Pixel Tracking', desc: 'Enable global Meta Pixel tracking on MY CART.' },
                   { key: 'enableCapi', label: 'Server-Side CAPI Dispatch', desc: 'Forward events directly to Meta Conversions API.' },
                   { key: 'autoTrackPageView', label: 'Track Page Views (PageView)', desc: 'Fires whenever any page is loaded or navigated.' },
                   { key: 'autoTrackViewContent', label: 'Track Product Views (ViewContent)', desc: 'Fires when customer opens a product details page.' },
@@ -1520,7 +1520,7 @@ export default function MetaAdsDashboardPanel({ token, triggerToast, isMobile })
                   display: 'flex',
                   alignItems: 'center',
                   gap: '0.4rem',
-                  backgroundColor: copiedUrl ? '#10b981' : '#000000',
+                  backgroundColor: copiedUrl ? '#10b981' : '#0B1F4B',
                   color: '#ffffff',
                   border: 'none',
                   padding: '0.45rem 1rem',

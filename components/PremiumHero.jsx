@@ -261,7 +261,7 @@ const PremiumHero = ({ banners: initialBanners }) => {
       style={{
         width: '100%',
         position: 'relative',
-        backgroundColor: '#a24c1b',
+        backgroundColor: '#D64000',
         overflow: 'hidden',
         boxSizing: 'border-box'
       }}
@@ -425,7 +425,7 @@ const PremiumHero = ({ banners: initialBanners }) => {
               )}
               <img
                 src={cleanDesktop || cleanMobile || '/assets/banners/toy_frame_banner.jpg'}
-                alt={currentSlide.title || 'Mykidzo Banner'}
+                alt={currentSlide.title || 'My Cart Banner'}
                 loading="eager"
                 fetchPriority="high"
                 decoding="async"

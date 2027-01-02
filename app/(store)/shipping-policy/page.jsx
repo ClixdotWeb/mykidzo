@@ -21,16 +21,16 @@ const ShippingPolicy = () => {
   });
 
   useDocumentSEO({
-    title: 'Shipping & Delivery Policy | Mykidzo',
+    title: 'Shipping & Delivery Policy | My Cart',
     description: 'Learn about our shipping rates, delivery partners, order tracking details, and estimated delivery timelines.',
     schema: {
       "@context": "https://schema.org",
       "@type": "WebPage",
-      "name": "Shipping Policy - Mykidzo",
+      "name": "Shipping Policy - My Cart",
       "description": "Learn about our shipping rates, carrier partnerships, and South/Rest of India transit timelines.",
       "publisher": {
         "@type": "Organization",
-        "name": "Mykidzo",
+        "name": "My Cart",
         "url": typeof window !== 'undefined' ? window.location.origin : 'https://mykidzo.com'
       }
     }
@@ -90,11 +90,11 @@ const ShippingPolicy = () => {
                 border: '1px solid #f0f0f0',
                 flexWrap: 'wrap'
               }}>
-                <div style={{ width: '50px', height: '50px', borderRadius: '12px', backgroundColor: '#faf5ff', border: '1px solid rgba(10, 10, 10, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                  <Truck size={24} color="#0a0a0a" />
+                <div style={{ width: '50px', height: '50px', borderRadius: '12px', backgroundColor: '#faf5ff', border: '1px solid rgba(11, 31, 75, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <Truck size={24} color="#0B1F4B" />
                 </div>
                 <div style={{ flex: 1, minWidth: '260px' }}>
-                  <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#111', marginBottom: '1rem', marginTop: '0.2rem' }}>
+                  <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#0B1F4B', marginBottom: '1rem', marginTop: '0.2rem' }}>
                     {shippingPolicySettings.ratesTitle}
                   </h2>
                   <p style={{ color: '#444', lineHeight: 1.8, fontSize: '1.05rem', margin: 0, whiteSpace: 'pre-line' }}>
@@ -113,11 +113,11 @@ const ShippingPolicy = () => {
                 border: '1px solid #f0f0f0',
                 flexWrap: 'wrap'
               }}>
-                <div style={{ width: '50px', height: '50px', borderRadius: '12px', backgroundColor: '#faf5ff', border: '1px solid rgba(10, 10, 10, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                  <ShieldCheck size={24} color="#0a0a0a" />
+                <div style={{ width: '50px', height: '50px', borderRadius: '12px', backgroundColor: '#faf5ff', border: '1px solid rgba(11, 31, 75, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <ShieldCheck size={24} color="#0B1F4B" />
                 </div>
                 <div style={{ flex: 1, minWidth: '260px' }}>
-                  <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#111', marginBottom: '1rem', marginTop: '0.2rem' }}>
+                  <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#0B1F4B', marginBottom: '1rem', marginTop: '0.2rem' }}>
                     {shippingPolicySettings.carrierTitle}
                   </h2>
                   <p style={{ color: '#444', lineHeight: 1.8, fontSize: '1.05rem', margin: 0, whiteSpace: 'pre-line' }}>
@@ -136,11 +136,11 @@ const ShippingPolicy = () => {
                 border: '1px solid #f0f0f0',
                 flexWrap: 'wrap'
               }}>
-                <div style={{ width: '50px', height: '50px', borderRadius: '12px', backgroundColor: '#faf5ff', border: '1px solid rgba(10, 10, 10, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                  <Clock size={24} color="#0a0a0a" />
+                <div style={{ width: '50px', height: '50px', borderRadius: '12px', backgroundColor: '#faf5ff', border: '1px solid rgba(11, 31, 75, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <Clock size={24} color="#0B1F4B" />
                 </div>
                 <div style={{ flex: 1, minWidth: '260px' }}>
-                  <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#111', marginBottom: '1rem', marginTop: '0.2rem' }}>
+                  <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#0B1F4B', marginBottom: '1rem', marginTop: '0.2rem' }}>
                     {shippingPolicySettings.timeframesTitle}
                   </h2>
                   <p style={{ color: '#444', lineHeight: 1.8, fontSize: '1.05rem', margin: 0, whiteSpace: 'pre-line' }}>

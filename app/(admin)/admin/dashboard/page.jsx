@@ -1028,11 +1028,11 @@ const AdminDashboard = () => {
   // Persistent Invoice Layout Settings State
   const [invoiceSettings, setInvoiceSettings] = useState(() => {
     const defaults = {
-      companyName: 'Mykidzo',
+      companyName: 'My Cart',
       companyLogo: '',
-      menStoreName: 'Mykidzo MEN',
+      menStoreName: 'My Cart MEN',
       menStoreLogo: '',
-      womenStoreName: 'Mykidzo WOMEN',
+      womenStoreName: 'My Cart WOMEN',
       womenStoreLogo: '',
       companyStreet: 'Kechery',
       companyCity: 'Thrissur District',
@@ -1062,7 +1062,7 @@ const AdminDashboard = () => {
     window.dispatchEvent(new CustomEvent('logo_updated'));
   }, [invoiceSettings]);
 
-  // One-time migration: sync and update company name, shipping customer ID and Mykidzo contact details
+  // One-time migration: sync and update company name, shipping customer ID and My Cart contact details
   useEffect(() => {
     const saved = localStorage.getItem('vaugun_invoice_settings');
     if (saved) {
@@ -1090,8 +1090,8 @@ const AdminDashboard = () => {
           updated.companyCity = 'Thrissur District';
           needsUpdate = true;
         }
-        if (parsed.companyName !== 'Mykidzo') {
-          updated.companyName = 'Mykidzo';
+        if (parsed.companyName !== 'My Cart') {
+          updated.companyName = 'My Cart';
           needsUpdate = true;
         }
         if (needsUpdate) {
@@ -1105,10 +1105,10 @@ const AdminDashboard = () => {
   // Dynamic Feature Cards Settings State (Home page bottom section)
   const [featureCards, setFeatureCards] = useState(() => {
     const defaults = [
-      { title: 'Best prices & offers', desc: 'Orders ₹600 or more', icon: 'Flame', bg: 'rgba(181, 231, 109, 0.08)' },
-      { title: 'Free delivery', desc: '24/7 amazing services', icon: 'Truck', bg: 'rgba(189, 155, 59, 0.08)' },
-      { title: 'Great daily deals', desc: 'When you sign up', icon: 'Sparkles', bg: 'rgba(10, 10, 10, 0.06)' },
-      { title: 'Wide assortment', desc: 'Mega Discounts', icon: 'Sprout', bg: 'rgba(181, 231, 109, 0.08)' }
+      { title: 'Best prices & offers', desc: 'Orders ₹600 or more', icon: 'Flame', bg: 'rgba(255, 179, 0, 0.08)' },
+      { title: 'Free delivery', desc: '24/7 amazing services', icon: 'Truck', bg: 'rgba(255, 138, 0, 0.08)' },
+      { title: 'Great daily deals', desc: 'When you sign up', icon: 'Sparkles', bg: 'rgba(11, 31, 75, 0.06)' },
+      { title: 'Wide assortment', desc: 'Mega Discounts', icon: 'Sprout', bg: 'rgba(255, 179, 0, 0.08)' }
     ];
     if (typeof window === 'undefined') return defaults;
     const saved = localStorage.getItem('vaugun_feature_cards');
@@ -1727,7 +1727,7 @@ const AdminDashboard = () => {
                     id: `banner_${Date.now()}`,
                     image: '',
                     mobileImage: '',
-                    title: 'Mykidzo Banner',
+                    title: 'My Cart Banner',
                     subtitle: '',
                     description: '',
                     buttonText: 'Shop Now',
@@ -2566,12 +2566,12 @@ const AdminDashboard = () => {
 
   // Offer Popup / Welcome Banner Settings State & Handlers
   const [offerPopupSettings, setOfferPopupSettings] = useState(() => {
-    if (typeof window === 'undefined') return { enabled: true, imageUrl: '', redirectUrl: '', delaySeconds: 10, title: 'WELCOME OFFER', couponCode: 'MYKIDZO10' };
+    if (typeof window === 'undefined') return { enabled: true, imageUrl: '', redirectUrl: '', delaySeconds: 10, title: 'WELCOME OFFER', couponCode: 'MYCART10' };
     const saved = localStorage.getItem('vaugun_offer_popup_settings');
     if (saved) {
       try { return JSON.parse(saved); } catch (e) {}
     }
-    return { enabled: true, imageUrl: '', redirectUrl: '', delaySeconds: 10, title: 'WELCOME OFFER', couponCode: 'MYKIDZO10' };
+    return { enabled: true, imageUrl: '', redirectUrl: '', delaySeconds: 10, title: 'WELCOME OFFER', couponCode: 'MYCART10' };
   });
 
   const [isUploadingPopupImage, setIsUploadingPopupImage] = useState(false);
@@ -2705,10 +2705,10 @@ const AdminDashboard = () => {
   // Dynamic Theme Settings State
   const [themeSettings, setThemeSettings] = useState(() => {
     const defaults = {
-      menPrimaryColor: '#0a0a0a',
-      menAccentColor: '#0a0a0a',
-      womenPrimaryColor: '#0a0a0a',
-      womenAccentColor: '#0a0a0a'
+      menPrimaryColor: '#0B1F4B',
+      menAccentColor: '#D64000',
+      womenPrimaryColor: '#0B1F4B',
+      womenAccentColor: '#D64000'
     };
     if (typeof window === 'undefined') return defaults;
     const saved = localStorage.getItem('vaugun_theme_settings');
@@ -2720,6 +2720,7 @@ const AdminDashboard = () => {
           parsed.menPrimaryColor === '#8b5e3c' || 
           parsed.womenPrimaryColor === '#2d6a4f' || 
           parsed.menAccentColor === '#a67c52' ||
+          parsed.menAccentColor === '#0a0a0a' ||
           !parsed.menPrimaryColor
         ) {
           localStorage.removeItem('vaugun_theme_settings');
@@ -2845,7 +2846,7 @@ const AdminDashboard = () => {
       : (order.productName || 'Apparel Package');
 
     const customerId = settings?.shippingCustomerId || '1283488482';
-    const compName = settings?.companyName || 'Mykidzo';
+    const compName = settings?.companyName || 'My Cart';
     const compStreet = settings?.companyStreet || 'Kechery';
     const compCity = settings?.companyCity || 'Thrissur District';
     const compPin = settings?.companyPin || '680 501';
@@ -3046,7 +3047,7 @@ const AdminDashboard = () => {
     const printWindow = window.open('', '_blank');
     const savedSettingsStr = localStorage.getItem('vaugun_invoice_settings');
     const invoiceSettings = savedSettingsStr ? JSON.parse(savedSettingsStr) : {
-      companyName: 'Mykidzo',
+      companyName: 'My Cart',
       companyLogo: '',
       companyStreet: 'Kechery',
       companyCity: 'Thrissur District',
@@ -3073,7 +3074,7 @@ const AdminDashboard = () => {
               ${invoiceSettings.companyLogo ? `
                 <img src="${invoiceSettings.companyLogo}" alt="${invoiceSettings.companyName}" style="max-height: 40px; max-width: 160px; object-fit: contain; margin-bottom: 0.4rem;" />
               ` : `
-                <div style="font-size: 1.15rem; font-weight: 800; color: #a67c52; letter-spacing: -0.2px; margin-bottom: 0.35rem;">${invoiceSettings.companyName}</div>
+                <div style="font-size: 1.15rem; font-weight: 800; color: #D64000; letter-spacing: -0.2px; margin-bottom: 0.35rem;">${invoiceSettings.companyName}</div>
               `}
               <div style="font-size: 0.72rem; color: #4b5563; display: flex; flex-direction: column; gap: 0.15rem; line-height: 1.3;">
                 <span>${invoiceSettings.companyStreet}</span>
@@ -3083,7 +3084,7 @@ const AdminDashboard = () => {
               </div>
             </div>
             <div style="text-align: right;">
-              <span style="font-size: 0.55rem; font-weight: 900; letter-spacing: 1px; color: #a67c52; background-color: #fdfbf9; padding: 0.25rem 0.60rem; border-radius: 9999px; text-transform: uppercase;">Tax Invoice</span>
+              <span style="font-size: 0.55rem; font-weight: 900; letter-spacing: 1px; color: #D64000; background-color: #FFFAF6; padding: 0.25rem 0.60rem; border-radius: 9999px; text-transform: uppercase;">Tax Invoice</span>
               <h2 style="font-size: 0.9rem; font-weight: 800; color: #111827; margin: 0.75rem 0 0.15rem 0;">Invoice No: ${order.invoiceNumber || 'INV000000'}</h2>
               <div style="font-size: 0.75rem; color: #4b5563;">Date: ${order.date || ''}</div>
               <div style="font-size: 0.65rem; color: #9ca3af; margin-top: 0.25rem;">Order Reference: ${order._id}</div>
@@ -3160,7 +3161,7 @@ const AdminDashboard = () => {
 
               <div style="display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 900; color: #111827; border-top: 1px dashed #e5e7eb; padding-top: 0.5rem; margin-top: 0.25rem;">
                 <span>Total Order Amount</span>
-                <span style="color: #a67c52;">₹${order.total?.toLocaleString('en-IN')}</span>
+                <span style="color: #D64000;">₹${order.total?.toLocaleString('en-IN')}</span>
               </div>
               ${(order.isPartialCod || order.paymentMethod === 'Cash on Delivery') ? (() => {
                 const totalAmt = Number(order.total) || 0;
@@ -5056,7 +5057,7 @@ const AdminDashboard = () => {
   if (loading) {
     return (
       <div style={{ height: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', backgroundColor: '#f9fafb', color: '#111827', gap: '1rem', fontFamily: '"Poppins", sans-serif' }}>
-        <Loader2 size={40} color={themeSettings.menAccentColor || "#a67c52"} className="animate-spin" />
+        <Loader2 size={40} color={themeSettings.menAccentColor || "#D64000"} className="animate-spin" />
         <p style={{ fontWeight: 600, fontSize: '0.875rem', color: '#4b5563' }}>Loading Dashboard...</p>
       </div>
     );
@@ -5188,7 +5189,7 @@ const AdminDashboard = () => {
               <img src={invoiceSettings.companyLogo} alt="Logo" style={{ width: '32px', height: '32px', objectFit: 'contain' }} />
             )}
             <div>
-              <h2 style={{ fontSize: '1.05rem', fontWeight: 700, color: '#ffffff', margin: 0, letterSpacing: '-0.3px' }}>Mykidzo</h2>
+              <h2 style={{ fontSize: '1.05rem', fontWeight: 700, color: '#ffffff', margin: 0, letterSpacing: '-0.3px' }}>My Cart</h2>
               <span style={{ fontSize: '0.675rem', fontWeight: 600, color: 'rgba(255, 255, 255, 0.7)', textTransform: 'uppercase', display: 'block', marginTop: '1px' }}>Admin Panel</span>
             </div>
           </div>
@@ -5472,7 +5473,7 @@ const AdminDashboard = () => {
                   <span style={{ fontWeight: 700, color: '#111827', fontSize: '0.95rem' }}>Notifications</span>
                   <span style={{
                     backgroundColor: 'rgba(139, 94, 60, 0.1)',
-                    color: '#8b5e3c',
+                    color: '#B23400',
                     fontSize: '0.7rem',
                     fontWeight: 700,
                     padding: '0.15rem 0.5rem',
@@ -5490,7 +5491,7 @@ const AdminDashboard = () => {
                       background: 'none',
                       border: 'none',
                       cursor: 'pointer',
-                      color: audioEnabled ? '#8b5e3c' : '#9ca3af',
+                      color: audioEnabled ? '#B23400' : '#9ca3af',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -5567,7 +5568,7 @@ const AdminDashboard = () => {
                 ) : (
                   notifications.map((notif) => {
                     let Icon = Bell;
-                    let iconColor = '#8b5e3c';
+                    let iconColor = '#B23400';
                     let iconBg = 'rgba(139, 94, 60, 0.08)';
                     
                     if (notif.type === 'new_order') {
@@ -5630,7 +5631,7 @@ const AdminDashboard = () => {
                             width: '6px',
                             height: '6px',
                             borderRadius: '50%',
-                            backgroundColor: '#8b5e3c'
+                            backgroundColor: '#B23400'
                           }} />
                         )}
                         
@@ -5713,7 +5714,7 @@ const AdminDashboard = () => {
                     gap: '0.5rem',
                     background: 'none',
                     border: 'none',
-                    color: '#8b5e3c',
+                    color: '#B23400',
                     fontSize: '0.78rem',
                     fontWeight: 700,
                     cursor: 'pointer',
@@ -5810,7 +5811,7 @@ const AdminDashboard = () => {
       {actionLoading && (
         <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(255,255,255,0.7)', zIndex: 99999, display: 'flex', alignItems: 'center', justifyContent: 'center', backdropFilter: 'blur(1px)' }}>
           <div style={{ backgroundColor: '#fff', padding: '1.5rem 2.5rem', borderRadius: '12px', border: '1px solid #e5e7eb', display: 'flex', alignItems: 'center', gap: '0.75rem', boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1)' }}>
-            <Loader2 size={20} color={themeSettings.menAccentColor || "#a67c52"} className="animate-spin" />
+            <Loader2 size={20} color={themeSettings.menAccentColor || "#D64000"} className="animate-spin" />
             <div style={{ fontWeight: 600, fontSize: '0.875rem', color: '#111827' }}>Processing request...</div>
           </div>
         </div>
@@ -5820,7 +5821,7 @@ const AdminDashboard = () => {
       {!isMobile && (
         <aside style={{
           width: '260px',
-          backgroundColor: themeSettings.menPrimaryColor || '#8b5e3c',
+          backgroundColor: themeSettings.menPrimaryColor || '#B23400',
           padding: '2rem 1.25rem',
           position: 'fixed',
           top: 0,
@@ -5835,7 +5836,7 @@ const AdminDashboard = () => {
       {/* Mobile Top Header */}
       {isMobile && (
         <header style={{
-          backgroundColor: themeSettings.menPrimaryColor || '#8b5e3c',
+          backgroundColor: themeSettings.menPrimaryColor || '#B23400',
           padding: '0.75rem 1.25rem',
           display: 'flex',
           alignItems: 'center',
@@ -5896,7 +5897,7 @@ const AdminDashboard = () => {
                 bottom: 0,
                 left: 0,
                 width: '260px',
-                backgroundColor: themeSettings.menPrimaryColor || '#8b5e3c',
+                backgroundColor: themeSettings.menPrimaryColor || '#B23400',
                 padding: '2rem 1.25rem',
                 zIndex: 1001,
                 display: 'flex',
@@ -5908,7 +5909,7 @@ const AdminDashboard = () => {
                   {invoiceSettings.companyLogo && (
                     <img src={invoiceSettings.companyLogo} alt="Logo" style={{ width: '24px', height: '24px', objectFit: 'contain' }} />
                   )}
-                  <span style={{ fontWeight: 700, fontSize: '0.95rem', color: '#ffffff' }}>Mykidzo Admin</span>
+                  <span style={{ fontWeight: 700, fontSize: '0.95rem', color: '#ffffff' }}>My Cart Admin</span>
                 </div>
                 <button
                   onClick={() => setIsSidebarOpen(false)}
@@ -5982,7 +5983,7 @@ const AdminDashboard = () => {
                 }}
                 style={{
                   padding: '0.5rem 1rem',
-                  backgroundColor: '#0a0a0a',
+                  backgroundColor: '#0B1F4B',
                   color: '#ffffff',
                   border: 'none',
                   borderRadius: '6px',
@@ -5995,8 +5996,8 @@ const AdminDashboard = () => {
                   alignItems: 'center',
                   gap: '0.4rem'
                 }}
-                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#1a1a1a'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#0a0a0a'; }}
+                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#14306B'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#0B1F4B'; }}
               >
                 <CheckCircle2 size={16} /> Save Changes
               </button>
@@ -6053,7 +6054,7 @@ const AdminDashboard = () => {
                         padding: '0.4rem 0.8rem',
                         borderRadius: '6px',
                         border: 'none',
-                        backgroundColor: dashboardDateRange === range ? '#000000' : 'transparent',
+                        backgroundColor: dashboardDateRange === range ? '#0B1F4B' : 'transparent',
                         color: dashboardDateRange === range ? '#ffffff' : '#4b5563',
                         fontSize: '0.75rem',
                         fontWeight: 600,
@@ -6071,7 +6072,7 @@ const AdminDashboard = () => {
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem', marginBottom: '2rem' }}>
 
                 {/* Total Revenue KPI (Advanced Vibrant UI) */}
-                <div style={{ background: `linear-gradient(135deg, ${themeSettings.menAccentColor || "#a67c52"} 0%, ${themeSettings.menPrimaryColor || "#8b5e3c"} 100%)`, border: '1px solid rgba(255,255,255,0.1)', borderRadius: '16px', padding: '1.5rem', boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.3)', display: 'flex', flexDirection: 'column', gap: '0.5rem', color: '#ffffff', position: 'relative', overflow: 'hidden' }}>
+                <div style={{ background: `linear-gradient(135deg, ${themeSettings.menAccentColor || "#D64000"} 0%, ${themeSettings.menPrimaryColor || "#B23400"} 100%)`, border: '1px solid rgba(255,255,255,0.1)', borderRadius: '16px', padding: '1.5rem', boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.3)', display: 'flex', flexDirection: 'column', gap: '0.5rem', color: '#ffffff', position: 'relative', overflow: 'hidden' }}>
                   <div style={{ position: 'absolute', right: '-10%', top: '-10%', opacity: 0.1, pointerEvents: 'none' }}>
                     <TrendingUp size={100} />
                   </div>
@@ -6148,8 +6149,8 @@ const AdminDashboard = () => {
                   border: '2px dashed #e2e8f0',
                   marginBottom: '1.5rem'
                 }}>
-                  <div style={{ width: '80px', height: '80px', borderRadius: '50%', backgroundColor: '#fdfbf9', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <BarChart3 size={40} color={themeSettings.menAccentColor || "#a67c52"} opacity={0.5} />
+                  <div style={{ width: '80px', height: '80px', borderRadius: '50%', backgroundColor: '#FFFAF6', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <BarChart3 size={40} color={themeSettings.menAccentColor || "#D64000"} opacity={0.5} />
                   </div>
                   <div>
                     <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#111827', margin: '0 0 0.5rem 0' }}>No Analytics Data Yet</h3>
@@ -6168,7 +6169,7 @@ const AdminDashboard = () => {
 
                         <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', marginTop: '1.5rem' }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.8rem', color: '#6b7280', fontWeight: 500 }}>
-                            <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: themeSettings.menAccentColor || '#a67c52' }} />
+                            <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: themeSettings.menAccentColor || '#D64000' }} />
                             Confirmed Sales
                           </div>
                         </div>
@@ -6202,7 +6203,7 @@ const AdminDashboard = () => {
                                 return (
                                   <div style={{ backgroundColor: '#18181b', padding: '12px 16px', borderRadius: '16px', display: 'flex', flexDirection: 'column', gap: '10px', boxShadow: '0 10px 15px -3px rgba(0,0,0,0.3)' }}>
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                      <div style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: themeSettings.menAccentColor || '#a67c52' }} />
+                                      <div style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: themeSettings.menAccentColor || '#D64000' }} />
                                       <span style={{ fontWeight: 700, color: '#f8fafc', fontSize: '0.85rem' }}>{payload[0].value.toLocaleString()}</span>
                                       <span style={{ color: '#9ca3af', fontSize: '0.85rem' }}>Confirmed Sales</span>
                                     </div>
@@ -6212,7 +6213,7 @@ const AdminDashboard = () => {
                               return null;
                             }}
                           />
-                          <Bar dataKey="sales" fill={themeSettings.menAccentColor || "#a67c52"} radius={[10, 10, 10, 10]} barSize={24} animationDuration={1500} />
+                          <Bar dataKey="sales" fill={themeSettings.menAccentColor || "#D64000"} radius={[10, 10, 10, 10]} barSize={24} animationDuration={1500} />
                         </BarChart>
                       </ResponsiveContainer>
                     </div>
@@ -6228,7 +6229,7 @@ const AdminDashboard = () => {
 
                         <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', marginTop: '1.5rem' }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.8rem', color: '#6b7280', fontWeight: 500 }}>
-                            <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: themeSettings.menAccentColor || '#a67c52' }} />
+                            <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: themeSettings.menAccentColor || '#D64000' }} />
                             Gross Revenue
                           </div>
                         </div>
@@ -6263,7 +6264,7 @@ const AdminDashboard = () => {
                                 return (
                                   <div style={{ backgroundColor: '#18181b', padding: '12px 16px', borderRadius: '16px', display: 'flex', flexDirection: 'column', gap: '10px', boxShadow: '0 10px 15px -3px rgba(0,0,0,0.3)' }}>
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                      <div style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: themeSettings.menAccentColor || '#a67c52' }} />
+                                      <div style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: themeSettings.menAccentColor || '#D64000' }} />
                                       <span style={{ fontWeight: 700, color: '#f8fafc', fontSize: '0.85rem' }}>₹{payload[0].value.toLocaleString('en-IN')}</span>
                                       <span style={{ color: '#9ca3af', fontSize: '0.85rem' }}>Revenue</span>
                                     </div>
@@ -6273,7 +6274,7 @@ const AdminDashboard = () => {
                               return null;
                             }}
                           />
-                          <Bar dataKey="revenue" fill={themeSettings.menAccentColor || "#a67c52"} radius={[10, 10, 10, 10]} barSize={24} animationDuration={1500} />
+                          <Bar dataKey="revenue" fill={themeSettings.menAccentColor || "#D64000"} radius={[10, 10, 10, 10]} barSize={24} animationDuration={1500} />
                         </BarChart>
                       </ResponsiveContainer>
                     </div>
@@ -6298,8 +6299,8 @@ const AdminDashboard = () => {
                         >
                           <defs>
                             <linearGradient id="colorRevenue" x1="0" y1="0" x2="0" y2="1">
-                              <stop offset="5%" stopColor={themeSettings.menAccentColor || "#a67c52"} stopOpacity={0.4}/>
-                              <stop offset="95%" stopColor={themeSettings.menAccentColor || "#a67c52"} stopOpacity={0.0}/>
+                              <stop offset="5%" stopColor={themeSettings.menAccentColor || "#D64000"} stopOpacity={0.4}/>
+                              <stop offset="95%" stopColor={themeSettings.menAccentColor || "#D64000"} stopOpacity={0.0}/>
                             </linearGradient>
                           </defs>
                           <XAxis
@@ -6325,7 +6326,7 @@ const AdminDashboard = () => {
                                       <span style={{ color: '#9ca3af', fontSize: '0.75rem' }}>{payload[0].payload.date}</span>
                                     </div>
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '4px' }}>
-                                      <div style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: themeSettings.menAccentColor || '#a67c52' }} />
+                                      <div style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: themeSettings.menAccentColor || '#D64000' }} />
                                       <span style={{ fontWeight: 700, color: '#f8fafc', fontSize: '0.85rem' }}>₹{payload[0].value.toLocaleString('en-IN')}</span>
                                       <span style={{ color: '#9ca3af', fontSize: '0.85rem' }}>Revenue</span>
                                     </div>
@@ -6338,7 +6339,7 @@ const AdminDashboard = () => {
                           <Area 
                             type="monotone" 
                             dataKey="revenue" 
-                            stroke={themeSettings.menAccentColor || "#a67c52"} 
+                            stroke={themeSettings.menAccentColor || "#D64000"} 
                             strokeWidth={3}
                             fillOpacity={1} 
                             fill="url(#colorRevenue)" 
@@ -6389,8 +6390,8 @@ const AdminDashboard = () => {
                               <Cell 
                                 key={`cell-${index}`} 
                                 fill={[
-                                  themeSettings.menAccentColor || "#a67c52",
-                                  themeSettings.menPrimaryColor || "#8b5e3c",
+                                  themeSettings.menAccentColor || "#D64000",
+                                  themeSettings.menPrimaryColor || "#B23400",
                                   "#10b981",
                                   "#3b82f6",
                                   "#f59e0b",
@@ -6468,8 +6469,8 @@ const AdminDashboard = () => {
                               <Cell 
                                 key={`cell-${index}`} 
                                 fill={[
-                                  themeSettings.menAccentColor || "#a67c52",
-                                  themeSettings.menPrimaryColor || "#8b5e3c",
+                                  themeSettings.menAccentColor || "#D64000",
+                                  themeSettings.menPrimaryColor || "#B23400",
                                   "#10b981",
                                   "#3b82f6",
                                   "#f59e0b",
@@ -6615,7 +6616,7 @@ const AdminDashboard = () => {
                               initial={{ width: 0 }}
                               animate={{ width: `${widthPercent}%` }}
                               transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: idx * 0.1 }}
-                              style={{ height: '100%', background: `linear-gradient(90deg, ${themeSettings.menAccentColor || "#a67c52"}, ${themeSettings.menPrimaryColor || "#8b5e3c"})`, borderRadius: '4px' }}
+                              style={{ height: '100%', background: `linear-gradient(90deg, ${themeSettings.menAccentColor || "#D64000"}, ${themeSettings.menPrimaryColor || "#B23400"})`, borderRadius: '4px' }}
                             />
                           </div>
                           <div style={{ width: '65px', textAlign: 'right', fontSize: '0.8rem', fontWeight: 800, color: '#0f172a' }}>
@@ -6670,7 +6671,7 @@ const AdminDashboard = () => {
                         </div>
                         <div style={{
                           fontSize: '0.65rem',
-                          color: u.role === 'admin' ? '#a67c52' : '#475569',
+                          color: u.role === 'admin' ? '#D64000' : '#475569',
                           textTransform: 'uppercase',
                           fontWeight: 800,
                           backgroundColor: u.role === 'admin' ? '#f3e8ff' : '#f1f5f9',
@@ -6715,7 +6716,7 @@ const AdminDashboard = () => {
                 </div>
                 <div style={{ padding: '1rem', backgroundColor: '#fff', border: '1px solid #e5e7eb', borderRadius: '8px', fontSize: '0.8rem', fontWeight: 600, color: '#4b5563' }}>
                   Popular Picks Items
-                  <div style={{ fontSize: '1.25rem', fontWeight: 700, color: themeSettings.menAccentColor || '#a67c52', marginTop: '0.25rem' }}>{products.filter(p => p.featured).length}</div>
+                  <div style={{ fontSize: '1.25rem', fontWeight: 700, color: themeSettings.menAccentColor || '#D64000', marginTop: '0.25rem' }}>{products.filter(p => p.featured).length}</div>
                 </div>
                 <div style={{ padding: '1rem', backgroundColor: '#fff', border: '1px solid #e5e7eb', borderRadius: '8px', fontSize: '0.8rem', fontWeight: 600, color: '#4b5563' }}>
                   Filtered Matches
@@ -6839,8 +6840,8 @@ const AdminDashboard = () => {
                                     padding: '0.55rem 0.75rem',
                                     textAlign: 'left',
                                     border: 'none',
-                                    backgroundColor: isSelected ? '#fdfbf9' : 'transparent',
-                                    color: isSelected ? '#a67c52' : '#374151',
+                                    backgroundColor: isSelected ? '#FFFAF6' : 'transparent',
+                                    color: isSelected ? '#D64000' : '#374151',
                                     fontSize: '0.85rem',
                                     fontWeight: isSelected ? 700 : 500,
                                     cursor: 'pointer',
@@ -6865,7 +6866,7 @@ const AdminDashboard = () => {
                                   }}
                                 >
                                   <span>{cat.label}</span>
-                                  {isSelected && <CheckCircle2 size={12} color={themeSettings.menAccentColor || "#a67c52"} />}
+                                  {isSelected && <CheckCircle2 size={12} color={themeSettings.menAccentColor || "#D64000"} />}
                                 </button>
                               );
                             })}
@@ -6881,7 +6882,7 @@ const AdminDashboard = () => {
                 <button
                   onClick={() => setIsAddModalOpen(true)}
                   style={{
-                    backgroundColor: themeSettings.menAccentColor || '#a67c52',
+                    backgroundColor: themeSettings.menAccentColor || '#D64000',
                     color: '#ffffff',
                     border: 'none',
                     padding: '0.55rem 1.25rem',
@@ -6895,8 +6896,8 @@ const AdminDashboard = () => {
                     boxShadow: '0 1px 2px rgba(0,0,0,0.05)',
                     transition: 'all 0.15s', outline: 'none'
                   }}
-                  onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#000000'}
-                  onMouseLeave={(e) => e.currentTarget.style.backgroundColor = themeSettings.menAccentColor || '#a67c52'} onMouseDown={(e) => e.currentTarget.style.backgroundColor = '#000000'} onMouseUp={(e) => e.currentTarget.style.backgroundColor = themeSettings.menAccentColor || '#a67c52'}
+                  onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#0B1F4B'}
+                  onMouseLeave={(e) => e.currentTarget.style.backgroundColor = themeSettings.menAccentColor || '#D64000'} onMouseDown={(e) => e.currentTarget.style.backgroundColor = '#0B1F4B'} onMouseUp={(e) => e.currentTarget.style.backgroundColor = themeSettings.menAccentColor || '#D64000'}
                 >
                   <Plus size={16} /> Add Product
                 </button>
@@ -6919,7 +6920,7 @@ const AdminDashboard = () => {
                           style={{
                             backgroundColor: '#ffffff',
                             borderRadius: '12px',
-                            border: '1px solid ' + (isRowSelected ? '#a67c52' : '#e5e7eb'),
+                            border: '1px solid ' + (isRowSelected ? '#D64000' : '#e5e7eb'),
                             padding: '1rem',
                             display: 'flex',
                             flexDirection: 'column',
@@ -6933,7 +6934,7 @@ const AdminDashboard = () => {
                                 type="checkbox"
                                 checked={isRowSelected}
                                 onChange={() => handleSelectRow(p._id)}
-                                style={{ cursor: 'pointer', accentColor: themeSettings.menAccentColor || '#a67c52', width: '15px', height: '15px' }}
+                                style={{ cursor: 'pointer', accentColor: themeSettings.menAccentColor || '#D64000', width: '15px', height: '15px' }}
                               />
                             </div>
                             
@@ -7003,8 +7004,8 @@ const AdminDashboard = () => {
                                 onClick={() => handleOpenEditModal(p)}
                                 style={{
                                   backgroundColor: 'transparent',
-                                  color: themeSettings.menAccentColor || '#a67c52',
-                                  border: `1px solid ${themeSettings.menAccentColor || '#a67c52'}`,
+                                  color: themeSettings.menAccentColor || '#D64000',
+                                  border: `1px solid ${themeSettings.menAccentColor || '#D64000'}`,
                                   padding: '0.35rem 0.65rem',
                                   borderRadius: '6px',
                                   cursor: 'pointer',
@@ -7056,7 +7057,7 @@ const AdminDashboard = () => {
                             type="checkbox"
                             checked={filteredProducts.length > 0 && selectedIds.length === filteredProducts.length}
                             onChange={handleSelectAll}
-                            style={{ cursor: 'pointer', accentColor: themeSettings.menAccentColor || '#a67c52', width: '15px', height: '15px' }}
+                            style={{ cursor: 'pointer', accentColor: themeSettings.menAccentColor || '#D64000', width: '15px', height: '15px' }}
                           />
                         </th>
                         <th style={{ padding: '0.5rem 1rem' }}>Preview</th>
@@ -7084,7 +7085,7 @@ const AdminDashboard = () => {
                           <tr
                             key={p._id}
                             style={{
-                              backgroundColor: isRowSelected ? '#fdfbf9' : '#ffffff',
+                              backgroundColor: isRowSelected ? '#FFFAF6' : '#ffffff',
                               transition: 'all 0.15s ease'
                             }}
                           >
@@ -7092,9 +7093,9 @@ const AdminDashboard = () => {
                             <td style={{
                               padding: '1.25rem 0.5rem',
                               textAlign: 'center',
-                              borderTop: '1px solid ' + (isRowSelected ? '#fdf8f5' : '#e5e7eb'),
-                              borderBottom: '1px solid ' + (isRowSelected ? '#fdf8f5' : '#e5e7eb'),
-                              borderLeft: '1px solid ' + (isRowSelected ? '#fdf8f5' : '#e5e7eb'),
+                              borderTop: '1px solid ' + (isRowSelected ? '#FFF8F3' : '#e5e7eb'),
+                              borderBottom: '1px solid ' + (isRowSelected ? '#FFF8F3' : '#e5e7eb'),
+                              borderLeft: '1px solid ' + (isRowSelected ? '#FFF8F3' : '#e5e7eb'),
                               borderTopLeftRadius: '10px',
                               borderBottomLeftRadius: '10px'
                             }}>
@@ -7102,15 +7103,15 @@ const AdminDashboard = () => {
                                 type="checkbox"
                                 checked={isRowSelected}
                                 onChange={() => handleSelectRow(p._id)}
-                                style={{ cursor: 'pointer', accentColor: themeSettings.menAccentColor || '#a67c52', width: '14px', height: '14px' }}
+                                style={{ cursor: 'pointer', accentColor: themeSettings.menAccentColor || '#D64000', width: '14px', height: '14px' }}
                               />
                             </td>
 
                             {/* Image preview column */}
                             <td style={{
                               padding: '1.25rem 1rem',
-                              borderTop: '1px solid ' + (isRowSelected ? '#fdf8f5' : '#e5e7eb'),
-                              borderBottom: '1px solid ' + (isRowSelected ? '#fdf8f5' : '#e5e7eb')
+                              borderTop: '1px solid ' + (isRowSelected ? '#FFF8F3' : '#e5e7eb'),
+                              borderBottom: '1px solid ' + (isRowSelected ? '#FFF8F3' : '#e5e7eb')
                             }}>
                               <img
                                 src={getAdminProductImage(p)}
@@ -7128,8 +7129,8 @@ const AdminDashboard = () => {
                               padding: '1.25rem 1rem',
                               fontWeight: 600,
                               color: '#111827',
-                              borderTop: '1px solid ' + (isRowSelected ? '#fdf8f5' : '#e5e7eb'),
-                              borderBottom: '1px solid ' + (isRowSelected ? '#fdf8f5' : '#e5e7eb')
+                              borderTop: '1px solid ' + (isRowSelected ? '#FFF8F3' : '#e5e7eb'),
+                              borderBottom: '1px solid ' + (isRowSelected ? '#FFF8F3' : '#e5e7eb')
                             }}>
                               <div style={{ fontSize: '0.92rem' }}>{p.name}</div>
                               {p.code && (
@@ -7138,7 +7139,7 @@ const AdminDashboard = () => {
                                 </div>
                               )}
                               {p.featured && (
-                                <span style={{ fontSize: '0.65rem', color: themeSettings.menAccentColor || '#a67c52', fontWeight: 700, textTransform: 'uppercase', display: 'inline-flex', alignItems: 'center', gap: '2px', marginTop: '4px' }}>
+                                <span style={{ fontSize: '0.65rem', color: themeSettings.menAccentColor || '#D64000', fontWeight: 700, textTransform: 'uppercase', display: 'inline-flex', alignItems: 'center', gap: '2px', marginTop: '4px' }}>
                                   <Sparkles size={10} /> Popular Picks
                                 </span>
                               )}
@@ -7149,8 +7150,8 @@ const AdminDashboard = () => {
                             {/* Showcase switch column */}
                             <td style={{
                               padding: '1.25rem 1rem',
-                              borderTop: '1px solid ' + (isRowSelected ? '#fdf8f5' : '#e5e7eb'),
-                              borderBottom: '1px solid ' + (isRowSelected ? '#fdf8f5' : '#e5e7eb')
+                              borderTop: '1px solid ' + (isRowSelected ? '#FFF8F3' : '#e5e7eb'),
+                              borderBottom: '1px solid ' + (isRowSelected ? '#FFF8F3' : '#e5e7eb')
                             }}>
                               <button
                                 onClick={() => handleToggleFeatured(p._id, p.featured)}
@@ -7183,8 +7184,8 @@ const AdminDashboard = () => {
                             </td>
                             <td style={{
                               padding: '1.25rem 1rem',
-                              borderTop: '1px solid ' + (isRowSelected ? '#fdf8f5' : '#e5e7eb'),
-                              borderBottom: '1px solid ' + (isRowSelected ? '#fdf8f5' : '#e5e7eb'),
+                              borderTop: '1px solid ' + (isRowSelected ? '#FFF8F3' : '#e5e7eb'),
+                              borderBottom: '1px solid ' + (isRowSelected ? '#FFF8F3' : '#e5e7eb'),
                               display: 'none'
                             }}>
                               <span style={{
@@ -7202,8 +7203,8 @@ const AdminDashboard = () => {
                             </td>
                             <td style={{
                               padding: '1.25rem 1rem',
-                              borderTop: '1px solid ' + (isRowSelected ? '#fdf8f5' : '#e5e7eb'),
-                              borderBottom: '1px solid ' + (isRowSelected ? '#fdf8f5' : '#e5e7eb')
+                              borderTop: '1px solid ' + (isRowSelected ? '#FFF8F3' : '#e5e7eb'),
+                              borderBottom: '1px solid ' + (isRowSelected ? '#FFF8F3' : '#e5e7eb')
                             }}>
                               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
@@ -7229,9 +7230,9 @@ const AdminDashboard = () => {
                             <td style={{
                               padding: '1.25rem 1rem',
                               textAlign: 'right',
-                              borderTop: '1px solid ' + (isRowSelected ? '#fdf8f5' : '#e5e7eb'),
-                              borderBottom: '1px solid ' + (isRowSelected ? '#fdf8f5' : '#e5e7eb'),
-                              borderRight: '1px solid ' + (isRowSelected ? '#fdf8f5' : '#e5e7eb'),
+                              borderTop: '1px solid ' + (isRowSelected ? '#FFF8F3' : '#e5e7eb'),
+                              borderBottom: '1px solid ' + (isRowSelected ? '#FFF8F3' : '#e5e7eb'),
+                              borderRight: '1px solid ' + (isRowSelected ? '#FFF8F3' : '#e5e7eb'),
                               borderTopRightRadius: '10px',
                               borderBottomRightRadius: '10px'
                             }}>
@@ -7241,8 +7242,8 @@ const AdminDashboard = () => {
                                   onClick={() => handleOpenEditModal(p)}
                                   style={{
                                     backgroundColor: 'transparent',
-                                    color: themeSettings.menAccentColor || '#a67c52',
-                                    border: '1px solid #fdf8f5',
+                                    color: themeSettings.menAccentColor || '#D64000',
+                                    border: '1px solid #FFF8F3',
                                     padding: '0.4rem 0.75rem',
                                     borderRadius: '6px',
                                     cursor: 'pointer',
@@ -7253,8 +7254,8 @@ const AdminDashboard = () => {
                                     alignItems: 'center',
                                     gap: '0.25rem'
                                   }}
-                                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#fdfbf9'; e.currentTarget.style.borderColor = themeSettings.menAccentColor || '#a67c52'; }}
-                                  onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.borderColor = '#fdf8f5'; }}
+                                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#FFFAF6'; e.currentTarget.style.borderColor = themeSettings.menAccentColor || '#D64000'; }}
+                                  onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.borderColor = '#FFF8F3'; }}
                                 >
                                   <Edit size={12} /> Edit
                                 </button>
@@ -7329,7 +7330,7 @@ const AdminDashboard = () => {
                     }}
                   >
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexShrink: 0 }}>
-                      <CheckSquare size={isMobile ? 14 : 16} color={themeSettings.menAccentColor || "#a67c52"} />
+                      <CheckSquare size={isMobile ? 14 : 16} color={themeSettings.menAccentColor || "#D64000"} />
                       <span style={{ fontSize: isMobile ? '0.78rem' : '0.85rem', fontWeight: 600 }}>
                         {selectedIds.length} {isMobile ? 'selected' : 'items selected'}
                       </span>
@@ -7436,7 +7437,7 @@ const AdminDashboard = () => {
                       {/* Docked Header */}
                       <div style={{ flexShrink: 0, padding: '1.25rem 2rem', borderBottom: '1px solid #f3f4f6', display: 'flex', justifyContent: 'space-between', alignItems: 'center', backgroundColor: '#ffffff' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                          <Plus size={18} color={themeSettings.menAccentColor || "#a67c52"} />
+                          <Plus size={18} color={themeSettings.menAccentColor || "#D64000"} />
                           <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#111827', margin: 0 }}>Register New Product</h3>
                         </div>
                         <button
@@ -7470,7 +7471,7 @@ const AdminDashboard = () => {
                                   value={newProdName}
                                   onChange={(e) => setNewProdName(e.target.value)}
                                   style={{ width: '100%', padding: '0.6rem 0.8rem', borderRadius: '6px', border: '1px solid #d1d5db', outline: 'none', fontSize: '0.85rem', backgroundColor: '#fff', color: '#111827' }}
-                                  onFocus={(e) => e.target.style.borderColor = themeSettings.menAccentColor || '#a67c52'}
+                                  onFocus={(e) => e.target.style.borderColor = themeSettings.menAccentColor || '#D64000'}
                                   onBlur={(e) => e.target.style.borderColor = '#d1d5db'}
                                 />
                               </div>
@@ -7483,7 +7484,7 @@ const AdminDashboard = () => {
                                   value={newProdCode}
                                   onChange={(e) => setNewProdCode(e.target.value)}
                                   style={{ width: '100%', padding: '0.6rem 0.8rem', borderRadius: '6px', border: '1px solid #d1d5db', outline: 'none', fontSize: '0.85rem', backgroundColor: '#fff', color: '#111827' }}
-                                  onFocus={(e) => e.target.style.borderColor = themeSettings.menAccentColor || '#a67c52'}
+                                  onFocus={(e) => e.target.style.borderColor = themeSettings.menAccentColor || '#D64000'}
                                   onBlur={(e) => e.target.style.borderColor = '#d1d5db'}
                                 />
                               </div>
@@ -7498,7 +7499,7 @@ const AdminDashboard = () => {
                                   value={newProdInitialStock}
                                   onChange={(e) => setNewProdInitialStock(e.target.value)}
                                   style={{ width: '100%', padding: '0.6rem 0.8rem', borderRadius: '6px', border: '1px solid #d1d5db', outline: 'none', fontSize: '0.85rem', backgroundColor: '#fff', color: '#111827' }}
-                                  onFocus={(e) => e.target.style.borderColor = themeSettings.menAccentColor || '#a67c52'}
+                                  onFocus={(e) => e.target.style.borderColor = themeSettings.menAccentColor || '#D64000'}
                                   onBlur={(e) => e.target.style.borderColor = '#d1d5db'}
                                 />
                               </div>
@@ -7523,7 +7524,7 @@ const AdminDashboard = () => {
                                         }
                                       }}
                                       style={{ width: '100%', padding: '0.6rem 0.8rem', borderRadius: '6px', border: '1px solid #d1d5db', outline: 'none', fontSize: '0.85rem', backgroundColor: '#fff', color: '#111827' }}
-                                      onFocus={(e) => e.target.style.borderColor = themeSettings.menAccentColor || '#a67c52'}
+                                      onFocus={(e) => e.target.style.borderColor = themeSettings.menAccentColor || '#D64000'}
                                       onBlur={(e) => e.target.style.borderColor = '#d1d5db'}
                                     />
                                   </div>
@@ -7548,7 +7549,7 @@ const AdminDashboard = () => {
                                           }
                                         }}
                                         style={{ width: '100%', padding: '0.6rem 0.8rem', paddingRight: '2.5rem', borderRadius: '6px', border: '1px solid #d1d5db', outline: 'none', fontSize: '0.85rem', backgroundColor: '#fff', color: '#111827' }}
-                                        onFocus={(e) => e.target.style.borderColor = themeSettings.menAccentColor || '#a67c52'}
+                                        onFocus={(e) => e.target.style.borderColor = themeSettings.menAccentColor || '#D64000'}
                                         onBlur={(e) => e.target.style.borderColor = '#d1d5db'}
                                       />
                                       <span style={{ position: 'absolute', right: '0.75rem', top: '50%', transform: 'translateY(-50%)', fontSize: '0.85rem', color: '#6b7280', fontWeight: 700, pointerEvents: 'none' }}>%</span>
@@ -7583,7 +7584,7 @@ const AdminDashboard = () => {
                                         }
                                       }}
                                       style={{ width: '100%', padding: '0.6rem 0.8rem', borderRadius: '6px', border: '1px solid #d1d5db', outline: 'none', fontSize: '0.85rem', backgroundColor: '#fff', color: '#111827' }}
-                                      onFocus={(e) => e.target.style.borderColor = themeSettings.menAccentColor || '#a67c52'}
+                                      onFocus={(e) => e.target.style.borderColor = themeSettings.menAccentColor || '#D64000'}
                                       onBlur={(e) => e.target.style.borderColor = '#d1d5db'}
                                     />
                                   </div>
@@ -7601,7 +7602,7 @@ const AdminDashboard = () => {
                                   value={newProdCodAdvance}
                                   onChange={(e) => setNewProdCodAdvance(e.target.value)}
                                   style={{ width: '100%', padding: '0.6rem 0.8rem', borderRadius: '6px', border: '1px solid #d1d5db', outline: 'none', fontSize: '0.85rem', backgroundColor: '#fff', color: '#111827' }}
-                                  onFocus={(e) => e.target.style.borderColor = themeSettings.menAccentColor || '#a67c52'}
+                                  onFocus={(e) => e.target.style.borderColor = themeSettings.menAccentColor || '#D64000'}
                                   onBlur={(e) => e.target.style.borderColor = '#d1d5db'}
                                 />
                                 <p style={{ fontSize: '0.72rem', color: '#6b7280', marginTop: '0.3rem', marginBottom: 0 }}>
@@ -7678,8 +7679,8 @@ const AdminDashboard = () => {
                                                 padding: '0.5rem 0.75rem',
                                                 textAlign: 'left',
                                                 border: 'none',
-                                                backgroundColor: isSelected ? '#fdfbf9' : 'transparent',
-                                                color: isSelected ? '#a67c52' : '#334155',
+                                                backgroundColor: isSelected ? '#FFFAF6' : 'transparent',
+                                                color: isSelected ? '#D64000' : '#334155',
                                                 fontSize: '0.8rem',
                                                 fontWeight: isSelected ? 700 : 500,
                                                 cursor: 'pointer',
@@ -7692,7 +7693,7 @@ const AdminDashboard = () => {
                                               }}
                                             >
                                               <span>{cat.name}</span>
-                                              {isSelected && <CheckCircle2 size={12} color={themeSettings.menAccentColor || "#a67c52"} />}
+                                              {isSelected && <CheckCircle2 size={12} color={themeSettings.menAccentColor || "#D64000"} />}
                                             </button>
                                           );
                                         })}
@@ -7711,7 +7712,7 @@ const AdminDashboard = () => {
                                     id="newFeatured"
                                     checked={newProdFeatured}
                                     onChange={(e) => setNewProdFeatured(e.target.checked)}
-                                    style={{ accentColor: themeSettings.menAccentColor || '#a67c52', width: '16px', height: '16px', cursor: 'pointer' }}
+                                    style={{ accentColor: themeSettings.menAccentColor || '#D64000', width: '16px', height: '16px', cursor: 'pointer' }}
                                   />
                                   <label htmlFor="newFeatured" style={{ fontSize: '0.8rem', fontWeight: 600, color: '#374151', cursor: 'pointer' }}>
                                     Popular Picks
@@ -7873,7 +7874,7 @@ const AdminDashboard = () => {
                                   value={newProdDesc}
                                   onChange={(e) => setNewProdDesc(e.target.value)}
                                   style={{ width: '100%', padding: '0.6rem 0.8rem', borderRadius: '6px', border: '1px solid #d1d5db', outline: 'none', fontSize: '0.85rem', resize: 'vertical', fontFamily: 'inherit', lineHeight: '1.5', backgroundColor: '#fff', color: '#111827', marginBottom: '1rem' }}
-                                  onFocus={(e) => e.target.style.borderColor = themeSettings.menAccentColor || '#a67c52'}
+                                  onFocus={(e) => e.target.style.borderColor = themeSettings.menAccentColor || '#D64000'}
                                   onBlur={(e) => e.target.style.borderColor = '#d1d5db'}
                                 />
                               </div>
@@ -7979,7 +7980,7 @@ const AdminDashboard = () => {
                                       setNewColorCode('#000000');
                                       setNewColorImage('');
                                     }}
-                                    style={{ padding: '0.5rem 0.75rem', borderRadius: '6px', backgroundColor: themeSettings.menAccentColor || '#a67c52', color: '#fff', border: 'none', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer', width: isMobile ? '100%' : 'auto' }}
+                                    style={{ padding: '0.5rem 0.75rem', borderRadius: '6px', backgroundColor: themeSettings.menAccentColor || '#D64000', color: '#fff', border: 'none', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer', width: isMobile ? '100%' : 'auto' }}
                                   >
                                     Add
                                   </button>
@@ -8557,7 +8558,7 @@ const AdminDashboard = () => {
                                   <button
                                     type="button"
                                     onClick={() => setNewProdVariants([...newProdVariants, { name: '', price: '', mrp: '', bulkMinQty: '', bulkPrice: '' }])}
-                                    style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', background: 'none', border: 'none', color: themeSettings.menAccentColor || '#a67c52', fontSize: '0.75rem', fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap' }}
+                                    style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', background: 'none', border: 'none', color: themeSettings.menAccentColor || '#D64000', fontSize: '0.75rem', fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap' }}
                                   >
                                     <Plus size={14} /> Add Variant
                                   </button>
@@ -8593,7 +8594,7 @@ const AdminDashboard = () => {
                                           transition: 'border-color 0.15s',
                                           minWidth: isMobile ? 'none' : '150px'
                                         }}
-                                        onFocus={(e) => e.target.style.borderColor = themeSettings.menAccentColor || '#a67c52'}
+                                        onFocus={(e) => e.target.style.borderColor = themeSettings.menAccentColor || '#D64000'}
                                         onBlur={(e) => e.target.style.borderColor = '#cbd5e1'}
                                       >
                                         <option value="">Select Size</option>
@@ -8638,7 +8639,7 @@ const AdminDashboard = () => {
                                             padding: '0.5rem',
                                             background: 'none',
                                             border: 'none',
-                                            color: expandedNewVariantMeasurements[index] ? (themeSettings.menAccentColor || '#a67c52') : '#64748b',
+                                            color: expandedNewVariantMeasurements[index] ? (themeSettings.menAccentColor || '#D64000') : '#64748b',
                                             cursor: 'pointer',
                                             display: 'flex',
                                             alignItems: 'center',
@@ -8794,7 +8795,7 @@ const AdminDashboard = () => {
                                             style={{
                                               background: 'none',
                                               border: 'none',
-                                              color: themeSettings.menAccentColor || '#a67c52',
+                                              color: themeSettings.menAccentColor || '#D64000',
                                               fontSize: '0.7rem',
                                               fontWeight: 700,
                                               cursor: 'pointer',
@@ -8893,7 +8894,7 @@ const AdminDashboard = () => {
                                         backgroundColor: '#f8fafc',
                                         transition: 'border-color 0.15s'
                                       }}
-                                        onMouseEnter={(e) => e.currentTarget.style.borderColor = themeSettings.menAccentColor || '#a67c52'}
+                                        onMouseEnter={(e) => e.currentTarget.style.borderColor = themeSettings.menAccentColor || '#D64000'}
                                         onMouseLeave={(e) => e.currentTarget.style.borderColor = '#cbd5e1'}
                                       >
                                         <UploadCloud size={20} color="#64748b" />
@@ -9088,17 +9089,17 @@ const AdminDashboard = () => {
                             type="submit"
                             style={{
                               padding: '0.55rem 2rem',
-                              backgroundColor: themeSettings.menAccentColor || '#a67c52',
+                              backgroundColor: themeSettings.menAccentColor || '#D64000',
                               color: '#ffffff',
                               border: 'none',
                               borderRadius: '6px',
                               cursor: 'pointer',
                               fontWeight: 600,
                               fontSize: '0.85rem',
-                              boxShadow: '0 4px 6px -1px rgba(166, 124, 82, 0.2)'
+                              boxShadow: '0 4px 6px -1px rgba(255, 106, 0, 0.2)'
                             }}
-                            onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#000000'}
-                            onMouseLeave={(e) => e.currentTarget.style.backgroundColor = themeSettings.menAccentColor || '#a67c52'}
+                            onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#0B1F4B'}
+                            onMouseLeave={(e) => e.currentTarget.style.backgroundColor = themeSettings.menAccentColor || '#D64000'}
                           >
                             Save Product
                           </button>
@@ -9235,7 +9236,7 @@ const AdminDashboard = () => {
                                   style={{ padding: '0.4rem 0.75rem', borderRadius: '8px', border: '1px solid #ddd', width: '100%', outline: 'none' }}
                                 />
                               ) : (
-                                <span style={{ fontWeight: 600, color: '#111', textTransform: 'capitalize' }}>
+                                <span style={{ fontWeight: 600, color: '#0B1F4B', textTransform: 'capitalize' }}>
                                   {cat.name}
                                 </span>
                               )}
@@ -9243,7 +9244,7 @@ const AdminDashboard = () => {
                               <div style={{ display: 'flex', gap: '0.4rem', marginLeft: '0.5rem' }}>
                                 {editingCategory === cat._id ? (
                                   <>
-                                    <button onClick={() => handleUpdateCategory(cat._id)} style={{ padding: '0.25rem 0.5rem', background: themeSettings.menAccentColor || '#a67c52', color: '#fff', border: 'none', borderRadius: '6px', cursor: 'pointer', fontSize: '0.75rem', fontWeight: 600 }}>Save</button>
+                                    <button onClick={() => handleUpdateCategory(cat._id)} style={{ padding: '0.25rem 0.5rem', background: themeSettings.menAccentColor || '#D64000', color: '#fff', border: 'none', borderRadius: '6px', cursor: 'pointer', fontSize: '0.75rem', fontWeight: 600 }}>Save</button>
                                     <button onClick={() => setEditingCategory(null)} style={{ padding: '0.25rem 0.5rem', background: '#eee', color: '#333', border: 'none', borderRadius: '6px', cursor: 'pointer', fontSize: '0.75rem', fontWeight: 600 }}>Cancel</button>
                                   </>
                                 ) : (
@@ -9255,7 +9256,7 @@ const AdminDashboard = () => {
                                         setEditCategoryGender(cat.gender || 'all');
                                         setEditCategoryImage(null);
                                       }}
-                                      style={{ background: 'rgba(166, 124, 82, 0.1)', color: themeSettings.menAccentColor || '#a67c52', border: 'none', padding: '0.4rem', borderRadius: '6px', cursor: 'pointer' }}
+                                      style={{ background: 'rgba(255, 106, 0, 0.1)', color: themeSettings.menAccentColor || '#D64000', border: 'none', padding: '0.4rem', borderRadius: '6px', cursor: 'pointer' }}
                                     >
                                       <Edit size={14} />
                                     </button>
@@ -9371,7 +9372,7 @@ const AdminDashboard = () => {
                                     </div>
                                   )}
                                 </td>
-                                <td style={{ padding: '1.25rem 2rem', fontWeight: 600, color: '#111', textTransform: 'capitalize' }}>{cat.name}</td>
+                                <td style={{ padding: '1.25rem 2rem', fontWeight: 600, color: '#0B1F4B', textTransform: 'capitalize' }}>{cat.name}</td>
                                 {/* Store column removed — single Steel Collection store */}
                                 <td style={{ padding: '1.25rem 2rem', textAlign: 'right' }}>
                                   <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'flex-end' }}>
@@ -9382,7 +9383,7 @@ const AdminDashboard = () => {
                                         setEditCategoryGender(cat.gender || 'all');
                                         setEditCategoryImage(null);
                                       }}
-                                      style={{ background: 'rgba(166, 124, 82, 0.1)', color: 'var(--color-primary)', border: 'none', padding: '0.5rem', borderRadius: '8px', cursor: 'pointer', transition: '0.2s' }}
+                                      style={{ background: 'rgba(255, 106, 0, 0.1)', color: 'var(--color-primary)', border: 'none', padding: '0.5rem', borderRadius: '8px', cursor: 'pointer', transition: '0.2s' }}
                                       title="Edit Category"
                                     >
                                       <Edit size={16} />
@@ -9447,7 +9448,7 @@ const AdminDashboard = () => {
                   <button
                     type="submit"
                     className="btn btn-primary"
-                    style={{ padding: '0.85rem 2rem', borderRadius: '12px', border: 'none', backgroundColor: '#000000', color: '#fff', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.5rem', transition: '0.2s', height: '48px' }}
+                    style={{ padding: '0.85rem 2rem', borderRadius: '12px', border: 'none', backgroundColor: '#0B1F4B', color: '#fff', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.5rem', transition: '0.2s', height: '48px' }}
                   >
                     <Plus size={16} />
                     Add Search Tag
@@ -9479,10 +9480,10 @@ const AdminDashboard = () => {
                           alignItems: 'center',
                           gap: '0.75rem',
                           backgroundColor: '#ffffff',
-                          border: '1px solid rgba(166, 124, 82, 0.2)',
+                          border: '1px solid rgba(255, 106, 0, 0.2)',
                           padding: '0.6rem 1.25rem',
                           borderRadius: '100px',
-                          boxShadow: '0 2px 8px rgba(166, 124, 82, 0.05)',
+                          boxShadow: '0 2px 8px rgba(255, 106, 0, 0.05)',
                         }}
                       >
                         {editingSearchTag === tag._id ? (
@@ -9498,7 +9499,7 @@ const AdminDashboard = () => {
                               value={editingSearchQuery}
                               onChange={(e) => setEditingSearchQuery(e.target.value)}
                               style={{
-                                border: '1px solid #a67c52',
+                                border: '1px solid #D64000',
                                 outline: 'none',
                                 borderRadius: '4px',
                                 padding: '2px 8px',
@@ -9527,14 +9528,14 @@ const AdminDashboard = () => {
                           </form>
                         ) : (
                           <>
-                            <span style={{ fontSize: '0.9rem', color: '#2d2d2d', fontWeight: 600 }}>{tag.query}</span>
+                            <span style={{ fontSize: '0.9rem', color: '#1E2B4A', fontWeight: 600 }}>{tag.query}</span>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', borderLeft: '1px solid #eee', paddingLeft: '0.5rem', marginLeft: '0.25rem' }}>
                               <button
                                 onClick={() => {
                                   setEditingSearchTag(tag._id);
                                   setEditingSearchQuery(tag.query);
                                 }}
-                                style={{ background: 'none', border: 'none', color: '#a67c52', cursor: 'pointer', display: 'flex', alignItems: 'center', padding: 0 }}
+                                style={{ background: 'none', border: 'none', color: '#D64000', cursor: 'pointer', display: 'flex', alignItems: 'center', padding: 0 }}
                                 title="Edit Tag"
                               >
                                 <Edit size={14} />
@@ -9579,7 +9580,7 @@ const AdminDashboard = () => {
               {/* Header Title */}
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <div>
-                  <h2 style={{ fontSize: '1.75rem', fontWeight: 800, color: '#0a0a0a', margin: 0 }}>Product Reviews & Ratings</h2>
+                  <h2 style={{ fontSize: '1.75rem', fontWeight: 800, color: '#0B1F4B', margin: 0 }}>Product Reviews & Ratings</h2>
                   <p style={{ margin: '0.25rem 0 0 0', fontSize: '0.85rem', color: '#64748b' }}>
                     Monitor and manage customer feedback, product ratings, and reviews in real-time.
                   </p>
@@ -9594,7 +9595,7 @@ const AdminDashboard = () => {
                 </div>
                 <div style={{ padding: '1.5rem', backgroundColor: '#ffffff', borderRadius: '20px', border: '1px solid #e2e8f0', boxShadow: '0 1px 3px rgba(0,0,0,0.02)' }}>
                   <div style={{ fontSize: '0.75rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase', marginBottom: '0.5rem' }}>Average Rating</div>
-                  <div style={{ fontSize: '2rem', fontWeight: 800, color: '#0a0a0a', display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
+                  <div style={{ fontSize: '2rem', fontWeight: 800, color: '#0B1F4B', display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
                     {reviews.length > 0 
                       ? (reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length).toFixed(1) 
                       : '0.0'} 
@@ -9618,7 +9619,7 @@ const AdminDashboard = () => {
               {/* Reviews Table Panel */}
               <div style={{ backgroundColor: '#ffffff', borderRadius: '24px', border: '1px solid #e2e8f0', overflow: 'hidden', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05)' }}>
                 {reviewsLoading ? (
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '300px', gap: '0.75rem', color: '#0a0a0a' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '300px', gap: '0.75rem', color: '#0B1F4B' }}>
                     <Loader2 size={24} style={{ animation: 'spin 1s linear infinite' }} />
                     <span style={{ fontWeight: 600 }}>Fetching customer reviews...</span>
                   </div>
@@ -9675,7 +9676,7 @@ const AdminDashboard = () => {
                           {/* Product */}
                           <div style={{ padding: '0.6rem 0.8rem', backgroundColor: '#f8fafc', borderRadius: '8px' }}>
                             <span style={{ fontSize: '0.7rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase', display: 'block', marginBottom: '0.2rem' }}>Product</span>
-                            <span style={{ fontWeight: 600, fontSize: '0.82rem', color: '#0a0a0a' }}>{rev.productName}</span>
+                            <span style={{ fontWeight: 600, fontSize: '0.82rem', color: '#0B1F4B' }}>{rev.productName}</span>
                           </div>
 
                           {/* Rating */}
@@ -9688,8 +9689,8 @@ const AdminDashboard = () => {
                                   width="16"
                                   height="16"
                                   viewBox="0 0 24 24"
-                                  fill={star <= rev.rating ? "#0a0a0a" : "none"}
-                                  stroke={star <= rev.rating ? "#0a0a0a" : "#cbd5e1"}
+                                  fill={star <= rev.rating ? "#0B1F4B" : "none"}
+                                  stroke={star <= rev.rating ? "#0B1F4B" : "#cbd5e1"}
                                   strokeWidth="2"
                                 >
                                   <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
@@ -9710,7 +9711,7 @@ const AdminDashboard = () => {
                               <div style={{ marginTop: '0.5rem', paddingLeft: '0.75rem', borderLeft: '2px solid #cbd5e1', display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
                                 {rev.replies.map((reply, index) => (
                                   <div key={index} style={{ fontSize: '0.75rem', color: '#475569' }}>
-                                    <span style={{ fontWeight: 700, color: reply.isAdmin ? '#a67c52' : '#0a0a0a' }}>
+                                    <span style={{ fontWeight: 700, color: reply.isAdmin ? '#D64000' : '#0B1F4B' }}>
                                       {reply.user} {reply.isAdmin && '🛡️'}
                                     </span>: {reply.text}
                                   </div>
@@ -9760,7 +9761,7 @@ const AdminDashboard = () => {
                                     style={{
                                       padding: '0.45rem 1.25rem',
                                       fontSize: '0.75rem',
-                                      backgroundColor: '#0a0a0a',
+                                      backgroundColor: '#0B1F4B',
                                       color: '#ffffff',
                                       border: 'none',
                                       borderRadius: '6px',
@@ -9782,7 +9783,7 @@ const AdminDashboard = () => {
                                   marginTop: '0.5rem',
                                   background: 'none',
                                   border: 'none',
-                                  color: '#a67c52',
+                                  color: '#D64000',
                                   fontSize: '0.75rem',
                                   fontWeight: 600,
                                   cursor: 'pointer',
@@ -9833,7 +9834,7 @@ const AdminDashboard = () => {
 
                               {/* Product */}
                               <td style={{ padding: '1.25rem 1.5rem', maxWidth: '200px' }}>
-                                <div style={{ fontWeight: 600, fontSize: '0.85rem', color: '#0a0a0a', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={rev.productName}>
+                                <div style={{ fontWeight: 600, fontSize: '0.85rem', color: '#0B1F4B', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={rev.productName}>
                                   {rev.productName}
                                 </div>
                               </td>
@@ -9847,8 +9848,8 @@ const AdminDashboard = () => {
                                       width="16"
                                       height="16"
                                       viewBox="0 0 24 24"
-                                      fill={star <= rev.rating ? "#0a0a0a" : "none"}
-                                      stroke={star <= rev.rating ? "#0a0a0a" : "#cbd5e1"}
+                                      fill={star <= rev.rating ? "#0B1F4B" : "none"}
+                                      stroke={star <= rev.rating ? "#0B1F4B" : "#cbd5e1"}
                                       strokeWidth="2"
                                       style={{ flexShrink: 0 }}
                                     >
@@ -9868,7 +9869,7 @@ const AdminDashboard = () => {
                                   <div style={{ marginTop: '0.5rem', paddingLeft: '0.75rem', borderLeft: '2px solid #cbd5e1', display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
                                     {rev.replies.map((reply, index) => (
                                       <div key={index} style={{ fontSize: '0.75rem', color: '#475569' }}>
-                                        <span style={{ fontWeight: 700, color: reply.isAdmin ? '#a67c52' : '#0a0a0a' }}>
+                                        <span style={{ fontWeight: 700, color: reply.isAdmin ? '#D64000' : '#0B1F4B' }}>
                                           {reply.user} {reply.isAdmin && '🛡️'}
                                         </span>: {reply.text}
                                       </div>
@@ -9897,7 +9898,7 @@ const AdminDashboard = () => {
                                       style={{
                                         padding: '0.35rem 0.75rem',
                                         fontSize: '0.75rem',
-                                        backgroundColor: '#0a0a0a',
+                                        backgroundColor: '#0B1F4B',
                                         color: '#ffffff',
                                         border: 'none',
                                         borderRadius: '6px',
@@ -9935,7 +9936,7 @@ const AdminDashboard = () => {
                                       marginTop: '0.5rem',
                                       background: 'none',
                                       border: 'none',
-                                      color: '#a67c52',
+                                      color: '#D64000',
                                       fontSize: '0.75rem',
                                       fontWeight: 600,
                                       cursor: 'pointer',
@@ -10006,7 +10007,7 @@ const AdminDashboard = () => {
               {/* Manage Sizes Card */}
               <div className="admin-card" style={{ padding: '2rem', backgroundColor: '#fff', borderRadius: '24px', border: '1px solid #eee' }}>
                 <h3 style={{ fontSize: '1.25rem', fontWeight: 800, marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                  <Ruler size={20} color={themeSettings.menAccentColor || '#a67c52'} />
+                  <Ruler size={20} color={themeSettings.menAccentColor || '#D64000'} />
                   Manage Variant Sizes
                 </h3>
                 
@@ -10042,7 +10043,7 @@ const AdminDashboard = () => {
                       fontWeight: 600,
                       height: '48px',
                       marginTop: '0',
-                      backgroundColor: themeSettings.menAccentColor || '#000000',
+                      backgroundColor: themeSettings.menAccentColor || '#0B1F4B',
                       color: '#ffffff',
                       border: 'none',
                       cursor: 'pointer',
@@ -10099,7 +10100,7 @@ const AdminDashboard = () => {
                                   style={{
                                     flex: 1,
                                     padding: '0.55rem',
-                                    backgroundColor: '#000000',
+                                    backgroundColor: '#0B1F4B',
                                     color: '#fff',
                                     border: 'none',
                                     borderRadius: '8px',
@@ -10141,7 +10142,7 @@ const AdminDashboard = () => {
                                   }}
                                   style={{
                                     background: 'rgba(0, 0, 0, 0.05)',
-                                    color: '#000000',
+                                    color: '#0B1F4B',
                                     border: 'none',
                                     padding: '0.5rem',
                                     borderRadius: '8px',
@@ -10217,7 +10218,7 @@ const AdminDashboard = () => {
                                     style={{ padding: '0.5rem 1rem', borderRadius: '8px', border: '1px solid #ddd', width: '100%', maxWidth: '300px', outline: 'none' }}
                                   />
                                 ) : (
-                                  <span style={{ fontWeight: 600, color: '#111' }}>
+                                  <span style={{ fontWeight: 600, color: '#0B1F4B' }}>
                                     {s.name}
                                   </span>
                                 )}
@@ -10227,7 +10228,7 @@ const AdminDashboard = () => {
                                   <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'flex-end' }}>
                                     <button
                                       onClick={() => handleUpdateSize(s._id)}
-                                      style={{ padding: '0.5rem 1rem', backgroundColor: themeSettings.menAccentColor || '#000000', color: '#fff', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 600 }}
+                                      style={{ padding: '0.5rem 1rem', backgroundColor: themeSettings.menAccentColor || '#0B1F4B', color: '#fff', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 600 }}
                                     >
                                       Save
                                     </button>
@@ -10245,7 +10246,7 @@ const AdminDashboard = () => {
                                         setEditingSize(s._id);
                                         setEditSizeName(s.name);
                                       }}
-                                      style={{ background: 'rgba(0, 0, 0, 0.05)', color: '#000000', border: 'none', padding: '0.5rem', borderRadius: '8px', cursor: 'pointer' }}
+                                      style={{ background: 'rgba(0, 0, 0, 0.05)', color: '#0B1F4B', border: 'none', padding: '0.5rem', borderRadius: '8px', cursor: 'pointer' }}
                                       title="Edit Size"
                                     >
                                       <Edit size={16} />
@@ -10293,7 +10294,7 @@ const AdminDashboard = () => {
               <div className="admin-card" style={{ padding: '2rem', backgroundColor: '#fff', borderRadius: '24px', border: '1px solid #eee' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '1rem' }}>
                   <h3 style={{ fontSize: '1.25rem', fontWeight: 800, margin: 0, display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                    <Layers size={20} color={themeSettings.menAccentColor || '#a67c52'} />
+                    <Layers size={20} color={themeSettings.menAccentColor || '#D64000'} />
                     Product Groups & Consolidated Bulk Pricing
                   </h3>
                   <button
@@ -10307,7 +10308,7 @@ const AdminDashboard = () => {
                     style={{
                       padding: '0.65rem 1.25rem',
                       borderRadius: '12px',
-                      backgroundColor: themeSettings.menAccentColor || '#a67c52',
+                      backgroundColor: themeSettings.menAccentColor || '#D64000',
                       color: '#fff',
                       border: 'none',
                       cursor: 'pointer',
@@ -10395,7 +10396,7 @@ const AdminDashboard = () => {
                             }}
                           >
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                              <span style={{ fontWeight: 800, color: '#111', fontSize: '0.95rem' }}>{g.name}</span>
+                              <span style={{ fontWeight: 800, color: '#0B1F4B', fontSize: '0.95rem' }}>{g.name}</span>
                               <div style={{ display: 'flex', gap: '0.4rem' }}>
                                 <button
                                   onClick={() => {
@@ -10405,7 +10406,7 @@ const AdminDashboard = () => {
                                     setGroupFormSearchText('');
                                     setIsGroupModalOpen(true);
                                   }}
-                                  style={{ background: 'rgba(166, 124, 82, 0.1)', color: themeSettings.menAccentColor || '#a67c52', border: 'none', padding: '0.4rem 0.5rem', borderRadius: '6px', cursor: 'pointer' }}
+                                  style={{ background: 'rgba(255, 106, 0, 0.1)', color: themeSettings.menAccentColor || '#D64000', border: 'none', padding: '0.4rem 0.5rem', borderRadius: '6px', cursor: 'pointer' }}
                                   title="Edit Group"
                                 >
                                   <Edit size={14} />
@@ -10469,7 +10470,7 @@ const AdminDashboard = () => {
                           filteredGroups.map((g) => (
                             <tr key={g._id} style={{ borderBottom: '1px solid #eee' }}>
                               <td style={{ padding: '1.25rem 2rem' }}>
-                                <span style={{ fontWeight: 700, color: '#111', fontSize: '0.95rem' }}>{g.name}</span>
+                                <span style={{ fontWeight: 700, color: '#0B1F4B', fontSize: '0.95rem' }}>{g.name}</span>
                               </td>
                               <td style={{ padding: '1.25rem 2rem' }}>
                                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
@@ -10495,7 +10496,7 @@ const AdminDashboard = () => {
                                       setGroupFormSearchText('');
                                       setIsGroupModalOpen(true);
                                     }}
-                                    style={{ background: 'rgba(166, 124, 82, 0.1)', color: themeSettings.menAccentColor || '#a67c52', border: 'none', padding: '0.5rem', borderRadius: '8px', cursor: 'pointer' }}
+                                    style={{ background: 'rgba(255, 106, 0, 0.1)', color: themeSettings.menAccentColor || '#D64000', border: 'none', padding: '0.5rem', borderRadius: '8px', cursor: 'pointer' }}
                                     title="Edit Group"
                                   >
                                     <Edit size={16} />
@@ -10586,8 +10587,8 @@ const AdminDashboard = () => {
                         justifyContent: 'space-between',
                         alignItems: 'center'
                       }}>
-                        <h4 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 800, color: '#111', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                          <Layers size={18} color={themeSettings.menAccentColor || '#a67c52'} />
+                        <h4 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 800, color: '#0B1F4B', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                          <Layers size={18} color={themeSettings.menAccentColor || '#D64000'} />
                           {editingGroup ? 'Edit Product Group' : 'Create Product Group'}
                         </h4>
                         <button
@@ -10759,7 +10760,7 @@ const AdminDashboard = () => {
                                         padding: '0.5rem 0.75rem',
                                         borderRadius: '8px',
                                         cursor: 'pointer',
-                                        backgroundColor: isSelected ? 'rgba(166, 124, 82, 0.08)' : 'transparent',
+                                        backgroundColor: isSelected ? 'rgba(255, 106, 0, 0.08)' : 'transparent',
                                         transition: 'background-color 0.15s ease'
                                       }}
                                       onMouseEnter={(e) => {
@@ -10772,11 +10773,11 @@ const AdminDashboard = () => {
                                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                                         {p.image && <img src={p.image} alt="" style={{ width: '30px', height: '30px', borderRadius: '6px', objectFit: 'cover' }} />}
                                         <div style={{ display: 'flex', flexDirection: 'column' }}>
-                                          <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#111' }}>{p.name}</span>
+                                          <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#0B1F4B' }}>{p.name}</span>
                                           <span style={{ fontSize: '0.675rem', color: '#666' }}>Price: ₹{p.price}</span>
                                         </div>
                                       </div>
-                                      <div style={{ color: isSelected ? (themeSettings.menAccentColor || '#a67c52') : '#ccc' }}>
+                                      <div style={{ color: isSelected ? (themeSettings.menAccentColor || '#D64000') : '#ccc' }}>
                                         {isSelected ? <CheckSquare size={18} /> : <Square size={18} />}
                                       </div>
                                     </div>
@@ -10821,7 +10822,7 @@ const AdminDashboard = () => {
                             style={{
                               padding: '0.65rem 1.25rem',
                               borderRadius: '10px',
-                              backgroundColor: checkVariantMismatches(groupFormSelectedProductIds).length > 0 ? '#cccccc' : (themeSettings.menAccentColor || '#a67c52'),
+                              backgroundColor: checkVariantMismatches(groupFormSelectedProductIds).length > 0 ? '#cccccc' : (themeSettings.menAccentColor || '#D64000'),
                               color: '#fff',
                               border: 'none',
                               fontWeight: 600,
@@ -10917,7 +10918,7 @@ const AdminDashboard = () => {
                         >
                           <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
                             <img
-                              src={u.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(u.name)}&background=a67c52&color=fff`}
+                              src={u.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(u.name)}&background=0B1F4B&color=fff`}
                               alt={u.name}
                               style={{ width: '40px', height: '40px', borderRadius: '50%', objectFit: 'cover', border: '1px solid #e5e7eb' }}
                             />
@@ -10932,9 +10933,9 @@ const AdminDashboard = () => {
                               borderRadius: '4px',
                               fontWeight: 700,
                               textTransform: 'uppercase',
-                              backgroundColor: u.role === 'admin' ? '#fdfbf9' : '#f3f4f6',
-                              color: u.role === 'admin' ? '#a67c52' : '#374151',
-                              border: u.role === 'admin' ? '1px solid #fdf8f5' : '1px solid #e5e7eb',
+                              backgroundColor: u.role === 'admin' ? '#FFFAF6' : '#f3f4f6',
+                              color: u.role === 'admin' ? '#D64000' : '#374151',
+                              border: u.role === 'admin' ? '1px solid #FFF8F3' : '1px solid #e5e7eb',
                               flexShrink: 0
                             }}>
                               {u.role}
@@ -10970,8 +10971,8 @@ const AdminDashboard = () => {
                                       onClick={() => handleToggleRole(u._id)}
                                       style={{
                                         backgroundColor: '#ffffff',
-                                        color: themeSettings.menAccentColor || '#a67c52',
-                                        border: `1px solid ${themeSettings.menAccentColor || '#a67c52'}`,
+                                        color: themeSettings.menAccentColor || '#D64000',
+                                        border: `1px solid ${themeSettings.menAccentColor || '#D64000'}`,
                                         padding: '0.25rem 0.5rem',
                                         borderRadius: '6px',
                                         cursor: 'pointer',
@@ -11029,7 +11030,7 @@ const AdminDashboard = () => {
                           <tr key={u._id} style={{ borderBottom: '1px solid #f3f4f6', verticalAlign: 'middle' }}>
                             <td style={{ padding: '0.75rem 1rem' }}>
                               <img
-                                src={u.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(u.name)}&background=a67c52&color=fff`}
+                                src={u.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(u.name)}&background=0B1F4B&color=fff`}
                                 alt={u.name}
                                 style={{ width: '32px', height: '32px', borderRadius: '50%', objectFit: 'cover', border: '1px solid #e5e7eb' }}
                               />
@@ -11048,9 +11049,9 @@ const AdminDashboard = () => {
                                 borderRadius: '4px',
                                 fontWeight: 700,
                                 textTransform: 'uppercase',
-                                backgroundColor: u.role === 'admin' ? '#fdfbf9' : '#f3f4f6',
-                                color: u.role === 'admin' ? '#a67c52' : '#374151',
-                                border: u.role === 'admin' ? '1px solid #fdf8f5' : '1px solid #e5e7eb'
+                                backgroundColor: u.role === 'admin' ? '#FFFAF6' : '#f3f4f6',
+                                color: u.role === 'admin' ? '#D64000' : '#374151',
+                                border: u.role === 'admin' ? '1px solid #FFF8F3' : '1px solid #e5e7eb'
                               }}>
                                 {u.role}
                               </span>
@@ -11091,8 +11092,8 @@ const AdminDashboard = () => {
                                       onClick={() => handleToggleRole(u._id)}
                                       style={{
                                         backgroundColor: 'transparent',
-                                        color: themeSettings.menAccentColor || '#a67c52',
-                                        border: '1px solid #fdf8f5',
+                                        color: themeSettings.menAccentColor || '#D64000',
+                                        border: '1px solid #FFF8F3',
                                         padding: '0.35rem 0.75rem',
                                         borderRadius: '6px',
                                         cursor: 'pointer',
@@ -11104,12 +11105,12 @@ const AdminDashboard = () => {
                                         gap: '0.25rem'
                                       }}
                                       onMouseEnter={(e) => {
-                                        e.currentTarget.style.backgroundColor = '#fdfbf9';
-                                        e.currentTarget.style.borderColor = themeSettings.menAccentColor || '#a67c52';
+                                        e.currentTarget.style.backgroundColor = '#FFFAF6';
+                                        e.currentTarget.style.borderColor = themeSettings.menAccentColor || '#D64000';
                                       }}
                                       onMouseLeave={(e) => {
                                         e.currentTarget.style.backgroundColor = 'transparent';
-                                        e.currentTarget.style.borderColor = '#fdf8f5';
+                                        e.currentTarget.style.borderColor = '#FFF8F3';
                                       }}
                                     >
                                       <UserCheck size={12} /> Promote
@@ -11173,9 +11174,9 @@ const AdminDashboard = () => {
                   onClick={() => setIsBulkPrintOpen(!isBulkPrintOpen)}
                   style={{
                     padding: '0.5rem 1rem',
-                    backgroundColor: isBulkPrintOpen ? '#000000' : '#ffffff',
-                    color: isBulkPrintOpen ? '#ffffff' : '#000000',
-                    border: '1px solid #000000',
+                    backgroundColor: isBulkPrintOpen ? '#0B1F4B' : '#ffffff',
+                    color: isBulkPrintOpen ? '#ffffff' : '#0B1F4B',
+                    border: '1px solid #0B1F4B',
                     borderRadius: '8px',
                     cursor: 'pointer',
                     fontWeight: 700,
@@ -11205,18 +11206,18 @@ const AdminDashboard = () => {
               {isBulkPrintOpen && (
                 <div style={{
                   backgroundColor: '#ffffff',
-                  border: '1px solid #a67c52',
+                  border: '1px solid #D64000',
                   borderRadius: '12px',
                   padding: '1.5rem',
                   marginBottom: '1.5rem',
-                  boxShadow: '0 4px 20px rgba(166, 124, 82, 0.08)',
+                  boxShadow: '0 4px 20px rgba(255, 106, 0, 0.08)',
                   display: 'flex',
                   flexDirection: 'column',
                   gap: '1.25rem'
                 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                      <Printer size={20} color={themeSettings.menAccentColor || "#a67c52"} />
+                      <Printer size={20} color={themeSettings.menAccentColor || "#D64000"} />
                       <div>
                         <h4 style={{ margin: 0, fontSize: '1rem', fontWeight: 800, color: '#111827' }}>Enterprise Bulk Invoice Dispatch Center</h4>
                         <p style={{ margin: '0.15rem 0 0 0', fontSize: '0.72rem', color: '#6b7280' }}>Filter by Invoice serial, date boundaries, and print dozens of orders in batches</p>
@@ -11371,7 +11372,7 @@ const AdminDashboard = () => {
                               style={{
                                 background: 'none',
                                 border: 'none',
-                                color: themeSettings.menAccentColor || '#a67c52',
+                                color: themeSettings.menAccentColor || '#D64000',
                                 cursor: 'pointer',
                                 fontSize: '0.72rem',
                                 fontWeight: 700
@@ -11401,7 +11402,7 @@ const AdminDashboard = () => {
                                     borderBottom: '1px solid #f3f4f6',
                                     fontSize: '0.75rem',
                                     cursor: 'pointer',
-                                    backgroundColor: bulkSelectedIds.includes(order._id) ? '#fdfbf9' : 'transparent',
+                                    backgroundColor: bulkSelectedIds.includes(order._id) ? '#FFFAF6' : 'transparent',
                                     transition: 'background-color 0.1s'
                                   }}
                                 >
@@ -11412,7 +11413,7 @@ const AdminDashboard = () => {
                                       onChange={() => { }}
                                       style={{ pointerEvents: 'none' }}
                                     />
-                                    <span style={{ fontWeight: 800, color: themeSettings.menAccentColor || '#a67c52' }}>{order.invoiceNumber}</span>
+                                    <span style={{ fontWeight: 800, color: themeSettings.menAccentColor || '#D64000' }}>{order.invoiceNumber}</span>
                                     <span style={{ color: '#4b5563' }}>• {order.user} ({order.address?.city})</span>
                                   </div>
                                   <span style={{ color: '#6b7280', fontSize: '0.7rem' }}>{order.date} • <strong>₹{order.total?.toLocaleString('en-IN')}</strong></span>
@@ -11557,7 +11558,7 @@ const AdminDashboard = () => {
                           borderRadius: '6px',
                           border: 'none',
                           backgroundColor: orderStatusFilter === tab ? '#ffffff' : 'transparent',
-                          color: orderStatusFilter === tab ? '#a67c52' : '#4b5563',
+                          color: orderStatusFilter === tab ? '#D64000' : '#4b5563',
                           fontSize: '0.75rem',
                           fontWeight: 700,
                           cursor: 'pointer',
@@ -11591,7 +11592,7 @@ const AdminDashboard = () => {
                         borderRadius: '6px',
                         border: 'none',
                         backgroundColor: orderDateFilter === tab ? '#ffffff' : 'transparent',
-                        color: orderDateFilter === tab ? '#a67c52' : '#4b5563',
+                        color: orderDateFilter === tab ? '#D64000' : '#4b5563',
                         fontSize: '0.75rem',
                         fontWeight: 700,
                         cursor: 'pointer',
@@ -11659,7 +11660,7 @@ const AdminDashboard = () => {
                         }}
                       >
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                          <span style={{ fontWeight: 800, color: themeSettings.menAccentColor || '#a67c52', fontSize: '0.85rem' }}>
+                          <span style={{ fontWeight: 800, color: themeSettings.menAccentColor || '#D64000', fontSize: '0.85rem' }}>
                             #{o._id.split('_')[1]}
                           </span>
                           <span style={{ fontSize: '0.72rem', color: '#6b7280' }}>
@@ -11760,8 +11761,8 @@ const AdminDashboard = () => {
                             }}
                             style={{
                               backgroundColor: 'transparent',
-                              color: themeSettings.menAccentColor || '#a67c52',
-                              border: '1px solid #a67c52',
+                              color: themeSettings.menAccentColor || '#D64000',
+                              border: '1px solid #D64000',
                               padding: '0.35rem 0.65rem',
                               borderRadius: '6px',
                               cursor: 'pointer',
@@ -11828,7 +11829,7 @@ const AdminDashboard = () => {
                             transition: 'background-color 0.15s ease-in-out'
                           }}
                         >
-                          <td style={{ padding: '0.75rem 1rem', fontWeight: 700, color: themeSettings.menAccentColor || '#a67c52' }}>#{o._id.split('_')[1]}</td>
+                          <td style={{ padding: '0.75rem 1rem', fontWeight: 700, color: themeSettings.menAccentColor || '#D64000' }}>#{o._id.split('_')[1]}</td>
                           <td style={{ padding: '0.75rem 1rem', fontWeight: 600, color: '#111827' }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                               <span>{o.user}</span>
@@ -11932,7 +11933,7 @@ const AdminDashboard = () => {
                                 }}
                                 style={{
                                   backgroundColor: 'transparent',
-                                  color: themeSettings.menAccentColor || '#a67c52',
+                                  color: themeSettings.menAccentColor || '#D64000',
                                   border: '1px solid #c084fc',
                                   padding: '0.35rem 0.75rem',
                                   borderRadius: '6px',
@@ -11944,7 +11945,7 @@ const AdminDashboard = () => {
                                   alignItems: 'center',
                                   gap: '0.25rem'
                                 }}
-                                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#fdfbf9'; e.currentTarget.style.borderColor = themeSettings.menAccentColor || '#a67c52'; }}
+                                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#FFFAF6'; e.currentTarget.style.borderColor = themeSettings.menAccentColor || '#D64000'; }}
                                 onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.borderColor = '#c084fc'; }}
                               >
                                 <Eye size={12} /> View Details
@@ -12042,7 +12043,7 @@ const AdminDashboard = () => {
                         borderTopRightRadius: '20px'
                       }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                          <Package size={20} color={themeSettings.menAccentColor || "#a67c52"} />
+                          <Package size={20} color={themeSettings.menAccentColor || "#D64000"} />
                           <div>
                             <span style={{ fontSize: '1.05rem', fontWeight: 800, color: '#111827' }}>Invoice #ORD_{selectedOrder._id.split('_')[1] || selectedOrder._id}</span>
                             <span style={{
@@ -12103,7 +12104,7 @@ const AdminDashboard = () => {
                           paddingBottom: isMobile ? '1.5rem' : '0'
                         }}>
                           <h4 style={{ fontSize: '0.85rem', fontWeight: 800, color: '#111827', margin: '0 0 0.85rem 0', textTransform: 'uppercase', letterSpacing: '0.5px', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                            <Settings size={15} color={themeSettings.menAccentColor || "#a67c52"} /> Administrative Controls
+                            <Settings size={15} color={themeSettings.menAccentColor || "#D64000"} /> Administrative Controls
                           </h4>
                           <div style={{ fontSize: '0.75rem', color: '#6b7280', marginBottom: '0.85rem' }}>Update shipment delivery milestones instantly below:</div>
 
@@ -12132,8 +12133,8 @@ const AdminDashboard = () => {
                                 Shipped: {
                                   activeBg: '#f3e9df',
                                   activeColor: '#7a5230',
-                                  activeBorder: themeSettings.menPrimaryColor || '#8b5e3c',
-                                  hoverBg: '#fdf8f5',
+                                  activeBorder: themeSettings.menPrimaryColor || '#B23400',
+                                  hoverBg: '#FFF8F3',
                                   hoverBorder: '#d6bba3',
                                   icon: <Truck size={14} style={{ flexShrink: 0 }} />
                                 },
@@ -12426,7 +12427,7 @@ const AdminDashboard = () => {
                           paddingBottom: isMobile ? '1.5rem' : '0'
                         }}>
                           <h4 style={{ fontSize: '0.85rem', fontWeight: 800, color: '#111827', margin: '0 0 1rem 0', textTransform: 'uppercase', letterSpacing: '0.5px', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                            <Package size={16} color={themeSettings.menAccentColor || "#a67c52"} /> Ordered Products
+                            <Package size={16} color={themeSettings.menAccentColor || "#D64000"} /> Ordered Products
                           </h4>
                           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                             {selectedOrder.itemsList?.map((item, idx) => (
@@ -12507,7 +12508,7 @@ const AdminDashboard = () => {
                                 </div>
                                 <div style={{ textAlign: isMobile ? 'left' : 'right', paddingLeft: isMobile ? '5rem' : 0 }}>
                                   <div style={{ fontSize: '0.85rem', color: '#111827', fontWeight: 600 }}>₹{item.price?.toLocaleString('en-IN')} × {item.qty}</div>
-                                  <div style={{ fontSize: '0.9rem', fontWeight: 800, color: themeSettings.menAccentColor || '#a67c52', marginTop: '0.2rem' }}>
+                                  <div style={{ fontSize: '0.9rem', fontWeight: 800, color: themeSettings.menAccentColor || '#D64000', marginTop: '0.2rem' }}>
                                     ₹{(item.qty * item.price)?.toLocaleString('en-IN')}
                                   </div>
                                 </div>
@@ -12527,7 +12528,7 @@ const AdminDashboard = () => {
                           paddingBottom: isMobile ? '1.5rem' : '0'
                         }}>
                           <h4 style={{ fontSize: '0.85rem', fontWeight: 800, color: '#111827', margin: '0 0 1rem 0', textTransform: 'uppercase', letterSpacing: '0.5px', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                            <Users size={16} color={themeSettings.menAccentColor || "#a67c52"} /> Customer & Shipping Details
+                            <Users size={16} color={themeSettings.menAccentColor || "#D64000"} /> Customer & Shipping Details
                           </h4>
                           
                           <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1.2fr 1.8fr', gap: '1.5rem' }}>
@@ -12576,7 +12577,7 @@ const AdminDashboard = () => {
                               <div style={{ fontSize: '0.75rem', fontWeight: 800, color: '#9ca3af', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Shipping Address</div>
                               <div style={{ fontSize: '0.85rem', color: '#111827', fontWeight: 600, backgroundColor: '#f9fafb', padding: '1rem', borderRadius: '8px', border: '1px solid #e5e7eb', lineHeight: '1.6' }}>
                                 <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.4rem' }}>
-                                  <MapPin size={16} color={themeSettings.menAccentColor || "#a67c52"} style={{ marginTop: '0.15rem', flexShrink: 0 }} />
+                                  <MapPin size={16} color={themeSettings.menAccentColor || "#D64000"} style={{ marginTop: '0.15rem', flexShrink: 0 }} />
                                   <div>
                                     {selectedOrder.address?.street}<br />
                                     {selectedOrder.address?.city}, {selectedOrder.address?.state}<br />
@@ -12622,7 +12623,7 @@ const AdminDashboard = () => {
                                     style={{ maxHeight: '40px', maxWidth: '160px', objectFit: 'contain', marginBottom: '0.4rem' }}
                                   />
                                 ) : (
-                                  <div style={{ fontSize: '1.5rem', fontWeight: 900, color: themeSettings.menAccentColor || '#a67c52', letterSpacing: '-0.5px', marginBottom: '0.35rem' }}>{invoiceSettings.companyName}</div>
+                                  <div style={{ fontSize: '1.5rem', fontWeight: 900, color: themeSettings.menAccentColor || '#D64000', letterSpacing: '-0.5px', marginBottom: '0.35rem' }}>{invoiceSettings.companyName}</div>
                                 )}
                                 <div style={{ fontSize: '0.75rem', color: '#6b7280', lineHeight: '1.4' }}>
                                   {invoiceSettings.companyStreet}<br />
@@ -12634,7 +12635,7 @@ const AdminDashboard = () => {
                               <div style={{ textAlign: isMobile ? 'left' : 'right' }}>
                                 <div style={{ fontSize: '1.5rem', fontWeight: 800, color: '#111827', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.35rem' }}>INVOICE</div>
                                 <div style={{ fontSize: '0.8rem', color: '#111827', marginBottom: '0.2rem' }}>
-                                  Invoice No: <strong style={{ color: themeSettings.menAccentColor || '#a67c52', fontFamily: 'monospace' }}>{selectedOrder.invoiceNumber || `#ORD_${selectedOrder._id.split('_')[1] || selectedOrder._id}`}</strong>
+                                  Invoice No: <strong style={{ color: themeSettings.menAccentColor || '#D64000', fontFamily: 'monospace' }}>{selectedOrder.invoiceNumber || `#ORD_${selectedOrder._id.split('_')[1] || selectedOrder._id}`}</strong>
                                 </div>
                                 <div style={{ fontSize: '0.75rem', color: '#6b7280' }}>
                                   Date: <strong>{selectedOrder.date}</strong>
@@ -12773,7 +12774,7 @@ const AdminDashboard = () => {
                                     </div>
                                     <div style={{ borderTop: '1px solid #e5e7eb', marginTop: '0.2rem', paddingTop: '0.4rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                                       <span style={{ fontSize: '0.85rem', fontWeight: 800, color: '#111827' }}>Grand Total</span>
-                                      <span style={{ fontSize: '1.15rem', fontWeight: 900, color: themeSettings.menAccentColor || '#a67c52' }}>₹{selectedOrder.total?.toLocaleString('en-IN')}</span>
+                                      <span style={{ fontSize: '1.15rem', fontWeight: 900, color: themeSettings.menAccentColor || '#D64000' }}>₹{selectedOrder.total?.toLocaleString('en-IN')}</span>
                                     </div>
                                     {(selectedOrder.isPartialCod || selectedOrder.paymentMethod === 'Cash on Delivery') && (() => {
                                       const totalAmt = Number(selectedOrder.total) || 0;
@@ -12948,7 +12949,7 @@ const AdminDashboard = () => {
                                   </head>
                                   <body onload="window.print(); window.close();">
                                     <div class="center">
-                                      <div class="bold title">${(invoiceSettings.companyName || 'MYKIDZO').toUpperCase()}</div>
+                                      <div class="bold title">${(invoiceSettings.companyName || 'MY CART').toUpperCase()}</div>
                                       <div class="subtitle">
                                         ${invoiceSettings.companyStreet || 'Store Address'}<br />
                                         ${invoiceSettings.companyCity || 'City'}, ${invoiceSettings.companyState || 'State'} - ${invoiceSettings.companyPin || 'PIN'}<br />
@@ -13082,7 +13083,7 @@ const AdminDashboard = () => {
                             style={{
                               flex: 1,
                               padding: isMobile ? '0.6rem 0.4rem' : '0.75rem',
-                              backgroundColor: themeSettings.menAccentColor || '#a67c52',
+                              backgroundColor: themeSettings.menAccentColor || '#D64000',
                               border: 'none',
                               borderRadius: '8px',
                               cursor: 'pointer',
@@ -13187,7 +13188,7 @@ const AdminDashboard = () => {
                   gap: '1.25rem'
                 }}>
                   <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: '#111827', margin: 0, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    <Plus size={18} color={themeSettings.menAccentColor || "#a67c52"} /> Add New Coupon
+                    <Plus size={18} color={themeSettings.menAccentColor || "#D64000"} /> Add New Coupon
                   </h3>
 
                   <form onSubmit={async (e) => {
@@ -13314,8 +13315,8 @@ const AdminDashboard = () => {
                                     padding: '0.55rem 0.75rem',
                                     fontSize: '0.82rem',
                                     fontWeight: newCouponCategory === opt.value ? 700 : 500,
-                                    color: newCouponCategory === opt.value ? '#a67c52' : '#374151',
-                                    backgroundColor: newCouponCategory === opt.value ? '#fdfbf9' : 'transparent',
+                                    color: newCouponCategory === opt.value ? '#D64000' : '#374151',
+                                    backgroundColor: newCouponCategory === opt.value ? '#FFFAF6' : 'transparent',
                                     border: 'none',
                                     borderRadius: '6px',
                                     cursor: 'pointer',
@@ -13420,8 +13421,8 @@ const AdminDashboard = () => {
                                   padding: '0.55rem 0.75rem',
                                   fontSize: '0.82rem',
                                   fontWeight: newCouponType === 'percentage' ? 700 : 500,
-                                  color: newCouponType === 'percentage' ? '#a67c52' : '#374151',
-                                  backgroundColor: newCouponType === 'percentage' ? '#fdfbf9' : 'transparent',
+                                  color: newCouponType === 'percentage' ? '#D64000' : '#374151',
+                                  backgroundColor: newCouponType === 'percentage' ? '#FFFAF6' : 'transparent',
                                   border: 'none',
                                   borderRadius: '6px',
                                   cursor: 'pointer',
@@ -13453,8 +13454,8 @@ const AdminDashboard = () => {
                                   padding: '0.55rem 0.75rem',
                                   fontSize: '0.82rem',
                                   fontWeight: newCouponType === 'fixed' ? 700 : 500,
-                                  color: newCouponType === 'fixed' ? '#a67c52' : '#374151',
-                                  backgroundColor: newCouponType === 'fixed' ? '#fdfbf9' : 'transparent',
+                                  color: newCouponType === 'fixed' ? '#D64000' : '#374151',
+                                  backgroundColor: newCouponType === 'fixed' ? '#FFFAF6' : 'transparent',
                                   border: 'none',
                                   borderRadius: '6px',
                                   cursor: 'pointer',
@@ -13524,7 +13525,7 @@ const AdminDashboard = () => {
                     <button
                       type="submit"
                       style={{
-                        backgroundColor: themeSettings.menAccentColor || '#a67c52',
+                        backgroundColor: themeSettings.menAccentColor || '#D64000',
                         color: '#fff',
                         border: 'none',
                         padding: '0.6rem',
@@ -13535,8 +13536,8 @@ const AdminDashboard = () => {
                         marginTop: '0.5rem',
                         transition: 'background-color 0.15s'
                       }}
-                      onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#000000'}
-                      onMouseLeave={(e) => e.currentTarget.style.backgroundColor = themeSettings.menAccentColor || '#a67c52'}
+                      onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#0B1F4B'}
+                      onMouseLeave={(e) => e.currentTarget.style.backgroundColor = themeSettings.menAccentColor || '#D64000'}
                     >
                       Create Coupon Code
                     </button>
@@ -13555,7 +13556,7 @@ const AdminDashboard = () => {
                   gap: '1.25rem'
                 }}>
                   <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: '#111827', margin: 0, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    <Sparkles size={18} color={themeSettings.menAccentColor || "#a67c52"} /> Active Storefront Coupons ({coupons.length})
+                    <Sparkles size={18} color={themeSettings.menAccentColor || "#D64000"} /> Active Storefront Coupons ({coupons.length})
                   </h3>
 
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
@@ -13563,7 +13564,7 @@ const AdminDashboard = () => {
                       <div
                         key={c.code}
                         style={{
-                          border: '1px solid #fdf8f5',
+                          border: '1px solid #FFF8F3',
                           borderRadius: '8px',
                           padding: '1rem',
                           backgroundColor: '#fbfaff',
@@ -13575,16 +13576,16 @@ const AdminDashboard = () => {
                         }}
                       >
                         {/* Decorative dotted border cutouts for coupon styling */}
-                        <div style={{ position: 'absolute', left: '-6px', top: '50%', transform: 'translateY(-50%)', width: '12px', height: '12px', borderRadius: '50%', backgroundColor: '#fff', borderRight: '1px solid #fdf8f5' }} />
-                        <div style={{ position: 'absolute', right: '-6px', top: '50%', transform: 'translateY(-50%)', width: '12px', height: '12px', borderRadius: '50%', backgroundColor: '#fff', borderLeft: '1px solid #fdf8f5' }} />
+                        <div style={{ position: 'absolute', left: '-6px', top: '50%', transform: 'translateY(-50%)', width: '12px', height: '12px', borderRadius: '50%', backgroundColor: '#fff', borderRight: '1px solid #FFF8F3' }} />
+                        <div style={{ position: 'absolute', right: '-6px', top: '50%', transform: 'translateY(-50%)', width: '12px', height: '12px', borderRadius: '50%', backgroundColor: '#fff', borderLeft: '1px solid #FFF8F3' }} />
 
                         <div>
                           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
                             <span style={{
                               fontSize: '0.9rem',
                               fontWeight: 800,
-                              color: themeSettings.menAccentColor || '#a67c52',
-                              border: '1.5px dashed #a67c52',
+                              color: themeSettings.menAccentColor || '#D64000',
+                              border: '1.5px dashed #D64000',
                               padding: '0.2rem 0.6rem',
                               borderRadius: '4px',
                               letterSpacing: '0.5px',
@@ -13606,7 +13607,7 @@ const AdminDashboard = () => {
                                 style={{
                                   background: 'none',
                                   border: 'none',
-                                  color: themeSettings.menPrimaryColor || '#8b5e3c',
+                                  color: themeSettings.menPrimaryColor || '#B23400',
                                   cursor: 'pointer',
                                   padding: '0.25rem',
                                   borderRadius: '4px',
@@ -13614,7 +13615,7 @@ const AdminDashboard = () => {
                                   alignItems: 'center',
                                   transition: 'background-color 0.15s'
                                 }}
-                                onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#fdfbf9'}
+                                onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#FFFAF6'}
                                 onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
                               >
                                 <Edit size={14} />
@@ -13712,7 +13713,7 @@ const AdminDashboard = () => {
                 }}>
                   <div>
                     <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#111827', margin: 0, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                      <Settings size={20} color={themeSettings.menAccentColor || "#a67c52"} /> Invoice Layout Customizer
+                      <Settings size={20} color={themeSettings.menAccentColor || "#D64000"} /> Invoice Layout Customizer
                     </h3>
                     <p style={{ fontSize: '0.75rem', color: '#6b7280', margin: '0.35rem 0 0 0' }}>Configure global corporate coordinates and sequential numbering rules instantly below.</p>
                   </div>
@@ -13721,7 +13722,7 @@ const AdminDashboard = () => {
 
                     {/* Part A: Branding Coordinates */}
                     <div style={{ borderTop: '1px solid #f3f4f6', paddingTop: '1rem' }}>
-                      <div style={{ fontSize: '0.78rem', fontWeight: 800, color: themeSettings.menAccentColor || '#a67c52', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.75rem' }}>A. Brand Assets</div>
+                      <div style={{ fontSize: '0.78rem', fontWeight: 800, color: themeSettings.menAccentColor || '#D64000', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.75rem' }}>A. Brand Assets</div>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                         <div>
                           <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: '#374151', marginBottom: '0.3rem' }}>Company/Brand Name</label>
@@ -13754,8 +13755,8 @@ const AdminDashboard = () => {
                                 onMouseEnter={e => { if (!isUploadingLogo) { e.currentTarget.style.borderColor = '#a78bfa'; e.currentTarget.style.backgroundColor = '#f3f0ff'; } }}
                                 onMouseLeave={e => { if (!isUploadingLogo) { e.currentTarget.style.borderColor = '#d1d5db'; e.currentTarget.style.backgroundColor = '#f9fafb'; } }}
                               >
-                                {isUploadingLogo ? <Loader2 size={18} color={themeSettings.menAccentColor || "#a67c52"} /> : <UploadCloud size={18} color="#6b7280" />}
-                                <span style={{ fontSize: '0.8rem', color: isUploadingLogo ? '#a67c52' : '#4b5563', fontWeight: 600 }}>{isUploadingLogo ? 'Uploading securely...' : 'Click to Upload Corporate Logo'}</span>
+                                {isUploadingLogo ? <Loader2 size={18} color={themeSettings.menAccentColor || "#D64000"} /> : <UploadCloud size={18} color="#6b7280" />}
+                                <span style={{ fontSize: '0.8rem', color: isUploadingLogo ? '#D64000' : '#4b5563', fontWeight: 600 }}>{isUploadingLogo ? 'Uploading securely...' : 'Click to Upload Corporate Logo'}</span>
                                 <input type="file" accept="image/jpeg, image/png, image/webp" onChange={handleLogoUpload} disabled={isUploadingLogo} style={{ display: 'none' }} />
                               </label>
                             </div>
@@ -13766,7 +13767,7 @@ const AdminDashboard = () => {
 
                     {/* Part B: Corporate Address Coordinates */}
                     <div style={{ borderTop: '1px solid #f3f4f6', paddingTop: '1rem' }}>
-                      <div style={{ fontSize: '0.78rem', fontWeight: 800, color: themeSettings.menAccentColor || '#a67c52', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.75rem' }}>B. Corporate Metadata</div>
+                      <div style={{ fontSize: '0.78rem', fontWeight: 800, color: themeSettings.menAccentColor || '#D64000', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.75rem' }}>B. Corporate Metadata</div>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                         <div>
                           <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: '#374151', marginBottom: '0.3rem' }}>Corporate Office Address Line</label>
@@ -13842,7 +13843,7 @@ const AdminDashboard = () => {
 
                     {/* Part C: Sequential Numbering Rules */}
                     <div style={{ borderTop: '1px solid #f3f4f6', paddingTop: '1rem' }}>
-                      <div style={{ fontSize: '0.78rem', fontWeight: 800, color: themeSettings.menAccentColor || '#a67c52', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.75rem' }}>C. Sequential Serialization</div>
+                      <div style={{ fontSize: '0.78rem', fontWeight: 800, color: themeSettings.menAccentColor || '#D64000', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.75rem' }}>C. Sequential Serialization</div>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.5fr', gap: '0.5rem' }}>
                           <div>
@@ -13896,7 +13897,7 @@ const AdminDashboard = () => {
                         }
                       }}
                       style={{
-                        backgroundColor: themeSettings.menAccentColor || '#a67c52',
+                        backgroundColor: themeSettings.menAccentColor || '#D64000',
                         color: '#ffffff',
                         border: 'none',
                         padding: '0.75rem',
@@ -13907,8 +13908,8 @@ const AdminDashboard = () => {
                         marginTop: '0.5rem',
                         transition: 'background-color 0.15s'
                       }}
-                      onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#000000'}
-                      onMouseLeave={(e) => e.currentTarget.style.backgroundColor = themeSettings.menAccentColor || '#a67c52'}
+                      onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#0B1F4B'}
+                      onMouseLeave={(e) => e.currentTarget.style.backgroundColor = themeSettings.menAccentColor || '#D64000'}
                     >
                       Save Configuration
                     </button>
@@ -13947,7 +13948,7 @@ const AdminDashboard = () => {
                             style={{ maxHeight: '35px', maxWidth: '140px', objectFit: 'contain', marginBottom: '0.35rem' }}
                           />
                         ) : (
-                          <div style={{ fontSize: '1.25rem', fontWeight: 900, color: themeSettings.menAccentColor || '#a67c52', letterSpacing: '-0.5px', marginBottom: '0.25rem' }}>{invoiceSettings.companyName}</div>
+                          <div style={{ fontSize: '1.25rem', fontWeight: 900, color: themeSettings.menAccentColor || '#D64000', letterSpacing: '-0.5px', marginBottom: '0.25rem' }}>{invoiceSettings.companyName}</div>
                         )}
                         <div style={{ fontSize: '0.7rem', color: '#6b7280', lineHeight: '1.4' }}>
                           {invoiceSettings.companyStreet}<br />
@@ -13959,7 +13960,7 @@ const AdminDashboard = () => {
                       <div style={{ textAlign: 'right' }}>
                         <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#111827', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.25rem' }}>INVOICE</div>
                         <div style={{ fontSize: '0.72rem', color: '#111827', marginBottom: '0.15rem' }}>
-                          Invoice No: <strong style={{ color: themeSettings.menAccentColor || '#a67c52', fontFamily: 'monospace' }}>{invoiceSettings.invoicePrefix}{String(invoiceSettings.nextInvoiceNum).padStart(6, '0')}</strong>
+                          Invoice No: <strong style={{ color: themeSettings.menAccentColor || '#D64000', fontFamily: 'monospace' }}>{invoiceSettings.invoicePrefix}{String(invoiceSettings.nextInvoiceNum).padStart(6, '0')}</strong>
                         </div>
                         <div style={{ fontSize: '0.68rem', color: '#6b7280' }}>
                           Date: <strong>May 7, 2026</strong>
@@ -14021,7 +14022,7 @@ const AdminDashboard = () => {
                         </div>
                         <div style={{ borderTop: '1px solid #e5e7eb', marginTop: '0.15rem', paddingTop: '0.25rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                           <span style={{ fontSize: '0.75rem', fontWeight: 800, color: '#111827' }}>Total</span>
-                          <span style={{ fontSize: '0.95rem', fontWeight: 900, color: themeSettings.menAccentColor || '#a67c52' }}>₹24,999</span>
+                          <span style={{ fontSize: '0.95rem', fontWeight: 900, color: themeSettings.menAccentColor || '#D64000' }}>₹24,999</span>
                         </div>
                       </div>
                     </div>
@@ -14053,11 +14054,11 @@ const AdminDashboard = () => {
 
                   {/* Dynamic Free Shipping Promo Threshold Controller */}
                   <div style={{
-                    background: `linear-gradient(135deg, ${themeSettings.menAccentColor || "#a67c52"} 0%, ${themeSettings.menPrimaryColor || "#8b5e3c"} 100%)`,
+                    background: `linear-gradient(135deg, ${themeSettings.menAccentColor || "#D64000"} 0%, ${themeSettings.menPrimaryColor || "#B23400"} 100%)`,
                     borderRadius: '16px',
                     padding: '1.5rem',
                     color: '#ffffff',
-                    boxShadow: '0 10px 20px -5px rgba(166, 124, 82, 0.2)',
+                    boxShadow: '0 10px 20px -5px rgba(255, 106, 0, 0.2)',
                     display: 'flex',
                     flexDirection: 'column',
                     gap: '1rem'
@@ -14066,7 +14067,7 @@ const AdminDashboard = () => {
                       <Sparkles size={20} color="#fef08a" />
                       <div>
                         <h4 style={{ margin: 0, fontSize: '0.95rem', fontWeight: 800 }}>Free Shipping Promotion</h4>
-                        <p style={{ margin: '0.15rem 0 0 0', fontSize: '0.7rem', color: '#fdf8f5' }}>Configure minimum transaction values to grant automatically zero delivery cost</p>
+                        <p style={{ margin: '0.15rem 0 0 0', fontSize: '0.7rem', color: '#FFF8F3' }}>Configure minimum transaction values to grant automatically zero delivery cost</p>
                       </div>
                     </div>
 
@@ -14161,8 +14162,8 @@ const AdminDashboard = () => {
                             <span style={{
                               fontSize: '0.9rem',
                               fontWeight: 900,
-                              color: themeSettings.menAccentColor || '#a67c52',
-                              backgroundColor: '#fdfbf9',
+                              color: themeSettings.menAccentColor || '#D64000',
+                              backgroundColor: '#FFFAF6',
                               padding: '0.25rem 0.6rem',
                               borderRadius: '6px'
                             }}>₹{zone.rate}</span>
@@ -14178,7 +14179,7 @@ const AdminDashboard = () => {
                               style={{
                                 background: 'none',
                                 border: 'none',
-                                color: themeSettings.menPrimaryColor || '#8b5e3c',
+                                color: themeSettings.menPrimaryColor || '#B23400',
                                 cursor: 'pointer',
                                 padding: '0.3rem',
                                 borderRadius: '4px',
@@ -14186,7 +14187,7 @@ const AdminDashboard = () => {
                                 alignItems: 'center',
                                 transition: 'background-color 0.15s'
                               }}
-                              onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#fdfbf9'}
+                              onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#FFFAF6'}
                               onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
                             >
                               <Edit size={14} />
@@ -14291,7 +14292,7 @@ const AdminDashboard = () => {
                   }}>
                   <div>
                     <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#111827', margin: 0, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                      {editingZone ? <Edit size={18} color={themeSettings.menAccentColor || "#a67c52"} /> : <Plus size={18} color={themeSettings.menAccentColor || "#a67c52"} />}
+                      {editingZone ? <Edit size={18} color={themeSettings.menAccentColor || "#D64000"} /> : <Plus size={18} color={themeSettings.menAccentColor || "#D64000"} />}
                       {editingZone ? `Edit Shipping Zone (${editingZone.id})` : 'Create Logistics Shipping Zone'}
                     </h3>
                     <p style={{ fontSize: '0.75rem', color: '#6b7280', margin: '0.25rem 0 0 0' }}>Assign specific states and pricing rates to compute dynamically at checkout.</p>
@@ -14339,7 +14340,7 @@ const AdminDashboard = () => {
                               if (editingZone) setEditZoneStates([...indianStates]);
                               else setNewZoneStates([...indianStates]);
                             }}
-                            style={{ background: 'none', border: 'none', fontSize: '0.68rem', fontWeight: 700, color: themeSettings.menAccentColor || '#a67c52', cursor: 'pointer' }}
+                            style={{ background: 'none', border: 'none', fontSize: '0.68rem', fontWeight: 700, color: themeSettings.menAccentColor || '#D64000', cursor: 'pointer' }}
                           >
                             Select All
                           </button>
@@ -14416,7 +14417,7 @@ const AdminDashboard = () => {
                                       }
                                     }
                                   }}
-                                  style={{ accentColor: themeSettings.menAccentColor || '#a67c52', cursor: 'pointer' }}
+                                  style={{ accentColor: themeSettings.menAccentColor || '#D64000', cursor: 'pointer' }}
                                 />
                                 <span style={{ textOverflow: 'ellipsis', overflow: 'hidden', whiteSpace: 'nowrap', display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
                                   {st}
@@ -14483,7 +14484,7 @@ const AdminDashboard = () => {
                         }}
                         style={{
                           flex: 1,
-                          backgroundColor: themeSettings.menAccentColor || '#a67c52',
+                          backgroundColor: themeSettings.menAccentColor || '#D64000',
                           color: '#ffffff',
                           border: 'none',
                           borderRadius: '8px',
@@ -14497,8 +14498,8 @@ const AdminDashboard = () => {
                           gap: '0.35rem',
                           transition: 'background-color 0.15s'
                         }}
-                        onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#000000'}
-                        onMouseLeave={e => e.currentTarget.style.backgroundColor = themeSettings.menAccentColor || '#a67c52'}
+                        onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#0B1F4B'}
+                        onMouseLeave={e => e.currentTarget.style.backgroundColor = themeSettings.menAccentColor || '#D64000'}
                       >
                         <CheckCircle2 size={14} /> {editingZone ? 'Save Changes' : 'Create Zone'}
                       </button>
@@ -14649,8 +14650,8 @@ const AdminDashboard = () => {
                                         padding: '0.45rem 0.6rem',
                                         fontSize: '0.75rem',
                                         fontWeight: selectedZoneIdForRules === z.id ? 700 : 500,
-                                        color: selectedZoneIdForRules === z.id ? '#a67c52' : '#374151',
-                                        backgroundColor: selectedZoneIdForRules === z.id ? '#fdfbf9' : 'transparent',
+                                        color: selectedZoneIdForRules === z.id ? '#D64000' : '#374151',
+                                        backgroundColor: selectedZoneIdForRules === z.id ? '#FFFAF6' : 'transparent',
                                         border: 'none',
                                         borderRadius: '4px',
                                         cursor: 'pointer',
@@ -14692,7 +14693,7 @@ const AdminDashboard = () => {
                               fontSize: '0.75rem',
                               fontWeight: 700,
                               color: '#ffffff',
-                              backgroundColor: themeSettings.menAccentColor || '#a67c52',
+                              backgroundColor: themeSettings.menAccentColor || '#D64000',
                               border: 'none',
                               borderRadius: '6px',
                               cursor: 'pointer',
@@ -14777,8 +14778,8 @@ const AdminDashboard = () => {
                         padding: '0.45rem 0.65rem',
                         fontSize: '0.78rem',
                         fontWeight: isActive ? 700 : 500,
-                        color: isActive ? (themeSettings.menAccentColor || '#a67c52') : '#374151',
-                        backgroundColor: isActive ? `${(themeSettings.menAccentColor || '#a67c52')}10` : 'transparent',
+                        color: isActive ? (themeSettings.menAccentColor || '#D64000') : '#374151',
+                        backgroundColor: isActive ? `${(themeSettings.menAccentColor || '#D64000')}10` : 'transparent',
                         border: 'none',
                         borderRadius: '6px',
                         cursor: 'pointer',
@@ -14820,14 +14821,14 @@ const AdminDashboard = () => {
                                   color: '#111827',
                                   backgroundColor: isCard2CollDropdownOpen ? '#ffffff' : '#f9fafb',
                                   border: isCard2CollDropdownOpen
-                                    ? `1.5px solid ${themeSettings.menAccentColor || '#a67c52'}`
+                                    ? `1.5px solid ${themeSettings.menAccentColor || '#D64000'}`
                                     : '1px solid #e5e7eb',
                                   borderRadius: '8px',
                                   outline: 'none',
                                   cursor: 'pointer',
                                   boxSizing: 'border-box',
                                   boxShadow: isCard2CollDropdownOpen
-                                    ? `0 0 0 2px ${(themeSettings.menAccentColor || '#a67c52')}18`
+                                    ? `0 0 0 2px ${(themeSettings.menAccentColor || '#D64000')}18`
                                     : 'none',
                                   transition: 'all 0.15s ease-in-out'
                                 }}
@@ -14876,7 +14877,7 @@ const AdminDashboard = () => {
                                         onMouseEnter={e => { if (card2SelectedCollection !== 'all') e.currentTarget.style.backgroundColor = '#f9fafb'; }}
                                         onMouseLeave={e => { if (card2SelectedCollection !== 'all') e.currentTarget.style.backgroundColor = 'transparent'; }}
                                       >
-                                        {card2SelectedCollection === 'all' && <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: themeSettings.menAccentColor || '#a67c52', flexShrink: 0 }} />}
+                                        {card2SelectedCollection === 'all' && <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: themeSettings.menAccentColor || '#D64000', flexShrink: 0 }} />}
                                         All Collections
                                       </button>
 
@@ -14900,7 +14901,7 @@ const AdminDashboard = () => {
                                             onMouseEnter={e => { if (!isActive) e.currentTarget.style.backgroundColor = '#f9fafb'; }}
                                             onMouseLeave={e => { if (!isActive) e.currentTarget.style.backgroundColor = 'transparent'; }}
                                           >
-                                            {isActive && <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: themeSettings.menAccentColor || '#a67c52', flexShrink: 0 }} />}
+                                            {isActive && <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: themeSettings.menAccentColor || '#D64000', flexShrink: 0 }} />}
                                             {label}
                                           </button>
                                         );
@@ -14938,14 +14939,14 @@ const AdminDashboard = () => {
                                   color: card2SelectedCollection === 'all' ? '#c4c4c4' : '#111827',
                                   backgroundColor: card2SelectedCollection === 'all' ? '#f3f4f6' : (isCard2CatDropdownOpen ? '#ffffff' : '#f9fafb'),
                                   border: isCard2CatDropdownOpen
-                                    ? `1.5px solid ${themeSettings.menAccentColor || '#a67c52'}`
+                                    ? `1.5px solid ${themeSettings.menAccentColor || '#D64000'}`
                                     : '1px solid #e5e7eb',
                                   borderRadius: '8px',
                                   outline: 'none',
                                   cursor: card2SelectedCollection === 'all' ? 'not-allowed' : 'pointer',
                                   boxSizing: 'border-box',
                                   boxShadow: isCard2CatDropdownOpen
-                                    ? `0 0 0 2px ${(themeSettings.menAccentColor || '#a67c52')}18`
+                                    ? `0 0 0 2px ${(themeSettings.menAccentColor || '#D64000')}18`
                                     : 'none',
                                   transition: 'all 0.15s ease-in-out'
                                 }}
@@ -14995,7 +14996,7 @@ const AdminDashboard = () => {
                                         onMouseEnter={e => { if (card2SearchQuery && card2SearchQuery !== 'all') e.currentTarget.style.backgroundColor = '#f9fafb'; }}
                                         onMouseLeave={e => { if (card2SearchQuery && card2SearchQuery !== 'all') e.currentTarget.style.backgroundColor = 'transparent'; }}
                                       >
-                                        {(!card2SearchQuery || card2SearchQuery === 'all') && <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: themeSettings.menAccentColor || '#a67c52', flexShrink: 0 }} />}
+                                        {(!card2SearchQuery || card2SearchQuery === 'all') && <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: themeSettings.menAccentColor || '#D64000', flexShrink: 0 }} />}
                                         All Categories
                                       </button>
 
@@ -15017,7 +15018,7 @@ const AdminDashboard = () => {
                                             onMouseEnter={e => { if (!isActive) e.currentTarget.style.backgroundColor = '#f9fafb'; }}
                                             onMouseLeave={e => { if (!isActive) e.currentTarget.style.backgroundColor = 'transparent'; }}
                                           >
-                                            {isActive && <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: themeSettings.menAccentColor || '#a67c52', flexShrink: 0 }} />}
+                                            {isActive && <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: themeSettings.menAccentColor || '#D64000', flexShrink: 0 }} />}
                                             {label}
                                           </button>
                                         );
@@ -15104,7 +15105,7 @@ const AdminDashboard = () => {
                               <div style={{
                                 fontSize: '0.72rem',
                                 fontWeight: 800,
-                                color: themeSettings.menPrimaryColor || '#0a0a0a',
+                                color: themeSettings.menPrimaryColor || '#0B1F4B',
                                 borderBottom: '1px solid #f1f5f9',
                                 paddingBottom: '0.3rem',
                                 marginBottom: '0.5rem',
@@ -15142,8 +15143,8 @@ const AdminDashboard = () => {
                                       color: '#334155',
                                       padding: '0.4rem 0.6rem',
                                       borderRadius: '6px',
-                                      backgroundColor: hasRate ? `${(themeSettings.menAccentColor || '#a67c52')}08` : '#f8fafc',
-                                      border: hasRate ? `1px solid ${(themeSettings.menAccentColor || '#a67c52')}20` : '1px solid transparent',
+                                      backgroundColor: hasRate ? `${(themeSettings.menAccentColor || '#D64000')}08` : '#f8fafc',
+                                      border: hasRate ? `1px solid ${(themeSettings.menAccentColor || '#D64000')}20` : '1px solid transparent',
                                       transition: 'all 0.15s'
                                     }}>
                                       <span style={{
@@ -15152,7 +15153,7 @@ const AdminDashboard = () => {
                                         textOverflow: 'ellipsis',
                                         overflow: 'hidden',
                                         whiteSpace: 'nowrap',
-                                        color: hasRate ? (themeSettings.menAccentColor || '#a67c52') : '#334155'
+                                        color: hasRate ? (themeSettings.menAccentColor || '#D64000') : '#334155'
                                       }} title={cat.name}>
                                         {cat.name}
                                       </span>
@@ -15209,8 +15210,8 @@ const AdminDashboard = () => {
                                             setCard2Rules(updatedRules);
                                           }}
                                           onFocus={(e) => {
-                                            e.target.style.borderColor = themeSettings.menAccentColor || '#a67c52';
-                                            e.target.style.boxShadow = `0 0 0 2px ${(themeSettings.menAccentColor || '#a67c52')}22`;
+                                            e.target.style.borderColor = themeSettings.menAccentColor || '#D64000';
+                                            e.target.style.boxShadow = `0 0 0 2px ${(themeSettings.menAccentColor || '#D64000')}22`;
                                           }}
                                           onBlur={(e) => {
                                             e.target.style.borderColor = '#cbd5e1';
@@ -15277,7 +15278,7 @@ const AdminDashboard = () => {
                 }}>
                   <div>
                     <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#111827', margin: 0, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                      <Sliders size={20} color="#000000" /> Website Customizer
+                      <Sliders size={20} color="#0B1F4B" /> Website Customizer
                     </h3>
                     <p style={{ fontSize: '0.75rem', color: '#6b7280', margin: '0.25rem 0 0 0' }}>Configure dynamic sliders, banners, metadata, and static pages easily below.</p>
                   </div>
@@ -15325,7 +15326,7 @@ const AdminDashboard = () => {
                           const ActiveIcon = activeObj.icon;
                           return (
                             <>
-                              <ActiveIcon size={16} color="#000000" />
+                              <ActiveIcon size={16} color="#0B1F4B" />
                               <span>{activeObj.name}</span>
                             </>
                           );
@@ -15384,7 +15385,7 @@ const AdminDashboard = () => {
                                   padding: '0.65rem 1rem',
                                   border: 'none',
                                   background: isSelected ? '#f9fafb' : 'transparent',
-                                  color: isSelected ? '#000000' : '#4b5563',
+                                  color: isSelected ? '#0B1F4B' : '#4b5563',
                                   fontSize: '0.8rem',
                                   fontWeight: isSelected ? 800 : 600,
                                   cursor: 'pointer',
@@ -15398,7 +15399,7 @@ const AdminDashboard = () => {
                                   if (!isSelected) e.currentTarget.style.background = 'transparent';
                                 }}
                               >
-                                <IconComp size={16} color={isSelected ? '#000000' : '#6b7280'} />
+                                <IconComp size={16} color={isSelected ? '#0B1F4B' : '#6b7280'} />
                                 <span>{subTab.name}</span>
                               </button>
                             );
@@ -15438,7 +15439,7 @@ const AdminDashboard = () => {
                           padding: '1.25rem'
                         }}>
                           <div>
-                            <div style={{ fontSize: '0.85rem', fontWeight: 800, color: themeSettings.menAccentColor || '#a67c52', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                            <div style={{ fontSize: '0.85rem', fontWeight: 800, color: themeSettings.menAccentColor || '#D64000', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                               <Gift size={18} /> Storefront Welcome Offer Popup (1:1 Image)
                             </div>
                             <p style={{ fontSize: '0.8rem', color: '#64748b', margin: 0 }}>
@@ -15676,7 +15677,7 @@ const AdminDashboard = () => {
                                 type="text"
                                 value={offerPopupSettings.couponCode || ''}
                                 onChange={(e) => setOfferPopupSettings(prev => ({ ...prev, couponCode: e.target.value.toUpperCase() }))}
-                                placeholder="e.g. MYKIDZO10"
+                                placeholder="e.g. MYCART10"
                                 style={{
                                   width: '100%',
                                   padding: '0.65rem 0.85rem',
@@ -15740,7 +15741,7 @@ const AdminDashboard = () => {
                                 onClick={handleSaveOfferPopupSettings}
                                 disabled={isSavingPopupSettings}
                                 style={{
-                                  backgroundColor: themeSettings.menAccentColor || '#a67c52',
+                                  backgroundColor: themeSettings.menAccentColor || '#D64000',
                                   color: '#ffffff',
                                   border: 'none',
                                   padding: '0.75rem 1.75rem',
@@ -15751,7 +15752,7 @@ const AdminDashboard = () => {
                                   display: 'flex',
                                   alignItems: 'center',
                                   gap: '0.5rem',
-                                  boxShadow: '0 4px 12px rgba(166, 124, 82, 0.25)',
+                                  boxShadow: '0 4px 12px rgba(255, 106, 0, 0.25)',
                                   transition: 'all 0.2s'
                                 }}
                               >
@@ -15867,7 +15868,7 @@ const AdminDashboard = () => {
                         
                         {/* A. Brand Logo & Name */}
                         <div>
-                          <div style={{ fontSize: '0.85rem', fontWeight: 800, color: themeSettings.menAccentColor || '#a67c52', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                          <div style={{ fontSize: '0.85rem', fontWeight: 800, color: themeSettings.menAccentColor || '#D64000', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                             <Sparkles size={16} /> A. Storefront Identity
                           </div>
                           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', backgroundColor: '#f9fafb', padding: '1.25rem', borderRadius: '12px', border: '1px solid #e5e7eb' }}>
@@ -15877,7 +15878,7 @@ const AdminDashboard = () => {
                                 type="text"
                                 value={invoiceSettings.companyName || ''}
                                 onChange={(e) => setInvoiceSettings(prev => ({ ...prev, companyName: e.target.value }))}
-                                placeholder="e.g. Mykidzo"
+                                placeholder="e.g. My Cart"
                                 style={{ width: '100%', padding: '0.55rem 0.75rem', borderRadius: '6px', border: '1px solid #d1d5db', outline: 'none', fontSize: '0.85rem', color: '#111827', boxSizing: 'border-box', backgroundColor: '#ffffff' }}
                               />
                             </div>
@@ -15905,8 +15906,8 @@ const AdminDashboard = () => {
                                     onMouseEnter={e => { if (!isUploadingLogo) { e.currentTarget.style.borderColor = '#a78bfa'; e.currentTarget.style.backgroundColor = '#f8fafc'; } }}
                                     onMouseLeave={e => { if (!isUploadingLogo) { e.currentTarget.style.borderColor = '#d1d5db'; e.currentTarget.style.backgroundColor = '#ffffff'; } }}
                                   >
-                                    {isUploadingLogo ? <Loader2 size={18} color={themeSettings.menAccentColor || "#a67c52"} className="animate-spin" /> : <UploadCloud size={18} color="#6b7280" />}
-                                    <span style={{ fontSize: '0.8rem', color: isUploadingLogo ? '#a67c52' : '#4b5563', fontWeight: 600 }}>{isUploadingLogo ? 'Uploading securely...' : 'Click to Upload Storefront Logo'}</span>
+                                    {isUploadingLogo ? <Loader2 size={18} color={themeSettings.menAccentColor || "#D64000"} className="animate-spin" /> : <UploadCloud size={18} color="#6b7280" />}
+                                    <span style={{ fontSize: '0.8rem', color: isUploadingLogo ? '#D64000' : '#4b5563', fontWeight: 600 }}>{isUploadingLogo ? 'Uploading securely...' : 'Click to Upload Storefront Logo'}</span>
                                     <input type="file" accept="image/jpeg, image/png, image/webp" onChange={handleLogoUpload} disabled={isUploadingLogo} style={{ display: 'none' }} />
                                   </label>
                                 </div>
@@ -15971,7 +15972,7 @@ const AdminDashboard = () => {
                               <Volume2 size={18} color="#1b52a4" /> Top Announcement Bar (Store Theme Ticker)
                             </div>
                             <p style={{ fontSize: '0.75rem', color: '#64748b', margin: '0.25rem 0 0 0', lineHeight: 1.4 }}>
-                              Manage the scrolling ticker messages at the top of the Mykidzo store. Use <code>**bold**</code> to highlight words. <strong>Max 6 announcements.</strong>
+                              Manage the scrolling ticker messages at the top of the My Cart store. Use <code>**bold**</code> to highlight words. <strong>Max 6 announcements.</strong>
                             </p>
                           </div>
                           <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center' }}>
@@ -15981,20 +15982,20 @@ const AdminDashboard = () => {
                           </div>
                         </div>
 
-                        {/* Mykidzo Theme Live Preview Bar */}
+                        {/* My Cart Theme Live Preview Bar */}
                         <div style={{
-                          backgroundColor: '#a24c1b',
-                          background: 'linear-gradient(135deg, #a24c1b 0%, #b85820 100%)',
+                          backgroundColor: '#D64000',
+                          background: 'linear-gradient(135deg, #D64000 0%, #E64A00 100%)',
                           borderRadius: '12px',
                           padding: '0.65rem 1.25rem',
                           display: 'flex',
                           alignItems: 'center',
                           gap: '1rem',
                           overflow: 'hidden',
-                          boxShadow: '0 4px 16px rgba(162, 76, 27, 0.25)',
+                          boxShadow: '0 4px 16px rgba(214, 64, 0, 0.25)',
                           border: '1px solid rgba(255,255,255,0.25)'
                         }}>
-                          <span style={{ fontSize: '0.65rem', fontWeight: 900, color: '#faf4ef', backgroundColor: 'rgba(255,255,255,0.18)', padding: '0.2rem 0.5rem', borderRadius: '4px', textTransform: 'uppercase', letterSpacing: '1px', flexShrink: 0 }}>
+                          <span style={{ fontSize: '0.65rem', fontWeight: 900, color: '#FFF4EC', backgroundColor: 'rgba(255,255,255,0.18)', padding: '0.2rem 0.5rem', borderRadius: '4px', textTransform: 'uppercase', letterSpacing: '1px', flexShrink: 0 }}>
                             LIVE STORE PREVIEW
                           </span>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', overflowX: 'auto', whiteSpace: 'nowrap' }} className="hide-scrollbar">
@@ -16268,13 +16269,13 @@ const AdminDashboard = () => {
                       </div>
                     )}
 
-                    {/* Removed Philosophy Setup and About Page Editor as they are not used on the Mykidzo storefront */}
+                    {/* Removed Philosophy Setup and About Page Editor as they are not used on the My Cart storefront */}
 
                     {/* SUB-TAB 3: FAQs */}
                     {activeSiteControlTab === 'faqs' && (
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
                         <div>
-                          <div style={{ fontSize: '0.78rem', fontWeight: 800, color: themeSettings.menAccentColor || '#a67c52', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.75rem' }}>
+                          <div style={{ fontSize: '0.78rem', fontWeight: 800, color: themeSettings.menAccentColor || '#D64000', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.75rem' }}>
                             {editingFaqIndex !== null ? `Edit FAQ Entry #${editingFaqIndex + 1}` : 'Add New FAQ Entry'}
                           </div>
                           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', padding: '1rem', border: '1px solid #e5e7eb', borderRadius: '12px', backgroundColor: '#f9fafb' }}>
@@ -16288,7 +16289,7 @@ const AdminDashboard = () => {
                                       width: '100%',
                                       padding: '0.55rem 0.75rem',
                                       borderRadius: '6px',
-                                      border: isFaqCatOpen ? '1px solid #0a0a0a' : '1px solid #d1d5db',
+                                      border: isFaqCatOpen ? '1px solid #0B1F4B' : '1px solid #d1d5db',
                                       fontSize: '0.85rem',
                                       color: '#111827',
                                       backgroundColor: '#ffffff',
@@ -16299,7 +16300,7 @@ const AdminDashboard = () => {
                                       boxSizing: 'border-box',
                                       userSelect: 'none',
                                       transition: 'border-color 0.2s',
-                                      boxShadow: isFaqCatOpen ? '0 0 0 2px rgba(10, 10, 10, 0.15)' : 'none'
+                                      boxShadow: isFaqCatOpen ? '0 0 0 2px rgba(11, 31, 75, 0.15)' : 'none'
                                     }}
                                   >
                                     <span style={{ fontWeight: 600 }}>{newFaqCat}</span>
@@ -16339,15 +16340,15 @@ const AdminDashboard = () => {
                                               fontSize: '0.85rem',
                                               borderRadius: '6px',
                                               cursor: 'pointer',
-                                              backgroundColor: newFaqCat === cat ? '#0a0a0a' : 'transparent',
+                                              backgroundColor: newFaqCat === cat ? '#0B1F4B' : 'transparent',
                                               color: newFaqCat === cat ? '#ffffff' : '#374151',
                                               fontWeight: newFaqCat === cat ? 700 : 500,
                                               transition: 'all 0.15s ease'
                                             }}
                                             onMouseEnter={(e) => {
                                               if (newFaqCat !== cat) {
-                                                e.currentTarget.style.backgroundColor = '#fdfbf9';
-                                                e.currentTarget.style.color = '#0a0a0a';
+                                                e.currentTarget.style.backgroundColor = '#FFFAF6';
+                                                e.currentTarget.style.color = '#0B1F4B';
                                               }
                                             }}
                                             onMouseLeave={(e) => {
@@ -16423,7 +16424,7 @@ const AdminDashboard = () => {
                                       triggerToast('FAQ item updated locally!', 'success');
                                     }}
                                     style={{
-                                      backgroundColor: themeSettings.menAccentColor || '#a67c52',
+                                      backgroundColor: themeSettings.menAccentColor || '#D64000',
                                       color: '#ffffff',
                                       border: 'none',
                                       padding: '0.5rem 1.25rem',
@@ -16467,13 +16468,13 @@ const AdminDashboard = () => {
                         </div>
 
                         <div style={{ borderTop: '1px solid #f3f4f6', paddingTop: '1rem' }}>
-                          <div style={{ fontSize: '0.78rem', fontWeight: 800, color: themeSettings.menAccentColor || '#a67c52', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.75rem' }}>Existing FAQs ({faqList.length})</div>
+                          <div style={{ fontSize: '0.78rem', fontWeight: 800, color: themeSettings.menAccentColor || '#D64000', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.75rem' }}>Existing FAQs ({faqList.length})</div>
                           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', maxHeight: '300px', overflowY: 'auto', paddingRight: '0.5rem' }}>
                             {faqList.map((faq, index) => (
                               <div key={index} style={{ display: 'flex', alignItems: 'start', gap: '1rem', padding: '0.75rem', border: '1px solid #e5e7eb', borderRadius: '8px', backgroundColor: '#ffffff' }}>
                                 <div style={{ flex: 1 }}>
                                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem' }}>
-                                    <span style={{ fontSize: '0.65rem', fontWeight: 800, textTransform: 'uppercase', color: themeSettings.menAccentColor || '#a67c52', backgroundColor: '#f3f0ff', padding: '0.15rem 0.4rem', borderRadius: '100px' }}>{faq.category}</span>
+                                    <span style={{ fontSize: '0.65rem', fontWeight: 800, textTransform: 'uppercase', color: themeSettings.menAccentColor || '#D64000', backgroundColor: '#f3f0ff', padding: '0.15rem 0.4rem', borderRadius: '100px' }}>{faq.category}</span>
                                     <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#111827' }}>{faq.question}</span>
                                   </div>
                                   <p style={{ fontSize: '0.75rem', color: '#4b5563', margin: 0, lineHeight: '1.4' }}>{faq.answer}</p>
@@ -16487,7 +16488,7 @@ const AdminDashboard = () => {
                                       setNewFaqA(faq.answer);
                                       triggerToast('Loaded FAQ details to form for editing', 'info');
                                     }}
-                                    style={{ border: 'none', backgroundColor: '#fdfbf9', color: themeSettings.menAccentColor || '#a67c52', padding: '0.35rem', borderRadius: '6px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                                    style={{ border: 'none', backgroundColor: '#FFFAF6', color: themeSettings.menAccentColor || '#D64000', padding: '0.35rem', borderRadius: '6px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
                                     title="Edit FAQ"
                                   >
                                     <Edit size={14} />
@@ -16523,7 +16524,7 @@ const AdminDashboard = () => {
                           }}
                           style={{
                             display: 'none',
-                            backgroundColor: themeSettings.menAccentColor || '#a67c52',
+                            backgroundColor: themeSettings.menAccentColor || '#D64000',
                             color: '#ffffff',
                             border: 'none',
                             padding: '0.75rem',
@@ -16534,8 +16535,8 @@ const AdminDashboard = () => {
                             marginTop: '0.5rem',
                             transition: 'background-color 0.15s'
                           }}
-                          onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#000000'}
-                          onMouseLeave={(e) => e.currentTarget.style.backgroundColor = themeSettings.menAccentColor || '#a67c52'}
+                          onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#0B1F4B'}
+                          onMouseLeave={(e) => e.currentTarget.style.backgroundColor = themeSettings.menAccentColor || '#D64000'}
                         >
                           💾 Save FAQs List
                         </button>
@@ -16550,8 +16551,8 @@ const AdminDashboard = () => {
                         {/* Section: Email Support Card */}
                         <div style={{ backgroundColor: '#f9fafb', borderRadius: '10px', padding: '1.25rem', border: '1px solid #e5e7eb' }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
-                            <div style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: themeSettings.menAccentColor || '#a67c52' }} />
-                            <span style={{ fontSize: '0.72rem', fontWeight: 800, color: themeSettings.menAccentColor || '#a67c52', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Email Support Card</span>
+                            <div style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: themeSettings.menAccentColor || '#D64000' }} />
+                            <span style={{ fontSize: '0.72rem', fontWeight: 800, color: themeSettings.menAccentColor || '#D64000', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Email Support Card</span>
                           </div>
                           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                             <div>
@@ -16579,8 +16580,8 @@ const AdminDashboard = () => {
                         {/* Section: Call Concierge Card */}
                         <div style={{ backgroundColor: '#f9fafb', borderRadius: '10px', padding: '1.25rem', border: '1px solid #e5e7eb' }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
-                            <div style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: themeSettings.menAccentColor || '#a67c52' }} />
-                            <span style={{ fontSize: '0.72rem', fontWeight: 800, color: themeSettings.menAccentColor || '#a67c52', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Call Concierge Card</span>
+                            <div style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: themeSettings.menAccentColor || '#D64000' }} />
+                            <span style={{ fontSize: '0.72rem', fontWeight: 800, color: themeSettings.menAccentColor || '#D64000', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Call Concierge Card</span>
                           </div>
                           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                             <div>
@@ -16608,8 +16609,8 @@ const AdminDashboard = () => {
                         {/* Section: Headquarters Card */}
                         <div style={{ backgroundColor: '#f9fafb', borderRadius: '10px', padding: '1.25rem', border: '1px solid #e5e7eb' }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
-                            <div style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: themeSettings.menAccentColor || '#a67c52' }} />
-                            <span style={{ fontSize: '0.72rem', fontWeight: 800, color: themeSettings.menAccentColor || '#a67c52', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Headquarters Card</span>
+                            <div style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: themeSettings.menAccentColor || '#D64000' }} />
+                            <span style={{ fontSize: '0.72rem', fontWeight: 800, color: themeSettings.menAccentColor || '#D64000', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Headquarters Card</span>
                           </div>
                           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                             <div>
@@ -16667,8 +16668,8 @@ const AdminDashboard = () => {
                         </div>
 
                         {/* Preview Banner */}
-                        <div style={{ backgroundColor: '#fdfbf9', borderRadius: '10px', padding: '1rem 1.25rem', border: '1px solid rgba(166, 124, 82, 0.2)' }}>
-                          <p style={{ fontSize: '0.72rem', color: themeSettings.menPrimaryColor || '#8b5e3c', fontWeight: 600, margin: 0 }}>
+                        <div style={{ backgroundColor: '#FFFAF6', borderRadius: '10px', padding: '1rem 1.25rem', border: '1px solid rgba(255, 106, 0, 0.2)' }}>
+                          <p style={{ fontSize: '0.72rem', color: themeSettings.menPrimaryColor || '#B23400', fontWeight: 600, margin: 0 }}>
                             💡 These values will instantly reflect on the <strong>Contact Page</strong> cards visible to all site visitors.
                           </p>
                         </div>
@@ -16700,7 +16701,7 @@ const AdminDashboard = () => {
                           }}
                           style={{
                             display: 'none',
-                            backgroundColor: themeSettings.menAccentColor || '#a67c52',
+                            backgroundColor: themeSettings.menAccentColor || '#D64000',
                             color: '#ffffff',
                             border: 'none',
                             padding: '0.75rem',
@@ -16711,8 +16712,8 @@ const AdminDashboard = () => {
                             marginTop: '0.5rem',
                             transition: 'background-color 0.15s'
                           }}
-                          onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#000000'}
-                          onMouseLeave={(e) => e.currentTarget.style.backgroundColor = themeSettings.menAccentColor || '#a67c52'}
+                          onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#0B1F4B'}
+                          onMouseLeave={(e) => e.currentTarget.style.backgroundColor = themeSettings.menAccentColor || '#D64000'}
                         >
                           💾 Save & Publish Contact Info
                         </button>
@@ -16723,7 +16724,7 @@ const AdminDashboard = () => {
                     {activeSiteControlTab === 'shipping_policy' && (
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
                         <div>
-                          <div style={{ fontSize: '0.78rem', fontWeight: 800, color: themeSettings.menAccentColor || '#a67c52', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.75rem' }}>A. Shipping Hero Section</div>
+                          <div style={{ fontSize: '0.78rem', fontWeight: 800, color: themeSettings.menAccentColor || '#D64000', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.75rem' }}>A. Shipping Hero Section</div>
                           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                             <div>
                               <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: '#374151', marginBottom: '0.3rem' }}>Hero Title</label>
@@ -16747,7 +16748,7 @@ const AdminDashboard = () => {
                         </div>
 
                         <div>
-                          <div style={{ fontSize: '0.78rem', fontWeight: 800, color: themeSettings.menAccentColor || '#a67c52', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.75rem' }}>B. Shipping Policies & Details</div>
+                          <div style={{ fontSize: '0.78rem', fontWeight: 800, color: themeSettings.menAccentColor || '#D64000', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.75rem' }}>B. Shipping Policies & Details</div>
                           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                             {/* Rates Section */}
                             <div style={{ padding: '0.75rem', backgroundColor: '#f9fafb', borderRadius: '8px', border: '1px solid #e5e7eb' }}>
@@ -16832,7 +16833,7 @@ const AdminDashboard = () => {
                           }}
                           style={{
                             display: 'none',
-                            backgroundColor: themeSettings.menAccentColor || '#a67c52',
+                            backgroundColor: themeSettings.menAccentColor || '#D64000',
                             color: '#ffffff',
                             border: 'none',
                             padding: '0.75rem',
@@ -16843,8 +16844,8 @@ const AdminDashboard = () => {
                             marginTop: '0.5rem',
                             transition: 'background-color 0.15s'
                           }}
-                          onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#000000'}
-                          onMouseLeave={(e) => e.currentTarget.style.backgroundColor = themeSettings.menAccentColor || '#a67c52'}
+                          onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#0B1F4B'}
+                          onMouseLeave={(e) => e.currentTarget.style.backgroundColor = themeSettings.menAccentColor || '#D64000'}
                         >
                           💾 Save & Publish Shipping Policy
                         </button>
@@ -16855,7 +16856,7 @@ const AdminDashboard = () => {
                     {activeSiteControlTab === 'returns' && (
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
                         <div>
-                          <div style={{ fontSize: '0.78rem', fontWeight: 800, color: themeSettings.menAccentColor || '#a67c52', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.75rem' }}>A. Returns Hero Section</div>
+                          <div style={{ fontSize: '0.78rem', fontWeight: 800, color: themeSettings.menAccentColor || '#D64000', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.75rem' }}>A. Returns Hero Section</div>
                           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                             <div>
                               <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: '#374151', marginBottom: '0.3rem' }}>Hero Title</label>
@@ -16879,7 +16880,7 @@ const AdminDashboard = () => {
                         </div>
 
                         <div>
-                          <div style={{ fontSize: '0.78rem', fontWeight: 800, color: themeSettings.menAccentColor || '#a67c52', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.75rem' }}>B. Returns & Exchanges Policies</div>
+                          <div style={{ fontSize: '0.78rem', fontWeight: 800, color: themeSettings.menAccentColor || '#D64000', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.75rem' }}>B. Returns & Exchanges Policies</div>
                           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                             {/* Policy Section */}
                             <div style={{ padding: '0.75rem', backgroundColor: '#f9fafb', borderRadius: '8px', border: '1px solid #e5e7eb' }}>
@@ -16964,7 +16965,7 @@ const AdminDashboard = () => {
                           }}
                           style={{
                             display: 'none',
-                            backgroundColor: themeSettings.menAccentColor || '#a67c52',
+                            backgroundColor: themeSettings.menAccentColor || '#D64000',
                             color: '#ffffff',
                             border: 'none',
                             padding: '0.75rem',
@@ -16975,8 +16976,8 @@ const AdminDashboard = () => {
                             marginTop: '0.5rem',
                             transition: 'background-color 0.15s'
                           }}
-                          onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#000000'}
-                          onMouseLeave={(e) => e.currentTarget.style.backgroundColor = themeSettings.menAccentColor || '#a67c52'}
+                          onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#0B1F4B'}
+                          onMouseLeave={(e) => e.currentTarget.style.backgroundColor = themeSettings.menAccentColor || '#D64000'}
                         >
                           💾 Save & Publish Returns & Exchanges
                         </button>
@@ -16987,7 +16988,7 @@ const AdminDashboard = () => {
                     {activeSiteControlTab === 'privacy' && (
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
                         <div>
-                          <div style={{ fontSize: '0.78rem', fontWeight: 800, color: themeSettings.menAccentColor || '#a67c52', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.75rem' }}>A. Privacy Hero Section</div>
+                          <div style={{ fontSize: '0.78rem', fontWeight: 800, color: themeSettings.menAccentColor || '#D64000', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.75rem' }}>A. Privacy Hero Section</div>
                           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                             <div>
                               <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: '#374151', marginBottom: '0.3rem' }}>Hero Title</label>
@@ -17011,7 +17012,7 @@ const AdminDashboard = () => {
                         </div>
 
                         <div>
-                          <div style={{ fontSize: '0.78rem', fontWeight: 800, color: themeSettings.menAccentColor || '#a67c52', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.75rem' }}>B. Privacy Sections</div>
+                          <div style={{ fontSize: '0.78rem', fontWeight: 800, color: themeSettings.menAccentColor || '#D64000', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.75rem' }}>B. Privacy Sections</div>
                           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
                             {/* Section 1 */}
                             <div style={{ padding: '0.75rem', backgroundColor: '#f9fafb', borderRadius: '8px', border: '1px solid #e5e7eb' }}>
@@ -17132,7 +17133,7 @@ const AdminDashboard = () => {
                           }}
                           style={{
                             display: 'none',
-                            backgroundColor: themeSettings.menAccentColor || '#a67c52',
+                            backgroundColor: themeSettings.menAccentColor || '#D64000',
                             color: '#ffffff',
                             border: 'none',
                             padding: '0.75rem',
@@ -17143,8 +17144,8 @@ const AdminDashboard = () => {
                             marginTop: '0.5rem',
                             transition: 'background-color 0.15s'
                           }}
-                          onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#000000'}
-                          onMouseLeave={(e) => e.currentTarget.style.backgroundColor = themeSettings.menAccentColor || '#a67c52'}
+                          onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#0B1F4B'}
+                          onMouseLeave={(e) => e.currentTarget.style.backgroundColor = themeSettings.menAccentColor || '#D64000'}
                         >
                           💾 Save Privacy Policy Settings
                         </button>
@@ -17155,7 +17156,7 @@ const AdminDashboard = () => {
                     {activeSiteControlTab === 'refund' && (
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
                         <div>
-                          <div style={{ fontSize: '0.78rem', fontWeight: 800, color: themeSettings.menAccentColor || '#a67c52', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.75rem' }}>A. Refund Hero Section</div>
+                          <div style={{ fontSize: '0.78rem', fontWeight: 800, color: themeSettings.menAccentColor || '#D64000', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.75rem' }}>A. Refund Hero Section</div>
                           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                             <div>
                               <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: '#374151', marginBottom: '0.3rem' }}>Hero Title</label>
@@ -17179,7 +17180,7 @@ const AdminDashboard = () => {
                         </div>
 
                         <div>
-                          <div style={{ fontSize: '0.78rem', fontWeight: 800, color: themeSettings.menAccentColor || '#a67c52', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.75rem' }}>B. Refund Policy Sections</div>
+                          <div style={{ fontSize: '0.78rem', fontWeight: 800, color: themeSettings.menAccentColor || '#D64000', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.75rem' }}>B. Refund Policy Sections</div>
                           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
                             {/* Section 1 */}
                             <div style={{ padding: '0.75rem', backgroundColor: '#f9fafb', borderRadius: '8px', border: '1px solid #e5e7eb' }}>
@@ -17264,7 +17265,7 @@ const AdminDashboard = () => {
                           }}
                           style={{
                             display: 'none',
-                            backgroundColor: themeSettings.menAccentColor || '#a67c52',
+                            backgroundColor: themeSettings.menAccentColor || '#D64000',
                             color: '#ffffff',
                             border: 'none',
                             padding: '0.75rem',
@@ -17275,8 +17276,8 @@ const AdminDashboard = () => {
                             marginTop: '0.5rem',
                             transition: 'background-color 0.15s'
                           }}
-                          onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#000000'}
-                          onMouseLeave={(e) => e.currentTarget.style.backgroundColor = themeSettings.menAccentColor || '#a67c52'}
+                          onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#0B1F4B'}
+                          onMouseLeave={(e) => e.currentTarget.style.backgroundColor = themeSettings.menAccentColor || '#D64000'}
                         >
                           💾 Save Refund Policy Settings
                         </button>
@@ -17364,7 +17365,7 @@ const AdminDashboard = () => {
                           }}
                           style={{
                             display: 'none',
-                            backgroundColor: themeSettings.menAccentColor || '#a67c52',
+                            backgroundColor: themeSettings.menAccentColor || '#D64000',
                             color: '#ffffff',
                             border: 'none',
                             padding: '0.75rem',
@@ -17375,8 +17376,8 @@ const AdminDashboard = () => {
                             marginTop: '0.5rem',
                             transition: 'background-color 0.15s'
                           }}
-                          onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#000000'}
-                          onMouseLeave={(e) => e.currentTarget.style.backgroundColor = themeSettings.menAccentColor || '#a67c52'}
+                          onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#0B1F4B'}
+                          onMouseLeave={(e) => e.currentTarget.style.backgroundColor = themeSettings.menAccentColor || '#D64000'}
                         >
                           💾 Save Terms of Service Settings
                         </button>
@@ -17387,7 +17388,7 @@ const AdminDashboard = () => {
                     {activeSiteControlTab === 'themes' && (
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
                         <div>
-                          <div style={{ fontSize: '0.85rem', fontWeight: 800, color: themeSettings.menAccentColor || '#a67c52', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.25rem' }}>Storefront Themes</div>
+                          <div style={{ fontSize: '0.85rem', fontWeight: 800, color: themeSettings.menAccentColor || '#D64000', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.25rem' }}>Storefront Themes</div>
                           <h4 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#111827', margin: '0 0 0.5rem 0' }}>Dynamic Color Identity</h4>
                           <p style={{ fontSize: '0.75rem', color: '#6b7280', margin: 0 }}>
                             Customize the brand color palette for your premium premium clothing storefront. Changes will be reflected instantly across the entire store.
@@ -17455,7 +17456,7 @@ const AdminDashboard = () => {
                               <span style={{ display: 'block', fontSize: '0.68rem', fontWeight: 800, color: '#9ca3af', textTransform: 'uppercase', marginBottom: '0.5rem' }}>PRESETS</span>
                               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
                                 {[
-                                  { name: 'Luxury Brown', primary: '#8b5e3c', accent: '#a67c52' },
+                                  { name: 'My Cart Navy & Orange', primary: '#0B1F4B', accent: '#D64000' },
                                   { name: 'Ocean Navy', primary: '#1e3a8a', accent: '#3b82f6' },
                                   { name: 'Emerald Forest', primary: '#064e3b', accent: '#10b981' },
                                   { name: 'Steel Charcoal', primary: '#1f2937', accent: '#9ca3af' }
@@ -17588,11 +17589,11 @@ const AdminDashboard = () => {
                           gap: '0.5rem',
                           padding: '1rem',
                           borderRadius: '8px',
-                          backgroundColor: 'rgba(166, 124, 82, 0.05)',
-                          border: '1px solid rgba(166, 124, 82, 0.15)',
+                          backgroundColor: 'rgba(255, 106, 0, 0.05)',
+                          border: '1px solid rgba(255, 106, 0, 0.15)',
                           marginTop: '0.5rem'
                         }}>
-                          <Sparkles size={16} color={themeSettings.menAccentColor || "#a67c52"} />
+                          <Sparkles size={16} color={themeSettings.menAccentColor || "#D64000"} />
                           <span style={{ fontSize: '0.78rem', color: '#855e34', fontWeight: 600 }}>
                             Tip: You can switch storefront genders in the main store navigation to see how your customized color palette immediately alters the theme of each collection!
                           </span>
@@ -17604,7 +17605,7 @@ const AdminDashboard = () => {
                     {activeSiteControlTab === 'feature_cards' && (
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
                         <div>
-                          <div style={{ fontSize: '0.78rem', fontWeight: 800, color: themeSettings.menAccentColor || '#a67c52', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.5rem' }}>Home Page — Feature Highlight Cards</div>
+                          <div style={{ fontSize: '0.78rem', fontWeight: 800, color: themeSettings.menAccentColor || '#D64000', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.5rem' }}>Home Page — Feature Highlight Cards</div>
                           <p style={{ fontSize: '0.75rem', color: '#6b7280', margin: 0 }}>Edit the 4 feature cards shown at the bottom of the home page. Changes are saved instantly and reflected on the storefront.</p>
                         </div>
 
@@ -17658,7 +17659,7 @@ const AdminDashboard = () => {
                                 }}
                               >
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                                  {renderAdminFeatureIcon(card.icon, 16, themeSettings.menAccentColor || '#a67c52')}
+                                  {renderAdminFeatureIcon(card.icon, 16, themeSettings.menAccentColor || '#D64000')}
                                   <span>{card.icon}</span>
                                 </div>
                                 <ChevronDown
@@ -17712,8 +17713,8 @@ const AdminDashboard = () => {
                                             padding: '0.55rem 0.75rem',
                                             fontSize: '0.82rem',
                                             fontWeight: card.icon === ic ? 700 : 500,
-                                            color: card.icon === ic ? (themeSettings.menAccentColor || '#a67c52') : '#374151',
-                                            backgroundColor: card.icon === ic ? '#fdfbf9' : 'transparent',
+                                            color: card.icon === ic ? (themeSettings.menAccentColor || '#D64000') : '#374151',
+                                            backgroundColor: card.icon === ic ? '#FFFAF6' : 'transparent',
                                             border: 'none',
                                             borderRadius: '6px',
                                             cursor: 'pointer',
@@ -17734,7 +17735,7 @@ const AdminDashboard = () => {
                                             }
                                           }}
                                         >
-                                          {renderAdminFeatureIcon(ic, 16, card.icon === ic ? (themeSettings.menAccentColor || '#a67c52') : '#4b5563')}
+                                          {renderAdminFeatureIcon(ic, 16, card.icon === ic ? (themeSettings.menAccentColor || '#D64000') : '#4b5563')}
                                           <span>{ic}</span>
                                         </button>
                                       ))}
@@ -17751,7 +17752,7 @@ const AdminDashboard = () => {
                                 value={card.bg}
                                 onChange={(e) => setFeatureCards(prev => prev.map((c, i) => i === idx ? { ...c, bg: e.target.value } : c))}
                                 style={{ width: '100%', padding: '0.5rem 0.7rem', borderRadius: '6px', border: '1px solid #d1d5db', outline: 'none', fontSize: '0.82rem', color: '#111827', boxSizing: 'border-box', backgroundColor: '#ffffff' }}
-                                placeholder="e.g. rgba(181, 231, 109, 0.08)"
+                                placeholder="e.g. rgba(255, 179, 0, 0.08)"
                               />
                             </div>
                           </div>
@@ -17763,7 +17764,7 @@ const AdminDashboard = () => {
                             window.dispatchEvent(new CustomEvent('vaugun_settings_updated'));
                             triggerToast('Feature cards saved successfully!', 'success');
                           }}
-                          style={{ display: 'none', alignSelf: 'flex-start', backgroundColor: themeSettings.menAccentColor || '#a67c52', color: '#ffffff', border: 'none', borderRadius: '8px', padding: '0.65rem 1.5rem', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer', transition: 'opacity 0.15s' }}
+                          style={{ display: 'none', alignSelf: 'flex-start', backgroundColor: themeSettings.menAccentColor || '#D64000', color: '#ffffff', border: 'none', borderRadius: '8px', padding: '0.65rem 1.5rem', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer', transition: 'opacity 0.15s' }}
                           onMouseEnter={e => e.currentTarget.style.opacity = '0.85'}
                           onMouseLeave={e => e.currentTarget.style.opacity = '1'}
                         >
@@ -17812,7 +17813,7 @@ const AdminDashboard = () => {
                         outline: 'none',
                         boxSizing: 'border-box'
                       }}
-                      onFocus={(e) => e.target.style.borderColor = '#a67c52'}
+                      onFocus={(e) => e.target.style.borderColor = '#D64000'}
                       onBlur={(e) => e.target.style.borderColor = '#e5e7eb'}
                     />
                   </div>
@@ -17887,7 +17888,7 @@ const AdminDashboard = () => {
                             style={{ 
                               backgroundColor: '#ffffff', 
                               borderRadius: '12px', 
-                              border: '1px solid ' + (isExpanded ? '#a67c52' : '#e5e7eb'), 
+                              border: '1px solid ' + (isExpanded ? '#D64000' : '#e5e7eb'), 
                               padding: '1rem', 
                               display: 'flex', 
                               flexDirection: 'column', 
@@ -17908,7 +17909,7 @@ const AdminDashboard = () => {
                               <div style={{ flex: 1 }}>
                                 <div style={{ fontWeight: 800, color: '#111827', fontSize: '0.9rem' }}>{product.name}</div>
                                 <div style={{ fontSize: '0.72rem', color: '#6b7280' }}>ID: {product._id}</div>
-                                <div style={{ fontSize: '0.75rem', fontWeight: 600, color: '#a67c52', textTransform: 'capitalize', marginTop: '2px' }}>
+                                <div style={{ fontSize: '0.75rem', fontWeight: 600, color: '#D64000', textTransform: 'capitalize', marginTop: '2px' }}>
                                   Category: {product.category}
                                 </div>
                               </div>
@@ -17928,7 +17929,7 @@ const AdminDashboard = () => {
                                   padding: '0.35rem 0.75rem',
                                   fontSize: '0.75rem',
                                   fontWeight: 700,
-                                  backgroundColor: isExpanded ? '#4b5563' : '#000000',
+                                  backgroundColor: isExpanded ? '#4b5563' : '#0B1F4B',
                                   color: '#ffffff',
                                   border: 'none',
                                   borderRadius: '6px',
@@ -18149,7 +18150,7 @@ const AdminDashboard = () => {
                                         padding: '0.4rem 0.85rem',
                                         fontSize: '0.78rem',
                                         fontWeight: 700,
-                                        backgroundColor: isExpanded ? '#4b5563' : '#000000',
+                                        backgroundColor: isExpanded ? '#4b5563' : '#0B1F4B',
                                         color: '#ffffff',
                                         border: 'none',
                                         borderRadius: '6px',
@@ -18163,7 +18164,7 @@ const AdminDashboard = () => {
                                 </tr>
 
                                 {isExpanded && (
-                                  <tr style={{ backgroundColor: '#fdfbf9' }}>
+                                  <tr style={{ backgroundColor: '#FFFAF6' }}>
                                     <td colSpan={4} style={{ padding: '1.25rem 2rem', borderBottom: '1px solid #e5e7eb' }}>
                                       <div style={{ fontSize: '0.8rem', fontWeight: 800, color: '#4b5563', marginBottom: '0.75rem' }}>
                                         Size / Color Matrix Stock Levels:
@@ -18313,7 +18314,7 @@ const AdminDashboard = () => {
                 }}>
                   <div style={{ flex: 1, minWidth: '280px' }}>
                     <h4 style={{ fontSize: '1.05rem', fontWeight: 700, color: '#111827', margin: 0, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                      <Sparkles size={18} color={themeSettings.menAccentColor || "#a67c52"} /> Storefront Coupon System
+                      <Sparkles size={18} color={themeSettings.menAccentColor || "#D64000"} /> Storefront Coupon System
                     </h4>
                     <p style={{ fontSize: '0.825rem', color: '#6b7280', margin: '0.35rem 0 0 0', lineHeight: 1.4 }}>
                       Enable or disable promotional coupons storefront-wide. When disabled, the coupon input field is hidden entirely from the checkout flow.
@@ -18361,7 +18362,7 @@ const AdminDashboard = () => {
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
                     <div>
                       <h4 style={{ fontSize: '1.05rem', fontWeight: 700, color: '#111827', margin: 0, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                        <Sparkles size={18} color={themeSettings.menAccentColor || "#a67c52"} /> Storefront 10-Second Offer Popup Banner
+                        <Sparkles size={18} color={themeSettings.menAccentColor || "#D64000"} /> Storefront 10-Second Offer Popup Banner
                       </h4>
                       <p style={{ fontSize: '0.825rem', color: '#6b7280', margin: '0.35rem 0 0 0', lineHeight: 1.4 }}>
                         Upload a custom offer image to display as a responsive popup modal after 10 seconds of browsing on the site.
@@ -18517,9 +18518,9 @@ const AdminDashboard = () => {
                           </label>
                           <input
                             type="text"
-                            value={offerPopupSettings.couponCode || 'MYKIDZO10'}
+                            value={offerPopupSettings.couponCode || 'MYCART10'}
                             onChange={(e) => setOfferPopupSettings(prev => ({ ...prev, couponCode: e.target.value }))}
-                            placeholder="MYKIDZO10"
+                            placeholder="MYCART10"
                             style={{
                               width: '100%',
                               padding: '0.65rem 0.85rem',
@@ -18537,7 +18538,7 @@ const AdminDashboard = () => {
                         disabled={isSavingPopupSettings}
                         style={{
                           marginTop: 'auto',
-                          backgroundColor: themeSettings.menAccentColor || "#a67c52",
+                          backgroundColor: themeSettings.menAccentColor || "#D64000",
                           color: '#ffffff',
                           border: 'none',
                           padding: '0.75rem 1.5rem',
@@ -18549,7 +18550,7 @@ const AdminDashboard = () => {
                           alignItems: 'center',
                           justifyContent: 'center',
                           gap: '0.5rem',
-                          boxShadow: '0 4px 12px rgba(166, 124, 82, 0.25)'
+                          boxShadow: '0 4px 12px rgba(255, 106, 0, 0.25)'
                         }}
                       >
                         {isSavingPopupSettings ? 'Saving Settings...' : 'Save Offer Popup Settings'}
@@ -18584,7 +18585,7 @@ const AdminDashboard = () => {
                       cursor: 'pointer', 
                       fontWeight: 700, 
                       fontSize: '0.82rem', 
-                      backgroundColor: inboxActiveTab === tab.id ? '#000000' : 'transparent', 
+                      backgroundColor: inboxActiveTab === tab.id ? '#0B1F4B' : 'transparent', 
                       color: inboxActiveTab === tab.id ? '#ffffff' : '#6b7280', 
                       transition: 'all 0.2s' 
                     }}
@@ -18607,7 +18608,7 @@ const AdminDashboard = () => {
               </div>
 
               {inboxLoading ? (
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '300px', gap: '0.75rem', color: themeSettings.menAccentColor || '#a67c52' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '300px', gap: '0.75rem', color: themeSettings.menAccentColor || '#D64000' }}>
                   <Loader2 size={22} style={{ animation: 'spin 1s linear infinite' }} />
                   <span style={{ fontWeight: 600 }}>Loading inbox data...</span>
                 </div>
@@ -18637,9 +18638,9 @@ const AdminDashboard = () => {
                                   fontSize: '0.75rem', 
                                   fontWeight: 700, 
                                   cursor: 'pointer', 
-                                  backgroundColor: messageStatusFilter === f ? '#000000' : '#fff', 
+                                  backgroundColor: messageStatusFilter === f ? '#0B1F4B' : '#fff', 
                                   color: messageStatusFilter === f ? '#fff' : '#6b7280', 
-                                  borderColor: messageStatusFilter === f ? '#000000' : '#e5e7eb', 
+                                  borderColor: messageStatusFilter === f ? '#0B1F4B' : '#e5e7eb', 
                                   transition: 'all 0.15s' 
                                 }}
                               >
@@ -18750,9 +18751,9 @@ const AdminDashboard = () => {
                                       cursor: 'pointer', 
                                       fontSize: '0.78rem', 
                                       fontWeight: 700, 
-                                      backgroundColor: isSelected ? '#000000' : '#fff', 
+                                      backgroundColor: isSelected ? '#0B1F4B' : '#fff', 
                                       color: isSelected ? '#fff' : '#6b7280', 
-                                      borderColor: isSelected ? '#000000' : '#e5e7eb', 
+                                      borderColor: isSelected ? '#0B1F4B' : '#e5e7eb', 
                                       transition: 'all 0.15s', 
                                       textTransform: 'capitalize' 
                                     }}
@@ -18797,7 +18798,7 @@ const AdminDashboard = () => {
                               </button>
                             </div>
                             {/* Quick Reply mailto */}
-                            <a href={`mailto:${selectedMessage.email}?subject=Re: ${selectedMessage.subject || 'Your Inquiry'}`} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', padding: '0.7rem', backgroundColor: '#000000', color: '#fff', borderRadius: '9px', textDecoration: 'none', fontWeight: 700, fontSize: '0.85rem', transition: 'background-color 0.15s' }} onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#1a1a1a'} onMouseLeave={e => e.currentTarget.style.backgroundColor = '#000000'}>
+                            <a href={`mailto:${selectedMessage.email}?subject=Re: ${selectedMessage.subject || 'Your Inquiry'}`} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', padding: '0.7rem', backgroundColor: '#0B1F4B', color: '#fff', borderRadius: '9px', textDecoration: 'none', fontWeight: 700, fontSize: '0.85rem', transition: 'background-color 0.15s' }} onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#14306B'} onMouseLeave={e => e.currentTarget.style.backgroundColor = '#0B1F4B'}>
                               <Send size={15} /> Reply via Email
                             </a>
                           </div>
@@ -18849,7 +18850,7 @@ const AdminDashboard = () => {
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
                                   <span style={{ fontSize: '0.78rem', color: '#9ca3af', fontWeight: 600 }}>#{idx + 1}</span>
                                   <div style={{ width: '28px', height: '28px', borderRadius: '50%', backgroundColor: '#f3f4f6', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                                    <AtSign size={12} color="#000000" />
+                                    <AtSign size={12} color="#0B1F4B" />
                                   </div>
                                   <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#111827', wordBreak: 'break-all' }}>{sub.email}</span>
                                 </div>
@@ -18914,7 +18915,7 @@ const AdminDashboard = () => {
                                 <td style={{ padding: '0.85rem 1rem' }}>
                                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
                                     <div style={{ width: '32px', height: '32px', borderRadius: '50%', backgroundColor: '#f3f4f6', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                                      <AtSign size={14} color="#000000" />
+                                      <AtSign size={14} color="#0B1F4B" />
                                     </div>
                                     <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#111827' }}>{sub.email}</span>
                                   </div>
@@ -18972,7 +18973,7 @@ const AdminDashboard = () => {
                 {/* LEFT COLUMN: Create Broadcast */}
                 <div style={{ backgroundColor: '#ffffff', borderRadius: '16px', border: '1px solid #e5e7eb', padding: '1.75rem', boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.05)' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1.25rem' }}>
-                    <Bell size={20} color={themeSettings.menAccentColor || "#a67c52"} />
+                    <Bell size={20} color={themeSettings.menAccentColor || "#D64000"} />
                     <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#111827', margin: 0 }}>Create Advertisement Notification</h3>
                   </div>
                   
@@ -19124,8 +19125,8 @@ const AdminDashboard = () => {
                                         padding: '0.5rem 0.65rem',
                                         fontSize: '0.825rem',
                                         fontWeight: broadcastType === opt.value ? 700 : 500,
-                                        color: broadcastType === opt.value ? (themeSettings.menAccentColor || '#a67c52') : '#374151',
-                                        backgroundColor: broadcastType === opt.value ? `${(themeSettings.menAccentColor || '#a67c52')}10` : 'transparent',
+                                        color: broadcastType === opt.value ? (themeSettings.menAccentColor || '#D64000') : '#374151',
+                                        backgroundColor: broadcastType === opt.value ? `${(themeSettings.menAccentColor || '#D64000')}10` : 'transparent',
                                         border: 'none',
                                         borderRadius: '6px',
                                         cursor: 'pointer',
@@ -19197,7 +19198,7 @@ const AdminDashboard = () => {
                         disabled={actionLoading}
                         style={{
                           flex: 1.2,
-                          backgroundColor: themeSettings.menAccentColor || "#a67c52",
+                          backgroundColor: themeSettings.menAccentColor || "#D64000",
                           border: 'none',
                           borderRadius: '8px',
                           padding: '0.75rem 1rem',
@@ -19210,10 +19211,10 @@ const AdminDashboard = () => {
                           alignItems: 'center',
                           justifyContent: 'center',
                           gap: '0.4rem',
-                          boxShadow: '0 4px 6px -1px rgba(166, 124, 82, 0.15)'
+                          boxShadow: '0 4px 6px -1px rgba(255, 106, 0, 0.15)'
                         }}
-                        onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#000000'; }}
-                        onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = themeSettings.menAccentColor || "#a67c52"; }}
+                        onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#0B1F4B'; }}
+                        onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = themeSettings.menAccentColor || "#D64000"; }}
                       >
                         {actionLoading ? <Loader2 size={16} className="animate-spin" /> : <Send size={15} />}
                         Send Live Broadcast
@@ -19235,7 +19236,7 @@ const AdminDashboard = () => {
                       style={{
                         backgroundColor: 'transparent',
                         border: 'none',
-                        color: themeSettings.menAccentColor || '#a67c52',
+                        color: themeSettings.menAccentColor || '#D64000',
                         cursor: 'pointer',
                         display: 'flex',
                         alignItems: 'center',
@@ -19250,7 +19251,7 @@ const AdminDashboard = () => {
 
                   {broadcastsLoading ? (
                     <div style={{ display: 'flex', flex: 1, flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '300px', gap: '0.5rem' }}>
-                      <Loader2 size={24} color={themeSettings.menAccentColor || '#a67c52'} className="animate-spin" />
+                      <Loader2 size={24} color={themeSettings.menAccentColor || '#D64000'} className="animate-spin" />
                       <span style={{ fontSize: '0.85rem', color: '#6b7280', fontWeight: 600 }}>Loading broadcast logs...</span>
                     </div>
                   ) : broadcasts.length === 0 ? (
@@ -19291,7 +19292,7 @@ const AdminDashboard = () => {
                                 <div style={{ fontSize: '0.78rem', color: '#4b5563', marginTop: '0.25rem', lineHeight: 1.4 }}>{b.message}</div>
                                 {b.link && (
                                   <div style={{ fontSize: '0.7rem', marginTop: '0.35rem' }}>
-                                    <span style={{ color: '#9ca3af' }}>Link:</span> <code style={{ backgroundColor: '#f3f4f6', padding: '1px 4px', borderRadius: '4px', color: themeSettings.menAccentColor || '#a67c52' }}>{b.link}</code>
+                                    <span style={{ color: '#9ca3af' }}>Link:</span> <code style={{ backgroundColor: '#f3f4f6', padding: '1px 4px', borderRadius: '4px', color: themeSettings.menAccentColor || '#D64000' }}>{b.link}</code>
                                   </div>
                                 )}
                               </td>
@@ -19395,8 +19396,8 @@ const AdminDashboard = () => {
                 borderTopRightRadius: '16px'
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <Edit size={18} color={themeSettings.menAccentColor || "#a67c52"} />
-                  <span style={{ fontSize: '1.05rem', fontWeight: 700, color: '#111827' }}>Edit Coupon Code: <strong style={{ color: themeSettings.menAccentColor || '#a67c52' }}>{editingCoupon.code}</strong></span>
+                  <Edit size={18} color={themeSettings.menAccentColor || "#D64000"} />
+                  <span style={{ fontSize: '1.05rem', fontWeight: 700, color: '#111827' }}>Edit Coupon Code: <strong style={{ color: themeSettings.menAccentColor || '#D64000' }}>{editingCoupon.code}</strong></span>
                 </div>
                 <button
                   onClick={() => {
@@ -19501,8 +19502,8 @@ const AdminDashboard = () => {
                                 padding: '0.55rem 0.75rem',
                                 fontSize: '0.82rem',
                                 fontWeight: editCouponCategory === opt.value ? 700 : 500,
-                                color: editCouponCategory === opt.value ? '#a67c52' : '#374151',
-                                backgroundColor: editCouponCategory === opt.value ? '#fdfbf9' : 'transparent',
+                                color: editCouponCategory === opt.value ? '#D64000' : '#374151',
+                                backgroundColor: editCouponCategory === opt.value ? '#FFFAF6' : 'transparent',
                                 border: 'none',
                                 borderRadius: '6px',
                                 cursor: 'pointer',
@@ -19607,8 +19608,8 @@ const AdminDashboard = () => {
                               padding: '0.55rem 0.75rem',
                               fontSize: '0.82rem',
                               fontWeight: editCouponType === 'percentage' ? 700 : 500,
-                              color: editCouponType === 'percentage' ? '#a67c52' : '#374151',
-                              backgroundColor: editCouponType === 'percentage' ? '#fdfbf9' : 'transparent',
+                              color: editCouponType === 'percentage' ? '#D64000' : '#374151',
+                              backgroundColor: editCouponType === 'percentage' ? '#FFFAF6' : 'transparent',
                               border: 'none',
                               borderRadius: '6px',
                               cursor: 'pointer',
@@ -19640,8 +19641,8 @@ const AdminDashboard = () => {
                               padding: '0.55rem 0.75rem',
                               fontSize: '0.82rem',
                               fontWeight: editCouponType === 'fixed' ? 700 : 500,
-                              color: editCouponType === 'fixed' ? '#a67c52' : '#374151',
-                              backgroundColor: editCouponType === 'fixed' ? '#fdfbf9' : 'transparent',
+                              color: editCouponType === 'fixed' ? '#D64000' : '#374151',
+                              backgroundColor: editCouponType === 'fixed' ? '#FFFAF6' : 'transparent',
                               border: 'none',
                               borderRadius: '6px',
                               cursor: 'pointer',
@@ -19735,7 +19736,7 @@ const AdminDashboard = () => {
                     type="submit"
                     style={{
                       padding: '0.5rem 1.5rem',
-                      backgroundColor: themeSettings.menAccentColor || '#a67c52',
+                      backgroundColor: themeSettings.menAccentColor || '#D64000',
                       border: 'none',
                       borderRadius: '6px',
                       cursor: 'pointer',
@@ -19743,8 +19744,8 @@ const AdminDashboard = () => {
                       fontSize: '0.85rem',
                       color: '#ffffff'
                     }}
-                    onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#000000'}
-                    onMouseLeave={(e) => e.currentTarget.style.backgroundColor = themeSettings.menAccentColor || '#a67c52'}
+                    onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#0B1F4B'}
+                    onMouseLeave={(e) => e.currentTarget.style.backgroundColor = themeSettings.menAccentColor || '#D64000'}
                   >
                     Save Changes
                   </button>
@@ -19823,7 +19824,7 @@ const AdminDashboard = () => {
                       <>Are you sure you want to delete the <strong style={{ color: '#1c1d22' }}>{selectedIds.length} selected products</strong>? This will delete multiple items from your inventory register.</>
                     )}
                     {deleteTarget.type === 'coupon' && (
-                      <>Are you sure you want to delete coupon <strong style={{ color: themeSettings.menAccentColor || '#a67c52' }}>"{deleteTarget.code}"</strong>? This promo code will be permanently disabled for checkout checkout lines.</>
+                      <>Are you sure you want to delete coupon <strong style={{ color: themeSettings.menAccentColor || '#D64000' }}>"{deleteTarget.code}"</strong>? This promo code will be permanently disabled for checkout checkout lines.</>
                     )}
                   </p>
 
@@ -20014,7 +20015,7 @@ const AdminDashboard = () => {
                         fontWeight: 700,
                         border: '1px solid #d1d5db',
                         borderRadius: '6px',
-                        backgroundColor: stockUpdateMode === 'set' ? '#a67c52' : '#ffffff',
+                        backgroundColor: stockUpdateMode === 'set' ? '#D64000' : '#ffffff',
                         color: stockUpdateMode === 'set' ? '#ffffff' : '#4b5563',
                         cursor: 'pointer',
                         transition: 'all 0.15s'
@@ -20035,7 +20036,7 @@ const AdminDashboard = () => {
                         fontWeight: 700,
                         border: '1px solid #d1d5db',
                         borderRadius: '6px',
-                        backgroundColor: stockUpdateMode === 'add' ? '#a67c52' : '#ffffff',
+                        backgroundColor: stockUpdateMode === 'add' ? '#D64000' : '#ffffff',
                         color: stockUpdateMode === 'add' ? '#ffffff' : '#4b5563',
                         cursor: 'pointer',
                         transition: 'all 0.15s'
@@ -20064,7 +20065,7 @@ const AdminDashboard = () => {
                       outline: 'none',
                       boxSizing: 'border-box'
                     }}
-                    onFocus={(e) => e.target.style.borderColor = '#a67c52'}
+                    onFocus={(e) => e.target.style.borderColor = '#D64000'}
                     onBlur={(e) => e.target.style.borderColor = '#d1d5db'}
                     required
                   />
@@ -20104,7 +20105,7 @@ const AdminDashboard = () => {
                       fontWeight: 800,
                       border: 'none',
                       borderRadius: '8px',
-                      backgroundColor: '#000000',
+                      backgroundColor: '#0B1F4B',
                       color: '#ffffff',
                       cursor: 'pointer',
                       display: 'flex',
@@ -20175,7 +20176,7 @@ const AdminDashboard = () => {
             >
               <div style={{ padding: '1.5rem 2rem', borderBottom: '1px solid #f3f4f6', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#111827', margin: 0, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <Edit size={18} color={themeSettings.menAccentColor || "#a67c52"} /> Edit Product Details
+                  <Edit size={18} color={themeSettings.menAccentColor || "#D64000"} /> Edit Product Details
                 </h3>
                 <button
                   type="button"
@@ -20199,7 +20200,7 @@ const AdminDashboard = () => {
                         value={editProdName}
                         onChange={(e) => setEditProdName(e.target.value)}
                         style={{ width: '100%', padding: '0.6rem 0.8rem', borderRadius: '6px', border: '1px solid #d1d5db', outline: 'none', fontSize: '0.85rem', backgroundColor: '#fff', color: '#111827' }}
-                        onFocus={(e) => e.target.style.borderColor = themeSettings.menAccentColor || '#a67c52'}
+                        onFocus={(e) => e.target.style.borderColor = themeSettings.menAccentColor || '#D64000'}
                         onBlur={(e) => e.target.style.borderColor = '#d1d5db'}
                       />
                     </div>
@@ -20211,7 +20212,7 @@ const AdminDashboard = () => {
                         value={editProdCode}
                         onChange={(e) => setEditProdCode(e.target.value)}
                         style={{ width: '100%', padding: '0.6rem 0.8rem', borderRadius: '6px', border: '1px solid #d1d5db', outline: 'none', fontSize: '0.85rem', backgroundColor: '#fff', color: '#111827' }}
-                        onFocus={(e) => e.target.style.borderColor = themeSettings.menAccentColor || '#a67c52'}
+                        onFocus={(e) => e.target.style.borderColor = themeSettings.menAccentColor || '#D64000'}
                         onBlur={(e) => e.target.style.borderColor = '#d1d5db'}
                       />
                     </div>
@@ -20235,7 +20236,7 @@ const AdminDashboard = () => {
                               }
                             }}
                             style={{ width: '100%', padding: '0.6rem 0.8rem', borderRadius: '6px', border: '1px solid #d1d5db', outline: 'none', fontSize: '0.85rem', backgroundColor: '#fff', color: '#111827' }}
-                            onFocus={(e) => e.target.style.borderColor = themeSettings.menAccentColor || '#a67c52'}
+                            onFocus={(e) => e.target.style.borderColor = themeSettings.menAccentColor || '#D64000'}
                             onBlur={(e) => e.target.style.borderColor = '#d1d5db'}
                           />
                         </div>
@@ -20259,7 +20260,7 @@ const AdminDashboard = () => {
                                 }
                               }}
                               style={{ width: '100%', padding: '0.6rem 0.8rem', paddingRight: '2.5rem', borderRadius: '6px', border: '1px solid #d1d5db', outline: 'none', fontSize: '0.85rem', backgroundColor: '#fff', color: '#111827' }}
-                              onFocus={(e) => e.target.style.borderColor = themeSettings.menAccentColor || '#a67c52'}
+                              onFocus={(e) => e.target.style.borderColor = themeSettings.menAccentColor || '#D64000'}
                               onBlur={(e) => e.target.style.borderColor = '#d1d5db'}
                             />
                             <span style={{ position: 'absolute', right: '0.75rem', top: '50%', transform: 'translateY(-50%)', fontSize: '0.85rem', color: '#6b7280', fontWeight: 700, pointerEvents: 'none' }}>%</span>
@@ -20293,7 +20294,7 @@ const AdminDashboard = () => {
                               }
                             }}
                             style={{ width: '100%', padding: '0.6rem 0.8rem', borderRadius: '6px', border: '1px solid #d1d5db', outline: 'none', fontSize: '0.85rem', backgroundColor: '#fff', color: '#111827' }}
-                            onFocus={(e) => e.target.style.borderColor = themeSettings.menAccentColor || '#a67c52'}
+                            onFocus={(e) => e.target.style.borderColor = themeSettings.menAccentColor || '#D64000'}
                             onBlur={(e) => e.target.style.borderColor = '#d1d5db'}
                           />
                         </div>
@@ -20311,7 +20312,7 @@ const AdminDashboard = () => {
                         value={editProdCodAdvance}
                         onChange={(e) => setEditProdCodAdvance(e.target.value)}
                         style={{ width: '100%', padding: '0.6rem 0.8rem', borderRadius: '6px', border: '1px solid #d1d5db', outline: 'none', fontSize: '0.85rem', backgroundColor: '#fff', color: '#111827' }}
-                        onFocus={(e) => e.target.style.borderColor = themeSettings.menAccentColor || '#a67c52'}
+                        onFocus={(e) => e.target.style.borderColor = themeSettings.menAccentColor || '#D64000'}
                         onBlur={(e) => e.target.style.borderColor = '#d1d5db'}
                       />
                       <p style={{ fontSize: '0.72rem', color: '#6b7280', marginTop: '0.3rem', marginBottom: 0 }}>
@@ -20388,8 +20389,8 @@ const AdminDashboard = () => {
                                       padding: '0.5rem 0.75rem',
                                       textAlign: 'left',
                                       border: 'none',
-                                      backgroundColor: isSelected ? '#fdfbf9' : 'transparent',
-                                      color: isSelected ? '#a67c52' : '#334155',
+                                      backgroundColor: isSelected ? '#FFFAF6' : 'transparent',
+                                      color: isSelected ? '#D64000' : '#334155',
                                       fontSize: '0.8rem',
                                       fontWeight: isSelected ? 700 : 500,
                                       cursor: 'pointer',
@@ -20402,7 +20403,7 @@ const AdminDashboard = () => {
                                     }}
                                   >
                                     <span>{cat.name}</span>
-                                    {isSelected && <CheckCircle2 size={12} color={themeSettings.menAccentColor || "#a67c52"} />}
+                                    {isSelected && <CheckCircle2 size={12} color={themeSettings.menAccentColor || "#D64000"} />}
                                   </button>
                                 );
                               })}
@@ -20420,7 +20421,7 @@ const AdminDashboard = () => {
                           id="editFeatured"
                           checked={editProdFeatured}
                           onChange={(e) => setEditProdFeatured(e.target.checked)}
-                          style={{ accentColor: themeSettings.menAccentColor || '#a67c52', width: '16px', height: '16px', cursor: 'pointer' }}
+                          style={{ accentColor: themeSettings.menAccentColor || '#D64000', width: '16px', height: '16px', cursor: 'pointer' }}
                         />
                         <label htmlFor="editFeatured" style={{ fontSize: '0.8rem', fontWeight: 600, color: '#374151', cursor: 'pointer' }}>
                           Popular Picks
@@ -20581,7 +20582,7 @@ const AdminDashboard = () => {
                         value={editProdDesc}
                         onChange={(e) => setEditProdDesc(e.target.value)}
                         style={{ width: '100%', padding: '0.6rem 0.8rem', borderRadius: '6px', border: '1px solid #d1d5db', outline: 'none', fontSize: '0.85rem', resize: 'vertical', fontFamily: 'inherit', lineHeight: '1.5', backgroundColor: '#fff', color: '#111827', marginBottom: '1rem' }}
-                        onFocus={(e) => e.target.style.borderColor = themeSettings.menAccentColor || '#a67c52'}
+                        onFocus={(e) => e.target.style.borderColor = themeSettings.menAccentColor || '#D64000'}
                         onBlur={(e) => e.target.style.borderColor = '#d1d5db'}
                       />
                     </div>
@@ -20687,7 +20688,7 @@ const AdminDashboard = () => {
                             setEditColorCode('#000000');
                             setEditColorImage('');
                           }}
-                          style={{ padding: '0.5rem 0.75rem', borderRadius: '6px', backgroundColor: themeSettings.menAccentColor || '#a67c52', color: '#fff', border: 'none', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer', width: isMobile ? '100%' : 'auto' }}
+                          style={{ padding: '0.5rem 0.75rem', borderRadius: '6px', backgroundColor: themeSettings.menAccentColor || '#D64000', color: '#fff', border: 'none', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer', width: isMobile ? '100%' : 'auto' }}
                         >
                           Add
                         </button>
@@ -21264,7 +21265,7 @@ const AdminDashboard = () => {
                         <button
                           type="button"
                           onClick={() => setEditProdVariants([...editProdVariants, { name: '', price: '', mrp: '', bulkMinQty: '', bulkPrice: '' }])}
-                          style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', background: 'none', border: 'none', color: themeSettings.menAccentColor || '#a67c52', fontSize: '0.75rem', fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap' }}
+                          style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', background: 'none', border: 'none', color: themeSettings.menAccentColor || '#D64000', fontSize: '0.75rem', fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap' }}
                         >
                           <Plus size={14} /> Add Variant
                         </button>
@@ -21300,7 +21301,7 @@ const AdminDashboard = () => {
                                 transition: 'border-color 0.15s',
                                 minWidth: isMobile ? 'none' : '150px'
                               }}
-                              onFocus={(e) => e.target.style.borderColor = themeSettings.menAccentColor || '#a67c52'}
+                              onFocus={(e) => e.target.style.borderColor = themeSettings.menAccentColor || '#D64000'}
                               onBlur={(e) => e.target.style.borderColor = '#cbd5e1'}
                             >
                               <option value="">Select Size</option>
@@ -21345,7 +21346,7 @@ const AdminDashboard = () => {
                                   padding: '0.5rem',
                                   background: 'none',
                                   border: 'none',
-                                  color: expandedEditVariantMeasurements[index] ? (themeSettings.menAccentColor || '#a67c52') : '#64748b',
+                                  color: expandedEditVariantMeasurements[index] ? (themeSettings.menAccentColor || '#D64000') : '#64748b',
                                   cursor: 'pointer',
                                   display: 'flex',
                                   alignItems: 'center',
@@ -21501,7 +21502,7 @@ const AdminDashboard = () => {
                                   style={{
                                     background: 'none',
                                     border: 'none',
-                                    color: themeSettings.menAccentColor || '#a67c52',
+                                    color: themeSettings.menAccentColor || '#D64000',
                                     fontSize: '0.7rem',
                                     fontWeight: 700,
                                     cursor: 'pointer',
@@ -21604,7 +21605,7 @@ const AdminDashboard = () => {
                               backgroundColor: '#f8fafc',
                               transition: 'border-color 0.15s'
                             }}
-                              onMouseEnter={(e) => e.currentTarget.style.borderColor = themeSettings.menAccentColor || '#a67c52'}
+                              onMouseEnter={(e) => e.currentTarget.style.borderColor = themeSettings.menAccentColor || '#D64000'}
                               onMouseLeave={(e) => e.currentTarget.style.borderColor = '#cbd5e1'}
                             >
                               <UploadCloud size={20} color="#64748b" />
@@ -21784,17 +21785,17 @@ const AdminDashboard = () => {
                     type="submit"
                     style={{
                       padding: '0.55rem 2rem',
-                      backgroundColor: themeSettings.menAccentColor || '#a67c52',
+                      backgroundColor: themeSettings.menAccentColor || '#D64000',
                       color: '#ffffff',
                       border: 'none',
                       borderRadius: '6px',
                       cursor: 'pointer',
                       fontWeight: 600,
                       fontSize: '0.85rem',
-                      boxShadow: '0 4px 6px -1px rgba(166, 124, 82, 0.2)'
+                      boxShadow: '0 4px 6px -1px rgba(255, 106, 0, 0.2)'
                     }}
-                    onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#000000'}
-                    onMouseLeave={(e) => e.currentTarget.style.backgroundColor = themeSettings.menAccentColor || '#a67c52'}
+                    onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#0B1F4B'}
+                    onMouseLeave={(e) => e.currentTarget.style.backgroundColor = themeSettings.menAccentColor || '#D64000'}
                   >
                     Save Changes
                   </button>
@@ -21826,7 +21827,7 @@ const AdminDashboard = () => {
               style={{
                 position: 'absolute',
                 inset: 0,
-                backgroundColor: 'rgba(15, 10, 30, 0.4)',
+                backgroundColor: 'rgba(6, 19, 47, 0.4)',
                 backdropFilter: 'blur(4px)'
               }}
             />
@@ -21840,12 +21841,12 @@ const AdminDashboard = () => {
               style={{
                 position: 'relative',
                 backgroundColor: '#ffffff',
-                border: '1px solid rgba(166, 124, 82, 0.15)',
+                border: '1px solid rgba(255, 106, 0, 0.15)',
                 borderRadius: '16px',
                 width: '100%',
                 maxWidth: '400px',
                 padding: '1.5rem',
-                boxShadow: '0 25px 50px -12px rgba(166, 124, 82, 0.12), 0 10px 15px -3px rgba(0, 0, 0, 0.05)',
+                boxShadow: '0 25px 50px -12px rgba(255, 106, 0, 0.12), 0 10px 15px -3px rgba(0, 0, 0, 0.05)',
                 zIndex: 1,
                 display: 'flex',
                 flexDirection: 'column',
@@ -21855,16 +21856,16 @@ const AdminDashboard = () => {
               {/* Header */}
               <div style={{ display: 'flex', gap: '0.85rem', alignItems: 'flex-start' }}>
                 <div style={{
-                  backgroundColor: customConfirm.variant === 'destructive' ? '#fef2f2' : '#fdfbf9',
+                  backgroundColor: customConfirm.variant === 'destructive' ? '#fef2f2' : '#FFFAF6',
                   borderRadius: '12px',
                   padding: '0.6rem',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  border: customConfirm.variant === 'destructive' ? '1px solid #fecaca' : '1px solid #fdf8f5',
+                  border: customConfirm.variant === 'destructive' ? '1px solid #fecaca' : '1px solid #FFF8F3',
                   flexShrink: 0
                 }}>
-                  <AlertTriangle size={20} color={customConfirm.variant === 'destructive' ? '#ef4444' : themeSettings.menAccentColor || '#a67c52'} />
+                  <AlertTriangle size={20} color={customConfirm.variant === 'destructive' ? '#ef4444' : themeSettings.menAccentColor || '#D64000'} />
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
                   <h4 style={{
@@ -21924,7 +21925,7 @@ const AdminDashboard = () => {
                     setCustomConfirm(prev => ({ ...prev, isOpen: false }));
                   }}
                   style={{
-                    backgroundColor: customConfirm.variant === 'destructive' ? '#ef4444' : themeSettings.menAccentColor || '#a67c52',
+                    backgroundColor: customConfirm.variant === 'destructive' ? '#ef4444' : themeSettings.menAccentColor || '#D64000',
                     border: 'none',
                     borderRadius: '8px',
                     padding: '0.5rem 1.35rem',
@@ -21933,10 +21934,10 @@ const AdminDashboard = () => {
                     color: '#ffffff',
                     cursor: 'pointer',
                     transition: 'all 0.15s ease',
-                    boxShadow: customConfirm.variant === 'destructive' ? '0 4px 10px rgba(239, 68, 68, 0.2)' : '0 4px 10px rgba(166, 124, 82, 0.2)'
+                    boxShadow: customConfirm.variant === 'destructive' ? '0 4px 10px rgba(239, 68, 68, 0.2)' : '0 4px 10px rgba(255, 106, 0, 0.2)'
                   }}
-                  onMouseEnter={(e) => e.currentTarget.style.backgroundColor = customConfirm.variant === 'destructive' ? '#dc2626' : '#000000'}
-                  onMouseLeave={(e) => e.currentTarget.style.backgroundColor = customConfirm.variant === 'destructive' ? '#ef4444' : themeSettings.menAccentColor || '#a67c52'}
+                  onMouseEnter={(e) => e.currentTarget.style.backgroundColor = customConfirm.variant === 'destructive' ? '#dc2626' : '#0B1F4B'}
+                  onMouseLeave={(e) => e.currentTarget.style.backgroundColor = customConfirm.variant === 'destructive' ? '#ef4444' : themeSettings.menAccentColor || '#D64000'}
                 >
                   {customConfirm.confirmText}
                 </button>

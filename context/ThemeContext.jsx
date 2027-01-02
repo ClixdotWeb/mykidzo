@@ -24,7 +24,7 @@ export const ThemeProvider = ({ children }) => {
       
       const metaThemeColor = document.querySelector('meta[name="theme-color"]');
       if (metaThemeColor) {
-        metaThemeColor.setAttribute('content', normalized === 'jewels' ? '#FFC5D3' : '#0a0a0a');
+        metaThemeColor.setAttribute('content', normalized === 'jewels' ? '#FFC5D3' : '#0B1F4B');
       }
 
       window.dispatchEvent(new CustomEvent('mykidzo_theme_changed', { detail: { theme: normalized } }));

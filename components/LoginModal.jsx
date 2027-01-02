@@ -73,7 +73,7 @@ const LoginModal = ({ isOpen, onClose }) => {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          style={{ position: 'absolute', inset: 0, backgroundColor: 'rgba(5, 5, 5, 0.65)', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)' }}
+          style={{ position: 'absolute', inset: 0, backgroundColor: 'rgba(6, 19, 47, 0.65)', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)' }}
         />
 
         <motion.div
@@ -101,7 +101,7 @@ const LoginModal = ({ isOpen, onClose }) => {
             width: '200px',
             height: '200px',
             borderRadius: '50%',
-            background: 'radial-gradient(circle, rgba(166, 124, 82, 0.12) 0%, rgba(255,255,255,0) 70%)',
+            background: 'radial-gradient(circle, rgba(255, 106, 0, 0.12) 0%, rgba(255,255,255,0) 70%)',
             pointerEvents: 'none',
             zIndex: 0
           }} />
@@ -126,7 +126,7 @@ const LoginModal = ({ isOpen, onClose }) => {
               transition: 'all 0.2s ease',
               zIndex: 10
             }}
-            onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#0a0a0a'; e.currentTarget.style.color = '#ffffff'; }}
+            onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#0B1F4B'; e.currentTarget.style.color = '#ffffff'; }}
             onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'rgba(0, 0, 0, 0.04)'; e.currentTarget.style.color = '#4b5563'; }}
             aria-label="Close modal"
           >
@@ -135,7 +135,7 @@ const LoginModal = ({ isOpen, onClose }) => {
 
           {/* Header & Logo */}
           <div style={{ textAlign: 'center', marginBottom: '1.5rem', position: 'relative', zIndex: 1 }}>
-            <img src={defaultLogo} alt="Mykidzo Logo" style={{ height: '48px', width: 'auto', margin: '0 auto 0.75rem auto', display: 'block', objectFit: 'contain' }} />
+            <img src={defaultLogo} alt="My Cart Logo" style={{ height: '48px', width: 'auto', margin: '0 auto 0.75rem auto', display: 'block', objectFit: 'contain' }} />
             <span style={{
               display: 'inline-flex',
               alignItems: 'center',
@@ -144,20 +144,20 @@ const LoginModal = ({ isOpen, onClose }) => {
               fontWeight: 700,
               textTransform: 'uppercase',
               letterSpacing: '2px',
-              color: '#a67c52',
-              backgroundColor: 'rgba(166, 124, 82, 0.08)',
+              color: '#D64000',
+              backgroundColor: 'rgba(255, 106, 0, 0.08)',
               padding: '0.25rem 0.75rem',
               borderRadius: '100px',
               marginBottom: '0.6rem'
             }}>
-              <Sparkles size={10} color="#a67c52" />
-              Mykidzo Authentic Experience
+              <Sparkles size={10} color="#D64000" />
+              My Cart Authentic Experience
             </span>
-            <h2 style={{ fontSize: '1.65rem', fontWeight: 800, color: '#0a0a0a', letterSpacing: '-0.5px', margin: '0 0 0.35rem 0' }}>
+            <h2 style={{ fontSize: '1.65rem', fontWeight: 800, color: '#0B1F4B', letterSpacing: '-0.5px', margin: '0 0 0.35rem 0' }}>
               {isLogin ? 'Welcome Back' : 'Create Account'}
             </h2>
             <p style={{ color: '#6b7280', fontSize: '0.88rem', margin: 0, lineHeight: 1.4 }}>
-              {isLogin ? 'Sign in to access your saved items and orders.' : 'Join Mykidzo to unlock exclusive style rewards.'}
+              {isLogin ? 'Sign in to access your saved items and orders.' : 'Join My Cart to unlock exclusive style rewards.'}
             </p>
           </div>
 
@@ -174,9 +174,9 @@ const LoginModal = ({ isOpen, onClose }) => {
                   style={{ overflow: 'hidden' }}
                 >
                   <div style={{ position: 'relative' }}>
-                    <label style={{ display: 'block', fontSize: '0.7rem', fontWeight: 700, textTransform: 'uppercase', color: '#0a0a0a', letterSpacing: '1.2px', marginBottom: '0.35rem' }}>Full Name</label>
+                    <label style={{ display: 'block', fontSize: '0.7rem', fontWeight: 700, textTransform: 'uppercase', color: '#0B1F4B', letterSpacing: '1.2px', marginBottom: '0.35rem' }}>Full Name</label>
                     <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-                      <User size={16} style={{ position: 'absolute', left: '1rem', color: '#0a0a0a', pointerEvents: 'none' }} />
+                      <User size={16} style={{ position: 'absolute', left: '1rem', color: '#0B1F4B', pointerEvents: 'none' }} />
                       <input
                         type="text"
                         placeholder="Your Full Name"
@@ -187,16 +187,16 @@ const LoginModal = ({ isOpen, onClose }) => {
                           width: '100%',
                           padding: '0.8rem 1rem 0.8rem 2.6rem',
                           borderRadius: '14px',
-                          border: '1.5px solid rgba(10, 10, 10, 0.1)',
+                          border: '1.5px solid rgba(11, 31, 75, 0.1)',
                           backgroundColor: '#fafafa',
                           fontSize: '0.92rem',
-                          color: '#0a0a0a',
+                          color: '#0B1F4B',
                           outline: 'none',
                           transition: 'all 0.2s ease',
                           boxSizing: 'border-box'
                         }}
-                        onFocus={(e) => { e.target.style.borderColor = '#0a0a0a'; e.target.style.backgroundColor = '#ffffff'; }}
-                        onBlur={(e) => { e.target.style.borderColor = 'rgba(10, 10, 10, 0.1)'; e.target.style.backgroundColor = '#fafafa'; }}
+                        onFocus={(e) => { e.target.style.borderColor = '#0B1F4B'; e.target.style.backgroundColor = '#ffffff'; }}
+                        onBlur={(e) => { e.target.style.borderColor = 'rgba(11, 31, 75, 0.1)'; e.target.style.backgroundColor = '#fafafa'; }}
                       />
                     </div>
                   </div>
@@ -205,9 +205,9 @@ const LoginModal = ({ isOpen, onClose }) => {
             </AnimatePresence>
 
             <div style={{ marginBottom: '1.1rem' }}>
-              <label style={{ display: 'block', fontSize: '0.7rem', fontWeight: 700, textTransform: 'uppercase', color: '#0a0a0a', letterSpacing: '1.2px', marginBottom: '0.35rem' }}>Email or Mobile Number</label>
+              <label style={{ display: 'block', fontSize: '0.7rem', fontWeight: 700, textTransform: 'uppercase', color: '#0B1F4B', letterSpacing: '1.2px', marginBottom: '0.35rem' }}>Email or Mobile Number</label>
               <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-                <Mail size={16} style={{ position: 'absolute', left: '1rem', color: '#0a0a0a', pointerEvents: 'none' }} />
+                <Mail size={16} style={{ position: 'absolute', left: '1rem', color: '#0B1F4B', pointerEvents: 'none' }} />
                 <input
                   type="text"
                   placeholder="Email or Mobile Number"
@@ -218,24 +218,24 @@ const LoginModal = ({ isOpen, onClose }) => {
                     width: '100%',
                     padding: '0.8rem 1rem 0.8rem 2.6rem',
                     borderRadius: '14px',
-                    border: '1.5px solid rgba(10, 10, 10, 0.1)',
+                    border: '1.5px solid rgba(11, 31, 75, 0.1)',
                     backgroundColor: '#fafafa',
                     fontSize: '0.92rem',
-                    color: '#0a0a0a',
+                    color: '#0B1F4B',
                     outline: 'none',
                     transition: 'all 0.2s ease',
                     boxSizing: 'border-box'
                   }}
-                  onFocus={(e) => { e.target.style.borderColor = '#0a0a0a'; e.target.style.backgroundColor = '#ffffff'; }}
-                  onBlur={(e) => { e.target.style.borderColor = 'rgba(10, 10, 10, 0.1)'; e.target.style.backgroundColor = '#fafafa'; }}
+                  onFocus={(e) => { e.target.style.borderColor = '#0B1F4B'; e.target.style.backgroundColor = '#ffffff'; }}
+                  onBlur={(e) => { e.target.style.borderColor = 'rgba(11, 31, 75, 0.1)'; e.target.style.backgroundColor = '#fafafa'; }}
                 />
               </div>
             </div>
 
             <div style={{ marginBottom: '1.25rem' }}>
-              <label style={{ display: 'block', fontSize: '0.7rem', fontWeight: 700, textTransform: 'uppercase', color: '#0a0a0a', letterSpacing: '1.2px', marginBottom: '0.35rem' }}>Password</label>
+              <label style={{ display: 'block', fontSize: '0.7rem', fontWeight: 700, textTransform: 'uppercase', color: '#0B1F4B', letterSpacing: '1.2px', marginBottom: '0.35rem' }}>Password</label>
               <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-                <Lock size={16} style={{ position: 'absolute', left: '1rem', color: '#0a0a0a', pointerEvents: 'none' }} />
+                <Lock size={16} style={{ position: 'absolute', left: '1rem', color: '#0B1F4B', pointerEvents: 'none' }} />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   placeholder="••••••••"
@@ -246,16 +246,16 @@ const LoginModal = ({ isOpen, onClose }) => {
                     width: '100%',
                     padding: '0.8rem 2.8rem 0.8rem 2.6rem',
                     borderRadius: '14px',
-                    border: '1.5px solid rgba(10, 10, 10, 0.1)',
+                    border: '1.5px solid rgba(11, 31, 75, 0.1)',
                     backgroundColor: '#fafafa',
                     fontSize: '0.92rem',
-                    color: '#0a0a0a',
+                    color: '#0B1F4B',
                     outline: 'none',
                     transition: 'all 0.2s ease',
                     boxSizing: 'border-box'
                   }}
-                  onFocus={(e) => { e.target.style.borderColor = '#0a0a0a'; e.target.style.backgroundColor = '#ffffff'; }}
-                  onBlur={(e) => { e.target.style.borderColor = 'rgba(10, 10, 10, 0.1)'; e.target.style.backgroundColor = '#fafafa'; }}
+                  onFocus={(e) => { e.target.style.borderColor = '#0B1F4B'; e.target.style.backgroundColor = '#ffffff'; }}
+                  onBlur={(e) => { e.target.style.borderColor = 'rgba(11, 31, 75, 0.1)'; e.target.style.backgroundColor = '#fafafa'; }}
                 />
                 <button
                   type="button"
@@ -304,7 +304,7 @@ const LoginModal = ({ isOpen, onClose }) => {
                 width: '100%',
                 padding: '1rem',
                 borderRadius: '100px',
-                backgroundColor: '#0a0a0a',
+                backgroundColor: '#0B1F4B',
                 color: '#ffffff',
                 fontSize: '0.88rem',
                 fontWeight: 700,
@@ -318,19 +318,19 @@ const LoginModal = ({ isOpen, onClose }) => {
                 justifyContent: 'center',
                 gap: '0.5rem',
                 marginTop: '0.5rem',
-                boxShadow: '0 8px 20px rgba(10, 10, 10, 0.15)',
+                boxShadow: '0 8px 20px rgba(11, 31, 75, 0.15)',
                 position: 'relative'
               }}
               onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#1f2937'; e.currentTarget.style.transform = 'translateY(-2px)'; }}
-              onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#0a0a0a'; e.currentTarget.style.transform = 'translateY(0)'; }}
+              onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#0B1F4B'; e.currentTarget.style.transform = 'translateY(0)'; }}
             >
-              <span>{isLogin ? 'Sign In' : 'Join Mykidzo'}</span>
+              <span>{isLogin ? 'Sign In' : 'Join My Cart'}</span>
               <ArrowRight size={16} style={{ position: 'absolute', right: '1.5rem', top: '50%', transform: 'translateY(-50%)' }} />
             </button>
           </form>
 
           <div style={{ textAlign: 'center', marginTop: '1.75rem', fontSize: '0.88rem', color: '#6b7280', position: 'relative', zIndex: 1 }}>
-            {isLogin ? "New to Mykidzo? " : "Already have an account? "}
+            {isLogin ? "New to My Cart? " : "Already have an account? "}
             <button
               onClick={() => {
                 setIsLogin(!isLogin);
@@ -339,7 +339,7 @@ const LoginModal = ({ isOpen, onClose }) => {
               style={{
                 background: 'none',
                 border: 'none',
-                color: '#0a0a0a',
+                color: '#0B1F4B',
                 fontWeight: 700,
                 cursor: 'pointer',
                 padding: 0,

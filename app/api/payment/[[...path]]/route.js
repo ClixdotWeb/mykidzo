@@ -253,7 +253,7 @@ export async function POST(req, { params }) {
 
         // Fetch invoice settings and generate serial number
         let invoiceSettings = {
-          companyName: 'Mykidzo Store',
+          companyName: 'My Cart Store',
           companyLogo: '',
           companyStreet: 'Kechery',
           companyCity: 'Thrissur District',
@@ -404,7 +404,7 @@ export async function POST(req, { params }) {
           isGuest: notes.isGuest === 'true',
           userId: notes.userId || null,
           companyDetails: {
-            companyName: invoiceSettings.companyName || 'Mykidzo Store',
+            companyName: invoiceSettings.companyName || 'My Cart Store',
             companyLogo: invoiceSettings.companyLogo || '',
             companyStreet: invoiceSettings.companyStreet || 'Kechery',
             companyCity: invoiceSettings.companyCity || 'Thrissur District',

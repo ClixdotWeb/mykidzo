@@ -21,7 +21,7 @@ const Contact = () => {
   });
 
   const [contactSettings, setContactSettings] = useState({
-    companyName: 'Mykidzo Store',
+    companyName: 'My Cart Store',
     companyEmail: 'support@mykidzo.com',
     companyPhone: '+91 89218 52923',
     companyStreet: 'Kechery',
@@ -38,8 +38,8 @@ const Contact = () => {
 
   // Dynamic Contact Us metadata and premium Google corporate address LocalBusiness schema markup
   useDocumentSEO({
-    title: 'Contact Support & Corporate Inquiries | Mykidzo',
-    description: 'Get in touch with Mykidzo support. Reach out via email, phone, or message for inquiries, bulk orders, and customer support.',
+    title: 'Contact Support & Corporate Inquiries | My Cart',
+    description: 'Get in touch with My Cart support. Reach out via email, phone, or message for inquiries, bulk orders, and customer support.',
     schema: {
       "@context": "https://schema.org",
       "@type": "ContactPage",
@@ -72,7 +72,7 @@ const Contact = () => {
         if (saved) {
           const parsed = JSON.parse(saved);
           setContactSettings({
-            companyName: parsed.companyName || 'Mykidzo Store',
+            companyName: parsed.companyName || 'My Cart Store',
             companyEmail: 'support@mykidzo.com',
             companyPhone: (!parsed.companyPhone || parsed.companyPhone.includes('75108') || parsed.companyPhone.includes('75107')) ? '+91 89218 52923' : parsed.companyPhone,
             companyStreet: (!parsed.companyStreet || parsed.companyStreet.includes('Kuriyedam') || parsed.companyStreet.includes('Kozhikode')) ? 'Kechery' : parsed.companyStreet,
@@ -86,7 +86,7 @@ const Contact = () => {
         } else {
           setContactSettings(prev => ({
             ...prev,
-            companyName: 'Mykidzo Store'
+            companyName: 'My Cart Store'
           }));
         }
       } catch (e) {
@@ -176,7 +176,7 @@ const Contact = () => {
                 variants={cardVariants}
                 className="contact-info-card"
                 style={{
-                  border: '1px solid rgba(27, 60, 44, 0.08)',
+                  border: '1px solid rgba(11, 31, 75, 0.08)',
                   borderRadius: '24px',
                   padding: '2.5rem',
                   backgroundColor: '#ffffff',
@@ -185,13 +185,13 @@ const Contact = () => {
                 }}
                 whileHover={{
                   borderColor: 'var(--color-primary)',
-                  boxShadow: '0 12px 25px rgba(166, 124, 82, 0.05)',
+                  boxShadow: '0 12px 25px rgba(255, 106, 0, 0.05)',
                   y: -2
                 }}
               >
                 <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'flex-start' }}>
                   <div style={{
-                    backgroundColor: 'rgba(166, 124, 82, 0.1)',
+                    backgroundColor: 'rgba(255, 106, 0, 0.1)',
                     borderRadius: '16px',
                     padding: '0.9rem',
                     color: 'var(--color-primary)',
@@ -225,7 +225,7 @@ const Contact = () => {
                 variants={cardVariants}
                 className="contact-info-card"
                 style={{
-                  border: '1px solid rgba(27, 60, 44, 0.08)',
+                  border: '1px solid rgba(11, 31, 75, 0.08)',
                   borderRadius: '24px',
                   padding: '2.5rem',
                   backgroundColor: '#ffffff',
@@ -234,13 +234,13 @@ const Contact = () => {
                 }}
                 whileHover={{
                   borderColor: 'var(--color-primary)',
-                  boxShadow: '0 12px 25px rgba(166, 124, 82, 0.05)',
+                  boxShadow: '0 12px 25px rgba(255, 106, 0, 0.05)',
                   y: -2
                 }}
               >
                 <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'flex-start' }}>
                   <div style={{
-                    backgroundColor: 'rgba(166, 124, 82, 0.1)',
+                    backgroundColor: 'rgba(255, 106, 0, 0.1)',
                     borderRadius: '16px',
                     padding: '0.9rem',
                     color: 'var(--color-primary)',
@@ -282,7 +282,7 @@ const Contact = () => {
                 variants={cardVariants}
                 className="contact-info-card"
                 style={{
-                  border: '1px solid rgba(27, 60, 44, 0.08)',
+                  border: '1px solid rgba(11, 31, 75, 0.08)',
                   borderRadius: '24px',
                   padding: '2.5rem',
                   backgroundColor: '#ffffff',
@@ -291,13 +291,13 @@ const Contact = () => {
                 }}
                 whileHover={{
                   borderColor: 'var(--color-primary)',
-                  boxShadow: '0 12px 25px rgba(166, 124, 82, 0.05)',
+                  boxShadow: '0 12px 25px rgba(255, 106, 0, 0.05)',
                   y: -2
                 }}
               >
                 <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'flex-start' }}>
                   <div style={{
-                    backgroundColor: 'rgba(166, 124, 82, 0.1)',
+                    backgroundColor: 'rgba(255, 106, 0, 0.1)',
                     borderRadius: '16px',
                     padding: '0.9rem',
                     color: 'var(--color-primary)',
@@ -312,7 +312,7 @@ const Contact = () => {
                     <p style={{ fontSize: '0.88rem', color: '#666', lineHeight: '1.5', margin: '0 0 1rem 0', fontWeight: 500 }}>
                       {contactSettings.contactAddressSubtitle}
                     </p>
-                    <p style={{ fontSize: '1rem', fontWeight: 700, color: '#111', margin: 0, lineHeight: '1.6' }}>
+                    <p style={{ fontSize: '1rem', fontWeight: 700, color: '#0B1F4B', margin: 0, lineHeight: '1.6' }}>
                       {contactSettings.companyStreet}, {contactSettings.companyCity}<br />
                       Pin {contactSettings.companyPin}
                     </p>
@@ -332,13 +332,13 @@ const Contact = () => {
                 backgroundColor: '#ffffff',
                 borderRadius: '32px',
                 padding: '3rem',
-                border: '1px solid rgba(27, 60, 44, 0.08)',
+                border: '1px solid rgba(11, 31, 75, 0.08)',
                 boxShadow: '0 10px 30px rgba(0, 0, 0, 0.03)'
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '2rem' }}>
                 <div style={{
-                  backgroundColor: 'rgba(166, 124, 82, 0.1)',
+                  backgroundColor: 'rgba(255, 106, 0, 0.1)',
                   borderRadius: '50%',
                   padding: '0.5rem',
                   display: 'flex',
@@ -347,7 +347,7 @@ const Contact = () => {
                 }}>
                   <MessageSquare size={18} color="var(--color-primary)" />
                 </div>
-                <h3 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#111', fontFamily: "'Poppins', sans-serif" }}>Drop Us A Message</h3>
+                <h3 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#0B1F4B', fontFamily: "'Poppins', sans-serif" }}>Drop Us A Message</h3>
               </div>
 
               <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
@@ -363,10 +363,10 @@ const Contact = () => {
                       width: '100%',
                       padding: '1rem 1.25rem',
                       borderRadius: '12px',
-                      border: '1px solid rgba(166, 124, 82, 0.2)',
+                      border: '1px solid rgba(255, 106, 0, 0.2)',
                       outline: 'none',
                       fontSize: '0.9rem',
-                      color: '#111',
+                      color: '#0B1F4B',
                       fontWeight: 500,
                       backgroundColor: '#fff',
                       transition: 'all 0.25s ease',
@@ -374,10 +374,10 @@ const Contact = () => {
                     }}
                     onFocus={(e) => {
                       e.target.style.borderColor = 'var(--color-primary)';
-                      e.target.style.boxShadow = '0 0 0 3px rgba(166, 124, 82, 0.1)';
+                      e.target.style.boxShadow = '0 0 0 3px rgba(255, 106, 0, 0.1)';
                     }}
                     onBlur={(e) => {
-                      e.target.style.borderColor = 'rgba(166, 124, 82, 0.2)';
+                      e.target.style.borderColor = 'rgba(255, 106, 0, 0.2)';
                       e.target.style.boxShadow = 'none';
                     }}
                   />
@@ -396,10 +396,10 @@ const Contact = () => {
                         width: '100%',
                         padding: '1rem 1.25rem',
                         borderRadius: '12px',
-                        border: '1px solid rgba(166, 124, 82, 0.2)',
+                        border: '1px solid rgba(255, 106, 0, 0.2)',
                         outline: 'none',
                         fontSize: '0.9rem',
-                        color: '#111',
+                        color: '#0B1F4B',
                         fontWeight: 500,
                         backgroundColor: '#fff',
                         transition: 'all 0.25s ease',
@@ -407,10 +407,10 @@ const Contact = () => {
                       }}
                       onFocus={(e) => {
                         e.target.style.borderColor = 'var(--color-primary)';
-                        e.target.style.boxShadow = '0 0 0 3px rgba(166, 124, 82, 0.1)';
+                        e.target.style.boxShadow = '0 0 0 3px rgba(255, 106, 0, 0.1)';
                       }}
                       onBlur={(e) => {
-                        e.target.style.borderColor = 'rgba(166, 124, 82, 0.2)';
+                        e.target.style.borderColor = 'rgba(255, 106, 0, 0.2)';
                         e.target.style.boxShadow = 'none';
                       }}
                     />
@@ -426,10 +426,10 @@ const Contact = () => {
                         width: '100%',
                         padding: '1rem 1.25rem',
                         borderRadius: '12px',
-                        border: '1px solid rgba(166, 124, 82, 0.2)',
+                        border: '1px solid rgba(255, 106, 0, 0.2)',
                         outline: 'none',
                         fontSize: '0.9rem',
-                        color: '#111',
+                        color: '#0B1F4B',
                         fontWeight: 500,
                         backgroundColor: '#fff',
                         transition: 'all 0.25s ease',
@@ -437,10 +437,10 @@ const Contact = () => {
                       }}
                       onFocus={(e) => {
                         e.target.style.borderColor = 'var(--color-primary)';
-                        e.target.style.boxShadow = '0 0 0 3px rgba(166, 124, 82, 0.1)';
+                        e.target.style.boxShadow = '0 0 0 3px rgba(255, 106, 0, 0.1)';
                       }}
                       onBlur={(e) => {
-                        e.target.style.borderColor = 'rgba(166, 124, 82, 0.2)';
+                        e.target.style.borderColor = 'rgba(255, 106, 0, 0.2)';
                         e.target.style.boxShadow = 'none';
                       }}
                     />
@@ -459,10 +459,10 @@ const Contact = () => {
                       width: '100%',
                       padding: '1rem 1.25rem',
                       borderRadius: '12px',
-                      border: '1px solid rgba(166, 124, 82, 0.2)',
+                      border: '1px solid rgba(255, 106, 0, 0.2)',
                       outline: 'none',
                       fontSize: '0.9rem',
-                      color: '#111',
+                      color: '#0B1F4B',
                       fontWeight: 500,
                       backgroundColor: '#fff',
                       fontFamily: 'inherit',
@@ -473,10 +473,10 @@ const Contact = () => {
                     }}
                     onFocus={(e) => {
                       e.target.style.borderColor = 'var(--color-primary)';
-                      e.target.style.boxShadow = '0 0 0 3px rgba(166, 124, 82, 0.1)';
+                      e.target.style.boxShadow = '0 0 0 3px rgba(255, 106, 0, 0.1)';
                     }}
                     onBlur={(e) => {
-                      e.target.style.borderColor = 'rgba(166, 124, 82, 0.2)';
+                      e.target.style.borderColor = 'rgba(255, 106, 0, 0.2)';
                       e.target.style.boxShadow = 'none';
                     }}
                   />
@@ -503,7 +503,7 @@ const Contact = () => {
                     marginTop: '1rem',
                     transition: 'all 0.2s ease',
                     opacity: isSubmitting ? 0.7 : 1,
-                    boxShadow: '0 10px 20px rgba(166, 124, 82, 0.15)'
+                    boxShadow: '0 10px 20px rgba(255, 106, 0, 0.15)'
                   }}
                   onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'var(--color-accent)'}
                   onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'var(--color-primary)'}
@@ -570,7 +570,7 @@ const Contact = () => {
               }}
             >
               <div style={{
-                backgroundColor: 'rgba(166, 124, 82, 0.05)',
+                backgroundColor: 'rgba(255, 106, 0, 0.05)',
                 borderRadius: '50%',
                 width: '64px',
                 height: '64px',
@@ -582,7 +582,7 @@ const Contact = () => {
                 <CheckCircle2 size={32} />
               </div>
               <div>
-                <h4 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#111', marginBottom: '0.5rem' }}>Message Dispatched</h4>
+                <h4 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#0B1F4B', marginBottom: '0.5rem' }}>Message Dispatched</h4>
                 <p style={{ fontSize: '0.9rem', color: '#666', lineHeight: '1.5', margin: 0, fontWeight: 500 }}>
                   Your inquiry has been successfully sent to the {contactSettings.companyName} curators. We will contact you back shortly.
                 </p>

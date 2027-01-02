@@ -3,8 +3,8 @@
 import { useEffect, useState } from 'react';
 
 export default function Loading() {
-  const [logoUrl, setLogoUrl] = useState('/logo.png');
-  const [brandName, setBrandName] = useState('Mykidzo');
+  const [logoUrl, setLogoUrl] = useState('/favicon.png?v=4');
+  const [brandName, setBrandName] = useState('My Cart');
   const [shouldShow, setShouldShow] = useState(false);
 
   useEffect(() => {
@@ -42,7 +42,7 @@ export default function Loading() {
     <div style={{
       position: 'fixed',
       inset: 0,
-      backgroundColor: '#FAF8F5',
+      backgroundColor: '#FAFBFF',
       display: 'flex',
       flexDirection: 'column',
       alignItems: 'center',
@@ -67,15 +67,15 @@ export default function Loading() {
       `}</style>
 
       {/* Spinning Logo Ring */}
-      <div style={{ position: 'relative', width: '80px', height: '80px', marginBottom: '1.5rem' }}>
+      <div style={{ position: 'relative', width: '110px', height: '110px', marginBottom: '1.5rem' }}>
         {/* Outer ring */}
         <div style={{
           position: 'absolute',
           inset: 0,
           borderRadius: '50%',
-          border: '3px solid rgba(10, 10, 10, 0.08)',
-          borderTopColor: '#0a0a0a',
-          borderRightColor: '#0a0a0a',
+          border: '3px solid rgba(11, 31, 75, 0.08)',
+          borderTopColor: '#0B1F4B',
+          borderRightColor: '#0B1F4B',
           animation: 'spin-leaf 1s cubic-bezier(0.6, 0.2, 0.4, 0.8) infinite',
         }} />
         {/* Inner logo */}
@@ -104,7 +104,7 @@ export default function Loading() {
       <div style={{
         fontSize: '0.85rem',
         fontWeight: 800,
-        color: '#0a0a0a',
+        color: '#0B1F4B',
         letterSpacing: '3px',
         textTransform: 'uppercase',
         marginBottom: '0.75rem',
@@ -121,7 +121,7 @@ export default function Loading() {
               width: '7px',
               height: '7px',
               borderRadius: '50%',
-              backgroundColor: '#0a0a0a',
+              backgroundColor: '#0B1F4B',
               animation: `fade-dots 1.2s ease-in-out ${i * 0.2}s infinite`,
             }}
           />

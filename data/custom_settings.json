@@ -5,17 +5,17 @@
       "companyPin": "680 501",
       "companyCity": "Thrissur District",
       "companyLogo": "",
-      "companyName": "Mykidzo",
+      "companyName": "My Cart",
       "companyEmail": "support@mykidzo.com",
       "companyPhone": "+91 89218 52923",
       "companyState": "Kerala",
       "menStoreLogo": "",
-      "menStoreName": "Mykidzo MEN",
+      "menStoreName": "My Cart MEN",
       "companyStreet": "Kechery",
       "invoicePrefix": "MKO",
       "nextInvoiceNum": 14,
       "womenStoreLogo": "",
-      "womenStoreName": "Mykidzo WOMEN",
+      "womenStoreName": "My Cart WOMEN",
       "contactEmailSubtitle": "Drop us a line and our executive concierge team will respond within 4 business hours.",
       "contactPhoneSubtitle": "Mon – Sat: 9:00 AM to 6:00 PM IST. Standard calling rates apply.",
       "contactAddressSubtitle": "Visit our design flagship experience store or send your return parcels to:"
@@ -48,7 +48,7 @@
     "key": "coupons",
     "value": [
       {
-        "code": "MYKIDZO10",
+        "code": "MYCART10",
         "usageLimit": 1,
         "minPurchase": 500,
         "discountType": "percentage",
@@ -76,7 +76,7 @@
   },
   {
     "key": "company_name",
-    "value": "Mykidzo"
+    "value": "My Cart"
   },
   {
     "key": "meta_pixel_events_log",
@@ -98,7 +98,7 @@
       "redirectUrl": "/products",
       "delaySeconds": 10,
       "title": "WELCOME LITTLE EXPLORER",
-      "couponCode": "MYKIDZO10",
+      "couponCode": "MYCART10",
       "discountText": "10% OFF"
     }
   },

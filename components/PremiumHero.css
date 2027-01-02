@@ -78,8 +78,8 @@
 }
 
 .sparkle-icon {
-    color: #a67c52;
-    filter: drop-shadow(0 0 5px #a67c52);
+    color: #D64000;
+    filter: drop-shadow(0 0 5px #D64000);
 }
 
 .premium-hero-title {
@@ -101,7 +101,7 @@
     font-weight: 400;
 }
 
-/* Mykidzo Jewels Theme Overrides - Signature Pastel Pink (#FFC5D3 & #FFCCD8) */
+/* My Cart Jewels Theme Overrides - Signature Pastel Pink (#FFC5D3 & #FFCCD8) */
 [data-theme="jewels"] .premium-hero-container {
     background-color: #FFF2F5;
 }

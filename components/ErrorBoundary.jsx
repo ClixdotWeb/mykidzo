@@ -60,7 +60,7 @@ class ErrorBoundary extends React.Component {
             onClick={() => window.location.reload()}
             style={{
               padding: '0.75rem 1.5rem',
-              backgroundColor: '#0a0a0a',
+              backgroundColor: '#0B1F4B',
               color: 'white',
               border: 'none',
               borderRadius: '8px',

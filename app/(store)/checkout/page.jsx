@@ -604,7 +604,7 @@ const Checkout = () => {
         }
       } catch (e) {}
     }
-    return '/assets/footer_logo.png?v=2';
+    return '/assets/footer_logo.png?v=3';
   });
 
   // Always re-read from DB on mount to pick up latest admin-set value (cross-system sync)
@@ -1091,7 +1091,7 @@ const Checkout = () => {
       key: razorpayKey,
       amount: Math.round(payableAmount * 100), // Amount in paise
       currency: "INR",
-      name: "Mykidzo Store",
+      name: "My Cart Store",
       description: isCOD ? `Pay ₹${payableAmount} COD advance to confirm order` : "Complete your online purchase",
       image: invoiceSettings.companyLogo || '',
       order_id: razorpayOrderId,
@@ -1133,7 +1133,7 @@ const Checkout = () => {
         }).join('|')
       },
       theme: {
-        color: "#0a0a0a"
+        color: "#0B1F4B"
       },
       modal: {
         ondismiss: function() {
@@ -1214,7 +1214,7 @@ const Checkout = () => {
       // Retrieve dynamic invoice serial index configuration
       const savedSettingsStr = localStorage.getItem('vaugun_invoice_settings');
       let invoiceSettings = savedSettingsStr ? JSON.parse(savedSettingsStr) : {
-        companyName: 'Mykidzo Store',
+        companyName: 'My Cart Store',
         companyLogo: '',
         companyStreet: 'Kechery',
         companyCity: 'Thrissur District',
@@ -1342,7 +1342,7 @@ const Checkout = () => {
     const { default: autoTable } = await import('jspdf-autotable');
     const doc = new jsPDF();
     const settings = order.companyDetails || JSON.parse(localStorage.getItem('vaugun_invoice_settings')) || {
-      companyName: 'Mykidzo Store',
+      companyName: 'My Cart Store',
       companyStreet: 'Kechery',
       companyCity: 'Thrissur District',
       companyState: 'Kerala',
@@ -1353,7 +1353,7 @@ const Checkout = () => {
 
     // Header
     doc.setFontSize(20);
-    doc.setTextColor(10, 10, 10); // #0a0a0a
+    doc.setTextColor(11, 31, 75); // #0B1F4B
     doc.text(settings.companyName, 20, 20);
 
     doc.setFontSize(10);
@@ -1418,7 +1418,7 @@ const Checkout = () => {
       startY: 100,
       head: [['Item Details', 'Qty', 'Unit Price', 'Total']],
       body: tableData,
-      headStyles: { fillColor: [10, 10, 10] },
+      headStyles: { fillColor: [11, 31, 75] },
       margin: { left: 20, right: 20 },
     });
 
@@ -1450,7 +1450,7 @@ const Checkout = () => {
 
     doc.setFontSize(12);
     doc.setFont('helvetica', 'bold');
-    doc.setTextColor(10, 10, 10);
+    doc.setTextColor(11, 31, 75);
     doc.text(`Total Due: INR ${order.total?.toLocaleString('en-IN')}`, 190, currentY + 10, { align: 'right' });
 
     doc.save(`Invoice_${order.invoiceNumber || order._id}.pdf`);
@@ -1464,7 +1464,7 @@ const Checkout = () => {
         alignItems: 'center',
         justifyContent: 'center',
         backgroundColor: '#f9fafb',
-        color: '#0a0a0a',
+        color: '#0B1F4B',
         fontFamily: '"Poppins", sans-serif'
       }}>
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
@@ -1472,8 +1472,8 @@ const Checkout = () => {
             width: '40px',
             height: '40px',
             borderRadius: '50%',
-            border: '3px solid rgba(10, 10, 10, 0.1)',
-            borderTopColor: '#0a0a0a',
+            border: '3px solid rgba(11, 31, 75, 0.1)',
+            borderTopColor: '#0B1F4B',
             animation: 'spin 1s linear infinite'
           }} />
           <p style={{ fontSize: '0.9rem', fontWeight: 600 }}>Securing checkout session...</p>
@@ -1548,9 +1548,9 @@ const Checkout = () => {
         {/* Brand Logo */}
         <Link to="/" style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
           <img
-            src={logoUrl || '/assets/footer_logo.png?v=2'}
-            alt="Mykidzo"
-            style={{ height: '30px', maxHeight: '34px', width: 'auto', objectFit: 'contain', display: 'block', filter: 'brightness(0)' }}
+            src={logoUrl || '/assets/footer_logo.png?v=3'}
+            alt="My Cart"
+            style={{ height: '30px', maxHeight: '34px', width: 'auto', objectFit: 'contain', display: 'block' }}
             onError={(e) => {
               e.currentTarget.onerror = null;
               e.currentTarget.src = '/logo.png';
@@ -1599,7 +1599,7 @@ const Checkout = () => {
                     {/* Contact details section card */}
                     <div className="checkout-card">
                       <h3 style={{ fontSize: '1rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1.25rem', color: '#111827' }}>
-                        <Mail size={18} color="#0a0a0a" /> Contact Coordinates
+                        <Mail size={18} color="#0B1F4B" /> Contact Coordinates
                       </h3>
 
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
@@ -1633,7 +1633,7 @@ const Checkout = () => {
                               outline: 'none',
                               fontSize: '0.9rem'
                             }}
-                            onFocus={(e) => e.target.style.borderColor = phoneError ? '#ef4444' : '#0a0a0a'}
+                            onFocus={(e) => e.target.style.borderColor = phoneError ? '#ef4444' : '#0B1F4B'}
                             onBlur={(e) => e.target.style.borderColor = phoneError ? '#ef4444' : '#d1d5db'}
                           />
                           {phoneError && (
@@ -1651,7 +1651,7 @@ const Checkout = () => {
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
                             style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '6px', border: '1px solid #d1d5db', backgroundColor: '#fff', color: '#111827', outline: 'none', fontSize: '0.9rem' }}
-                            onFocus={(e) => e.target.style.borderColor = '#0a0a0a'}
+                            onFocus={(e) => e.target.style.borderColor = '#0B1F4B'}
                             onBlur={(e) => e.target.style.borderColor = '#d1d5db'}
                           />
                         </div>
@@ -1661,7 +1661,7 @@ const Checkout = () => {
                     {/* Delivery Address Section Card */}
                     <div className="checkout-card">
                       <h3 style={{ fontSize: '1rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1.25rem', color: '#111827' }}>
-                        <MapPin size={18} color="#0a0a0a" /> Shipping Destination
+                        <MapPin size={18} color="#0B1F4B" /> Shipping Destination
                       </h3>
 
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
@@ -1669,13 +1669,13 @@ const Checkout = () => {
                         {/* ── Saved Address Selector (only when user has saved addresses) */}
                         {user && savedAddresses.length > 0 && (
                           <div style={{
-                            backgroundColor: '#faf4ef',
-                            border: '1.5px solid #e8ceb9',
+                            backgroundColor: '#FFF4EC',
+                            border: '1.5px solid #FFCBA8',
                             borderRadius: '12px',
                             padding: '1rem 1.1rem',
                             marginBottom: '0.25rem'
                           }}>
-                            <div style={{ fontSize: '0.75rem', fontWeight: 800, color: '#a24c1b', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.6rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                            <div style={{ fontSize: '0.75rem', fontWeight: 800, color: '#D64000', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.6rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                               <MapPin size={13} /> Use a Saved Address
                             </div>
                             <div style={{ position: 'relative' }}>
@@ -1685,19 +1685,19 @@ const Checkout = () => {
                                 style={{
                                   display: 'flex', alignItems: 'center', justifyContent: 'space-between',
                                   padding: '0.65rem 0.9rem', backgroundColor: '#fff',
-                                  border: `1.5px solid ${addrDropOpen ? '#a24c1b' : '#e8ceb9'}`,
+                                  border: `1.5px solid ${addrDropOpen ? '#D64000' : '#FFCBA8'}`,
                                   borderRadius: '10px', cursor: 'pointer', userSelect: 'none',
                                   boxShadow: '0 1px 4px rgba(0,0,0,0.05)'
                                 }}
                               >
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', overflow: 'hidden' }}>
-                                  <MapPin size={15} color="#a24c1b" style={{ flexShrink: 0 }} />
+                                  <MapPin size={15} color="#D64000" style={{ flexShrink: 0 }} />
                                   <div style={{ overflow: 'hidden' }}>
                                     {selectedSavedAddrId && selectedSavedAddrId !== 'new' ? (() => {
                                       const sel = savedAddresses.find(a => a.id === selectedSavedAddrId);
                                       return sel ? (
                                         <>
-                                          <span style={{ fontWeight: 700, fontSize: '0.85rem', color: '#431407', display: 'block', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                                          <span style={{ fontWeight: 700, fontSize: '0.85rem', color: '#0B1F4B', display: 'block', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                                             {sel.label} — {sel.firstName} {sel.lastName}
                                           </span>
                                           <span style={{ fontSize: '0.72rem', color: '#64748b', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', display: 'block' }}>
@@ -1712,7 +1712,7 @@ const Checkout = () => {
                                     )}
                                   </div>
                                 </div>
-                                <ChevronDown size={15} color="#a24c1b" style={{ transform: addrDropOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.15s', flexShrink: 0 }} />
+                                <ChevronDown size={15} color="#D64000" style={{ transform: addrDropOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.15s', flexShrink: 0 }} />
                               </div>
 
                               {/* Click-away backdrop */}
@@ -1730,7 +1730,7 @@ const Checkout = () => {
                                     transition={{ duration: 0.15 }}
                                     style={{
                                       position: 'absolute', top: '100%', left: 0, right: 0, marginTop: '6px',
-                                      backgroundColor: '#fff', border: '1px solid #e8ceb9',
+                                      backgroundColor: '#fff', border: '1px solid #FFCBA8',
                                       borderRadius: '12px', boxShadow: '0 12px 35px rgba(0,0,0,0.12)',
                                       zIndex: 9991, overflow: 'hidden'
                                     }}
@@ -1743,8 +1743,8 @@ const Checkout = () => {
                                         style={{
                                           display: 'flex', alignItems: 'flex-start', gap: '0.75rem',
                                           padding: '0.85rem 1rem', cursor: 'pointer',
-                                          backgroundColor: selectedSavedAddrId === addr.id ? '#faf4ef' : '#fff',
-                                          borderBottom: '1px solid #f3e5d8',
+                                          backgroundColor: selectedSavedAddrId === addr.id ? '#FFF4EC' : '#fff',
+                                          borderBottom: '1px solid #FFE4D1',
                                           transition: 'background 0.1s'
                                         }}
                                         onMouseEnter={e => { if (selectedSavedAddrId !== addr.id) e.currentTarget.style.backgroundColor = '#f8fafc'; }}
@@ -1792,7 +1792,7 @@ const Checkout = () => {
                                         <Plus size={15} color="#64748b" />
                                       </div>
                                       <span style={{ fontSize: '0.83rem', fontWeight: 700, color: '#374151' }}>Enter a new address</span>
-                                      {selectedSavedAddrId === 'new' && <CheckCircle2 size={16} color="#a24c1b" style={{ marginLeft: 'auto' }} />}
+                                      {selectedSavedAddrId === 'new' && <CheckCircle2 size={16} color="#D64000" style={{ marginLeft: 'auto' }} />}
                                     </div>
                                   </motion.div>
                                 )}
@@ -1812,7 +1812,7 @@ const Checkout = () => {
                               value={firstName}
                               onChange={(e) => setFirstName(e.target.value)}
                               style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '6px', border: '1px solid #d1d5db', backgroundColor: '#fff', color: '#111827', outline: 'none', fontSize: '0.9rem' }}
-                              onFocus={(e) => e.target.style.borderColor = '#0a0a0a'}
+                              onFocus={(e) => e.target.style.borderColor = '#0B1F4B'}
                               onBlur={(e) => e.target.style.borderColor = '#d1d5db'}
                             />
                           </div>
@@ -1825,7 +1825,7 @@ const Checkout = () => {
                               value={lastName}
                               onChange={(e) => setLastName(e.target.value)}
                               style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '6px', border: '1px solid #d1d5db', backgroundColor: '#fff', color: '#111827', outline: 'none', fontSize: '0.9rem' }}
-                              onFocus={(e) => e.target.style.borderColor = '#0a0a0a'}
+                              onFocus={(e) => e.target.style.borderColor = '#0B1F4B'}
                               onBlur={(e) => e.target.style.borderColor = '#d1d5db'}
                             />
                           </div>
@@ -1841,7 +1841,7 @@ const Checkout = () => {
                             value={street}
                             onChange={(e) => setStreet(e.target.value)}
                             style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '6px', border: '1px solid #d1d5db', backgroundColor: '#fff', color: '#111827', outline: 'none', fontSize: '0.9rem' }}
-                            onFocus={(e) => e.target.style.borderColor = '#0a0a0a'}
+                            onFocus={(e) => e.target.style.borderColor = '#0B1F4B'}
                             onBlur={(e) => e.target.style.borderColor = '#d1d5db'}
                           />
                         </div>
@@ -1857,7 +1857,7 @@ const Checkout = () => {
                               value={city}
                               onChange={(e) => setCity(e.target.value)}
                               style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '6px', border: '1px solid #d1d5db', backgroundColor: '#fff', color: '#111827', outline: 'none', fontSize: '0.9rem' }}
-                              onFocus={(e) => e.target.style.borderColor = '#0a0a0a'}
+                              onFocus={(e) => e.target.style.borderColor = '#0B1F4B'}
                               onBlur={(e) => e.target.style.borderColor = '#d1d5db'}
                             />
                           </div>
@@ -1869,7 +1869,7 @@ const Checkout = () => {
                                 width: '100%',
                                 padding: '0.65rem 0.85rem',
                                 borderRadius: '6px',
-                                border: '1px solid ' + (isStateDropdownOpen ? '#0a0a0a' : '#d1d5db'),
+                                border: '1px solid ' + (isStateDropdownOpen ? '#0B1F4B' : '#d1d5db'),
                                 backgroundColor: '#fff',
                                 color: state ? '#111827' : '#9ca3af',
                                 outline: 'none',
@@ -1979,8 +1979,8 @@ const Checkout = () => {
                                             padding: '0.55rem 1rem',
                                             fontSize: '0.82rem',
                                             fontWeight: state === st ? 700 : 500,
-                                            color: state === st ? '#0a0a0a' : '#374151',
-                                            backgroundColor: state === st ? '#fdfbf9' : 'transparent',
+                                            color: state === st ? '#0B1F4B' : '#374151',
+                                            backgroundColor: state === st ? '#FFFAF6' : 'transparent',
                                             cursor: 'pointer',
                                             transition: 'background-color 0.1s',
                                             textAlign: 'left'
@@ -2018,7 +2018,7 @@ const Checkout = () => {
                               value={pincode}
                               onChange={(e) => setPincode(e.target.value.replace(/\D/g, ''))}
                               style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '6px', border: '1px solid #d1d5db', backgroundColor: '#fff', color: '#111827', outline: 'none', fontSize: '0.9rem' }}
-                              onFocus={(e) => e.target.style.borderColor = '#0a0a0a'}
+                              onFocus={(e) => e.target.style.borderColor = '#0B1F4B'}
                               onBlur={(e) => e.target.style.borderColor = '#d1d5db'}
                             />
                           </div>
@@ -2044,7 +2044,7 @@ const Checkout = () => {
                                 style={{
                                   width: '16px',
                                   height: '16px',
-                                  accentColor: '#0a0a0a',
+                                  accentColor: '#0B1F4B',
                                   cursor: 'pointer'
                                 }}
                               />
@@ -2069,8 +2069,8 @@ const Checkout = () => {
                                         fontSize: '0.75rem',
                                         fontWeight: 600,
                                         borderRadius: '20px',
-                                        border: '1px solid ' + (addressLabel === lbl ? '#0a0a0a' : '#cbd5e1'),
-                                        backgroundColor: addressLabel === lbl ? '#0a0a0a' : '#ffffff',
+                                        border: '1px solid ' + (addressLabel === lbl ? '#0B1F4B' : '#cbd5e1'),
+                                        backgroundColor: addressLabel === lbl ? '#0B1F4B' : '#ffffff',
                                         color: addressLabel === lbl ? '#ffffff' : '#475569',
                                         cursor: 'pointer',
                                         transition: 'all 0.15s ease'
@@ -2100,7 +2100,7 @@ const Checkout = () => {
                                         boxSizing: 'border-box',
                                         transition: 'border-color 0.15s'
                                       }}
-                                      onFocus={(e) => e.target.style.borderColor = '#0a0a0a'}
+                                      onFocus={(e) => e.target.style.borderColor = '#0B1F4B'}
                                       onBlur={(e) => e.target.style.borderColor = '#cbd5e1'}
                                     />
                                   </div>
@@ -2118,7 +2118,7 @@ const Checkout = () => {
                     {/* Integrated Payment Gateways Selector Card */}
                     <div className="checkout-card">
                       <h3 style={{ fontSize: '1rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1.25rem', color: '#111827' }}>
-                        <CreditCard size={18} color="#0a0a0a" /> Payment Method
+                        <CreditCard size={18} color="#0B1F4B" /> Payment Method
                       </h3>
 
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
@@ -2128,8 +2128,8 @@ const Checkout = () => {
                           onClick={() => setPaymentMethod('COD')}
                           style={{
                             padding: '1.1rem',
-                            border: (paymentMethod === 'COD' || paymentMethod === 'Cash on Delivery') ? '2px solid #0a0a0a' : '1.5px solid #e5e7eb',
-                            backgroundColor: (paymentMethod === 'COD' || paymentMethod === 'Cash on Delivery') ? '#fdfbf9' : '#ffffff',
+                            border: (paymentMethod === 'COD' || paymentMethod === 'Cash on Delivery') ? '2px solid #0B1F4B' : '1.5px solid #e5e7eb',
+                            backgroundColor: (paymentMethod === 'COD' || paymentMethod === 'Cash on Delivery') ? '#FFFAF6' : '#ffffff',
                             borderRadius: '12px',
                             display: 'flex',
                             alignItems: 'flex-start',
@@ -2137,7 +2137,7 @@ const Checkout = () => {
                             cursor: 'pointer',
                             transition: 'all 0.18s ease',
                             gap: '0.75rem',
-                            boxShadow: (paymentMethod === 'COD' || paymentMethod === 'Cash on Delivery') ? '0 4px 12px rgba(10, 10, 10, 0.06)' : 'none'
+                            boxShadow: (paymentMethod === 'COD' || paymentMethod === 'Cash on Delivery') ? '0 4px 12px rgba(11, 31, 75, 0.06)' : 'none'
                           }}
                         >
                           <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.85rem', flex: 1, minWidth: 0 }}>
@@ -2145,7 +2145,7 @@ const Checkout = () => {
                               width: '18px',
                               height: '18px',
                               borderRadius: '50%',
-                              border: '2px solid ' + ((paymentMethod === 'COD' || paymentMethod === 'Cash on Delivery') ? '#0a0a0a' : '#d1d5db'),
+                              border: '2px solid ' + ((paymentMethod === 'COD' || paymentMethod === 'Cash on Delivery') ? '#0B1F4B' : '#d1d5db'),
                               backgroundColor: '#ffffff',
                               display: 'flex',
                               alignItems: 'center',
@@ -2154,7 +2154,7 @@ const Checkout = () => {
                               marginTop: '2px'
                             }}>
                               {(paymentMethod === 'COD' || paymentMethod === 'Cash on Delivery') && (
-                                <div style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#0a0a0a' }} />
+                                <div style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#0B1F4B' }} />
                               )}
                             </div>
                             <div style={{ minWidth: 0, flex: 1 }}>
@@ -2202,8 +2202,8 @@ const Checkout = () => {
                           onClick={() => setPaymentMethod('Razorpay')}
                           style={{
                             padding: '1.1rem',
-                            border: paymentMethod === 'Razorpay' ? '2px solid #0a0a0a' : '1.5px solid #e5e7eb',
-                            backgroundColor: paymentMethod === 'Razorpay' ? '#fdfbf9' : '#ffffff',
+                            border: paymentMethod === 'Razorpay' ? '2px solid #0B1F4B' : '1.5px solid #e5e7eb',
+                            backgroundColor: paymentMethod === 'Razorpay' ? '#FFFAF6' : '#ffffff',
                             borderRadius: '12px',
                             display: 'flex',
                             alignItems: 'flex-start',
@@ -2211,7 +2211,7 @@ const Checkout = () => {
                             cursor: 'pointer',
                             transition: 'all 0.18s ease',
                             gap: '0.75rem',
-                            boxShadow: paymentMethod === 'Razorpay' ? '0 4px 12px rgba(10, 10, 10, 0.06)' : 'none'
+                            boxShadow: paymentMethod === 'Razorpay' ? '0 4px 12px rgba(11, 31, 75, 0.06)' : 'none'
                           }}
                         >
                           <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.85rem', flex: 1, minWidth: 0 }}>
@@ -2219,7 +2219,7 @@ const Checkout = () => {
                               width: '18px',
                               height: '18px',
                               borderRadius: '50%',
-                              border: '2px solid ' + (paymentMethod === 'Razorpay' ? '#0a0a0a' : '#d1d5db'),
+                              border: '2px solid ' + (paymentMethod === 'Razorpay' ? '#0B1F4B' : '#d1d5db'),
                               backgroundColor: '#ffffff',
                               display: 'flex',
                               alignItems: 'center',
@@ -2228,7 +2228,7 @@ const Checkout = () => {
                               marginTop: '2px'
                             }}>
                               {paymentMethod === 'Razorpay' && (
-                                <div style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#0a0a0a' }} />
+                                <div style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#0B1F4B' }} />
                               )}
                             </div>
                             <div style={{ minWidth: 0, flex: 1 }}>
@@ -2260,11 +2260,11 @@ const Checkout = () => {
                       margin: '0.5rem 0 0 0'
                     }}>
                       All items are final sale. Read our{' '}
-                      <Link to="/refund-policy" style={{ color: '#0a0a0a', textDecoration: 'underline', fontWeight: 600, transition: 'color 0.15s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#6b7280'} onMouseLeave={(e) => e.currentTarget.style.color = '#0a0a0a'}>
+                      <Link to="/refund-policy" style={{ color: '#0B1F4B', textDecoration: 'underline', fontWeight: 600, transition: 'color 0.15s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#6b7280'} onMouseLeave={(e) => e.currentTarget.style.color = '#0B1F4B'}>
                         Refund Policy
                       </Link>{' '}
                       &{' '}
-                      <Link to="/returns-exchanges" style={{ color: '#0a0a0a', textDecoration: 'underline', fontWeight: 600, transition: 'color 0.15s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#6b7280'} onMouseLeave={(e) => e.currentTarget.style.color = '#0a0a0a'}>
+                      <Link to="/returns-exchanges" style={{ color: '#0B1F4B', textDecoration: 'underline', fontWeight: 600, transition: 'color 0.15s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#6b7280'} onMouseLeave={(e) => e.currentTarget.style.color = '#0B1F4B'}>
                         Return Policy
                       </Link>.
                     </p>
@@ -2273,7 +2273,7 @@ const Checkout = () => {
                       type="submit"
                       disabled={isCheckingStock}
                       style={{
-                        backgroundColor: isCheckingStock ? '#6b7280' : '#0a0a0a',
+                        backgroundColor: isCheckingStock ? '#6b7280' : '#0B1F4B',
                         color: '#ffffff',
                         border: 'none',
                         borderRadius: '100px',
@@ -2286,14 +2286,14 @@ const Checkout = () => {
                         alignItems: 'center',
                         justifyContent: 'center',
                         gap: '0.5rem',
-                        boxShadow: '0 10px 15px -3px rgba(10, 10, 10, 0.2)',
+                        boxShadow: '0 10px 15px -3px rgba(11, 31, 75, 0.2)',
                         transition: 'all 0.15s'
                       }}
                       onMouseEnter={(e) => {
-                        if (!isCheckingStock) e.currentTarget.style.backgroundColor = '#1f1f1f';
+                        if (!isCheckingStock) e.currentTarget.style.backgroundColor = '#14306B';
                       }}
                       onMouseLeave={(e) => {
-                        if (!isCheckingStock) e.currentTarget.style.backgroundColor = '#0a0a0a';
+                        if (!isCheckingStock) e.currentTarget.style.backgroundColor = '#0B1F4B';
                       }}
                     >
                       <span>
@@ -2315,7 +2315,7 @@ const Checkout = () => {
                   {/* Shopping Bag Review List */}
                   <div className="checkout-card">
                     <h3 style={{ fontSize: '1rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1.25rem', color: '#111827' }}>
-                      <ShoppingBag size={18} color="#0a0a0a" /> Order Summary
+                      <ShoppingBag size={18} color="#0B1F4B" /> Order Summary
                     </h3>
 
                     {/* Free Shipping Dynamic Progress/Alert Banner */}
@@ -2332,14 +2332,14 @@ const Checkout = () => {
                     }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                         {getCartTotal() >= freeShippingThreshold ? (
-                          <CheckCircle2 size={16} color="#a24c1b" style={{ flexShrink: 0 }} />
+                          <CheckCircle2 size={16} color="#D64000" style={{ flexShrink: 0 }} />
                         ) : (
                           <Truck size={16} color="#d97706" style={{ flexShrink: 0 }} />
                         )}
                         <span style={{
                           fontSize: '0.78rem',
                           fontWeight: 700,
-                          color: getCartTotal() >= freeShippingThreshold ? '#a24c1b' : '#b45309'
+                          color: getCartTotal() >= freeShippingThreshold ? '#D64000' : '#b45309'
                         }}>
                           {getCartTotal() >= freeShippingThreshold
                             ? "Congratulations! Free Shipping Unlocked! 🎉"
@@ -2349,17 +2349,17 @@ const Checkout = () => {
                       </div>
 
                       {/* Interactive Progress Bar */}
-                      <div style={{ width: '100%', height: '6px', backgroundColor: getCartTotal() >= freeShippingThreshold ? '#f3e5d8' : '#fef3c7', borderRadius: '100px', overflow: 'hidden' }}>
+                      <div style={{ width: '100%', height: '6px', backgroundColor: getCartTotal() >= freeShippingThreshold ? '#FFE4D1' : '#fef3c7', borderRadius: '100px', overflow: 'hidden' }}>
                         <div style={{
                           width: `${Math.min(100, (getCartTotal() / freeShippingThreshold) * 100)}%`,
                           height: '100%',
-                          backgroundColor: getCartTotal() >= freeShippingThreshold ? '#a24c1b' : '#d97706',
+                          backgroundColor: getCartTotal() >= freeShippingThreshold ? '#D64000' : '#d97706',
                           borderRadius: '100px',
                           transition: 'width 0.4s cubic-bezier(0.4, 0, 0.2, 1)'
                         }} />
                       </div>
 
-                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.65rem', color: getCartTotal() >= freeShippingThreshold ? '#a24c1b' : '#9ca3af', fontWeight: 600 }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.65rem', color: getCartTotal() >= freeShippingThreshold ? '#D64000' : '#9ca3af', fontWeight: 600 }}>
                         <span>Subtotal: ₹{getCartTotal().toLocaleString('en-IN')}</span>
                         <span>Goal: ₹{freeShippingThreshold.toLocaleString('en-IN')}</span>
                       </div>
@@ -2530,7 +2530,7 @@ const Checkout = () => {
 
                       <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '1rem', fontWeight: 800, color: '#111827', borderTop: '1px dashed #e5e7eb', paddingTop: '0.75rem', marginTop: '0.25rem' }}>
                         <span>Total Order Amount</span>
-                        <span style={{ color: '#0a0a0a', fontSize: '1.15rem' }}>
+                        <span style={{ color: '#0B1F4B', fontSize: '1.15rem' }}>
                           ₹{getFinalTotal().toLocaleString('en-IN')}
                         </span>
                       </div>
@@ -2562,13 +2562,13 @@ const Checkout = () => {
                                   padding: 0,
                                   fontSize: '0.85rem',
                                   fontWeight: 800,
-                                  color: '#0a0a0a',
+                                  color: '#0B1F4B',
                                   textDecoration: 'underline',
                                   cursor: 'pointer',
                                   transition: 'color 0.2s ease'
                                 }}
                                 onMouseEnter={(e) => e.currentTarget.style.color = '#4b5563'}
-                                onMouseLeave={(e) => e.currentTarget.style.color = '#0a0a0a'}
+                                onMouseLeave={(e) => e.currentTarget.style.color = '#0B1F4B'}
                               >
                                 Apply Coupon
                               </button>
@@ -2609,7 +2609,7 @@ const Checkout = () => {
                                   <div style={{ display: 'flex', gap: '0.5rem' }}>
                                     <input
                                       type="text"
-                                      placeholder="Enter Code (e.g. MYKIDZO10)"
+                                      placeholder="Enter Code (e.g. MYCART10)"
                                       value={couponInput}
                                       onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
                                       style={{
@@ -2629,7 +2629,7 @@ const Checkout = () => {
                                       type="button"
                                       onClick={handleApplyCoupon}
                                       style={{
-                                        backgroundColor: '#0a0a0a',
+                                        backgroundColor: '#0B1F4B',
                                         color: '#fff',
                                         border: 'none',
                                         borderRadius: '6px',
@@ -2640,8 +2640,8 @@ const Checkout = () => {
                                         transition: 'background-color 0.1s',
                                         flexShrink: 0
                                       }}
-                                      onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#1f1f1f'}
-                                      onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#0a0a0a'}
+                                      onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#14306B'}
+                                      onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#0B1F4B'}
                                     >
                                       Apply
                                     </button>
@@ -2685,7 +2685,7 @@ const Checkout = () => {
                               )}
 
                               {couponSuccess && (
-                                <div style={{ color: '#a24c1b', fontSize: '0.72rem', marginTop: '0.4rem', fontWeight: 500, lineHeight: '1.4' }}>
+                                <div style={{ color: '#D64000', fontSize: '0.72rem', marginTop: '0.4rem', fontWeight: 500, lineHeight: '1.4' }}>
                                   {couponSuccess}
                                 </div>
                               )}
@@ -2698,7 +2698,7 @@ const Checkout = () => {
 
                   {/* Trust guarantees footer */}
                   <div className="checkout-card" style={{ display: 'flex', gap: '0.75rem', backgroundColor: '#fcfcfe' }}>
-                    <ShieldCheck size={20} color="#a24c1b" style={{ flexShrink: 0, marginTop: '2px' }} />
+                    <ShieldCheck size={20} color="#D64000" style={{ flexShrink: 0, marginTop: '2px' }} />
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#111827' }}>100% Encrypted Transactions</div>
                       <p style={{ fontSize: '0.72rem', color: '#6b7280', margin: '0.2rem 0 0 0', lineHeight: '1.4' }}>We protect your credentials with 256-bit SSL network encryption. Powered securely by PCI-DSS compliant gateways.</p>
@@ -2731,11 +2731,11 @@ const Checkout = () => {
                 width: '64px',
                 height: '64px',
                 borderRadius: '50%',
-                backgroundColor: placedPaymentMethod === 'Cash on Delivery' ? '#ecfdf5' : '#f3e5d8',
+                backgroundColor: placedPaymentMethod === 'Cash on Delivery' ? '#ecfdf5' : '#FFE4D1',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: placedPaymentMethod === 'Cash on Delivery' ? '#059669' : '#a24c1b',
+                color: placedPaymentMethod === 'Cash on Delivery' ? '#059669' : '#D64000',
                 margin: '0 auto 1.5rem auto'
               }}>
                 <CheckCircle2 size={36} />
@@ -2747,7 +2747,7 @@ const Checkout = () => {
 
               <p style={{ fontSize: '0.875rem', color: '#4b5563', lineHeight: '1.6', margin: '0 0 2rem 0' }}>
                 {placedPaymentMethod === 'Cash on Delivery'
-                  ? 'Thank you for shopping with Mykidzo! Your Cash on Delivery order has been placed and is being prepared for dispatch. Please keep cash or UPI ready when our delivery partner arrives.'
+                  ? 'Thank you for shopping with My Cart! Your Cash on Delivery order has been placed and is being prepared for dispatch. Please keep cash or UPI ready when our delivery partner arrives.'
                   : 'Congratulations! Your online payment has been received successfully. We are processing your delivery details.'}
               </p>
 
@@ -2763,7 +2763,7 @@ const Checkout = () => {
                 textAlign: 'left',
                 marginBottom: '2rem'
               }}>
-                <Package size={20} color="#0a0a0a" />
+                <Package size={20} color="#0B1F4B" />
                 <div>
                   <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#111827' }}>
                     {placedPaymentMethod === 'Cash on Delivery' ? 'Cash on Delivery (COD) Order Confirmed' : 'Order Confirmed & Processing'}
@@ -2830,7 +2830,7 @@ const Checkout = () => {
                 <Link
                   to="/products"
                   style={{
-                    backgroundColor: '#0a0a0a',
+                    backgroundColor: '#0B1F4B',
                     color: '#ffffff',
                     border: 'none',
                     borderRadius: '100px',
@@ -2839,11 +2839,11 @@ const Checkout = () => {
                     fontWeight: 700,
                     textDecoration: 'none',
                     display: 'inline-block',
-                    boxShadow: '0 10px 15px -3px rgba(10, 10, 10, 0.15)',
+                    boxShadow: '0 10px 15px -3px rgba(11, 31, 75, 0.15)',
                     transition: 'all 0.15s'
                   }}
-                  onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#0a0a0a'}
-                  onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#0a0a0a'}
+                  onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#0B1F4B'}
+                  onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#0B1F4B'}
                 >
                   Continue Shopping
                 </Link>
@@ -2852,8 +2852,8 @@ const Checkout = () => {
                   onClick={handleDownloadInvoice}
                   style={{
                     backgroundColor: '#ffffff',
-                    color: '#0a0a0a',
-                    border: '2px solid #0a0a0a',
+                    color: '#0B1F4B',
+                    border: '2px solid #0B1F4B',
                     borderRadius: '100px',
                     padding: '0.85rem 1.5rem',
                     fontSize: '0.9rem',
@@ -2865,7 +2865,7 @@ const Checkout = () => {
                     gap: '0.5rem',
                     transition: 'all 0.15s'
                   }}
-                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#fdfbf9'; }}
+                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#FFFAF6'; }}
                   onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#ffffff'; }}
                 >
                   <Download size={18} /> Download Invoice
@@ -2896,7 +2896,7 @@ const Checkout = () => {
             style={{
               position: 'absolute',
               inset: 0,
-              backgroundColor: 'rgba(15, 10, 30, 0.4)',
+              backgroundColor: 'rgba(6, 19, 47, 0.4)',
               backdropFilter: 'blur(4px)'
             }}
           />
@@ -2910,12 +2910,12 @@ const Checkout = () => {
             style={{
               position: 'relative',
               backgroundColor: '#ffffff',
-              border: '1px solid rgba(10, 10, 10, 0.15)',
+              border: '1px solid rgba(11, 31, 75, 0.15)',
               borderRadius: '16px',
               width: '100%',
               maxWidth: '400px',
               padding: '1.5rem',
-              boxShadow: '0 25px 50px -12px rgba(10, 10, 10, 0.12), 0 10px 15px -3px rgba(0, 0, 0, 0.05)',
+              boxShadow: '0 25px 50px -12px rgba(11, 31, 75, 0.12), 0 10px 15px -3px rgba(0, 0, 0, 0.05)',
               zIndex: 1,
               display: 'flex',
               flexDirection: 'column',
@@ -2925,16 +2925,16 @@ const Checkout = () => {
             {/* Header */}
             <div style={{ display: 'flex', gap: '0.85rem', alignItems: 'flex-start' }}>
               <div style={{
-                backgroundColor: '#fdfbf9',
+                backgroundColor: '#FFFAF6',
                 borderRadius: '12px',
                 padding: '0.6rem',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                border: '1px solid #fdf8f5',
+                border: '1px solid #FFF8F3',
                 flexShrink: 0
               }}>
-                <AlertTriangle size={20} color="#0a0a0a" />
+                <AlertTriangle size={20} color="#0B1F4B" />
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
                 <h4 style={{
@@ -2963,7 +2963,7 @@ const Checkout = () => {
               <button
                 onClick={() => setAlertModal(prev => ({ ...prev, isOpen: false }))}
                 style={{
-                  backgroundColor: '#0a0a0a',
+                  backgroundColor: '#0B1F4B',
                   border: 'none',
                   borderRadius: '8px',
                   padding: '0.55rem 1.75rem',
@@ -2972,10 +2972,10 @@ const Checkout = () => {
                   color: '#ffffff',
                   cursor: 'pointer',
                   transition: 'all 0.15s ease',
-                  boxShadow: '0 4px 10px rgba(10, 10, 10, 0.2)'
+                  boxShadow: '0 4px 10px rgba(11, 31, 75, 0.2)'
                 }}
-                onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#0a0a0a'}
-                onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#0a0a0a'}
+                onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#0B1F4B'}
+                onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#0B1F4B'}
               >
                 OK
               </button>
@@ -3004,7 +3004,7 @@ const Checkout = () => {
               style={{
                 position: 'absolute',
                 inset: 0,
-                backgroundColor: 'rgba(15, 10, 30, 0.4)',
+                backgroundColor: 'rgba(6, 19, 47, 0.4)',
                 backdropFilter: 'blur(4px)'
               }}
             />
@@ -3018,12 +3018,12 @@ const Checkout = () => {
               style={{
                 position: 'relative',
                 backgroundColor: '#ffffff',
-                border: '1px solid rgba(10, 10, 10, 0.15)',
+                border: '1px solid rgba(11, 31, 75, 0.15)',
                 borderRadius: '16px',
                 width: '100%',
                 maxWidth: '460px',
                 padding: '1.75rem',
-                boxShadow: '0 25px 50px -12px rgba(10, 10, 10, 0.12), 0 10px 15px -3px rgba(0, 0, 0, 0.05)',
+                boxShadow: '0 25px 50px -12px rgba(11, 31, 75, 0.12), 0 10px 15px -3px rgba(0, 0, 0, 0.05)',
                 zIndex: 1,
                 display: 'flex',
                 flexDirection: 'column',
@@ -3094,7 +3094,7 @@ const Checkout = () => {
                       <span style={{ fontSize: '0.72rem', color: '#ef4444', fontWeight: 600, display: 'block' }}>
                         Requested: {item.quantity}
                       </span>
-                      <span style={{ fontSize: '0.72rem', color: '#a24c1b', fontWeight: 600, display: 'block' }}>
+                      <span style={{ fontSize: '0.72rem', color: '#D64000', fontWeight: 600, display: 'block' }}>
                         Available: {item.latestStock}
                       </span>
                     </div>
@@ -3135,7 +3135,7 @@ const Checkout = () => {
                 <button
                   onClick={handleRemoveOutOfStockAndContinue}
                   style={{
-                    backgroundColor: '#0a0a0a',
+                    backgroundColor: '#0B1F4B',
                     border: 'none',
                     borderRadius: '8px',
                     padding: '0.6rem 1.5rem',
@@ -3144,10 +3144,10 @@ const Checkout = () => {
                     color: '#ffffff',
                     cursor: 'pointer',
                     transition: 'all 0.15s ease',
-                    boxShadow: '0 4px 10px rgba(10, 10, 10, 0.2)'
+                    boxShadow: '0 4px 10px rgba(11, 31, 75, 0.2)'
                   }}
-                  onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#1f1f1f'}
-                  onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#0a0a0a'}
+                  onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#14306B'}
+                  onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#0B1F4B'}
                 >
                   Remove & Continue
                 </button>
@@ -3208,7 +3208,7 @@ const Checkout = () => {
                     Razorpay
                   </div>
                   <div>
-                    <div style={{ fontSize: '0.85rem', fontWeight: 700, lineHeight: 1.2 }}>Mykidzo Store</div>
+                    <div style={{ fontSize: '0.85rem', fontWeight: 700, lineHeight: 1.2 }}>My Cart Store</div>
                     <div style={{ fontSize: '0.7rem', color: '#93c5fd' }}>Test Sandbox Mode</div>
                   </div>
                 </div>
@@ -3221,18 +3221,18 @@ const Checkout = () => {
               {/* Body */}
               <div style={{ padding: '1.5rem' }}>
                 <div style={{
-                  backgroundColor: '#faf4ef',
-                  border: '1px solid #e8ceb9',
+                  backgroundColor: '#FFF4EC',
+                  border: '1px solid #FFCBA8',
                   borderRadius: '10px',
                   padding: '0.75rem 1rem',
                   fontSize: '0.78rem',
-                  color: '#6b2c0d',
+                  color: '#A83200',
                   marginBottom: '1.25rem',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '0.5rem'
                 }}>
-                  <ShieldCheck size={18} color="#a24c1b" style={{ flexShrink: 0 }} />
+                  <ShieldCheck size={18} color="#D64000" style={{ flexShrink: 0 }} />
                   <span>Razorpay test mode active. Complete simulated payment to verify order placement.</span>
                 </div>
 
@@ -3242,7 +3242,7 @@ const Checkout = () => {
                     UPI (Google Pay, PhonePe, Paytm, BHIM)
                   </div>
                   <div style={{ padding: '0.65rem 0.85rem', border: '1px solid #e2e8f0', borderRadius: '8px', display: 'flex', alignItems: 'center', gap: '0.6rem', fontSize: '0.82rem', fontWeight: 600, color: '#334155' }}>
-                    <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#a24c1b' }}></div>
+                    <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#D64000' }}></div>
                     Cards (Visa, Mastercard, RuPay)
                   </div>
                   <div style={{ padding: '0.65rem 0.85rem', border: '1px solid #e2e8f0', borderRadius: '8px', display: 'flex', alignItems: 'center', gap: '0.6rem', fontSize: '0.82rem', fontWeight: 600, color: '#334155' }}>
@@ -3290,7 +3290,7 @@ const Checkout = () => {
                       padding: '0.75rem',
                       borderRadius: '8px',
                       border: 'none',
-                      backgroundColor: '#a24c1b',
+                      backgroundColor: '#D64000',
                       color: '#ffffff',
                       fontSize: '0.85rem',
                       fontWeight: 700,
@@ -3299,7 +3299,7 @@ const Checkout = () => {
                       alignItems: 'center',
                       justifyContent: 'center',
                       gap: '0.4rem',
-                      boxShadow: '0 4px 12px rgba(162, 76, 27, 0.35)'
+                      boxShadow: '0 4px 12px rgba(214, 64, 0, 0.35)'
                     }}
                   >
                     <CheckCircle2 size={16} /> Pay ₹{razorpayTestModal.amount} (Success)
@@ -3386,7 +3386,7 @@ const CheckoutAuthInterception = ({ login, signup, onGuestCheckout }) => {
           .checkout-auth-wrapper {
             min-height: 100vh;
             width: 100%;
-            background-color: #FAF8F5;
+            background-color: #FAFBFF;
             font-family: 'Poppins', sans-serif;
             box-sizing: border-box;
             overflow-y: auto;
@@ -3405,8 +3405,8 @@ const CheckoutAuthInterception = ({ login, signup, onGuestCheckout }) => {
             background-color: #ffffff;
             border-radius: 24px;
             overflow: hidden;
-            box-shadow: 0 25px 50px -12px rgba(10, 10, 10, 0.1);
-            border: 1px solid rgba(10, 10, 10, 0.05);
+            box-shadow: 0 25px 50px -12px rgba(11, 31, 75, 0.1);
+            border: 1px solid rgba(11, 31, 75, 0.05);
             position: relative;
             margin: auto;
           }
@@ -3442,7 +3442,7 @@ const CheckoutAuthInterception = ({ login, signup, onGuestCheckout }) => {
           }
 
           .checkout-auth-back:hover {
-            color: #0a0a0a;
+            color: #0B1F4B;
             transform: translateX(-4px);
           }
 
@@ -3453,7 +3453,7 @@ const CheckoutAuthInterception = ({ login, signup, onGuestCheckout }) => {
           .checkout-auth-title {
             font-size: 1.6rem;
             font-weight: 800;
-            color: #0a0a0a;
+            color: #0B1F4B;
             letter-spacing: -0.5px;
             margin: 0 0 0.4rem 0;
           }
@@ -3475,7 +3475,7 @@ const CheckoutAuthInterception = ({ login, signup, onGuestCheckout }) => {
             font-size: 0.68rem;
             font-weight: 700;
             text-transform: uppercase;
-            color: #0a0a0a;
+            color: #0B1F4B;
             letter-spacing: 1.5px;
             margin-bottom: 0.4rem;
           }
@@ -3489,7 +3489,7 @@ const CheckoutAuthInterception = ({ login, signup, onGuestCheckout }) => {
           .checkout-auth-input-icon {
             position: absolute;
             left: 0;
-            color: #0a0a0a;
+            color: #0B1F4B;
             pointer-events: none;
           }
 
@@ -3497,10 +3497,10 @@ const CheckoutAuthInterception = ({ login, signup, onGuestCheckout }) => {
             width: 100%;
             background: transparent;
             border: none;
-            border-bottom: 2px solid rgba(10, 10, 10, 0.08);
+            border-bottom: 2px solid rgba(11, 31, 75, 0.08);
             border-radius: 0;
             padding: 0.65rem 2.2rem 0.65rem 1.5rem;
-            color: #0a0a0a;
+            color: #0B1F4B;
             font-size: 0.9rem;
             outline: none;
             transition: border-color 0.3s;
@@ -3508,7 +3508,7 @@ const CheckoutAuthInterception = ({ login, signup, onGuestCheckout }) => {
           }
 
           .checkout-auth-input:focus {
-            border-bottom-color: #0a0a0a;
+            border-bottom-color: #0B1F4B;
           }
 
           .checkout-auth-password-toggle {
@@ -3524,14 +3524,14 @@ const CheckoutAuthInterception = ({ login, signup, onGuestCheckout }) => {
           }
 
           .checkout-auth-password-toggle:hover {
-            color: #0a0a0a;
+            color: #0B1F4B;
           }
 
           .checkout-auth-submit {
             width: 100%;
             padding: 1rem;
             border-radius: 50px;
-            background-color: #0a0a0a;
+            background-color: #0B1F4B;
             color: #ffffff;
             font-size: 0.82rem;
             font-weight: 700;
@@ -3545,13 +3545,13 @@ const CheckoutAuthInterception = ({ login, signup, onGuestCheckout }) => {
             justify-content: center;
             gap: 0.5rem;
             margin-top: 1.8rem;
-            box-shadow: 0 8px 20px rgba(10, 10, 10, 0.15);
+            box-shadow: 0 8px 20px rgba(11, 31, 75, 0.15);
           }
 
           .checkout-auth-submit:hover {
-            background-color: #1a1a1a;
+            background-color: #14306B;
             transform: translateY(-2px);
-            box-shadow: 0 12px 25px rgba(10, 10, 10, 0.22);
+            box-shadow: 0 12px 25px rgba(11, 31, 75, 0.22);
           }
 
           .checkout-auth-submit:disabled {
@@ -3582,7 +3582,7 @@ const CheckoutAuthInterception = ({ login, signup, onGuestCheckout }) => {
           .checkout-auth-toggle-btn {
             background: none;
             border: none;
-            color: #0a0a0a;
+            color: #0B1F4B;
             font-weight: 700;
             cursor: pointer;
             padding: 0;
@@ -3610,8 +3610,8 @@ const CheckoutAuthInterception = ({ login, signup, onGuestCheckout }) => {
                 <ArrowLeft size={12} /> Back to Site
               </Link>
               <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', textDecoration: 'none' }}>
-                <img src="/logo.png" alt="Mykidzo Logo" style={{ height: '28px', width: 'auto' }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
-                <span style={{ fontSize: '1rem', fontWeight: 800, color: '#0a0a0a', letterSpacing: '-0.5px' }}>MYKIDZO</span>
+                <img src="/logo.png" alt="My Cart Logo" style={{ height: '28px', width: 'auto' }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+                <span style={{ fontSize: '1rem', fontWeight: 800, color: '#0B1F4B', letterSpacing: '-0.5px' }}>MY CART</span>
               </Link>
             </div>
 
@@ -3634,7 +3634,7 @@ const CheckoutAuthInterception = ({ login, signup, onGuestCheckout }) => {
               padding: '0.3rem',
               borderRadius: '9999px',
               marginBottom: '1.5rem',
-              border: '1px solid rgba(10, 10, 10, 0.05)',
+              border: '1px solid rgba(11, 31, 75, 0.05)',
               position: 'relative'
             }}>
               <button
@@ -3646,9 +3646,9 @@ const CheckoutAuthInterception = ({ login, signup, onGuestCheckout }) => {
                   borderRadius: '9999px',
                   fontSize: '0.82rem',
                   fontWeight: 700,
-                  color: !isLogin ? '#0a0a0a' : '#6b7280',
+                  color: !isLogin ? '#0B1F4B' : '#6b7280',
                   backgroundColor: !isLogin ? '#ffffff' : 'transparent',
-                  boxShadow: !isLogin ? '0 4px 12px rgba(10, 10, 10, 0.08)' : 'none',
+                  boxShadow: !isLogin ? '0 4px 12px rgba(11, 31, 75, 0.08)' : 'none',
                   transition: 'all 0.25s cubic-bezier(0.4, 0, 0.2, 1)',
                   textAlign: 'center',
                   cursor: 'pointer',
@@ -3667,9 +3667,9 @@ const CheckoutAuthInterception = ({ login, signup, onGuestCheckout }) => {
                   borderRadius: '9999px',
                   fontSize: '0.82rem',
                   fontWeight: 700,
-                  color: isLogin ? '#0a0a0a' : '#6b7280',
+                  color: isLogin ? '#0B1F4B' : '#6b7280',
                   backgroundColor: isLogin ? '#ffffff' : 'transparent',
-                  boxShadow: isLogin ? '0 4px 12px rgba(10, 10, 10, 0.08)' : 'none',
+                  boxShadow: isLogin ? '0 4px 12px rgba(11, 31, 75, 0.08)' : 'none',
                   transition: 'all 0.25s cubic-bezier(0.4, 0, 0.2, 1)',
                   textAlign: 'center',
                   cursor: 'pointer',
@@ -3765,9 +3765,9 @@ const CheckoutAuthInterception = ({ login, signup, onGuestCheckout }) => {
               alignItems: 'center',
               margin: '1.5rem 0 1rem 0'
             }}>
-              <div style={{ flex: 1, height: '1px', backgroundColor: 'rgba(10, 10, 10, 0.08)' }}></div>
+              <div style={{ flex: 1, height: '1px', backgroundColor: 'rgba(11, 31, 75, 0.08)' }}></div>
               <span style={{ padding: '0 1rem', fontSize: '0.75rem', fontWeight: 600, color: '#9ca3af', textTransform: 'uppercase', letterSpacing: '1px' }}>Or</span>
-              <div style={{ flex: 1, height: '1px', backgroundColor: 'rgba(10, 10, 10, 0.08)' }}></div>
+              <div style={{ flex: 1, height: '1px', backgroundColor: 'rgba(11, 31, 75, 0.08)' }}></div>
             </div>
 
             <button
@@ -3778,12 +3778,12 @@ const CheckoutAuthInterception = ({ login, signup, onGuestCheckout }) => {
                 padding: '1rem',
                 borderRadius: '50px',
                 backgroundColor: 'transparent',
-                color: '#0a0a0a',
+                color: '#0B1F4B',
                 fontSize: '0.82rem',
                 fontWeight: 700,
                 textTransform: 'uppercase',
                 letterSpacing: '2px',
-                border: '2px solid #0a0a0a',
+                border: '2px solid #0B1F4B',
                 cursor: 'pointer',
                 transition: 'all 0.3s',
                 display: 'flex',
@@ -3791,15 +3791,15 @@ const CheckoutAuthInterception = ({ login, signup, onGuestCheckout }) => {
                 justifyContent: 'center',
                 gap: '0.5rem'
               }}
-              onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#0a0a0a'; e.currentTarget.style.color = '#ffffff'; }}
-              onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = '#0a0a0a'; }}
+              onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#0B1F4B'; e.currentTarget.style.color = '#ffffff'; }}
+              onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = '#0B1F4B'; }}
             >
               <span>Checkout as Guest</span>
               <ChevronRight size={14} />
             </button>
 
             <div className="checkout-auth-toggle">
-              {isLogin ? "New to Mykidzo? " : "Already have an account? "}
+              {isLogin ? "New to My Cart? " : "Already have an account? "}
               <button type="button" onClick={toggleMode} className="checkout-auth-toggle-btn">
                 {isLogin ? 'Create Account' : 'Sign In'}
               </button>

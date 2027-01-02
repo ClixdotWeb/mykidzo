@@ -561,7 +561,7 @@ export async function POST(req, { params }) {
         eventData: {
           value: 999,
           currency: 'INR',
-          test_description: 'Mykidzo Meta Pixel Live Diagnostic Ping'
+          test_description: 'My Cart Meta Pixel Live Diagnostic Ping'
         },
         userData: {
           url: 'https://mykidzo.com/admin/dashboard?tab=meta-ads'

@@ -45,15 +45,15 @@ export default function StoreLayout({ children }) {
   }, []);
 
   useEffect(() => {
-    // Strictly force static premium Green & Gold colors
-    const primaryColor = '#0a0a0a';
-    const primaryRgb = '6, 36, 30';
-    const accentColor = '#0a0a0a';
+    // Strictly force the My Cart navy & orange colors
+    const primaryColor = '#0B1F4B';
+    const primaryRgb = '11, 31, 75';
+    const accentColor = '#D64000';
 
     document.documentElement.style.setProperty('--color-primary', primaryColor);
     document.documentElement.style.setProperty('--color-primary-rgb', primaryRgb);
     document.documentElement.style.setProperty('--color-accent', accentColor);
-    document.documentElement.style.setProperty('--color-accent-hover', primaryColor);
+    document.documentElement.style.setProperty('--color-accent-hover', '#B23400');
 
     // Clear any existing legacy local storage theme to prevent other side effects
     localStorage.removeItem('vaugun_theme_settings');
@@ -120,8 +120,8 @@ export default function StoreLayout({ children }) {
               width: '32px',
               height: '32px',
               borderRadius: '50%',
-              backgroundColor: 'rgba(162, 76, 27, 0.15)',
-              color: '#a24c1b',
+              backgroundColor: 'rgba(214, 64, 0, 0.15)',
+              color: '#D64000',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center'
@@ -186,14 +186,14 @@ export default function StoreLayout({ children }) {
               width: '8px',
               height: '8px',
               borderRadius: '50%',
-              backgroundColor: toast.type === 'error' ? '#ef4444' : '#a24c1b',
-              boxShadow: `0 0 10px ${toast.type === 'error' ? '#ef4444' : '#a24c1b'}`,
+              backgroundColor: toast.type === 'error' ? '#ef4444' : '#D64000',
+              boxShadow: `0 0 10px ${toast.type === 'error' ? '#ef4444' : '#D64000'}`,
               flexShrink: 0
             }}></span>
             {toast.type === 'error' ? (
               <AlertTriangle size={14} color="#ef4444" style={{ flexShrink: 0 }} />
             ) : (
-              <CheckCircle2 size={14} color="#a24c1b" style={{ flexShrink: 0 }} />
+              <CheckCircle2 size={14} color="#D64000" style={{ flexShrink: 0 }} />
             )}
             <span style={{ 
               letterSpacing: '-0.1px',
@@ -221,7 +221,7 @@ export default function StoreLayout({ children }) {
       <main 
         className={`main-content ${pathname === '/' ? 'home-page' : ''} ${pathname.startsWith('/product/') ? 'product-page' : ''}`}
       >
-        <Suspense fallback={<div style={{ minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#0a0a0a', fontWeight: 600 }}>Loading...</div>}>
+        <Suspense fallback={<div style={{ minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#0B1F4B', fontWeight: 600 }}>Loading...</div>}>
           {children}
         </Suspense>
         {!hideHeaderFooter && <Footer />}

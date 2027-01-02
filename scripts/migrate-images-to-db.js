@@ -85,7 +85,7 @@ async function migrateImageUrl(imageUrl, stats) {
 
 async function main() {
   console.log('======================================================');
-  console.log('  Mykidzo: Image Migration — local /uploads/ -> PostgreSQL');
+  console.log('  My Cart: Image Migration — local /uploads/ -> PostgreSQL');
   console.log('======================================================\n');
 
   const stats = { migrated: 0, skipped: 0, missing: 0, failed: 0 };
